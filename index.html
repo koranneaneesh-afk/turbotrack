@@ -123,8 +123,23 @@
     </div>
   </div>
 
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <div id="err" style="display:none;position:fixed;inset:0;z-index:999;background:#111;color:#f66;padding:24px;font:14px/1.5 monospace;overflow:auto;white-space:pre-wrap"></div>
+  <script>
+    window.addEventListener('error', function(e){ var el=document.getElementById('err'); el.style.display='block'; el.textContent='Error: '+(e.message||e.error||e)+'\n'+(e.filename||'')+':'+(e.lineno||''); });
+    window.addEventListener('unhandledrejection', function(e){ var el=document.getElementById('err'); el.style.display='block'; el.textContent='Error: '+(e.reason && (e.reason.stack||e.reason.message||e.reason) || e.reason); });
+  </script>
   <script type="module" src="game.js"></script>
 </body>
 </html>
+
+
 
 
