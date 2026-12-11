@@ -188,3 +188,14 @@ button { cursor: pointer; }
   .value { font-size: 17px; }
   .results-time { font-size: 42px; }
 }
+.value.small { font-size: 14px; line-height: 1.2; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-row { margin-top: 8px; display:flex; justify-content:center; gap:8px; align-items:center; }
+.gear-label { font-size: 9px; font-weight: 800; letter-spacing: 0.12em; color: #aab7b1; }
+.gear { font-size: 16px; font-weight: 800; color: #dff3ea; min-width: 14px; }
+.quality-row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quality-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 16px; text-align:left; }
+.quality-btn:hover { border-color: rgba(127,214,178,0.35); background: rgba(255,255,255,0.05); }
+.quality-btn.selected { border-color: rgba(127,214,178,0.7); background: rgba(127,214,178,0.07); }
+.q-name { display:block; font-size: 18px; font-weight: 700; color: #f2f6f4; margin-bottom: 4px; }
+.q-desc { display:block; font-size: 12px; color: #a8b5b0; }
+@media (max-width: 700px) { .quality-row { grid-template-columns: 1fr; } }

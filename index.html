@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TurboTrack — GT + F1 Time Trial</title>
-  <meta name="description" content="Low-poly 3D GT and F1 time trial racing. Public leaderboard. Runs in your browser.">
+  <title>TurboTrack — Realistic GT + F1 Time Trial</title>
+  <meta name="description" content="Lightweight realistic 3D GT and F1 time trial racing with real-world inspired tracks, elevation, and public leaderboards.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,23 +16,16 @@
 
     <div class="hud" id="hud">
       <div class="hud-left">
-        <div class="hud-card">
-          <span class="label">Lap</span>
-          <span class="value" id="hud-lap">1/3</span>
-        </div>
-        <div class="hud-card">
-          <span class="label">Time</span>
-          <span class="value" id="hud-time">0:00.000</span>
-        </div>
-        <div class="hud-card">
-          <span class="label">Best</span>
-          <span class="value" id="hud-best">--:--.---</span>
-        </div>
+        <div class="hud-card"><span class="label">Lap</span><span class="value" id="hud-lap">1/3</span></div>
+        <div class="hud-card"><span class="label">Time</span><span class="value" id="hud-time">0:00.000</span></div>
+        <div class="hud-card"><span class="label">Best</span><span class="value" id="hud-best">--:--.---</span></div>
+        <div class="hud-card"><span class="label">Track</span><span class="value small" id="hud-track">-</span></div>
       </div>
       <div class="hud-right">
         <div class="speed-card">
           <span class="speed" id="hud-speed">0</span>
           <span class="speed-unit">KM/H</span>
+          <div class="gear-row"><span class="gear-label">GEAR</span><span class="gear" id="hud-gear">N</span></div>
         </div>
       </div>
     </div>
@@ -40,90 +33,73 @@
     <div class="overlay" id="menu">
       <div class="menu-shell">
         <div class="menu-brand">
-          <p class="eyebrow">GT + F1 TIME TRIAL</p>
+          <p class="eyebrow">REALISTIC GT + F1 TIME TRIAL</p>
           <h1>TurboTrack</h1>
-          <p class="lead">A lightweight 3D racing game built for smooth performance. Pick a car, learn the line, and climb the public leaderboard.</p>
+          <p class="lead">Real-world inspired circuits with elevation, smoother handling, and a clean racing feel. Built to run on decent Chromebooks in Low mode, with a sharper High mode when you want it.</p>
         </div>
 
         <div class="menu-grid">
           <div class="panel">
-            <div class="panel-head">
-              <span class="step">01</span>
-              <h2>Choose car</h2>
-            </div>
+            <div class="panel-head"><span class="step">01</span><h2>Choose car</h2></div>
             <div class="car-grid">
               <button class="pick-card selected" id="car-gt" data-car="gt">
-                <div class="pick-top">
-                  <span class="tag tag-gt">GT</span>
-                  <span class="pick-name">GT Coupe</span>
-                </div>
-                <p class="pick-desc">Stable, planted, forgiving. Best for learning a track.</p>
+                <div class="pick-top"><span class="tag tag-gt">GT</span><span class="pick-name">GT3 Coupe</span></div>
+                <p class="pick-desc">Heavier, stable, and confidence-inspiring. Great for learning braking points.</p>
                 <div class="meters">
-                  <div class="meter"><span>Speed</span><div class="meter-bar"><div style="width:76%"></div></div></div>
-                  <div class="meter"><span>Grip</span><div class="meter-bar"><div style="width:84%"></div></div></div>
+                  <div class="meter"><span>Top speed</span><div class="meter-bar"><div style="width:74%"></div></div></div>
+                  <div class="meter"><span>Grip</span><div class="meter-bar"><div style="width:86%"></div></div></div>
                 </div>
               </button>
               <button class="pick-card" id="car-f1" data-car="f1">
-                <div class="pick-top">
-                  <span class="tag tag-f1">F1</span>
-                  <span class="pick-name">F1 Open</span>
-                </div>
-                <p class="pick-desc">Fast and sharp. Demands cleaner lines and braking.</p>
+                <div class="pick-top"><span class="tag tag-f1">F1</span><span class="pick-name">Formula Open</span></div>
+                <p class="pick-desc">Light, fast, and precise. Rewards smooth steering and clean exits.</p>
                 <div class="meters">
-                  <div class="meter"><span>Speed</span><div class="meter-bar f1"><div style="width:96%"></div></div></div>
-                  <div class="meter"><span>Grip</span><div class="meter-bar f1"><div style="width:68%"></div></div></div>
+                  <div class="meter"><span>Top speed</span><div class="meter-bar f1"><div style="width:97%"></div></div></div>
+                  <div class="meter"><span>Grip</span><div class="meter-bar f1"><div style="width:72%"></div></div></div>
                 </div>
               </button>
             </div>
 
-            <div class="panel-head mt">
-              <span class="step">02</span>
-              <h2>Select track</h2>
-            </div>
+            <div class="panel-head mt"><span class="step">02</span><h2>Select track</h2></div>
             <div class="track-list" id="track-list"></div>
+
+            <div class="panel-head mt"><span class="step">03</span><h2>Graphics</h2></div>
+            <div class="quality-row">
+              <button class="quality-btn selected" id="q-low" data-quality="low">
+                <span class="q-name">Low</span>
+                <span class="q-desc">Best for Chromebooks</span>
+              </button>
+              <button class="quality-btn" id="q-high" data-quality="high">
+                <span class="q-name">High</span>
+                <span class="q-desc">More detail & depth</span>
+              </button>
+            </div>
           </div>
 
           <div class="panel">
-            <div class="panel-head">
-              <span class="step">03</span>
-              <h2>Driver</h2>
-            </div>
-
+            <div class="panel-head"><span class="step">04</span><h2>Driver</h2></div>
             <div id="auth-signed-out">
-              <p class="muted">Log in to post your times to the public leaderboard.</p>
-              <div class="field">
-                <label for="name-input">Driver name</label>
-                <input id="name-input" class="input" maxlength="16" placeholder="Your name" autocomplete="nickname">
-              </div>
-              <div class="field">
-                <label for="pass-input">Password</label>
-                <input id="pass-input" class="input" type="password" maxlength="32" placeholder="Password" autocomplete="current-password">
-              </div>
+              <p class="muted">Log in to save your times to the public leaderboard.</p>
+              <div class="field"><label for="name-input">Driver name</label><input id="name-input" class="input" maxlength="16" placeholder="Your name" autocomplete="nickname"></div>
+              <div class="field"><label for="pass-input">Password</label><input id="pass-input" class="input" type="password" maxlength="32" placeholder="Password" autocomplete="current-password"></div>
               <div class="auth-actions">
                 <button class="btn-primary" id="login-btn">Log in</button>
                 <button class="btn-secondary" id="register-btn">Create account</button>
               </div>
               <p class="auth-msg" id="auth-msg"></p>
             </div>
-
             <div id="auth-signed-in" class="signed-in hidden">
               <p class="signed-label">Signed in as</p>
               <p class="signed-name" id="signed-name"></p>
               <button class="btn-secondary small" id="logout-btn">Log out</button>
             </div>
 
-            <div class="panel-head mt">
-              <span class="step">04</span>
-              <h2>Leaderboard</h2>
-              <span class="panel-sub" id="leaderboard-track-label"></span>
-            </div>
-            <div class="leaderboard" id="leaderboard">
-              <div class="lb-empty">No times yet. Be the first.</div>
-            </div>
+            <div class="panel-head mt"><span class="step">05</span><h2>Leaderboard</h2><span class="panel-sub" id="leaderboard-track-label"></span></div>
+            <div class="leaderboard" id="leaderboard"><div class="lb-empty">No times yet. Be the first.</div></div>
 
             <div class="start-row">
               <button class="btn-primary start" id="start-btn">Start Time Trial</button>
-              <p class="controls-note">Controls: Arrow keys only (Up accelerate, Down brake, Left/Right steer). R restart.</p>
+              <p class="controls-note">Arrow keys only: Up accelerate, Down brake/reverse, Left/Right steer. R restart. Esc menu.</p>
             </div>
           </div>
         </div>
