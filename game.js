@@ -77,7 +77,7 @@
   const state = {
     trackIndex: 0,
     carType: 'gt',
-    quality: localStorage.getItem('tt_quality') || 'low',
+    quality: localStorage.getItem('tt_quality') || 'high',
     mode: 'menu',
     user: null,
     token: localStorage.getItem('tt_token') || '',
@@ -99,40 +99,74 @@
 
   const keys = { ArrowUp:false, ArrowDown:false, ArrowLeft:false, ArrowRight:false };
 
+  function makeAsphaltTexture() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#5b6468'; g.fillRect(0,0,256,256);
+    for (let i=0;i<3500;i++){ const v = 70 + Math.random()*50|0; g.fillStyle = `rgba(${v},${v},${v},${0.12})`; g.fillRect(Math.random()*256,Math.random()*256,2,2); }
+    for (let i=0;i<220;i++){ g.strokeStyle='rgba(255,255,255,0.03)'; g.beginPath(); g.moveTo(Math.random()*256,Math.random()*256); g.lineTo(Math.random()*256,Math.random()*256); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(40,40); t.anisotropy = 4; return t;
+  }
+  function makeGrassTexture() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d'); g.fillStyle = '#6f8f63'; g.fillRect(0,0,256,256);
+    for (let i=0;i<5000;i++){ const r=60+Math.random()*40|0, gg=100+Math.random()*60|0, b=45+Math.random()*30|0; g.fillStyle=`rgba(${r},${gg},${b},0.18)`; g.fillRect(Math.random()*256,Math.random()*256,2,2); }
+    const t = new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(120,120); t.anisotropy=2; return t;
+  }
+  let asphaltTex = null, grassTex = null;
+
   function initThree() {
-    renderer = new THREE.WebGLRenderer({ antialias: state.quality === 'high', powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     applyQuality();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0xcfdbe3, 1);
+    renderer.setClearColor(0xbfd3df, 1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     wrap.innerHTML = '';
     wrap.appendChild(renderer.domElement);
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xcfdbe3, state.quality === 'high' ? 180 : 110, state.quality === 'high' ? 1100 : 650);
+    const fogDist = state.quality === 'high' ? 1600 : 800;
+    scene.fog = new THREE.Fog(0xc7d8e3, state.quality === 'high' ? 220 : 120, fogDist);
 
-    camera = new THREE.PerspectiveCamera(58, window.innerWidth/window.innerHeight, 0.1, 1800);
+    camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 3000);
     camera.position.set(0,30,50);
 
-    const hemi = new THREE.HemisphereLight(0xf6fbff, 0x8b9a84, state.quality === 'high' ? 1.15 : 1.0);
+    // Sky dome
+    const skyGeo = new THREE.SphereGeometry(2200, 16, 12);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: { top: {value: new THREE.Color(0x7fb2e6)}, bottom: {value: new THREE.Color(0xe8f1f7)} },
+      vertexShader: 'varying vec3 vPos; void main(){ vPos=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vPos; void main(){ float h=normalize(vPos).y*0.5+0.5; gl_FragColor=vec4(mix(bottom,top,clamp(h,0.0,1.0)),1.0); }'
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+    const hemi = new THREE.HemisphereLight(0xf7fbff, 0x7f8f79, state.quality === 'high' ? 1.0 : 0.9);
     scene.add(hemi);
-    sun = new THREE.DirectionalLight(0xffffff, state.quality === 'high' ? 0.95 : 0.65);
-    sun.position.set(180, 260, 120);
+    sun = new THREE.DirectionalLight(0xfff3df, state.quality === 'high' ? 1.25 : 0.8);
+    sun.position.set(220, 320, 160);
     if (state.quality === 'high') {
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      sun.shadow.camera.left = -120; sun.shadow.camera.right = 120;
-      sun.shadow.camera.top = 120; sun.shadow.camera.bottom = -120;
-      sun.shadow.camera.near = 20; sun.shadow.camera.far = 700;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.camera.left = -180; sun.shadow.camera.right = 180;
+      sun.shadow.camera.top = 180; sun.shadow.camera.bottom = -180;
+      sun.shadow.camera.near = 20; sun.shadow.camera.far = 900;
+      sun.shadow.bias = -0.0002;
     } else {
       renderer.shadowMap.enabled = false;
     }
     scene.add(sun);
     scene.add(sun.target);
 
-    const groundGeo = new THREE.PlaneGeometry(6000, 6000);
-    const groundMat = new THREE.MeshLambertMaterial({ color: 0x93ab84 });
+    asphaltTex = asphaltTex || makeAsphaltTexture();
+    grassTex = grassTex || makeGrassTexture();
+
+    const groundGeo = new THREE.PlaneGeometry(8000, 8000);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x8fa77f, map: grassTex, roughness: 1, metalness: 0 });
     const ground = new THREE.Mesh(groundGeo, groundMat);
     ground.rotation.x = -Math.PI/2;
     ground.position.y = -0.15;
@@ -140,16 +174,32 @@
     scene.add(ground);
 
     // distant hills
-    const hillMat = new THREE.MeshLambertMaterial({ color: 0xb8c7b0 });
-    const hillCount = state.quality === 'high' ? 26 : 12;
+    const hillMat = new THREE.MeshStandardMaterial({ color: 0xb9c8ad, roughness: 1 });
+    const hillCount = state.quality === 'high' ? 34 : 14;
     for (let i=0;i<hillCount;i++) {
-      const r = 70 + (i%6)*28;
-      const h = 35 + (i%5)*24;
-      const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,6), hillMat);
+      const r = 90 + (i%7)*34;
+      const h = 45 + (i%6)*28;
+      const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,7), hillMat);
       const a = (i/hillCount)*Math.PI*2;
-      const d = 850 + (i%4)*140;
-      m.position.set(Math.cos(a)*d, h/2 - 8, Math.sin(a)*d);
+      const d = 1000 + (i%5)*160;
+      m.position.set(Math.cos(a)*d, h/2 - 10, Math.sin(a)*d);
+      m.receiveShadow = false;
       scene.add(m);
+    }
+
+    // clouds (simple billboards)
+    const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent:true, opacity:0.75 });
+    const cloudCount = state.quality==='high' ? 40 : 12;
+    for (let i=0;i<cloudCount;i++){
+      const g = new THREE.Group();
+      for (let j=0;j<3;j++){
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(18+Math.random()*16, 7, 6), cloudMat);
+        puff.position.set(j*18, Math.random()*4, Math.random()*10);
+        g.add(puff);
+      }
+      const a = Math.random()*Math.PI*2; const d = 500 + Math.random()*900;
+      g.position.set(Math.cos(a)*d, 180 + Math.random()*120, Math.sin(a)*d);
+      scene.add(g);
     }
 
     envGroup = new THREE.Group(); scene.add(envGroup);
@@ -223,8 +273,12 @@
     const roadGeo = new THREE.BufferGeometry();
     roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadPos,3));
     roadGeo.setAttribute('color', new THREE.Float32BufferAttribute(roadCol,3));
+    // simple UVs based on world x/z
+    const uvs = [];
+    for (let i=0;i<roadPos.length;i+=3){ uvs.push(roadPos[i]*0.08, roadPos[i+2]*0.08); }
+    roadGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs,2));
     roadGeo.computeVertexNormals();
-    const roadMat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.95, metalness:0.05 });
+    const roadMat = new THREE.MeshStandardMaterial({ color:0xffffff, map: asphaltTex, roughness:0.92, metalness:0.03 });
     const road = new THREE.Mesh(roadGeo, roadMat);
     road.receiveShadow = state.quality === 'high';
     trackGroup.add(road);
@@ -459,6 +513,9 @@
       camera.position.z += (tz-camera.position.z)*smooth;
     }
     camera.lookAt(lx,ly,lz);
+    const targetFov = state.cameraMode === 'chase' ? (60 + speedFactor*10) : (58 + speedFactor*8);
+    camera.fov += (targetFov - camera.fov) * 0.05;
+    camera.updateProjectionMatrix();
 
     if (state.quality === 'high' && sun) {
       sun.position.set(carX + 180, carY + 260, carZ + 120);
@@ -795,6 +852,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 
 
 
