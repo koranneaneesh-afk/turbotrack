@@ -92,7 +92,7 @@
   let startPos = {x:0,y:0,z:0,angle:0};
 
   // physics
-  let carX=0, carY=0, carZ=0, carAngle=0, carSpeed=0, steer=0, carSlip=0;
+  let carX=0, carY=0, carZ=0, carAngle=0, carSpeed=0, steer=0, carSlip=0, yawRate=0, vxLocal=0, vyLocal=0;
   let lap=1, lapStart=0, raceStart=0, bestLap=null, finished=false;
   let crossedHalf=false, lastProgress=0, progress=0;
   let lastT=0, lastHudUpdate=0;
@@ -402,7 +402,7 @@
     buildTrack(track);
     buildCarMesh(state.carType);
     carX=startPos.x; carY=startPos.y; carZ=startPos.z; carAngle=startPos.angle;
-    carSpeed=0; steer=0; carSlip=0; lap=1; finished=false; crossedHalf=false; lastProgress=0; progress=0; bestLap=null;
+    carSpeed=0; steer=0; carSlip=0; yawRate=0; vxLocal=0; vyLocal=0; lap=1; finished=false; crossedHalf=false; lastProgress=0; progress=0; bestLap=null;
     raceStart=performance.now(); lapStart=raceStart; lastT=0;
     state.mode='racing';
     menu.classList.add('hidden'); results.classList.add('hidden');
@@ -425,22 +425,39 @@
 
   function updateCamera(immediate){
     const speedFactor = clamp(Math.abs(carSpeed)/getSpec().maxSpeed, 0, 1);
-    const behind = 14 + speedFactor*4;
-    const height = 6.5 + speedFactor*1.5;
-    const lookAhead = 12 + speedFactor*6;
-    const tx = carX - Math.sin(carAngle)*behind;
-    const tz = carZ - Math.cos(carAngle)*behind;
-    const ty = carY + height;
+    let tx, ty, tz, lx, ly, lz;
+    if (state.cameraMode === 'hood') {
+      tx = carX + Math.sin(carAngle) * 0.6;
+      tz = carZ + Math.cos(carAngle) * 0.6;
+      ty = carY + 1.45;
+      lx = carX + Math.sin(carAngle) * 30;
+      lz = carZ + Math.cos(carAngle) * 30;
+      ly = carY + 1.1;
+    } else if (state.cameraMode === 'cockpit') {
+      tx = carX - Math.sin(carAngle) * 0.3;
+      tz = carZ - Math.cos(carAngle) * 0.3;
+      ty = carY + 1.25;
+      lx = carX + Math.sin(carAngle) * 28;
+      lz = carZ + Math.cos(carAngle) * 28;
+      ly = carY + 1.0;
+    } else {
+      const behind = 11 + speedFactor*5;
+      const height = 4.8 + speedFactor*1.2;
+      const lookAhead = 16 + speedFactor*8;
+      tx = carX - Math.sin(carAngle)*behind;
+      tz = carZ - Math.cos(carAngle)*behind;
+      ty = carY + height;
+      lx = carX + Math.sin(carAngle)*lookAhead;
+      lz = carZ + Math.cos(carAngle)*lookAhead;
+      ly = carY + 1.5;
+    }
+    const smooth = state.cameraMode === 'chase' ? 0.10 : 0.18;
     if (immediate) { camera.position.set(tx,ty,tz); }
     else {
-      camera.position.x += (tx-camera.position.x)*0.08;
-      camera.position.y += (ty-camera.position.y)*0.08;
-      camera.position.z += (tz-camera.position.z)*0.08;
+      camera.position.x += (tx-camera.position.x)*smooth;
+      camera.position.y += (ty-camera.position.y)*smooth;
+      camera.position.z += (tz-camera.position.z)*smooth;
     }
-    const lx = carX + Math.sin(carAngle)*lookAhead;
-    const lz = carZ + Math.cos(carAngle)*lookAhead;
-    const ly = carY + 1.5;
-    // smooth lookAt by moving a target? simple: lookAt directly (cheap)
     camera.lookAt(lx,ly,lz);
 
     if (state.quality === 'high' && sun) {
@@ -449,90 +466,126 @@
       sun.target.updateMatrixWorld();
     }
   }
+
+  function pacejkaSlip(slip, B, C, D, E) {
+    // Simplified Pacejka-like lateral force curve
+    return D * Math.sin(C * Math.atan(B * slip - E * (B * slip - Math.atan(B * slip))));
+  }
+
   function updateRace(dt) {
     if (state.mode !== 'racing') return;
     const spec = getSpec();
     const track = getTrack();
+    const steps = 2; // small substeps for stability
+    const h = dt / steps;
 
-    if (!finished) {
+    for (let step = 0; step < steps; step++) {
+      if (finished) {
+        carSpeed *= 0.96; vxLocal *= 0.96; vyLocal *= 0.9; yawRate *= 0.9;
+        carX += Math.sin(carAngle) * vxLocal * h + Math.cos(carAngle) * vyLocal * h;
+        carZ += Math.cos(carAngle) * vxLocal * h - Math.sin(carAngle) * vyLocal * h;
+        continue;
+      }
+
       const up = keys.ArrowUp;
       const down = keys.ArrowDown;
       const left = keys.ArrowLeft;
       const right = keys.ArrowRight;
 
-      // longitudinal forces
-      const engine = up ? spec.accel : 0;
-      const braking = down ? spec.brake : 0;
-      let accel = engine - braking;
-
-      // aero/rolling drag
-      const drag = spec.friction + Math.abs(carSpeed) * Math.abs(carSpeed) * 0.00055;
-      if (!up && !down) {
-        if (carSpeed > 0) accel -= drag * 18;
-        else if (carSpeed < 0) accel += drag * 18;
-      } else {
-        accel -= Math.sign(carSpeed || 1) * drag * 6;
-      }
-
-      carSpeed += accel * dt;
-      carSpeed = clamp(carSpeed, -20, spec.maxSpeed);
-
-      // smooth steering wheel input (non-sudden)
+      // Steering input (smooth, realistic self-centering)
       const targetSteer = (left ? 1 : 0) - (right ? 1 : 0);
-      const steerRate = 2.4; // slower = more realistic
-      steer += (targetSteer - steer) * Math.min(1, steerRate * dt);
-      // self-centering
+      const steerRate = 2.1;
+      steer += (targetSteer - steer) * Math.min(1, steerRate * h);
       if (Math.abs(targetSteer) < 0.01) {
-        const returnRate = 2.0 + (1 - clamp(Math.abs(carSpeed)/spec.maxSpeed,0,1)) * 1.5;
-        steer += (0 - steer) * Math.min(1, returnRate * dt);
-        if (Math.abs(steer) < 0.002) steer = 0;
+        const returnRate = 1.8 + (1 - clamp(Math.abs(vxLocal)/spec.maxSpeed,0,1)) * 1.8;
+        steer += (0 - steer) * Math.min(1, returnRate * h);
+        if (Math.abs(steer) < 0.0015) steer = 0;
       }
       steer = clamp(steer, -1, 1);
 
-      // yaw: speed-dependent, reduced at high speed (understeer feel)
-      const speedAbs = Math.abs(carSpeed);
+      // Steering angle (radians) - reduced at speed
+      const speedAbs = Math.abs(vxLocal);
       const speedFactor = clamp(speedAbs / spec.maxSpeed, 0, 1);
-      const lowSpeedTurn = 1.0;
-      const highSpeedTurn = state.carType === 'f1' ? 0.28 : 0.34; // much less at speed
-      const turnFactor = lowSpeedTurn + (highSpeedTurn - lowSpeedTurn) * Math.pow(speedFactor, 0.7);
-      const yawRate = steer * spec.turnBase * turnFactor;
-      if (speedAbs > 0.4) {
-        const dir = carSpeed > 0 ? 1 : -1;
-        carAngle += yawRate * dt * dir;
-      }
+      const maxSteer = (state.carType === 'f1' ? 0.42 : 0.55);
+      const steerAngle = steer * maxSteer * (0.45 + (1-speedFactor)*0.55);
 
-      // lateral slip model (simple): at high speed + big steer, car slides a bit
-      const desiredSlip = steer * speedFactor * (carSpeed > 0 ? 1 : -1) * 0.018;
-      carSlip = (typeof carSlip === 'number' ? carSlip : 0);
-      const gripFactor = spec.grip * (1 - speedFactor * 0.25); // less grip at speed
-      carSlip += (desiredSlip - carSlip) * Math.min(1, gripFactor * dt);
-      // slip scrubs speed slightly
-      carSpeed *= (1 - Math.min(0.25, Math.abs(carSlip) * 1.5) * dt);
+      // Longitudinal force
+      let Fx = 0;
+      if (up) Fx += spec.accel * 18;
+      if (down) Fx -= spec.brake * 18;
+      // drag / rolling resistance
+      Fx -= vxLocal * (spec.friction * 1.8);
+      Fx -= Math.sign(vxLocal) * vxLocal * vxLocal * 0.0035;
+      if (!up && !down) Fx -= vxLocal * 2.2;
 
-      // movement: forward plus small lateral slip
+      // Tire slip angles (bicycle model)
+      const wheelbase = 2.8;
+      const a = wheelbase * 0.52; // CG to front
+      const b = wheelbase * 0.48; // CG to rear
+      const minV = 1.2;
+      const vForSlip = Math.max(minV, speedAbs);
+      const frontSlip = Math.atan2(vyLocal + yawRate * a, vForSlip) - steerAngle * Math.sign(vxLocal || 1);
+      const rearSlip  = Math.atan2(vyLocal - yawRate * b, vForSlip);
+
+      // Lateral forces (Pacejka-like). D scales with grip.
+      const mass = spec.mass * 420;
+      const Df = mass * spec.grip * 0.52;
+      const Dr = mass * spec.grip * 0.56;
+      const FyFront = -pacejkaSlip(frontSlip, 8.5, 1.4, Df, 0.2);
+      const FyRear  = -pacejkaSlip(rearSlip,  8.0, 1.35, Dr, 0.2);
+
+      // Clamp forces at very low speed to avoid jitter
+      const lowSpeedFade = clamp((speedAbs - 0.5) / 2.0, 0, 1);
+      const FyF = FyFront * lowSpeedFade;
+      const FyR = FyRear * lowSpeedFade;
+
+      // Yaw inertia
+      const Iz = mass * 2.2;
+      const yawAcc = (a * FyF - b * FyR) / Iz;
+
+      // Update local velocities
+      vxLocal += (Fx / mass + yawRate * vyLocal) * h;
+      vyLocal += ((FyF + FyR) / mass - yawRate * vxLocal) * h;
+
+      // limit reverse/top speed
+      vxLocal = clamp(vxLocal, -20, spec.maxSpeed);
+      // natural lateral damping when nearly stopped
+      if (speedAbs < 1.0) vyLocal *= 0.9;
+
+      // integrate yaw
+      yawRate += yawAcc * h;
+      yawRate *= (1 - Math.min(0.6, h * (1.8 + speedFactor*0.6))); // damping
+      carAngle += yawRate * h;
+
+      // carSpeed for HUD/logic
+      carSpeed = vxLocal;
+      carSlip = vyLocal;
+
+      // world position
       const forwardX = Math.sin(carAngle);
       const forwardZ = Math.cos(carAngle);
       const sideX = Math.cos(carAngle);
       const sideZ = -Math.sin(carAngle);
-      const vx = forwardX * carSpeed + sideX * carSlip * speedAbs;
-      const vz = forwardZ * carSpeed + sideZ * carSlip * speedAbs;
-      carX += vx * dt;
-      carZ += vz * dt;
+      carX += (forwardX * vxLocal + sideX * vyLocal) * h;
+      carZ += (forwardZ * vxLocal + sideZ * vyLocal) * h;
 
-      // track boundary
+      // Track boundary / surface
       const info = closestTrackPoint(carX, carZ);
-      const limit = track.width/2 - 1.5;
+      const limit = track.width/2 - 1.6;
       if (Math.abs(info.lateral) > limit) {
         const over = Math.abs(info.lateral) - limit;
         const sign = info.lateral > 0 ? 1 : -1;
         carX -= info.s.nx * sign * over;
         carZ -= info.s.nz * sign * over;
-        carSpeed *= over > 2 ? 0.94 : 0.985;
-        carSlip *= 0.7;
-        steer *= 0.85;
+        // wall/grass scrub
+        const scrub = over > 2.0 ? 0.92 : 0.985;
+        vxLocal *= scrub;
+        vyLocal *= 0.75;
+        yawRate *= 0.8;
+        steer *= 0.9;
       }
 
-      // lap logic
+      // Lap logic
       const prog = info.prog;
       if (!crossedHalf && lastProgress < 0.5 && prog >= 0.5) crossedHalf = true;
       if (crossedHalf && lastProgress > 0.86 && prog < 0.14) {
@@ -546,11 +599,6 @@
         }
       }
       lastProgress = prog; progress = prog;
-    } else {
-      carSpeed *= 0.96;
-      carSlip = (typeof carSlip === 'number' ? carSlip*0.9 : 0);
-      carX += Math.sin(carAngle) * carSpeed * dt;
-      carZ += Math.cos(carAngle) * carSpeed * dt;
     }
 
     placeCar();
@@ -747,6 +795,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+
+
 
 
 
