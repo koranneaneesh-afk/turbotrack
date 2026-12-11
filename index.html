@@ -3,132 +3,148 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TurboTrack — GT + F1 Racing</title>
-  <meta name="description" content="Lightweight GT and F1 browser racing game. Race solo or party up with friends.">
+  <title>TurboTrack — GT + F1 Time Trial</title>
+  <meta name="description" content="Low-poly 3D GT and F1 time trial racing. Public leaderboard. Runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <canvas id="game" width="1280" height="720" aria-label="Racing game" role="img"></canvas>
+    <div id="scene-wrap"></div>
 
     <div class="hud" id="hud">
       <div class="hud-left">
-        <div class="hud-pill"><span class="hud-label">POS</span><span class="hud-value" id="hud-pos">1/1</span></div>
-        <div class="hud-pill"><span class="hud-label">LAP</span><span class="hud-value" id="hud-lap">1/3</span></div>
-        <div class="hud-pill"><span class="hud-label">TIME</span><span class="hud-value" id="hud-time">0:00.000</span></div>
-      </div>
-      <div class="hud-center">
-        <div class="speed-wrap">
-          <div class="speed-value" id="hud-speed">0</div>
-          <div class="speed-unit">KM/H</div>
+        <div class="hud-card">
+          <span class="label">Lap</span>
+          <span class="value" id="hud-lap">1/3</span>
+        </div>
+        <div class="hud-card">
+          <span class="label">Time</span>
+          <span class="value" id="hud-time">0:00.000</span>
+        </div>
+        <div class="hud-card">
+          <span class="label">Best</span>
+          <span class="value" id="hud-best">--:--.---</span>
         </div>
       </div>
       <div class="hud-right">
-        <div class="hud-pill"><span class="hud-label">BEST</span><span class="hud-value" id="hud-best">--:--.---</span></div>
-        <div class="hud-pill room-pill" id="room-pill" style="display:none;"><span class="hud-label">ROOM</span><span class="hud-value" id="hud-room">----</span></div>
-      </div>
-    </div>
-
-    <div class="touch-controls" id="touch-controls">
-      <div class="touch-left">
-        <button class="tbtn" id="btn-left" aria-label="Steer left">&#9664;</button>
-        <button class="tbtn" id="btn-right" aria-label="Steer right">&#9654;</button>
-      </div>
-      <div class="touch-right">
-        <button class="tbtn tbtn-gas" id="btn-gas" aria-label="Accelerate">GO</button>
-        <button class="tbtn tbtn-brake" id="btn-brake" aria-label="Brake">BRK</button>
+        <div class="speed-card">
+          <span class="speed" id="hud-speed">0</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
       </div>
     </div>
 
     <div class="overlay" id="menu">
-      <div class="menu-card">
-        <div class="menu-top">
-          <p class="eyebrow">LOW-POLY BROWSER RACING</p>
+      <div class="menu-shell">
+        <div class="menu-brand">
+          <p class="eyebrow">GT + F1 TIME TRIAL</p>
           <h1>TurboTrack</h1>
-          <p class="sub">GT + F1 racing. Built to run smooth on almost any computer.</p>
+          <p class="lead">A lightweight 3D racing game built for smooth performance. Pick a car, learn the line, and climb the public leaderboard.</p>
         </div>
 
         <div class="menu-grid">
-          <div class="menu-section">
-            <h2>1. Pick your car</h2>
-            <div class="car-pick">
-              <button class="car-card selected" data-car="gt" id="pick-gt">
-                <div class="car-badge gt-badge">GT</div>
-                <div class="car-name">GT Racer</div>
-                <div class="car-stats">
-                  <div class="stat"><span>Top speed</span><div class="bar"><div class="fill" style="width:78%"></div></div></div>
-                  <div class="stat"><span>Handling</span><div class="bar"><div class="fill" style="width:82%"></div></div></div>
-                  <div class="stat"><span>Acceleration</span><div class="bar"><div class="fill" style="width:74%"></div></div></div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="step">01</span>
+              <h2>Choose car</h2>
+            </div>
+            <div class="car-grid">
+              <button class="pick-card selected" id="car-gt" data-car="gt">
+                <div class="pick-top">
+                  <span class="tag tag-gt">GT</span>
+                  <span class="pick-name">GT Coupe</span>
                 </div>
-                <p class="car-desc">Balanced and grippy. Forgiving for new racers.</p>
+                <p class="pick-desc">Stable, planted, forgiving. Best for learning a track.</p>
+                <div class="meters">
+                  <div class="meter"><span>Speed</span><div class="meter-bar"><div style="width:76%"></div></div></div>
+                  <div class="meter"><span>Grip</span><div class="meter-bar"><div style="width:84%"></div></div></div>
+                </div>
               </button>
-              <button class="car-card" data-car="f1" id="pick-f1">
-                <div class="car-badge f1-badge">F1</div>
-                <div class="car-name">F1 Racer</div>
-                <div class="car-stats">
-                  <div class="stat"><span>Top speed</span><div class="bar"><div class="fill" style="width:96%"></div></div></div>
-                  <div class="stat"><span>Handling</span><div class="bar"><div class="fill" style="width:66%"></div></div></div>
-                  <div class="stat"><span>Acceleration</span><div class="bar"><div class="fill" style="width:92%"></div></div></div>
+              <button class="pick-card" id="car-f1" data-car="f1">
+                <div class="pick-top">
+                  <span class="tag tag-f1">F1</span>
+                  <span class="pick-name">F1 Open</span>
                 </div>
-                <p class="car-desc">Brutally fast. Harder to control, huge reward.</p>
+                <p class="pick-desc">Fast and sharp. Demands cleaner lines and braking.</p>
+                <div class="meters">
+                  <div class="meter"><span>Speed</span><div class="meter-bar f1"><div style="width:96%"></div></div></div>
+                  <div class="meter"><span>Grip</span><div class="meter-bar f1"><div style="width:68%"></div></div></div>
+                </div>
               </button>
             </div>
+
+            <div class="panel-head mt">
+              <span class="step">02</span>
+              <h2>Select track</h2>
+            </div>
+            <div class="track-list" id="track-list"></div>
           </div>
 
-          <div class="menu-section">
-            <h2>2. Choose mode</h2>
-            <div class="mode-pick">
-              <button class="mode-btn selected" data-mode="solo" id="mode-solo">
-                <span class="mode-title">Solo Race</span>
-                <span class="mode-sub">Race against bots</span>
-              </button>
-              <button class="mode-btn" data-mode="host" id="mode-host">
-                <span class="mode-title">Host Party</span>
-                <span class="mode-sub">Create a room code for friends</span>
-              </button>
-              <button class="mode-btn" data-mode="join" id="mode-join">
-                <span class="mode-title">Join Party</span>
-                <span class="mode-sub">Enter a room code</span>
-              </button>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="step">03</span>
+              <h2>Driver</h2>
             </div>
 
-            <div class="join-row" id="join-row" style="display:none;">
-              <label for="room-code-input" class="join-label">Room code</label>
-              <input id="room-code-input" class="room-input" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false">
+            <div id="auth-signed-out">
+              <p class="muted">Log in to post your times to the public leaderboard.</p>
+              <div class="field">
+                <label for="name-input">Driver name</label>
+                <input id="name-input" class="input" maxlength="16" placeholder="Your name" autocomplete="nickname">
+              </div>
+              <div class="field">
+                <label for="pass-input">Password</label>
+                <input id="pass-input" class="input" type="password" maxlength="32" placeholder="Password" autocomplete="current-password">
+              </div>
+              <div class="auth-actions">
+                <button class="btn-primary" id="login-btn">Log in</button>
+                <button class="btn-secondary" id="register-btn">Create account</button>
+              </div>
+              <p class="auth-msg" id="auth-msg"></p>
             </div>
 
-            <div class="name-row">
-              <label for="player-name" class="join-label">Your name</label>
-              <input id="player-name" class="room-input" maxlength="12" placeholder="Racer" autocomplete="off" spellcheck="false">
+            <div id="auth-signed-in" class="signed-in hidden">
+              <p class="signed-label">Signed in as</p>
+              <p class="signed-name" id="signed-name"></p>
+              <button class="btn-secondary small" id="logout-btn">Log out</button>
             </div>
 
-            <div class="menu-actions">
-              <button class="start-btn" id="start-btn">Start Race</button>
+            <div class="panel-head mt">
+              <span class="step">04</span>
+              <h2>Leaderboard</h2>
+              <span class="panel-sub" id="leaderboard-track-label"></span>
             </div>
-            <p class="menu-note" id="menu-note">Tip: Use Arrow keys / WASD to drive. On mobile, use the on-screen controls.</p>
+            <div class="leaderboard" id="leaderboard">
+              <div class="lb-empty">No times yet. Be the first.</div>
+            </div>
+
+            <div class="start-row">
+              <button class="btn-primary start" id="start-btn">Start Time Trial</button>
+              <p class="controls-note">Controls: Arrow keys only (Up accelerate, Down brake, Left/Right steer). R restart.</p>
+            </div>
           </div>
-        </div>
-
-        <div class="menu-footer">
-          <span>3 laps • Low-poly track • Works offline (solo)</span>
-          <span id="net-status">Multiplayer: needs server</span>
         </div>
       </div>
     </div>
 
     <div class="overlay hidden" id="results">
       <div class="results-card">
-        <p class="eyebrow">RACE COMPLETE</p>
-        <h2 id="results-title">You finished!</h2>
-        <div class="results-list" id="results-list"></div>
+        <p class="eyebrow">TIME TRIAL COMPLETE</p>
+        <h2 id="results-title">Track complete</h2>
+        <p class="results-time" id="results-time">0:00.000</p>
+        <p class="results-sub" id="results-sub"></p>
         <div class="results-actions">
-          <button class="start-btn" id="race-again-btn">Race Again</button>
-          <button class="secondary-btn" id="back-menu-btn">Back to Menu</button>
+          <button class="btn-primary" id="again-btn">Race Again</button>
+          <button class="btn-secondary" id="menu-btn">Back to Menu</button>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
