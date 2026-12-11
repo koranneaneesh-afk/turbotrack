@@ -1,0 +1,13 @@
+{
+  "name": "turbotrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TurboTrack - lightweight GT + F1 browser racing game with party rooms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
