@@ -199,3 +199,8 @@ button { cursor: pointer; }
 .q-name { display:block; font-size: 18px; font-weight: 700; color: #f2f6f4; margin-bottom: 4px; }
 .q-desc { display:block; font-size: 12px; color: #a8b5b0; }
 @media (max-width: 700px) { .quality-row { grid-template-columns: 1fr; } }
+.vignette { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%); }
+.minimap { width: 180px; height: 180px; background: rgba(10,14,14,0.45); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; backdrop-filter: blur(6px); }
+.cam-hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 20; color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(0,0,0,0.25); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(4px); }
+#scene-wrap canvas { display:block; width:100%; height:100%; }
+@media (max-width: 700px) { .minimap { width: 120px; height: 120px; } .cam-hint { font-size: 9px; } }

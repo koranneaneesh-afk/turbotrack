@@ -1,4 +1,4 @@
-/**
+﻿/**
  * TurboTrack server
  * - Serves static game files
  * - Simple login + public leaderboard API (JSON file storage)
@@ -22,7 +22,11 @@ const MIME = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg'
 };
 
 function loadData() {
@@ -160,3 +164,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log('TurboTrack running at http://localhost:' + PORT);
 });
+
