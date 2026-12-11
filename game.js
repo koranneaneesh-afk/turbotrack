@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   'use strict';
 
   // TurboTrack v3 - realistic-feel low-poly time trial
@@ -92,7 +92,7 @@
   let startPos = {x:0,y:0,z:0,angle:0};
 
   // physics
-  let carX=0, carY=0, carZ=0, carAngle=0, carSpeed=0, steer=0;
+  let carX=0, carY=0, carZ=0, carAngle=0, carSpeed=0, steer=0, carSlip=0;
   let lap=1, lapStart=0, raceStart=0, bestLap=null, finished=false;
   let crossedHalf=false, lastProgress=0, progress=0;
   let lastT=0, lastHudUpdate=0;
@@ -402,7 +402,7 @@
     buildTrack(track);
     buildCarMesh(state.carType);
     carX=startPos.x; carY=startPos.y; carZ=startPos.z; carAngle=startPos.angle;
-    carSpeed=0; steer=0; lap=1; finished=false; crossedHalf=false; lastProgress=0; progress=0; bestLap=null;
+    carSpeed=0; steer=0; carSlip=0; lap=1; finished=false; crossedHalf=false; lastProgress=0; progress=0; bestLap=null;
     raceStart=performance.now(); lapStart=raceStart; lastT=0;
     state.mode='racing';
     menu.classList.add('hidden'); results.classList.add('hidden');
@@ -460,58 +460,76 @@
       const left = keys.ArrowLeft;
       const right = keys.ArrowRight;
 
-      // acceleration / braking
-      if (up) carSpeed += spec.accel * dt;
-      if (down) carSpeed -= spec.brake * dt;
+      // longitudinal forces
+      const engine = up ? spec.accel : 0;
+      const braking = down ? spec.brake : 0;
+      let accel = engine - braking;
 
-      // natural resistance
-      const drag = spec.friction + Math.abs(carSpeed) * 0.012;
+      // aero/rolling drag
+      const drag = spec.friction + Math.abs(carSpeed) * Math.abs(carSpeed) * 0.00055;
       if (!up && !down) {
-        if (carSpeed > 0) carSpeed = Math.max(0, carSpeed - drag * dt * 8);
-        if (carSpeed < 0) carSpeed = Math.min(0, carSpeed + drag * dt * 8);
+        if (carSpeed > 0) accel -= drag * 18;
+        else if (carSpeed < 0) accel += drag * 18;
       } else {
-        // mild rolling drag always
-        carSpeed -= Math.sign(carSpeed) * Math.min(Math.abs(carSpeed), drag * dt * 2.5);
+        accel -= Math.sign(carSpeed || 1) * drag * 6;
       }
-      carSpeed = clamp(carSpeed, -18, spec.maxSpeed);
 
-      // steering: smooth, speed-dependent, non-sudden
-      const targetSteer = (right ? 1 : 0) - (left ? 1 : 0);
-      const steerSpeed = 3.2; // how fast wheel turns
-      steer += (targetSteer - steer) * Math.min(1, steerSpeed * dt);
-      if (Math.abs(targetSteer) < 0.01) steer *= Math.max(0, 1 - 2.5*dt); // return to center
+      carSpeed += accel * dt;
+      carSpeed = clamp(carSpeed, -20, spec.maxSpeed);
 
-      const speedFactor = clamp(Math.abs(carSpeed) / spec.maxSpeed, 0, 1);
-      const steerFactor = (0.35 + (1 - speedFactor) * 0.75); // less at high speed
-      const minTurn = 0.18; // can still turn a bit at speed
-      const turnAmount = spec.turnBase * (minTurn + steerFactor) * steer * dt;
-      if (Math.abs(carSpeed) > 0.5) {
+      // smooth steering wheel input (non-sudden)
+      const targetSteer = (left ? 1 : 0) - (right ? 1 : 0);
+      const steerRate = 2.4; // slower = more realistic
+      steer += (targetSteer - steer) * Math.min(1, steerRate * dt);
+      // self-centering
+      if (Math.abs(targetSteer) < 0.01) {
+        const returnRate = 2.0 + (1 - clamp(Math.abs(carSpeed)/spec.maxSpeed,0,1)) * 1.5;
+        steer += (0 - steer) * Math.min(1, returnRate * dt);
+        if (Math.abs(steer) < 0.002) steer = 0;
+      }
+      steer = clamp(steer, -1, 1);
+
+      // yaw: speed-dependent, reduced at high speed (understeer feel)
+      const speedAbs = Math.abs(carSpeed);
+      const speedFactor = clamp(speedAbs / spec.maxSpeed, 0, 1);
+      const lowSpeedTurn = 1.0;
+      const highSpeedTurn = state.carType === 'f1' ? 0.28 : 0.34; // much less at speed
+      const turnFactor = lowSpeedTurn + (highSpeedTurn - lowSpeedTurn) * Math.pow(speedFactor, 0.7);
+      const yawRate = steer * spec.turnBase * turnFactor;
+      if (speedAbs > 0.4) {
         const dir = carSpeed > 0 ? 1 : -1;
-        carAngle += turnAmount * dir;
+        carAngle += yawRate * dt * dir;
       }
 
-      // subtle grip loss at high speed when turning hard (slide feel)
-      const slip = Math.abs(steer) * speedFactor;
-      if (slip > 0.55 && Math.abs(carSpeed) > spec.maxSpeed * 0.65) {
-        carSpeed *= (1 - (slip - 0.55) * 0.08 * dt * 60 * 0.016); // tiny scrub
-      }
+      // lateral slip model (simple): at high speed + big steer, car slides a bit
+      const desiredSlip = steer * speedFactor * (carSpeed > 0 ? 1 : -1) * 0.018;
+      carSlip = (typeof carSlip === 'number' ? carSlip : 0);
+      const gripFactor = spec.grip * (1 - speedFactor * 0.25); // less grip at speed
+      carSlip += (desiredSlip - carSlip) * Math.min(1, gripFactor * dt);
+      // slip scrubs speed slightly
+      carSpeed *= (1 - Math.min(0.25, Math.abs(carSlip) * 1.5) * dt);
 
-      // move
-      carX += Math.sin(carAngle) * carSpeed * dt;
-      carZ += Math.cos(carAngle) * carSpeed * dt;
+      // movement: forward plus small lateral slip
+      const forwardX = Math.sin(carAngle);
+      const forwardZ = Math.cos(carAngle);
+      const sideX = Math.cos(carAngle);
+      const sideZ = -Math.sin(carAngle);
+      const vx = forwardX * carSpeed + sideX * carSlip * speedAbs;
+      const vz = forwardZ * carSpeed + sideZ * carSlip * speedAbs;
+      carX += vx * dt;
+      carZ += vz * dt;
 
       // track boundary
       const info = closestTrackPoint(carX, carZ);
-      const limit = track.width/2 - 1.4;
+      const limit = track.width/2 - 1.5;
       if (Math.abs(info.lateral) > limit) {
         const over = Math.abs(info.lateral) - limit;
         const sign = info.lateral > 0 ? 1 : -1;
         carX -= info.s.nx * sign * over;
         carZ -= info.s.nz * sign * over;
-        carSpeed *= 0.985; // scrub on edge
-        if (over > 1.5) carSpeed *= 0.97;
-        // small steering dampen at wall
-        steer *= 0.9;
+        carSpeed *= over > 2 ? 0.94 : 0.985;
+        carSlip *= 0.7;
+        steer *= 0.85;
       }
 
       // lap logic
@@ -530,6 +548,7 @@
       lastProgress = prog; progress = prog;
     } else {
       carSpeed *= 0.96;
+      carSlip = (typeof carSlip === 'number' ? carSlip*0.9 : 0);
       carX += Math.sin(carAngle) * carSpeed * dt;
       carZ += Math.cos(carAngle) * carSpeed * dt;
     }
@@ -597,7 +616,7 @@
     TRACKS.forEach((t, i) => {
       const btn = document.createElement('button');
       btn.className = 'track-btn' + (i === state.trackIndex ? ' selected' : '');
-      btn.innerHTML = '<div><span class="track-name">' + escapeHtml(t.name) + '</span><span class="track-meta">' + t.laps + ' laps • ' + escapeHtml(t.badge) + '</span></div><span class="track-badge">Track ' + (i+1) + '</span>';
+      btn.innerHTML = '<div><span class="track-name">' + escapeHtml(t.name) + '</span><span class="track-meta">' + t.laps + ' laps â€¢ ' + escapeHtml(t.badge) + '</span></div><span class="track-badge">Track ' + (i+1) + '</span>';
       btn.addEventListener('click', () => { state.trackIndex = i; renderTracks(); loadLeaderboard(); });
       trackListEl.appendChild(btn);
     });
@@ -728,3 +747,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+
+
+
