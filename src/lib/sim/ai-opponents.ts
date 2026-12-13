@@ -48,7 +48,7 @@ import { rollingFormationStep } from '@/lib/sim/race-start';
 import { carAheadOnRoad, earnedAtDetection, WetDrsLockout, type OvertakingRaceControl } from '@/lib/sim/overtaking-rules';
 import { requiresTwoDryCompounds, twoDryCompoundRuleSatisfied } from '@/lib/sim/race-rules';
 import { isRearFlapAllowedInWet } from '@/lib/sim/wet-tyres';
-import type { DnfReason, RaceStatus, RacingLineId, TireCompound, TrackSamplePoint, VehicleModelId } from '@/types/f1';
+import type { DnfReason, RaceStatus, RacingLineId, TireCompound, TrackSamplePoint, TrafficRunStatus, VehicleModelId } from '@/types/f1';
 import { AiCarControl, aiControlTraits, KNOCK_LATERAL_MS, KNOCK_WALL_MS, KNOCK_YAW_RADS, type AiControlCarState } from '@/lib/sim/ai-car-control';
 import { CarDamage, worldToCarLocal, type CarDamageSnapshot, type DamageLevel, type DamageReport } from '@/lib/sim/car-damage';
 import {
@@ -676,6 +676,8 @@ export interface AiFieldOptions {
    * few at a time); any missing are made here
    */
   peers?: readonly SimulatorCar[];
+  /** Build a traffic peer for a given driver index (used for mixed-model highway traffic). */
+  peerFactory?: (index: number, driver: AiDriverDef) => SimulatorCar | null;
 }
 
 export type { AiGridOrder, PlayerGridSlot } from '@/lib/sim/race-setup';
@@ -1299,6 +1301,18 @@ export class AiOpponentField implements AiRace {
    */
   private room: (RoomFieldOptions & { raceTimeS: number; flagOut: boolean }) | null = null;
 
+  /** The No Hesi Highway: AI cars keep to motorway lanes at road speeds instead of racing a line */
+  private readonly highway: boolean;
+  /** Per-car highway state: the lane it is in and wants next, and when it may change again */
+  private readonly highwayLanes = new Map<string, { lane: number; target: number; nextChangeS: number; cruiseMs: number }>();
+  private trafficScore = 0;
+  private trafficCombo = 1;
+  private trafficBestCombo = 1;
+  private trafficNearMisses = 0;
+  private trafficCollisions = 0;
+  private readonly trafficNearAt = new Map<string, number>();
+  private trafficSpawnCursor = 0;
+
   constructor(
     private readonly track: BuiltTrackData,
     private readonly player: SimulatorCar,
@@ -1317,6 +1331,7 @@ export class AiOpponentField implements AiRace {
     this.spectate = options.spectate ?? false;
     this.classId = options.classId ?? classOf(player);
     this.trackId = options.trackId ?? track.id ?? DEFAULT_TRACK_ID;
+    this.highway = this.trackId === 'no_hesi_highway';
     this.skillLevel = clamp(options.skill ?? AI_SKILL_DEFAULT, 0, 100);
     this.mods = aiSkillModifiers(this.skillLevel);
     this.seed = (options.seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
@@ -1327,7 +1342,7 @@ export class AiOpponentField implements AiRace {
     const library = options.library ?? AI_TUNING_LIBRARY;
     let tuning: AiTrackTuning | null = null;
     for (const [i, d] of drivers.entries()) {
-      const sim = options.peers?.[i] ?? (player.createAiPeerCar ? player.createAiPeerCar() : new F1Physics2026(track));
+      const sim = options.peers?.[i] ?? options.peerFactory?.(i, d) ?? (player.createAiPeerCar ? player.createAiPeerCar() : new F1Physics2026(track));
       sim.assistPreset = 'pro';
       // Pro starts a car on its own ABS and TC, a player's dials: the field drives its rejoins (`out.inputs`) without
       // them, as ever
@@ -1446,6 +1461,11 @@ export class AiOpponentField implements AiRace {
       },
       hooks.env
     );
+    // Highway traffic mode: cap to normal road speeds with per-car variation so traffic feels natural.
+    const trafficCapMs = 24 + (car.defPace * 10); // ~86-122 km/h depending on driver
+    for (let i = 0; i < target.length; i++) {
+      if (target[i] > trafficCapMs) target[i] = trafficCapMs;
+    }
     if (car.ai?.vehicleId === 'lc26' && car.ai.aiPlan) return;
     hooks.setTarget(target);
   }
@@ -2114,6 +2134,14 @@ export class AiOpponentField implements AiRace {
       car.prevS = car.sim.sMeters;
       car.clock.reset(car.sim.sMeters);
     });
+    this.trafficScore = 0;
+    this.trafficCombo = 1;
+    this.trafficBestCombo = 1;
+    this.trafficNearMisses = 0;
+    this.trafficCollisions = 0;
+    this.trafficNearAt.clear();
+    this.highwayLanes.clear();
+    this.spreadTrafficStart();
     // Push the starting weather sample to every car and fit AI rain tyres BEFORE building Lap 1 drive plans,
     // so wet starts never build their initial plan on dry slicks or launch with stale waterMm = 0
     this.environment.update(0, this.allSims);
@@ -2135,6 +2163,7 @@ export class AiOpponentField implements AiRace {
     this.playerPenaltyS = 0;
     this.playerDq = false;
     this.raceTimeS = 0;
+    if (this.highway) this.raceLaps = 999999;
     this.gapTimer.reset();
     this.splitTimer.reset();
     this.playerSplits.reset();
@@ -2157,12 +2186,12 @@ export class AiOpponentField implements AiRace {
     this.passTimerS = 0;
     this.damageHistory.length = 0;
     this.lastDamageHistoryS = -Infinity;
-    this.phase = standing ? 'lights' : 'racing';
+    this.phase = this.highway ? 'racing' : standing ? 'lights' : 'racing';
     this.lightsOn = 0;
     this.lightsTimerS = 0;
     // After qualifying the grid stands a few seconds before the lights, for its order to be read (unless a show has
     // just gone down it pair by pair)
-    this.preStartS = standing && this.qualiResults && !this.qualifying?.gridShown ? QUALIFYING_GRID_SHOW_S : 0;
+    this.preStartS = !this.highway && standing && this.qualiResults && !this.qualifying?.gridShown ? QUALIFYING_GRID_SHOW_S : 0;
     this.holdS = 0.2 + this.rng() * 2.8;
     // Rolling start: hold the AI field at the circuit's pit-lane speed limit (default 60 km/h) until P1 crosses Start/Finish
     const leader = this.cars.find((c) => c.gridSlot === 0) ?? this.cars[0];
@@ -2171,7 +2200,7 @@ export class AiOpponentField implements AiRace {
     const pitLimitMs = (this.track.pitLane?.limitKmh ?? 60) / 3.6;
     const paceMs = spawnSpeeds.length > 0 ? Math.min(pitLimitMs * wetRollingScale, Math.min(...spawnSpeeds)) : 0;
     this.rollingFormation =
-      !standing && !this.track.pointToPoint && paceMs > 5 && leader !== undefined && leader.clock.distM < -5;
+      !this.highway && !standing && !this.track.pointToPoint && paceMs > 5 && leader !== undefined && leader.clock.distM < -5;
     this.rollingPaceMs = this.rollingFormation ? paceMs : 0;
     this.rollingGreenAtS = 0;
     this.rollingLeaderStallS = 0;
@@ -2232,6 +2261,131 @@ export class AiOpponentField implements AiRace {
   }
 
   /** Advances the start procedure and steps the AI cars. Call after the player's physics step. */
+  /** A motorway lane's centreline offset (m right of the centreline): four lanes across the carriageway */
+  private highwayLaneOffset(widthM: number, lane: number): number {
+    const laneW = widthM / 4;
+    return (clamp(lane, 0, 3) - 1.5) * laneW;
+  }
+
+  /** The highway lane a car is in (and aiming for), created on first use from its code */
+  private highwayStateOf(car: FieldCar, widthM: number): { lane: number; target: number; nextChangeS: number; cruiseMs: number } {
+    let st = this.highwayLanes.get(car.code);
+    if (!st) {
+      let h = 0;
+      for (let i = 0; i < car.code.length; i++) h = (h * 31 + car.code.charCodeAt(i)) >>> 0;
+      const lane = h % 4;
+      st = {
+        lane,
+        target: lane,
+        nextChangeS: this.raceTimeS + 7 + (h % 900) / 100,
+        cruiseMs: 21 + ((h >>> 3) % 12) + car.defPace * 5,
+      };
+      this.highwayLanes.set(car.code, st);
+    }
+    void widthM;
+    return st;
+  }
+
+  /** Highway traffic: dense motorway grid around the player, with one clear cut-up lane near the start. */
+  private highwayTrafficSlots(): { d: number; lane: number }[] {
+    const slots: { d: number; lane: number }[] = [];
+    const clearLane = 1; // leave a readable line to cut up through at the start
+    const push = (d: number, lane: number, force = false) => {
+      if (!force && lane === clearLane && d > -25 && d < 170) return;
+      slots.push({ d, lane });
+    };
+    // Dense pack ahead and behind: three lanes, staggered so cars sit in realistic gaps.
+    for (let i = 0; i < 20; i++) {
+      const base = 24 + i * 34;
+      const jitter = (i % 3) * 6;
+      push(base + jitter, i % 3);
+      push(base + 16 + ((i % 2) * 5), (i + 2) % 3);
+      if (i % 2 === 0) push(base + 8, (i + 1) % 3, base > 190);
+    }
+    for (let i = 0; i < 16; i++) {
+      const base = -(30 + i * 40);
+      push(base - (i % 3) * 5, (i + 1) % 3, true);
+      push(base - 18, (i + 2) % 3, true);
+      if (i % 2 === 0) push(base - 8, i % 3, true);
+    }
+    // A couple of cars beside/just behind the player in other lanes so it feels populated immediately.
+    push(-18, 0, true); push(-22, 2, true); push(18, 0, true); push(18, 2, true);
+    return slots;
+  }
+
+  private placeTrafficCar(car: FieldCar, targetS: number, lane: number, speed: number): void {
+    const sim = car.ai;
+    if (!sim || car.removed) return;
+    const sample = this.track.getSampleAtDistance(targetS);
+    const st = this.highwayStateOf(car, sample.width);
+    st.lane = st.target = clamp(lane, 0, 2);
+    st.cruiseMs = speed;
+    st.nextChangeS = this.raceTimeS + 6 + car.rng() * 10;
+    const laneM = this.highwayLaneOffset(sample.width, st.lane);
+    const laneBias = laneM - aiLineOffsetM(sample, sim.racingLineId);
+    const anySim = sim as unknown as { teleportToDistance?: (s: number, speedMs?: number, lateral?: number, keepTyres?: boolean) => void };
+    if (typeof anySim.teleportToDistance !== 'function') return;
+    anySim.teleportToDistance(targetS, speed, laneM, true);
+    if (typeof (anySim as any).resetLapTimers === 'function') (anySim as any).resetLapTimers();
+    car.biasM = laneBias;
+    car.biasVelMs = 0;
+    sim.aiLineBiasM = laneBias;
+    car.prevS = sim.sMeters;
+    car.clock.reset(sim.sMeters);
+    car.launched = true;
+    car.launchReactS = 0;
+    car.rollingGreenAtS = 0;
+    car.startLaneM = null;
+    car.stuckS = 0;
+  }
+
+  /** Highway traffic: spread AI cars around the start/player so traffic exists immediately. */
+  private spreadTrafficStart(): void {
+    if (this.room || !this.highway) return;
+    const L = this.track.totalLengthM;
+    if (!(L > 0)) return;
+    const playerS = this.player.sMeters;
+    const slots = this.highwayTrafficSlots();
+    let n = 0;
+    for (const car of this.cars) {
+      const sim = car.ai;
+      if (!sim || car.removed) continue;
+      const slot = slots[n % slots.length];
+      n++;
+      const targetS = (((playerS + slot.d) % L) + L) % L;
+      const speed = 21 + (n % 7) * 1.6 + (slot.lane === 3 ? 1.5 : 0);
+      this.placeTrafficCar(car, targetS, slot.lane, speed);
+    }
+  }
+
+  /** Highway traffic mode: keep AI cars near the player so there's always traffic to cut through. */
+  private recycleTrafficAroundPlayer(): void {
+    if (this.room || !this.highway) return; // don't mess with multiplayer
+    const L = this.track.totalLengthM;
+    if (!(L > 0)) return;
+    const playerS = this.player.sMeters;
+    const playerV = Math.max(16, Math.abs(this.player.vxMs || 0));
+    // Cars far away get moved to a free slot around the player.
+    for (const car of this.cars) {
+      const sim = car.ai;
+      if (!sim || car.removed) continue;
+      const ds = (((sim.sMeters - playerS) % L) + 1.5 * L) % L - 0.5 * L;
+      const behindBy = -ds;
+      // Rule: once you're 10m in front of a car, respawn that car 30m in front of you.
+      // Also recycle cars that are too far ahead to keep density around the player.
+      if (behindBy <= 10 && ds < 420) continue;
+      const lane = this.trafficSpawnCursor % 3;
+      const aheadBand = 30 + (Math.floor(this.trafficSpawnCursor / 3) % 12) * 12; // 30..156m ahead, spread out
+      this.trafficSpawnCursor++;
+      const targetS = (((playerS + aheadBand) % L) + L) % L;
+      const speed = clamp(playerV * (0.72 + (lane % 5) * 0.05) + (lane === 3 ? 2 : 0), 18, 36);
+      // Keep the chosen "clear line" lane less cluttered very close in front.
+      const clearLane = 1;
+      const useLane = (lane === clearLane && aheadBand < 90) ? ((lane + 1) % 3) : lane;
+      this.placeTrafficCar(car, targetS, useLane, speed);
+    }
+  }
+
   public update(dt: number): void {
     if (!(dt > 0)) return;
     this.runPlanJobs();
@@ -2270,6 +2424,7 @@ export class AiOpponentField implements AiRace {
     if (!this.room) this.updateVsc(dt);
     if (!this.room) this.updateWetDrs();
     this.sessionCalm.update(dt);
+    this.recycleTrafficAroundPlayer();
     // Every car asks about every other whether it is a hazard: in the planning pass, where no car moves, the answer is
     // worked out once per car (`isHazard`)
     this.hazardMemoPass = ++this.hazardPasses;
@@ -2347,6 +2502,7 @@ export class AiOpponentField implements AiRace {
     }
     this.countPasses();
     this.recordDamageHistory();
+    this.updateTrafficStakes();
   }
 
   /**
@@ -2435,6 +2591,44 @@ export class AiOpponentField implements AiRace {
       }
     }
     this.passOrder = order;
+  }
+
+  /** Near misses and contact in a traffic run: the combo and score the HUD shows */
+  private updateTrafficStakes(): void {
+    if (!this.highway) return;
+    const player = this.cars.find((c) => c.isPlayer);
+    if (!player || player.retired || this.phase === 'finished') return;
+    const L = this.track.totalLengthM;
+    const pS = player.sim.sMeters;
+    const pLat = player.sim.lateralOffsetM;
+    const pV = Math.abs(player.sim.vxMs);
+    for (const car of this.cars) {
+      if (car === player || car.retired || car.removed) continue;
+      const ds = wrapHalf(car.sim.sMeters - pS, L);
+      const dLat = Math.abs(car.sim.lateralOffsetM - pLat);
+      // A car right alongside, either passing the player or being passed, at speed: a near miss
+      if (Math.abs(ds) > 7 || dLat > 4.2 || pV < 12) continue;
+      const last = this.trafficNearAt.get(car.code);
+      if (last !== undefined && this.raceTimeS - last < 4) continue;
+      this.trafficNearAt.set(car.code, this.raceTimeS);
+      this.trafficNearMisses++;
+      this.trafficScore += 100 * this.trafficCombo;
+      this.trafficCombo = Math.min(8, this.trafficCombo + 1);
+      this.trafficBestCombo = Math.max(this.trafficBestCombo, this.trafficCombo);
+    }
+  }
+
+  /** The traffic run's score and stakes for the HUD */
+  public trafficStatus(): TrafficRunStatus {
+    const player = this.cars.find((c) => c.isPlayer);
+    return {
+      score: Math.round(this.trafficScore),
+      combo: this.trafficCombo,
+      bestCombo: this.trafficBestCombo,
+      nearMisses: this.trafficNearMisses,
+      collisions: this.trafficCollisions,
+      over: this.phase === 'finished' || Boolean(player?.damage.terminal) || undefined,
+    };
   }
 
   /** The player is coming up on a yellow flag (someone else's incident ahead) */
@@ -2669,6 +2863,47 @@ export class AiOpponentField implements AiRace {
       }
       let targetLat: number | null = null;
       let speedCap = Infinity;
+      if (this.highway) {
+        // Motorway traffic: keep to a lane, change occasionally, and follow the car ahead in that lane.
+        const st = this.highwayStateOf(car, sample.width);
+        if (this.raceTimeS >= st.nextChangeS) {
+          const dir = car.rng() < 0.5 ? -1 : 1;
+          st.target = clamp(st.target + dir, 0, 3);
+          st.nextChangeS = this.raceTimeS + 9 + car.rng() * 14;
+        }
+        // Ease across to the lane it wants (a lane change takes about a second and a half)
+        const step = 1.05 * dt;
+        if (Math.abs(st.target - st.lane) <= step) st.lane = st.target;
+        else st.lane += Math.sign(st.target - st.lane) * step;
+        const wantLat = this.highwayLaneOffset(sample.width, st.lane);
+        const goal = clamp(wantLat - line, -half, half);
+        this.moveBias(car, me, goal, BIAS_RATE_MS * 0.9, false, dt);
+        me.aiLineBiasM = car.biasM;
+        car.biasTargetM = goal;
+        car.biasRateMs = BIAS_RATE_MS * 0.9;
+        car.local = null;
+        car.defending = false;
+        car.craft.passTargetId = null;
+        car.craft.backOffId = null;
+        car.craft.commitSide = 0;
+        // Follow a slower car in the same lane; open road runs at its own cruise speed.
+        let cap = st.cruiseMs;
+        for (const other of this.cars) {
+          if (other === car || this.offRoad(other)) continue;
+          const ds = wrapHalf(other.sim.sMeters - me.sMeters, L);
+          const dLat = Math.abs(other.sim.lateralOffsetM - wantLat);
+          if (ds > 0 && ds < 52 && dLat < CAR_WID_M + 1.3) {
+            const gap = Math.max(4, ds - CAR_LEN_M);
+            cap = Math.min(cap, other.sim.vxMs - (52 - gap) * 0.045);
+          }
+        }
+        // In the player's lane, leave a sensible gap rather than rear-ending a faster car
+        me.aiSpeedCapMs = Math.max(8, cap);
+        me.aiPaceScale = 1;
+        me.aiTopSpeedOpen = true;
+        car.hooks?.setSteerGain(this.tuning.at('steerGain', me.sMeters));
+        continue;
+      }
       const wetBiasScale = 1 - 0.45 * wetLevel;
       let biasRate = BIAS_RATE_MS * wetBiasScale;
       // Racecraft here: the tuning (with its section overrides), the skill level and the driver's temperament.
@@ -4336,6 +4571,11 @@ export class AiOpponentField implements AiRace {
     if (car.isPlayer && impactMs > 1.5) {
       const prev = car.sim.telemetry.carContact;
       car.sim.telemetry.carContact = { speedMs: impactMs, seq: (prev?.seq ?? 0) + 1 };
+      if (this.highway) {
+        this.trafficCollisions++;
+        this.trafficCombo = 1;
+        this.trafficScore = Math.max(0, this.trafficScore - 250);
+      }
     }
     if (impactMs > 1) {
       const local = worldToCarLocal(cx, cz, box.x, box.z, box.fwdX, box.fwdZ);
@@ -4685,7 +4925,7 @@ export class AiOpponentField implements AiRace {
     // The last lap done, or the winner already in: the flag is out, and every car finishes at its next crossing (in a
     // room's race the room race says, with the AI cars' own finishes)
     const flagOut = running && (this.room ? this.room.flagOut || this.cars.some((c) => c.ai !== null && c.finishTimeS !== null) : this.cars.some((c) => c.finishTimeS !== null));
-    const finished = clock.update(s, this.raceTimeS, this.raceLaps, flagOut);
+    const finished = clock.update(s, this.raceTimeS, this.highway ? 999999 : this.raceLaps, this.highway ? false : flagOut);
     if (running && clock.lapsDone > lapsBefore) {
       if (car.ai) {
         car.stats.lapTimesMs.push(Math.round(clock.lastCrossingLapMs ?? 0));
@@ -5165,10 +5405,10 @@ export class AiOpponentField implements AiRace {
       countdownS: this.phase === 'lights' && this.preStartS > 0 ? this.preStartS : undefined,
       rollingFormation: this.rollingFormationStatus(),
       qualifying: this.qualiResults ?? undefined,
-      position: playerIdx + 1,
-      fieldSize: order.length,
-      lap: Math.max(1, Math.min(this.raceLaps, Math.floor(player.distM / L) + 1)),
-      totalLaps: this.raceLaps,
+      position: this.highway ? 1 : playerIdx + 1,
+      fieldSize: this.highway ? 1 : order.length,
+      lap: this.highway ? 1 : Math.max(1, Math.min(this.raceLaps, Math.floor(player.distM / L) + 1)),
+      totalLaps: this.highway ? undefined : this.raceLaps,
       standings: order.map((c, i) => {
         const p = progress.get(c) as RacerProgress;
         // Keep the gaps ordered like the positions (bucket timing is coarse at launch speeds)
@@ -5213,15 +5453,16 @@ export class AiOpponentField implements AiRace {
         ? classify(orderedProgress, L, this.raceLaps, final).map((r, i) => ({ ...r, gridPosition: (orderedProgress[i].grid ?? 0) + 1 }))
         : undefined,
       resultsFinal: final,
-      splits: this.phase === 'racing' ? this.playerSplits.compute(this.splitTimer, this.raceTimeS, orderedProgress) : undefined,
-      raceControl: this.raceControlFeed(),
-      yellow: this.playerUnderYellow() || undefined,
-      doubleYellow: this.playerYellowLevel() === 2 || undefined,
-      blueFlag: (this.blueFlags.active ? this.labelOf(this.blueFlags.active.code) : this.playerBlueFlag()) ?? undefined,
-      blueFlagWarn: this.blueFlags.active?.warned || undefined,
-      vsc: this.vsc.status(),
-      giveBack: this.giveBackStatus(),
+      splits: this.highway ? undefined : (this.phase === 'racing' ? this.playerSplits.compute(this.splitTimer, this.raceTimeS, orderedProgress) : undefined),
+      raceControl: this.highway ? undefined : this.raceControlFeed(),
+      yellow: this.highway ? undefined : this.playerUnderYellow() || undefined,
+      doubleYellow: this.highway ? undefined : this.playerYellowLevel() === 2 || undefined,
+      blueFlag: this.highway ? undefined : (this.blueFlags.active ? this.labelOf(this.blueFlags.active.code) : this.playerBlueFlag()) ?? undefined,
+      blueFlagWarn: this.highway ? undefined : this.blueFlags.active?.warned || undefined,
+      vsc: this.highway ? undefined : this.vsc.status(),
+      giveBack: this.highway ? undefined : this.giveBackStatus(),
       damage: this.playerDamageStatus(),
+      traffic: this.highway ? this.trafficStatus() : undefined,
     };
   }
 }

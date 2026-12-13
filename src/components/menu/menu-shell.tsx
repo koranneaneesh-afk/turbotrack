@@ -20,25 +20,24 @@ import { focusables, focusOnHover, useMoveHandler, type Dir } from "./useFocusNa
 export type RailRowSize = "lg" | "md" | "sm";
 
 const ROW_SIZE: Record<RailRowSize, { box: string; label: string; icon: "lg" | "md" | "sm"; top: string }> = {
-  // Race AI, Multiplayer on the title screen
+  // Race / Circuit / Garage on the title screen
   lg: {
-    box: "w-full min-h-15 gap-4 rounded-lc-tile px-4 py-1.5 compact:min-h-13 phone:min-h-11 phone:gap-3 phone:px-3.5 phone:py-1",
-    label: "lc-disp text-[24px] leading-none compact:text-[21px] phone:text-[17px]",
+    box: "w-full min-h-14 gap-4 rounded-[4px] border-l-2 border-l-transparent px-4 py-1.5 compact:min-h-12 phone:min-h-11 phone:gap-3 phone:px-3.5 phone:py-1",
+    label: "font-lc-display text-[18px] font-bold uppercase tracking-[0.08em] leading-none compact:text-[16px] phone:text-[14px]",
     icon: "lg",
-    // Top-aligned, a row with a detail line keeps about the same space above and below it as when it was centred
     top: "pt-2 compact:pt-1.5 phone:pt-1.5",
   },
   // The setup grid of the title screen, the pause rail and the slim rail beside an open panel
   md: {
-    box: "w-full min-h-12 gap-3 rounded-lc-row px-3.5 py-1 phone:min-h-11",
-    label: "lc-title text-[16px] leading-tight phone:text-[15px]",
+    box: "w-full min-h-11 gap-3 rounded-[4px] border-l-2 border-l-transparent px-3.5 py-1 phone:min-h-10",
+    label: "text-[14px] font-semibold uppercase tracking-[0.06em] leading-tight phone:text-[13px]",
     icon: "md",
     top: "",
   },
   // The links under the title screen's grid
   sm: {
-    box: "w-auto min-h-11 gap-2 rounded-full px-3",
-    label: "text-[13px] font-semibold",
+    box: "w-auto min-h-10 gap-2 rounded-[4px] px-3",
+    label: "text-[12px] font-semibold uppercase tracking-[0.08em]",
     icon: "sm",
     top: "",
   },
@@ -93,14 +92,16 @@ export const RailRow: React.FC<RailRowProps> = ({
   const s = ROW_SIZE[size];
   const top = align === "top";
   const classes = cx(
-    "group flex min-w-0 cursor-pointer border-0 text-start no-underline",
+    "group flex min-w-0 cursor-pointer border-y-0 border-r-0 text-start no-underline",
     top ? "items-start" : "items-center",
     s.box,
     top ? s.top : undefined,
     MOTION,
-    chosen ? CHOSEN_PILL : cx("bg-transparent", tone === "slate" ? "text-lc-slate" : "text-lc-chalk", HOVER_PILL),
-    PRESSED_PILL,
-    CURSOR_PILL,
+    chosen
+      ? "border-l-red-400 bg-red-500/25 text-lc-chalk"
+      : cx("bg-red-950/35", tone === "slate" ? "text-lc-slate/90" : "text-lc-chalk", "hover:border-l-red-400/70 hover:bg-red-900/45"),
+    "active:bg-red-700/35",
+    "focus-visible:outline-none focus-visible:bg-lc-volt focus-visible:text-lc-void focus-visible:border-l-lc-void",
     className,
   );
   const inner = (
@@ -158,26 +159,26 @@ export type HeroSize = "hero" | "rail" | "slim";
 
 const HERO_SIZE: Record<HeroSize, { box: string; disc: string; icon: "sm" | "md"; label: string; prompt: boolean; detail: boolean }> = {
   hero: {
-    box: "min-h-22 gap-4.5 rounded-lc-card bg-lc-volt/6 py-3 pe-5 ps-3.5 inset-ring-2 inset-ring-lc-volt/40 hover:bg-lc-volt/10 compact:min-h-18 short:min-h-15 phone:min-h-13 phone:gap-3 phone:rounded-lc-tile phone:py-1.5 phone:ps-2.5",
-    disc: "size-14 compact:size-12 short:size-10 phone:size-9",
+    box: "min-h-20 gap-4 rounded-[4px] border border-lc-volt/45 bg-lc-volt/[0.10] py-3 pe-5 ps-4 hover:bg-lc-volt/[0.16] compact:min-h-16 short:min-h-14 phone:min-h-12 phone:gap-3 phone:py-1.5 phone:ps-3",
+    disc: "size-12 compact:size-10 short:size-9 phone:size-8 rounded-[3px]",
     icon: "md",
-    label: "text-[44px] compact:text-[36px] short:text-[28px] phone:text-[24px]",
+    label: "text-[40px] tracking-[0.08em] compact:text-[32px] short:text-[26px] phone:text-[22px]",
     prompt: true,
     detail: true,
   },
   rail: {
-    box: "mb-1 min-h-17 gap-3.5 rounded-lc-card bg-lc-volt/6 py-2 pe-4 ps-3 inset-ring-2 inset-ring-lc-volt/40 hover:bg-lc-volt/10 short:min-h-14 phone:min-h-13 phone:rounded-lc-tile",
-    disc: "size-11 short:size-9 phone:size-8",
+    box: "mb-1 min-h-15 gap-3.5 rounded-[4px] border border-lc-volt/35 bg-lc-volt/[0.08] py-2 pe-4 ps-3 hover:bg-lc-volt/[0.14] short:min-h-13 phone:min-h-12",
+    disc: "size-10 short:size-9 phone:size-8 rounded-[3px]",
     icon: "md",
-    label: "text-[30px] short:text-[24px] phone:text-[20px]",
+    label: "text-[28px] tracking-[0.06em] short:text-[22px] phone:text-[20px]",
     prompt: false,
     detail: true,
   },
   slim: {
-    box: "min-h-13 gap-3 rounded-lc-row bg-transparent px-3 hover:bg-white/4",
-    disc: "size-8",
+    box: "min-h-12 gap-3 rounded-[4px] bg-transparent px-3 hover:bg-white/4",
+    disc: "size-8 rounded-[3px]",
     icon: "sm",
-    label: "text-[24px]",
+    label: "text-[22px] tracking-[0.04em]",
     prompt: false,
     detail: false,
   },
@@ -214,7 +215,7 @@ export const HeroAction: React.FC<{
       <span
         aria-hidden
         className={cx(
-          "inline-flex shrink-0 items-center justify-center rounded-full bg-lc-volt text-lc-void",
+          "inline-flex shrink-0 items-center justify-center bg-red-500/85 text-white",
           MOTION,
           "group-focus:bg-lc-void group-focus:text-lc-volt",
           "in-data-[input=keyboard]:group-focus:transition-none in-data-[input=pad]:group-focus:transition-none",

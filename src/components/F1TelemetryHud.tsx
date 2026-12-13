@@ -50,7 +50,7 @@ import { Icon } from "./ui/icons/Icon";
 import { KeyCap, PadGlyph } from "./ui/prompts";
 import { HudModeContext, type HudMode } from "./hud/hud-mode";
 import { type AeroNotice, aeroNotice, aeroReadout, latestAeroEvent } from "./hud/aero-label";
-import { LibreCorsaLogo } from "./ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "./ui/TurbotrackLogo";
 import { InputTrace } from "./hud/InputTrace";
 import { PedalBars, pedalLayers } from "./hud/PedalBars";
 import { ProximityRadar } from "./hud/ProximityRadar";
@@ -406,7 +406,7 @@ function touchCarState(t: CarTelemetry, lights: boolean): TouchCarState {
 }
 
 /**
- * LibreCorsa In-Race Telemetry HUD: timing tower & lap delta top-left, start gantry and race control
+ * Turbotrack In-Race Telemetry HUD: timing tower & lap delta top-left, start gantry and race control
  * alerts top-centre, GPS circuit map top-right, 4-corner tyre matrix bottom-left, MoTeC speed cluster bottom-right.
  */
 export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
@@ -845,8 +845,8 @@ export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
       ) : (
         /* Fallback top-left: timing tower (race) and lap timing */
         <div className="absolute top-3 start-3 flex flex-col gap-2 sm:top-4 sm:start-4" style={anchor(scale, "top left")}>
-          {race ? <TimingTower race={race} trackCode={trackInfo.country.slice(0, 3).toUpperCase()} gaps={hud?.towerGaps} /> : null}
-          <LapPanel telemetry={telemetry} deltaS={deltaS} lapInvalid={lapInvalid} />
+          {race && !race.traffic ? <TimingTower race={race} trackCode={trackInfo.country.slice(0, 3).toUpperCase()} gaps={hud?.towerGaps} /> : null}
+          {!race?.traffic ? <LapPanel telemetry={telemetry} deltaS={deltaS} lapInvalid={lapInvalid} /> : null}
           {leftNode}
           {weatherNode}
         </div>
@@ -863,6 +863,39 @@ export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
           scale={scale}
           layout={preset}
         />
+      ) : null}
+
+      {/* The No Hesi traffic run's score: near misses build a combo, contact resets it and costs points */}
+      {race?.traffic && !hudHidden && hudMode === "live" ? (
+        <div
+          className="absolute end-3 top-1/2 -translate-y-1/2 rounded-lc-row border border-white/10 bg-black/55 px-4 py-3 text-lc-chalk shadow-[0_16px_48px_rgb(0_0_0/0.45)] backdrop-blur-md sm:end-4"
+          style={anchor(scale, "right center")}
+        >
+          <div className="lc-disp text-[10px] font-bold uppercase tracking-[0.3em] text-lc-volt">No Hesi Run</div>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="lc-disp text-[30px] leading-none tabular-nums">{race.traffic.score.toLocaleString()}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">pts</span>
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <div className="lc-disp text-[16px] leading-none text-lc-volt">×{race.traffic.combo}</div>
+              <div className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/50">Combo</div>
+            </div>
+            <div>
+              <div className="lc-disp text-[16px] leading-none">{race.traffic.nearMisses}</div>
+              <div className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/50">Near miss</div>
+            </div>
+            <div>
+              <div className="lc-disp text-[16px] leading-none text-lc-caution">{race.traffic.collisions}</div>
+              <div className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/50">Hits</div>
+            </div>
+          </div>
+          {race.traffic.over ? (
+            <div className="mt-2 rounded bg-red-600/20 px-2 py-1 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-red-300">
+              Run ended
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
       {/* A frame round the virtual mirror, so its sky never reads as the real one (the renderer places it in window pixels) */}
@@ -910,7 +943,7 @@ export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
         {lightsPhase && race?.qualifying && race.countdownS ? <QualifyingGrid rows={race.qualifying} /> : null}
         {/* The ±1 s ribbon sits under every preset except the Phone HUD, whose speed pod owns this spot, and the
             layouts that show the delta up here themselves */}
-        {hud?.deltaBar && !phone && !style?.ownDeltaBar && !lightsPhase && !rollingPhase ? <DeltaBar deltaS={deltaS} runId={telemetry.runId ?? 0} /> : null}
+        {hud?.deltaBar && !phone && !style?.ownDeltaBar && !lightsPhase && !rollingPhase && !race?.traffic ? <DeltaBar deltaS={deltaS} runId={telemetry.runId ?? 0} /> : null}
         {/* The race's last lap, called as the leader starts it (mounted through the lights, which arm it) */}
         {race ? <FinalLapNotice race={race} /> : null}
         {!lightsPhase && !ownCalls ? (
@@ -1101,14 +1134,14 @@ export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
         </div>
       ) : null}
 
-      {/* Bottom-left: LibreCorsa badge and key hints */}
+      {/* Bottom-left: Turbotrack badge and key hints */}
       {/* data-hud-floor: the lap board above this corner keeps clear of it */}
       <div data-hud-floor className="absolute bottom-3 start-3 flex flex-col items-start gap-2 sm:bottom-4 sm:start-4" style={anchor(scale, "bottom left")}>
         {showKeyHints ? (
           <div
             className={`${style ? "2xl:flex" : "sm:flex"} hidden flex-wrap items-center gap-x-3 gap-y-2 rounded-lc-row py-1.5 pe-3 ps-2 text-[12px] font-bold text-lc-chalk ${HUD_GLASS}`}
           >
-            <LibreCorsaLogo variant="mark" className="h-5.5 w-5.5" />
+            <TurbotrackLogo variant="mark" className="h-5.5 w-5.5" />
             {inputMode === "pad" ? (
               <span className="inline-flex items-center gap-1.5">
                 <PadGlyph button="menu" family={padFamily} />

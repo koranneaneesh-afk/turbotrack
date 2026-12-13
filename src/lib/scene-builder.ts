@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { bumpStaticShadows } from "@/lib/render/static-shadow-epoch";
 import type { BuiltTrackData } from "@/lib/track-data";
+import { evaluateSampleLateralHeightM } from "@/lib/track-data";
 import { withBasePath } from "@/lib/base-path";
 import type { BrakingGuide } from "@/lib/sim/speed-profile";
 import {
@@ -34,6 +35,13 @@ import { attachDriftingObjects, type DriftingObjects } from "@/lib/render/drifti
 import { loadVenueLayout } from "@/lib/render/venue-model";
 import { tieredAnisotropy } from "@/lib/render/texture-anisotropy";
 import { venueModelFiles, type VenueModelFiles, type VenuePair } from "@/lib/venue-models";
+import {
+  addHighwayScenery,
+  createHighwayAsphaltTexture,
+  createHighwayBarrierTexture,
+  createHighwayGroundTexture,
+  createHighwayShoulderTexture,
+} from "@/lib/render/highway-scenery";
 
 /** Nodes of fences, nets and wire whose materials have generic names (a model's "Track_Fences_Safety_Mesh") */
 const THIN_NODE = /fence|wire|chain|cage|catch|(^|[^a-z])net([^a-z]|$)/i;
@@ -681,7 +689,7 @@ function createProceduralRunoffTexture(): THREE.CanvasTexture {
         ctx.fillRect(bx + 498, 0, 14, 1024);
         ctx.fillStyle = "#262b33";
         ctx.fillRect(bx + 460, 0, 38, 1024);
-        ctx.fillStyle = "#ccff00";
+        ctx.fillStyle = "#ff5a1f";
         ctx.fillRect(bx + 450, 0, 10, 1024);
         ctx.fillStyle = "#181c24";
         ctx.fillRect(bx, 0, 62, 1024);
@@ -693,7 +701,7 @@ function createProceduralRunoffTexture(): THREE.CanvasTexture {
         ctx.fillRect(bx, 0, 14, 1024);
         ctx.fillStyle = "#262b33";
         ctx.fillRect(bx + 14, 0, 38, 1024);
-        ctx.fillStyle = "#ccff00";
+        ctx.fillStyle = "#ff5a1f";
         ctx.fillRect(bx + 52, 0, 10, 1024);
         ctx.fillStyle = "#181c24";
         ctx.fillRect(bx + 450, 0, 62, 1024);
@@ -701,7 +709,7 @@ function createProceduralRunoffTexture(): THREE.CanvasTexture {
         ctx.fillRect(bx + 450, 0, 10, 1024);
       }
 
-      // Baked "LIBRECORSA.ORG" lettering painted directly into the runoff surface (unmirrored on both sides)
+      // Baked trackside branding painted directly into the runoff surface (unmirrored on both sides)
       ctx.save();
       ctx.translate(bx + 256, 512);
       ctx.rotate(band === 0 ? Math.PI * 0.5 : -Math.PI * 0.5);
@@ -709,12 +717,12 @@ function createProceduralRunoffTexture(): THREE.CanvasTexture {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "rgba(248, 250, 252, 0.82)";
-      ctx.fillText("LIBRECORSA.ORG", 0, -28);
-      ctx.fillStyle = "rgba(204, 255, 0, 0.9)";
-      ctx.fillRect(-390, 24, 780, 10);
-      ctx.font = "700 32px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = "rgba(204, 255, 0, 0.85)";
-      ctx.fillText("FREE BROWSER RACING SIM  •  LIBRECORSA.ORG", 0, 62);
+      ctx.fillText("TURBOTRACK", 0, -28);
+      ctx.fillStyle = "rgba(255, 90, 31, 0.92)";
+      ctx.fillRect(-320, 24, 640, 10);
+      ctx.font = "700 30px system-ui, -apple-system, sans-serif";
+      ctx.fillStyle = "rgba(255, 138, 76, 0.9)";
+      ctx.fillText("FREE BROWSER RACING SIM  •  TURBOTRACK.ORG", 0, 62);
       ctx.restore();
     }
   }
@@ -733,13 +741,13 @@ function createProceduralBoardTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
   if (ctx) {
     // Two contrasting panels tiled seamlessly along every perimeter barrier, ad-board and gantry
-    // Panel 1 (0..1024): charcoal + electric lime LIBRECORSA.ORG
-    ctx.fillStyle = "#11151d";
+    // Panel 1 (0..1024): charcoal + hot orange TURBOTRACK
+    ctx.fillStyle = "#141821";
     ctx.fillRect(0, 0, 1024, 256);
-    ctx.fillStyle = "#ccff00";
+    ctx.fillStyle = "#ff5a1f";
     ctx.fillRect(0, 0, 1024, 18);
     ctx.fillRect(0, 238, 1024, 18);
-    ctx.fillStyle = "#ff2a3c";
+    ctx.fillStyle = "#00d4c7";
     ctx.beginPath();
     ctx.moveTo(0, 18);
     ctx.lineTo(54, 18);
@@ -747,27 +755,27 @@ function createProceduralBoardTexture(): THREE.CanvasTexture {
     ctx.lineTo(0, 238);
     ctx.closePath();
     ctx.fill();
-    const drawWordmark = (panelX: number, mainColor: string, orgColor: string) => {
+    const drawWordmark = (panelX: number, mainColor: string, accentColor: string) => {
       ctx.font = "900 96px system-ui, -apple-system, sans-serif";
       ctx.textBaseline = "middle";
-      const wMain = ctx.measureText("LIBRECORSA").width;
-      const wOrg = ctx.measureText(".ORG").width;
-      const startX = panelX + 540 - (wMain + wOrg) * 0.5;
+      const wMain = ctx.measureText("TURBO").width;
+      const wOrg = ctx.measureText("TRACK").width;
+      const startX = panelX + 512 - (wMain + wOrg) * 0.5;
       ctx.textAlign = "left";
       ctx.fillStyle = mainColor;
-      ctx.fillText("LIBRECORSA", startX, 132);
-      ctx.fillStyle = orgColor;
-      ctx.fillText(".ORG", startX + wMain, 132);
+      ctx.fillText("TURBO", startX, 132);
+      ctx.fillStyle = accentColor;
+      ctx.fillText("TRACK", startX + wMain, 132);
     };
-    drawWordmark(0, "#f8fafc", "#ccff00");
+    drawWordmark(0, "#f8fafc", "#ff5a1f");
 
-    // Panel 2 (1024..2048): crisp white + dark LIBRECORSA.ORG with red accent
+    // Panel 2 (1024..2048): light panel + dark TURBOTRACK
     ctx.fillStyle = "#f4f7fb";
     ctx.fillRect(1024, 0, 1024, 256);
-    ctx.fillStyle = "#11151d";
+    ctx.fillStyle = "#141821";
     ctx.fillRect(1024, 0, 1024, 18);
     ctx.fillRect(1024, 238, 1024, 18);
-    ctx.fillStyle = "#ccff00";
+    ctx.fillStyle = "#ff5a1f";
     ctx.beginPath();
     ctx.moveTo(1024, 18);
     ctx.lineTo(1078, 18);
@@ -775,7 +783,7 @@ function createProceduralBoardTexture(): THREE.CanvasTexture {
     ctx.lineTo(1024, 238);
     ctx.closePath();
     ctx.fill();
-    drawWordmark(1024, "#11151d", "#dc2626");
+    drawWordmark(1024, "#141821", "#ff5a1f");
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -785,38 +793,56 @@ function createProceduralBoardTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createProceduralGroundTexture(): THREE.CanvasTexture {
+/**
+ * A tileable mown-grass texture for the procedural circuit's surroundings. `groundSpanM` is the
+ * size of the ground plane in metres; the tile then repeats every ~12 m, so the blades and the
+ * mower stripes read as turf from the cockpit instead of stretching into huge bands.
+ */
+function createProceduralGroundTexture(groundSpanM = 96): THREE.CanvasTexture {
+  const size = 1024;
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#3a5232";
-    ctx.fillRect(0, 0, 1024, 1024);
-    // Mowed turf stripes
-    ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
-    for (let x = 0; x < 1024; x += 64) ctx.fillRect(x, 0, 32, 1024);
-    // Fine turf grain
-    for (let i = 0; i < 16000; i++) {
-      const x = (i * 7919) % 1024;
-      const y = (i * 104729) % 1024;
-      const d = (i * 17) % 18;
-      ctx.fillStyle = `rgb(${50 + d},${74 + d},${42 + d})`;
-      ctx.fillRect(x, y, 2, 2);
+    ctx.fillStyle = "#46603a";
+    ctx.fillRect(0, 0, size, size);
+    // Mowed turf stripes (16 across the tile: seamless when the tile repeats)
+    ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+    for (let x = 0; x < size; x += 128) ctx.fillRect(x, 0, 64, size);
+    // Soft colour variation, wrapped at the tile edges so it repeats without a seam
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 7919 + 311) % size;
+      const y = (i * 104729 + 157) % size;
+      const r = 36 + ((i * 53) % 90);
+      const tone = i % 3 === 0 ? "255, 255, 210" : "22, 48, 18";
+      const alpha = i % 3 === 0 ? 0.035 : 0.05;
+      ctx.fillStyle = `rgba(${tone}, ${alpha})`;
+      for (const dx of [-size, 0, size]) {
+        for (const dy of [-size, 0, size]) {
+          ctx.beginPath();
+          ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
-    // Baked proving-ground lawn stencil visible from aerial/helicopter views
-    ctx.font = "900 88px system-ui, -apple-system, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "rgba(236, 245, 228, 0.22)";
-    ctx.fillText("LIBRECORSA.ORG", 512, 340);
-    ctx.fillText("LIBRECORSA.ORG", 512, 720);
+    // Fine turf grain: short blades at several tones
+    for (let i = 0; i < 24000; i++) {
+      const x = (i * 7919) % size;
+      const y = (i * 104729) % size;
+      const d = (i * 17) % 22;
+      const l = (i * 31) % 3;
+      ctx.fillStyle = `rgb(${42 + d},${64 + d},${34 + (d >> 1)})`;
+      ctx.fillRect(x, y, l === 0 ? 2 : 1, l === 0 ? 2 : 3);
+    }
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 14);
+  // One tile every ~12 m of ground, clamped so the far field never aliases into a solid colour
+  const tiles = Math.min(3000, Math.max(8, Math.round(groundSpanM / 12)));
+  tex.repeat.set(tiles, tiles);
   tex.anisotropy = 8;
   return tex;
 }
@@ -883,6 +909,7 @@ export function buildCircuitScene(
   const samples = track.samples;
   const n = samples.length;
   const proceduralOnly = !track.meshUrl;
+  const isHighway = track.id === "no_hesi_highway";
   const asphaltVRepeat = Math.max(30, Math.round(track.totalLengthM / 30));
 
   // ============================================================================
@@ -933,9 +960,9 @@ export function buildCircuitScene(
   trackGeom.setIndex(trackIndices);
 
   const asphaltMat = new THREE.MeshStandardMaterial({
-    map: createAsphaltTexture(),
-    roughness: 0.68,
-    metalness: 0.08,
+    map: isHighway ? createHighwayAsphaltTexture() : createAsphaltTexture(),
+    roughness: 0.72,
+    metalness: 0.06,
     side: THREE.DoubleSide,
   });
   // Rubbered-in racing line, shared by the fallback ribbon and the authored Track_Asphalt_Road
@@ -1089,7 +1116,7 @@ export function buildCircuitScene(
       pushQuadUpward(runoffIndices, runoffVertCount, side);
       runoffVertCount += 4;
 
-      const hasKerb = side === -1 ? s0.kerbLeft : s0.kerbRight;
+      const hasKerb = !isHighway && (side === -1 ? s0.kerbLeft : s0.kerbRight);
       if (hasKerb) {
         const kCol = proceduralOnly
           ? Math.floor(i / 2) % 2 === 0
@@ -1161,7 +1188,7 @@ export function buildCircuitScene(
   const runoffMesh = new THREE.Mesh(
     runoffGeom,
     new THREE.MeshStandardMaterial({
-      map: proceduralOnly ? createProceduralRunoffTexture() : createRunoffPatternTexture(),
+      map: isHighway ? createHighwayShoulderTexture() : proceduralOnly ? createProceduralRunoffTexture() : createRunoffPatternTexture(),
       vertexColors: false,
       roughness: 0.62,
       metalness: 0.04,
@@ -1171,32 +1198,34 @@ export function buildCircuitScene(
   applyTracksideWetness(runoffMesh.material, false, "paint");
   fallbackGroup.add(runoffMesh);
 
-  kerbGeom.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(kerbPositions, 3)
-  );
-  kerbGeom.setAttribute(
-    "normal",
-    new THREE.Float32BufferAttribute(kerbNormals, 3)
-  );
-  kerbGeom.setAttribute(
-    "color",
-    new THREE.Float32BufferAttribute(kerbColors, 3)
-  );
-  kerbGeom.setIndex(kerbIndices);
+  if (kerbVertCount > 0) {
+    kerbGeom.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(kerbPositions, 3)
+    );
+    kerbGeom.setAttribute(
+      "normal",
+      new THREE.Float32BufferAttribute(kerbNormals, 3)
+    );
+    kerbGeom.setAttribute(
+      "color",
+      new THREE.Float32BufferAttribute(kerbColors, 3)
+    );
+    kerbGeom.setIndex(kerbIndices);
 
-  const kerbMesh = new THREE.Mesh(
-    kerbGeom,
-    new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      roughness: 0.45,
-    })
-  );
-  applyTracksideWetness(kerbMesh.material, false, "paint");
-  fallbackGroup.add(kerbMesh);
+    const kerbMesh = new THREE.Mesh(
+      kerbGeom,
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.45,
+      })
+    );
+    applyTracksideWetness(kerbMesh.material, false, "paint");
+    fallbackGroup.add(kerbMesh);
+  }
 
   // For circuits that have no 3D model, build the proving-ground turf and a single merged mesh of baked
-  // librecorsa.org perimeter barriers, trackside hoarding boards and overhead gantries.
+  // turbotrack.org perimeter barriers, trackside hoarding boards and overhead gantries.
   if (proceduralOnly && n > 0) {
     let minX = Infinity;
     let maxX = -Infinity;
@@ -1211,17 +1240,43 @@ export function buildCircuitScene(
       if (s.position.y < minY) minY = s.position.y;
     }
     const groundSpan = Math.max(maxX - minX, maxZ - minZ) + 1600;
-    const groundGeom = new THREE.PlaneGeometry(groundSpan, groundSpan);
+    const groundSegments = 160; // subdivided so it can conform to track elevation
+    const groundGeom = new THREE.PlaneGeometry(groundSpan, groundSpan, groundSegments, groundSegments);
     groundGeom.rotateX(-Math.PI * 0.5);
+    const cx = (minX + maxX) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+    const baseY = minY - 1.2;
+    const posAttr = groundGeom.attributes.position;
+    for (let vi = 0; vi < posAttr.count; vi++) {
+      // vertex in local (centered) space; plane was rotated so y is up, x/z are local coords
+      const wx = posAttr.getX(vi) + cx;
+      const wz = posAttr.getZ(vi) + cz;
+      const proj = track.projectWorldToTrack(wx, wz);
+      const sample = proj.sample;
+      const d = Math.abs(proj.lateralOffset);
+      const halfW = sample.width * 0.5;
+      const roadSurfaceY = evaluateSampleLateralHeightM(sample, proj.lateralOffset);
+      // Bury the ground well below the road+runoff so coarse terrain triangles never poke through the asphalt.
+      // Keep it flat/low near track; only blend back toward base level far away.
+      const buryZone = halfW + 18;
+      if (d <= buryZone) {
+        posAttr.setY(vi, roadSurfaceY - 4.0);
+      } else {
+        const t = THREE.MathUtils.smoothstep(d, buryZone, buryZone + 90);
+        posAttr.setY(vi, THREE.MathUtils.lerp(roadSurfaceY - 4.0, baseY, t));
+      }
+    }
+    posAttr.needsUpdate = true;
+    groundGeom.computeVertexNormals();
     const groundMesh = new THREE.Mesh(
       groundGeom,
       new THREE.MeshStandardMaterial({
-        map: createProceduralGroundTexture(),
+        map: isHighway ? createHighwayGroundTexture(groundSpan) : createProceduralGroundTexture(groundSpan),
         roughness: 0.95,
         metalness: 0,
       })
     );
-    groundMesh.position.set((minX + maxX) * 0.5, minY - 0.14, (minZ + maxZ) * 0.5);
+    groundMesh.position.set(cx, 0, cz);
     groundMesh.receiveShadow = true;
     fallbackGroup.add(groundMesh);
 
@@ -1250,7 +1305,7 @@ export function buildCircuitScene(
     };
 
     // Continuous perimeter barriers + taller integrated ad-boards on straights and outer bends
-    const panelCycleM = 28;
+    const panelCycleM = isHighway ? 24 : 28;
     for (let i = 0; i < n; i++) {
       const s0 = samples[i];
       const s1 = samples[(i + 1) % n];
@@ -1261,7 +1316,7 @@ export function buildCircuitScene(
         const out1 = wallOuterAt(s1, side);
         const isOutsideCorner = (side === -1 && s0.curvature > 0.004) || (side === 1 && s0.curvature < -0.004);
         const isStraightBoard = Math.abs(s0.curvature) < 0.002 && Math.floor(dist0 / 35) % 2 === 0;
-        const h = isOutsideCorner || isStraightBoard ? 2.1 : 1.35;
+        const h = isHighway ? 1.12 : isOutsideCorner || isStraightBoard ? 2.1 : 1.35;
 
         const bot0 = s0.position.clone().addScaledVector(s0.binormal, side * out0).addScaledVector(s0.normal, -0.05);
         const bot1 = s1.position.clone().addScaledVector(s1.binormal, side * out1).addScaledVector(s1.normal, -0.05);
@@ -1285,7 +1340,7 @@ export function buildCircuitScene(
         ? (poleSlot.s + 26) % track.totalLengthM
         : 14;
     const bridgeDistances = [startGantryS + 0.85, track.totalLengthM * 0.42, track.totalLengthM * 0.72];
-    for (const bs of bridgeDistances) {
+    for (const bs of (isHighway ? [] : bridgeDistances) as number[]) {
       const sp = track.getSampleAtDistance(bs);
       const spanHalf = sp.width * 0.5 + 4.2;
       const yBot = 5.4;
@@ -1362,15 +1417,92 @@ export function buildCircuitScene(
     const boardMesh = new THREE.Mesh(
       boardGeom,
       new THREE.MeshStandardMaterial({
-        map: createProceduralBoardTexture(),
-        roughness: 0.48,
+        map: isHighway ? createHighwayBarrierTexture() : createProceduralBoardTexture(),
+        roughness: isHighway ? 0.82 : 0.48,
         metalness: 0.06,
         side: THREE.DoubleSide,
       })
     );
     boardMesh.name = "ProceduralBoards";
+    // The hoardings and the overhead gantries cast the long trackside shadows the sun draws across the asphalt.
+    boardMesh.castShadow = true;
     boardMesh.receiveShadow = true;
     fallbackGroup.add(boardMesh);
+
+    // The motorway's own roadside: the city beyond the barriers, sodium lights, reflectors and direction signs
+    if (isHighway) {
+      addHighwayScenery(fallbackGroup, track, {
+        samples,
+        totalLengthM: track.totalLengthM,
+        wallOuterAt,
+      });
+    }
+
+    // --- Physics colliders for procedural tracks (no GLB colliders exist) ---
+    // Road collider: gives the physics a solid drivable surface (and avoids "phasing through" on bumps).
+    const roadCollider = new THREE.Mesh(
+      trackGeom.clone(),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    roadCollider.name = "Track_Collider_Road";
+    roadCollider.userData.collider = "road";
+    roadCollider.userData.surface = "road";
+    fallbackGroup.add(roadCollider);
+
+    // Runoff/apron collider (the area between road and wall) so cars don't fall through.
+    const runoffCollider = new THREE.Mesh(
+      runoffGeom.clone(),
+      new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide })
+    );
+    runoffCollider.name = "Track_Surface_Runoff";
+    runoffCollider.userData.surface = "runoff";
+    fallbackGroup.add(runoffCollider);
+
+    // Wide visual-only ground (no physics tag): the runoff collider covers road->wall.
+    // Making this a drivable physics surface caused elevation spikes/holes on banked tracks.
+    const groundCollider = new THREE.Mesh(
+      groundGeom.clone(),
+      new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide })
+    );
+    groundCollider.name = "Track_Ground_Visual";
+    groundCollider.position.set(cx, 0, cz);
+    fallbackGroup.add(groundCollider);
+
+    // Solid barrier walls + tall invisible catch walls so cars cannot escape the track.
+    const makeWall = (side: -1 | 1, name: string, heightM: number, extraOutM: number) => {
+      const positions: number[] = [];
+      const indices: number[] = [];
+      let v = 0;
+      for (let i = 0; i < n; i++) {
+        const s0 = samples[i];
+        const s1 = samples[(i + 1) % n];
+        const out0 = wallOuterAt(s0, side) + extraOutM;
+        const out1 = wallOuterAt(s1, side) + extraOutM;
+        const b0 = s0.position.clone().addScaledVector(s0.binormal, side * out0).addScaledVector(s0.normal, -0.2);
+        const b1 = s1.position.clone().addScaledVector(s1.binormal, side * out1).addScaledVector(s1.normal, -0.2);
+        const t0 = b0.clone().addScaledVector(s0.normal, heightM);
+        const t1 = b1.clone().addScaledVector(s1.normal, heightM);
+        positions.push(b0.x, b0.y, b0.z, b1.x, b1.y, b1.z, t0.x, t0.y, t0.z, t1.x, t1.y, t1.z);
+        // double-sided quad
+        indices.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
+        indices.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
+        v += 4;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      g.setIndex(indices);
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));
+      m.name = name;
+      m.userData.collider = "wall";
+      return m;
+    };
+
+    fallbackGroup.add(makeWall(-1, "Track_Collider_Wall_Left", 2.5, 0));
+    fallbackGroup.add(makeWall(1, "Track_Collider_Wall_Right", 2.5, 0));
+    // Invisible catch walls above/outside the barriers (safety net so no car escapes).
+    fallbackGroup.add(makeWall(-1, "Track_Collider_Wall_Left_Outer", 8.0, 0.8));
+    fallbackGroup.add(makeWall(1, "Track_Collider_Wall_Right_Outer", 8.0, 0.8));
   }
 
   // ============================================================================
@@ -1378,15 +1510,19 @@ export function buildCircuitScene(
   // ============================================================================
   const racingLine = createRacingLineVisual(track);
   const racingLineMesh = racingLine.mesh;
-  sceneGroup.add(racingLineMesh);
   const trackEdges = createTrackEdgeVisual(track);
-  sceneGroup.add(trackEdges.mesh);
+  if (!isHighway) {
+    sceneGroup.add(racingLineMesh);
+    sceneGroup.add(trackEdges.mesh);
+  }
   const seatRacingLine = (ground: GroundQuery) => {
+    if (isHighway) return;
     racingLine.seat(ground);
     trackEdges.seat(ground);
   };
   const lineFrame = { carS: 0, carSpeedMs: 0, guide: null as BrakingGuide | null };
   const updateDynamicRacingLine = (carS: number, carSpeedMs: number, guide: BrakingGuide | null = null, edges = false) => {
+    if (isHighway) return;
     lineFrame.carS = carS;
     lineFrame.carSpeedMs = carSpeedMs;
     lineFrame.guide = guide;
@@ -1412,7 +1548,7 @@ export function buildCircuitScene(
   startLightGroup.name = "StartLightPods";
   sceneGroup.add(startLightGroup);
 
-  /** Lamp states (emissive colour and intensity) shared by the LibreCorsa pods and a converted circuit's own lamps */
+  /** Lamp states (emissive colour and intensity) shared by the Turbotrack pods and a converted circuit's own lamps */
   const LAMP_RED = { hex: 0xff1a0a, intensity: 3.2 };
   const LAMP_GREEN = { hex: 0x22c55e, intensity: 2.4 };
   const startLightMeshes: THREE.Mesh[] = [];
@@ -1484,7 +1620,7 @@ export function buildCircuitScene(
   };
 
   /**
-   * The start lights on the circuit: the LibreCorsa pods on its gantry model, or a converted circuit's own lamps
+   * The start lights on the circuit: the Turbotrack pods on its gantry model, or a converted circuit's own lamps
    * (`AC_SEMAPHORE_RED01..05`, `AC_SEMAPHORE_GREEN*`), which then light in the pods' place
    */
   const attachStartLightsToGantry = (root: THREE.Object3D) => {
@@ -1625,6 +1761,10 @@ export function buildCircuitScene(
     track.noShadowMeshes ?? [],
     track.noShadowMaterials ?? []
   );
+  if (!track.meshUrl) {
+    // Procedural track: there is no GLB, so expose the stand-in as the track root for physics/colliders.
+    resolveTrackRoot(fallbackGroup);
+  }
 
   // The procedural stand-in is placed once
   freezeStaticTransforms(fallbackGroup);

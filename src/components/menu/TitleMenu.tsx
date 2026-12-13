@@ -61,7 +61,6 @@ import { DEFAULT_RACE_SETUP, raceStartSuffix } from "@/lib/sim/race-setup";
 import { bestLapForCircuit } from "@/lib/sim/ghost-store";
 import { useBestLapSummaries } from "@/lib/sim/use-best-laps";
 import { TIME_OF_DAY_LABELS, WEATHER_LABELS } from "@/lib/sim/weather";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
 import { AI_SKILL_DEFAULT, aiSkillLabel } from "@/lib/sim/ai-tuning";
 import { DOCS_URL, REPO_URL, SUBREDDIT_NAME, SUBREDDIT_URL, TAKEDOWN_URL } from "@/lib/site";
 import { HOSTED_CONTENT, carListed } from "@/lib/hosted-content";
@@ -76,7 +75,6 @@ import { SupportButton } from "@/components/SupportButton";
 import { SupportCard, type SupportCardOffer } from "@/components/support/SupportCard";
 import { cx } from "@/components/ui/styles";
 import { withBasePath } from "@/lib/base-path";
-import { InstallAppButton } from "./InstallAppButton";
 import { LiveLine } from "./LiveLine";
 import { UpdateReady } from "./UpdateReady";
 import { LauncherUpdate } from "@/components/launcher/LauncherUpdate";
@@ -97,7 +95,7 @@ const BACKDROP_FOR: Partial<Record<TitlePanel, BackdropPreset>> = {
   leaderboard: "leaderboard",
 };
 
-type TitlePanel = "race" | "circuit" | "car" | "conditions" | "garage" | "multiplayer" | "challenge" | "leaderboard" | "display" | "credits" | "mods" | "request" | "whatsNew";
+type TitlePanel = "race" | "circuit" | "car" | "conditions" | "garage" | "multiplayer" | "challenge" | "leaderboard" | "display" | "credits" | "mods" | "request" | "whatsNew" | "traffic";
 /** Where a panel opened from another place goes back to */
 type ReturnTo = "race" | "multiplayer" | "showroom" | "garage";
 
@@ -785,7 +783,7 @@ const InputHint: React.FC<{ pad: PadState | undefined }> = ({ pad }) => {
 /**
  * Title menu shown on every launch, over the live 3D grid (attract camera). The rail sits left so the car
  * stays in shot on the right; panels open beside it. A controller moves through every control
- * (rail, panel, sliders), LB / RB switch panels and Ⓑ steps back out.
+ * (rail, panel, sliders), LB / RB switch panels and â· steps back out.
  */
 export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
   const { firstRun, onDrive, onRaceAi, onControls, trackId = DEFAULT_TRACK_ID, onSelectTrack } = props;
@@ -818,7 +816,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
   // The showroom takes the whole screen over the title screen; Change car opens its panel and comes back to it
   const [showroomOpen, setShowroomOpen] = useState(false);
 
-  // Scrolled down a long panel, LB / RB or Ⓑ still lands on an entry the player can see. Car has no entry of its own:
+  // Scrolled down a long panel, LB / RB or â· still lands on an entry the player can see. Car has no entry of its own:
   // the Garage, where the car is changed, stands for it
   const focusRail = (id: string) => {
     const railId = id === "car" ? "garage" : id;
@@ -933,90 +931,27 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
   const items: MenuItem[] = [
     {
       id: "drive",
-      label: t("drive"),
-      detail: firstRun ? t("driveQuickSetup") : hillClimb ? t("driveTimedRun") : undefined,
+      label: "No Hesi Run",
+      detail: `Endless highway traffic � ${Math.min(50, Math.max(15, raceSetup.opponents))} cars`,
       icon: "drive" as const,
-      run: onDrive,
+      run: () => {
+        props.onChangeRaceSetup?.({ opponents: Math.min(50, Math.max(15, raceSetup.opponents)), laps: 999, grid: "back", aiGrid: "pace", startMode: "standing", damage: "reduced", qualifying: 0 });
+        onRaceAi();
+      },
       primary: true,
     },
-    ...(hillClimb ? [] : [{
-      id: "race",
-      label: t("raceAi"),
-      detail: t("raceAiDetail", {
-        opponents: raceSetup.opponents,
-        laps: raceSetup.laps,
-        skill: aiSkillLabel(props.aiSkill ?? AI_SKILL_DEFAULT),
-        start: raceStartSuffix(raceSetup.startMode, " · "),
-      }),
-      icon: "race" as const,
-      // The race is set up first; its panel has the start (without a setter there is nothing to set: straight to the lights)
-      ...(props.onChangeRaceSetup ? { panel: "race" as const, run: () => openPanel("race") } : { run: onRaceAi }),
-    } satisfies MenuItem]),
-    ...(props.onOpenCareer
-      ? [
-          {
-            id: "career",
-            label: t("career"),
-            detail: careerLine(props.careerStatus),
-            icon: "podium" as const,
-            run: props.onOpenCareer,
-          } satisfies MenuItem,
-        ]
-      : []),
     {
-      id: "multiplayer",
-      label: t("multiplayer"),
-      icon: "multiplayer" as const,
-      panel: "multiplayer",
-      run: () => openPanel("multiplayer"),
-      badge: props.races?.entry.state === "joined" ? t("multiplayerEntered") : lobbyPlayers > 1 ? t("multiplayerInLobby", { count: lobbyPlayers }) : undefined,
-    },
-    ...(props.challengePanel && props.challengePanel.trials.length > 0
-      ? (() => {
-          const weeklyTrial = props.challengePanel.trials.find((tr) => !isPermanentChallenge(tr.event));
-          const detail =
-            weeklyTrial && !isPermanentChallenge(weeklyTrial.event)
-              ? t("timeTrialsDetail", {
-                  timeLeft: timeLeftLabel(weeklyTrial.event.endsMs, Date.now()),
-                  circuit: weeklyTrial.trackName,
-                })
-              : props.challengePanel.trials[0]?.trackName;
-          return [
-            {
-              id: "challenge",
-              label: t("timeTrials"),
-              short: t("timeTrialsShort"),
-              detail,
-              badge: props.challengePanel.trials.length > 1 ? String(props.challengePanel.trials.length) : undefined,
-              icon: "challenge" as const,
-              panel: "challenge" as const,
-              run: () => openPanel("challenge"),
-            },
-          ];
-        })()
-      : []),
-    {
-      id: "circuit",
-      label: t("circuit"),
-      detail: `${track.name} · ${lengthOf(track, units.speed)}`,
-      icon: "circuit" as const,
-      panel: "circuit",
-      run: () => openPanel("circuit"),
-    },
-    {
-      id: "car",
-      label: t("car"),
-      detail: carLocked ? t("carLocked", { car: vehicle.title }) : vehicle.title,
+      id: "traffic",
+      label: "Traffic Density",
+      detail: `${Math.min(50, Math.max(15, raceSetup.opponents))} cars (15�50)`,
       icon: "car" as const,
-      panel: "car",
-      run: () => openPanel("car"),
-      hidden: true,
+      panel: "traffic",
+      run: () => openPanel("traffic"),
     },
     {
       id: "garage",
       label: t("garage"),
-      // The car and the tyres it goes out on (a road car's street tyres can't be changed)
-      detail: `${carLocked ? t("carLocked", { car: vehicle.title }) : vehicle.title} · ${
+      detail: `${carLocked ? t("carLocked", { car: vehicle.title }) : vehicle.title} � ${
         vehicleModelSpec(vehicle.physics).onlyTyre ?? t("garageTyres", { compound: COMPOUNDS[props.tireCompound].name })
       }`,
       icon: "garage" as const,
@@ -1028,23 +963,10 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
           {
             id: "conditions",
             label: t("conditions"),
-            detail: `${WEATHER_LABELS[props.conditionsPanel.conditions.weather].label} · ${TIME_OF_DAY_LABELS[props.conditionsPanel.conditions.timeOfDay]}`,
+            detail: `${WEATHER_LABELS[props.conditionsPanel.conditions.weather].label} � ${TIME_OF_DAY_LABELS[props.conditionsPanel.conditions.timeOfDay]}`,
             icon: "conditions" as const,
             panel: "conditions" as const,
             run: () => openPanel("conditions"),
-          },
-        ]
-      : []),
-    ...(props.leaderboardPanel
-      ? [
-          {
-            id: "leaderboard",
-            label: t("lapTimes"),
-            // This car's best on this circuit, when there is one
-            detail: pb ? t("lapTimesBest", { time: formatLapTime(pb.lapTimeMs) }) : undefined,
-            icon: "lapTimes" as const,
-            panel: "leaderboard" as const,
-            run: () => openPanel("leaderboard"),
           },
         ]
       : []),
@@ -1052,46 +974,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
       id: "settings",
       label: t("settings"),
       icon: "settings" as const,
-      // A screen over this one: closing it lands back on this entry, with the panel that was open still open
       run: () => (props.onOpenSettings ? props.onOpenSettings() : onControls()),
-    },
-    // The car on show, to look at: its figures, a free camera, the other cars
-    ...(props.onShowroomCamera && props.onShowroomNudge
-      ? [{ id: "showroom", label: t("showroom"), icon: "car" as const, run: openShowroom } satisfies MenuItem]
-      : []),
-    { id: "credits", label: t("credits"), icon: "credits" as const, panel: "credits", run: () => openPanel("credits") },
-    ...(modsHere
-      ? [
-          {
-            id: "mods",
-            label: t("mods"),
-            // How many packages are switched on, when any are installed
-            badge: modCount > 0 ? t("modsDetail", { count: modCount }) : undefined,
-            icon: "mods" as const,
-            panel: "mods" as const,
-            run: () => openPanel("mods"),
-          },
-        ]
-      : []),
-    {
-      id: "request",
-      label: t("feedback"),
-      short: t("feedback"),
-      icon: "feedback" as const,
-      panel: "request",
-      run: () => openPanel("request"),
-    },
-    // The support page (src/app/support), in a new tab; not in the Android app (store-mode.ts)
-    ...(storeBuild
-      ? []
-      : [{ id: "support", label: t("support"), icon: "support" as const, href: withBasePath("/support"), run: () => countSupportPress("title-menu", "page") }]),
-    {
-      id: "whatsNew",
-      label: th("tabs.whatsNew"),
-      icon: "info" as const,
-      badge: whatsNew.unseen ? tstate("new") : undefined,
-      panel: "whatsNew",
-      run: () => openPanel("whatsNew"),
     },
   ];
   const panelItems = items.filter((i) => i.panel);
@@ -1119,7 +1002,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
   }, [panel, markWhatsNewSeen]);
   const byId = (ids: readonly string[]) => ids.flatMap((id) => items.filter((i) => i.id === id));
 
-  // Ⓑ: out of the panel to its rail entry, then close the panel (straight out where the rail is hidden: phones)
+  // â·: out of the panel to its rail entry, then close the panel (straight out where the rail is hidden: phones)
   const back = () => {
     if (panel && returnToRef.current === "showroom") return openShowroom();
     if (panel && returnToRef.current === "garage") return backToGarage();
@@ -1303,11 +1186,9 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
       >
         <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3">
-            <LibreCorsaLogo variant="compact" size={panel ? "sm" : "md"} />
+            <div className="lc-disp text-[14px] font-bold tracking-[0.28em] text-white/90">NO HESI</div>
             {/* Beside the logo: who is driving now and how many have (gone with the online side) */}
             <LiveLine className="short:hidden" />
-            {/* Not in a frame, which can't install (another site's frame shows no game at all: OfficialSiteGate) */}
-            <InstallAppButton />
             {/* A newer build is out: from the title screen a reload loses nothing, unless it leaves a room or a race */}
             <UpdateReady endsSession={updateEnds} />
             {/* The desktop app's own update (the offline launcher): installed with a restart that keeps this window */}
@@ -1357,9 +1238,9 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
             {/* Below lg the rail would stack 13 rows above the panel: the panel takes the screen, Close goes back */}
             <nav className="flex flex-col gap-0.5 max-lg:hidden" data-nav-zone="rail" aria-label={t("mainMenu")}>
               <HeroAction id={drive.id} label={drive.label} onClick={drive.run!} size="slim" />
-              {byId(["race", "career", "multiplayer", "challenge"]).map((item) => row(item, "md", true))}
+              {byId(["race", "circuit", "garage"]).map((item) => row(item, "md", true))}
               <div aria-hidden className="h-3" />
-              {byId(["circuit", "garage", "conditions", "leaderboard", "settings", "showroom"]).map((item) => row(item, "md", true))}
+              {byId(["career", "challenge", "multiplayer", "conditions", "leaderboard", "settings", "showroom"]).map((item) => row(item, "md", true))}
               <div aria-hidden className="h-3" />
               {byId(["credits", "mods", "request", "support", "whatsNew"]).map((item) => row(item, "md", true))}
             </nav>
@@ -1433,6 +1314,24 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
                       onLeaveRace={props.races?.onLeave}
                     />
                   ) : null}
+                  {panel === "traffic" && props.onChangeRaceSetup ? (
+                    <div className="space-y-4">
+                      <div className="lc-disp text-[12px] font-bold uppercase tracking-[0.28em] text-lc-chalk">Traffic Density</div>
+                      <div className="text-[11px] uppercase tracking-[0.2em] text-white/60">Total cars: {raceSetup.opponents} (30–75)</div>
+                      <input
+                        type="range"
+                        min={30}
+                        max={75}
+                        step={1}
+                        value={Math.min(50, Math.max(15, raceSetup.opponents))}
+                        onChange={(e) => props.onChangeRaceSetup?.({ opponents: Number(e.target.value) })}
+                        className="w-full accent-[#9fff1a]"
+                      />
+                      <div className="text-[12px] text-white/65">
+                        Dense highway traffic. When you get 10 m ahead of a car, it respawns 30 m in front of you in traffic.
+                      </div>
+                    </div>
+                  ) : null}
                   {panel === "garage" ? (
                     <EngineersGarage
                       {...props}
@@ -1482,24 +1381,32 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
           {/* The retired Electron app only: it gets no fixes and its force feedback doesn't work. Above the menu in a narrow
               window, where the setup column wraps under the menu out of sight; from lg up beside Up next, below */}
           <RetiredAppNotice spot="title" className="max-w-[460px] lg:hidden" />
-          {/* Title screen: the menu bottom-left, what Drive launches bottom-right (a div: the /play page's <main> holds it) */}
-          <div className="flex flex-1 flex-wrap items-end justify-between gap-8 compact:items-start short:gap-5">
+          {/* Title screen: top-aligned broadcast layout (GT/endurance style) */}
+          <div className="flex flex-1 flex-col justify-center gap-6 compact:gap-4 short:gap-3">
+            <div className="flex flex-col gap-1">
+              <p className="m-0 font-lc-display text-[11px] font-bold uppercase tracking-[0.32em] text-lc-volt">No Hesi Run</p>
+              <h1 className="m-0 font-lc-display text-[clamp(28px,4vw,54px)] font-black uppercase leading-[0.95] tracking-[0.04em] text-lc-chalk">
+                {track.name}
+              </h1>
+              <p className="m-0 text-[13px] uppercase tracking-[0.16em] text-lc-slate">{[track.layout, track.city, track.country].filter(Boolean).join(" · ")}</p>
+            </div>
+            <div className="grid w-full grid-cols-1 gap-6 xl:grid-cols-[minmax(0,720px)_minmax(0,420px)] xl:items-start">
             {/* Landscape phones put the setup beside the actions instead of under them, so it all fits one screen */}
             <nav
-              className="flex w-full max-w-[460px] flex-col gap-1 xl:max-w-[500px] short:grid short:max-w-none short:grid-cols-2 short:items-start short:gap-x-5"
+              className="flex w-full flex-col gap-2 short:grid short:max-w-none short:grid-cols-2 short:items-start short:gap-x-5"
               data-nav-zone="rail"
               aria-label={t("mainMenu")}
             >
               <div className="flex flex-col gap-1 phone:gap-0.5">
                 <HeroAction id={drive.id} label={drive.label} detail={drive.detail} onClick={drive.run!} />
-                {byId(["race", "career", "multiplayer", "challenge"]).map((item) => row(item, "lg"))}
+                {byId(["traffic", "garage", "conditions"]).map((item) => row(item, "lg"))}
               </div>
               <div className="flex flex-col gap-3 pt-4 compact:pt-2 short:pt-0">
                 <div className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2">
-                  {byId(["circuit", "garage", "conditions", "leaderboard", "settings", "showroom"]).map((item) => row(item, "md"))}
+                  {byId(["settings"]).map((item) => row(item, "md"))}
                 </div>
                 <div className="flex flex-wrap items-center gap-x-0.5 gap-y-0.5 border-t border-lc-line pt-2.5 short:pt-1.5">
-                  {byId(["credits", "mods", "request", "support", "whatsNew"]).map((item) => row(item, "sm"))}
+  
                 </div>
               </div>
             </nav>
@@ -1598,6 +1505,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
                 </dd>
               </dl>
             </Sheet>
+            </div>
             </div>
           </div>
           </>

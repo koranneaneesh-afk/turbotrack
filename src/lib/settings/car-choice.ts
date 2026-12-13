@@ -10,7 +10,8 @@ const CAR_STORAGE_KEY = "bugesera.vehicle";
  * The car a first start drives: the LC26, else (a copy that doesn't list it) the first car listed. A copy that lists no
  * car at all (a clone without the hosted content) never starts the game (TrackGate), so the LC26's id stands in
  */
-const defaultCarId = (): CarId => (isCarId("lc26") ? "lc26" : (CARS[0]?.id ?? "lc26"));
+const DEFAULT_CAR: CarId = "amg-gt3";
+const defaultCarId = (): CarId => (isCarId(DEFAULT_CAR) ? DEFAULT_CAR : (CARS[0]?.id ?? "lc26"));
 
 /** The car to drive: `?car=` in the URL, else the last choice, else the default */
 export function loadCarChoice(): CarId {
@@ -18,7 +19,10 @@ export function loadCarChoice(): CarId {
     const fromUrl = new URLSearchParams(window.location.search).get("car");
     const linked = resolveCarId(fromUrl);
     if (linked) return linked;
-    return resolveCarId(localStorage.getItem(CAR_STORAGE_KEY)) ?? defaultCarId();
+    const stored = resolveCarId(localStorage.getItem(CAR_STORAGE_KEY));
+    // bmw-m6-gt3 is sealed in this build and renders as a placeholder prism.
+    if (stored === "bmw-m6-gt3") return defaultCarId();
+    return stored ?? defaultCarId();
   } catch {
     return defaultCarId();
   }

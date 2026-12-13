@@ -124,17 +124,11 @@ function applySlot(slot: NameplateSlot, entry: OverheadNameplateEntry): void {
     slot.podium = podium;
   }
 
-  const rankVisible = entry.rank !== null;
+  // Position labels removed for the No Hesi highway traffic run (keeps names clean over dense traffic).
+  const rankVisible = false;
   if (slot.rankVisible !== rankVisible) {
-    slot.rankEl.style.display = rankVisible ? "" : "none";
+    slot.rankEl.style.display = "none";
     slot.rankVisible = rankVisible;
-  }
-  if (entry.rank !== null) {
-    const rankText = rankLabel(entry.rank);
-    if (slot.rankText !== rankText) {
-      slot.rankEl.textContent = rankText;
-      slot.rankText = rankText;
-    }
   }
 
   if (slot.label !== entry.label) {

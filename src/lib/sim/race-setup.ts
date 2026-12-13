@@ -41,24 +41,24 @@ export interface RaceSetup {
 }
 
 export const DEFAULT_RACE_SETUP: RaceSetup = {
-  laps: 5,
-  opponents: 5,
-  grid: 'back',
-  aiGrid: 'qualifying',
+  laps: 99,
+  opponents: 35,
+  grid: 'middle',
+  aiGrid: 'pace',
   damage: 'reduced',
   startMode: 'auto',
   launch: 'assisted',
   aggression: 'normal',
   rulePreset: 'auto',
-  trackLimits: 'auto',
+  trackLimits: 'off',
   qualifying: 0,
   pitStops: 0,
 };
 
 export const RACE_LAP_OPTIONS = [3, 5, 10, 20] as const;
 /** Every AI car runs the full vehicle model: more cars cost frame time on slower machines */
-export const RACE_OPPONENT_OPTIONS = [3, 5, 7, 9] as const;
-export const MAX_RACE_OPPONENTS = 11;
+export const RACE_OPPONENT_OPTIONS = [30, 40, 50, 60, 75] as const;
+export const MAX_RACE_OPPONENTS = 75;
 
 export const PLAYER_GRID_LABELS: Record<PlayerGridSlot, string> = {
   get back() { return t('game.raceSetup.gridBack'); },

@@ -7,7 +7,6 @@ import { getTrackInfo } from "@/lib/track-registry";
 import { formatMegabytes, useAssetProgress, type AssetTask, type ShaderWork } from "@/lib/loading/asset-progress";
 import { keyLabel } from "@/lib/input/bindings";
 import { useKeyLayout } from "@/lib/input/use-key-layout";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
 import { Meter } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { useUnits } from "@/lib/settings/ui-prefs";
@@ -136,7 +135,7 @@ const LightColumn: React.FC<{ lit: boolean; ready: boolean }> = ({ lit, ready })
 };
 
 /**
- * Full-screen LibreCorsa loading screen: the circuit draws itself in Corsa Volt as the assets arrive and the
+ * Full-screen Turbotrack loading screen: the circuit draws itself in Corsa Volt as the assets arrive and the
  * five start lights fill; once everything is ready the lights go out and it goes on by itself (no key to press: the
  * sound unlocks on the player's first input instead, first-input-unlock.ts). While the graphics are prepared for this
  * GPU (the shaders step), it says so, with the count of what is ready, and that a later visit is quicker.
@@ -306,9 +305,7 @@ export const LoadingScreen: React.FC<{
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(clamp(28px,4.4vh,48px),env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pl-[max(2.5rem,env(safe-area-inset-left))] sm:pr-[max(2.5rem,env(safe-area-inset-right))] lg:pl-[max(4rem,env(safe-area-inset-left))] lg:pr-[max(4rem,env(safe-area-inset-right))]">
         <div className="grid flex-1 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 short:grid-cols-[minmax(0,1fr)_auto] short:gap-6">
           <div className="order-2 flex max-w-[560px] min-w-0 flex-col gap-[clamp(20px,3.6vh,36px)] lg:order-1 short:order-1">
-            <LibreCorsaLogo variant="full" size="lg" />
-
-            {/* Percentage and the start lights as the progress indicator: the lights under the number, so "100%" never
+{/* Percentage and the start lights as the progress indicator: the lights under the number, so "100%" never
                 pushes them to another line as it arrives (beside it on a landscape phone, where height is short) */}
             <div className="flex flex-col items-start gap-4 short:flex-row short:items-end short:gap-x-5">
               <span className="lc-disp text-[clamp(72px,12cqw,168px)] tracking-[-0.02em] text-lc-chalk tabular-nums phone:text-[48px]">

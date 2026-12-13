@@ -1,4 +1,3 @@
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
 import { Meter } from "@/components/ui/Meter";
 
 /** One unlit start-light column (two lamps), as the simulator's own loading screen draws it */
@@ -16,8 +15,7 @@ export default function Loading() {
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col pt-[max(clamp(28px,4.4vh,48px),env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(2.5rem,env(safe-area-inset-right))] sm:pl-[max(2.5rem,env(safe-area-inset-left))] lg:pr-[max(4rem,env(safe-area-inset-right))] lg:pl-[max(4rem,env(safe-area-inset-left))]">
         <div className="flex flex-1 items-center">
           <div className="flex w-full max-w-[560px] min-w-0 flex-col gap-[clamp(20px,3.6vh,36px)]">
-            <LibreCorsaLogo variant="full" size="lg" />
-            <div className="flex flex-wrap items-end gap-x-7 gap-y-4 short:gap-x-5">
+<div className="flex flex-wrap items-end gap-x-7 gap-y-4 short:gap-x-5">
               <span className="lc-disp text-[clamp(72px,12vw,168px)] tracking-[-0.02em] text-lc-chalk tabular-nums phone:text-[48px]">
                 0%
               </span>
@@ -34,14 +32,14 @@ export default function Loading() {
             <Meter label="Starting up" value={0} tone="info" stacked />
             {/* Before any script runs, so plain markup: a page with JavaScript off, or a game that never started */}
             <noscript>
-              <p className="max-w-[46ch] text-base text-lc-chalk">LibreCorsa needs JavaScript. Turn it on for this site, then reload the page.</p>
+              <p className="max-w-[46ch] text-base text-lc-chalk">Turbotrack needs JavaScript. Turn it on for this site, then reload the page.</p>
             </noscript>
             <p className="lc-shell-late max-w-[46ch] text-sm text-lc-fog">
               Still on 0%? On a slow connection the first start can take a minute. If this screen doesn&apos;t move,{" "}
               <a href="" className="text-lc-chalk underline decoration-lc-keyline underline-offset-4">
                 reload the page
               </a>
-              . LibreCorsa runs in an up-to-date Chrome, Edge, Firefox or Safari, with JavaScript and WebGL 2 on.
+              . Turbotrack runs in an up-to-date Chrome, Edge, Firefox or Safari, with JavaScript and WebGL 2 on.
             </p>
           </div>
         </div>

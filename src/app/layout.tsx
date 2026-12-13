@@ -3,43 +3,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { withBasePath } from "@/lib/base-path";
 import { buildIdFromEnv } from "@/lib/build-id";
-import { FORWARD_TO_GAME } from "@/lib/home/forward-to-game";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { LauncherHeartbeat } from "@/components/launcher/LauncherHeartbeat";
 import { AUTHOR_PROFILES, DOCS_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SUBREDDIT_URL } from "@/lib/site";
 
-/*
- * The UI fonts ship with the app (Latin subsets, as Google Fonts serves them; SIL OFL 1.1, licences in ./fonts). Geist
- * and Geist Mono also hold the symbols the UI's own text uses (scripts/site/subset-ui-fonts.py cuts them).
- * Their Latin Extended subsets (Turkish, Polish, Czech…) and the rest of Geist are @font-face rules in globals.css, by
- * unicode-range.
- * next/font/google fetched them at build time, and its Turbopack loader cannot take Google's newer
- * `/l/font?kit=…&skey=…` file URLs, so a build depended on what Google happened to return that day.
- */
-// Racing Line type (docs/DESIGN.md §3): Geist for UI text, Geist Mono for labels and data,
-// Chakra Petch (bold italic) for display. The wordmark is drawn as outlines (LibreCorsaLogo), so no Orbitron loads.
-// Variable fonts: one file serves every weight
-const geist = localFont({
-  src: "./fonts/geist-variable.woff2",
-  weight: "100 900",
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const geistMono = localFont({
-  src: "./fonts/geist-mono-variable.woff2",
-  weight: "100 900",
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
-const chakraPetch = localFont({
-  src: [
-    { path: "./fonts/chakra-petch-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/chakra-petch-600-italic.woff2", weight: "600", style: "italic" },
-    { path: "./fonts/chakra-petch-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/chakra-petch-700-italic.woff2", weight: "700", style: "italic" },
-  ],
+// Display font: Orbitron for a GT/endurance telemetry feel.
+const displayFont = localFont({
+  src: "./fonts/orbitron-variable.woff2",
+  weight: "400 900",
   variable: "--font-chakra",
   display: "swap",
 });
@@ -58,16 +29,16 @@ export const metadata: Metadata = {
     "free racing game",
     "open source racing game",
     "motorsport simulator",
-    "formula car",
+    "GT car",
     "GT3",
+    "endurance racing",
     "force feedback",
     "WebGL",
   ],
   authors: [{ name: "KhazP", url: "https://github.com/KhazP" }],
   creator: "KhazP",
   category: "games",
-  // The patch notes as RSS (src/app/feed.xml): pages with their own alternates leave it to the home page
-  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "LibreCorsa: What's new" }] } },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "Turbotrack: What's new" }] } },
   robots: {
     index: true,
     follow: true,
@@ -82,33 +53,22 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
-  // The deployed build's commit (src/lib/build-id.ts), read from the page by the usage counter and the update check
-  // rather than built into the game's script, so a deploy doesn't change the game's cached files
   ...(BUILD_ID ? { other: { "lc-build": BUILD_ID } } : {}),
-  // Metadata URLs don't get a base path on their own
-  // The SVG emblem draws its small version under 32 px; the PNG and ICO frames are for browsers without SVG icons
   icons: {
     icon: [
+      { url: withBasePath("/branding/turbotrack-mark.svg"), type: "image/svg+xml" },
       { url: withBasePath("/favicon.ico"), sizes: "16x16 32x32 48x48" },
-      { url: withBasePath("/branding/favicon-32.png"), sizes: "32x32", type: "image/png" },
-      { url: withBasePath("/branding/favicon-16.png"), sizes: "16x16", type: "image/png" },
-      { url: withBasePath("/branding/librecorsa-mark.svg"), type: "image/svg+xml" },
     ],
     apple: [{ url: withBasePath("/branding/apple-touch-icon.png"), sizes: "180x180" }],
   },
 };
 
 export const viewport: Viewport = {
-  // ui-allow: hex-in-style the browser chrome's colour is metadata, which cannot read a CSS token (lc-void)
   themeColor: "#08090D",
   colorScheme: "dark",
-  // Draw under the notch, Dynamic Island and home indicator: the scene runs edge to edge and the UI keeps
-  // to the safe area by itself (.lc-safe-frame, env(safe-area-inset-*); docs/DESIGN.md §9)
   viewportFit: "cover",
 };
 
-// schema.org description for search results: the site (its name in results), the game and who makes them, linked by
-// id. Naming this site and my accounts here is what tells search engines which LibreCorsa site is the game's own
 const AUTHOR = {
   "@type": "Person",
   "@id": `${SITE_URL}/#author`,
@@ -143,7 +103,6 @@ const GAME = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   license: "https://www.gnu.org/licenses/agpl-3.0.html",
   codeRepository: REPO_URL,
-  // The subreddit too, so search ties r/librecorsa to this site rather than to the sites copying the name
   sameAs: [REPO_URL, DOCS_URL, SUBREDDIT_URL],
   author: { "@id": AUTHOR["@id"] },
   publisher: { "@id": AUTHOR["@id"] },
@@ -156,23 +115,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${geist.variable} ${geistMono.variable} ${chakraPetch.variable}`}
-    >
+    <html lang="en" className={`${displayFont.variable} antialiased`}>
       <body className="bg-lc-void text-lc-chalk antialiased">
-        {/* Old links to "/" go on to the game at /play before the home page is drawn (forward-to-game.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: FORWARD_TO_GAME }} />
+        <I18nProvider>
+          <LauncherHeartbeat />
+          {children}
+        </I18nProvider>
         <script
           type="application/ld+json"
-          // Static data, escaped so it can't close the script element
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <I18nProvider>{children}</I18nProvider>
-        {/* Under the offline launcher, it quits once no page of the game is open */}
-        <LauncherHeartbeat />
       </body>
     </html>
   );
 }
-

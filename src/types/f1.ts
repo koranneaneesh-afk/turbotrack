@@ -79,7 +79,7 @@ export type F1AtlasLayout = "views" | "unfolded";
 export type LiveryFinish = "gloss" | "satin" | "matte" | "metallic" | "chrome";
 
 export type LiveryPatternId =
-  | "librecorsa"
+  | "turbotrack"
   | "aurora"
   | "verdant"
   | "papaya26"
@@ -138,7 +138,7 @@ export interface LiveryVisualSpec {
 }
 
 export type BuiltInLiveryId =
-  | "librecorsa"
+  | "turbotrack"
   | "aurora"
   | "verdant"
   | "grid26_papaya"
@@ -445,6 +445,20 @@ export interface RaceStatus {
   giveBack?: { code: string; double: boolean; remainingS: number; progress: number };
   /** The player's car damage (absent: none, or damage off) */
   damage?: PlayerDamageStatus;
+  /** The No Hesi Highway traffic run's score and stakes (absent: not a traffic run) */
+  traffic?: TrafficRunStatus;
+}
+
+/** A traffic run's live score: near misses build the combo, contact breaks it */
+export interface TrafficRunStatus {
+  score: number;
+  /** The multiplier the next near miss banks (1 when clean, up to 8) */
+  combo: number;
+  bestCombo: number;
+  nearMisses: number;
+  collisions: number;
+  /** The run is over: the car was wrecked */
+  over?: boolean;
 }
 
 /** One race-control message for the HUD */

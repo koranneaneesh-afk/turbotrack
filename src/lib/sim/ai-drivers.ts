@@ -32,11 +32,38 @@ export const AI_RESERVE_DRIVERS: AiDriverDef[] = [
   { code: 'BUT', teamColorHex: '#e2bc42', pace: 0.94, aggression: 0.4, consistencyBias: -0.02 },
   { code: 'RUH', teamColorHex: '#eef2f6', pace: 0.936, aggression: -0.4, consistencyBias: 0.06 },
   { code: 'KIB', teamColorHex: '#dc4468', pace: 0.947, aggression: 0.8, consistencyBias: -0.08 },
+  { code: 'PAL', teamColorHex: '#7c5cff', pace: 0.933, aggression: 0.2, consistencyBias: 0.03 },
+  { code: 'TEN', teamColorHex: '#00b8a3', pace: 0.929, aggression: -0.2, consistencyBias: -0.04 },
+  { code: 'REY', teamColorHex: '#ff6b35', pace: 0.938, aggression: 0.5, consistencyBias: 0.05 },
+  { code: 'OKA', teamColorHex: '#c0c6cc', pace: 0.925, aggression: -0.6, consistencyBias: 0.01 },
+  { code: 'SIM', teamColorHex: '#8bd450', pace: 0.942, aggression: 0.3, consistencyBias: -0.03 },
+  { code: 'VON', teamColorHex: '#e05c9a', pace: 0.931, aggression: 0.7, consistencyBias: -0.07 },
 ];
 
-/** A field of `n` AI drivers: the five regulars, then the reserves */
+const EXTRA_CODES = [
+  'AXL','BLA','CRU','DRI','EKO','FYN','GRD','HZN','ION','JAX','KRO','LUX','MKO','NVR','ORY','PRM','QIK','RAX','SYD','TRQ','UNO','VLT','WAV','XEN','YUK','ZED',
+  'ACE','BOS','CYP','DAX','ELI','FOX','GIO','HEX','IVO','JIN','KAI','LEO','MAX','NIX','OZZ','PAX','QUA','REX','SOL','TAI','URI','VAN','WES','XYL','YEN','ZAK',
+];
+
+/** A field of `n` AI drivers: the regulars, then reserves, then generated traffic drivers */
 export function aiDriversFor(n: number): AiDriverDef[] {
-  return [...AI_DRIVERS, ...AI_RESERVE_DRIVERS].slice(0, Math.max(1, Math.min(n, AI_DRIVERS.length + AI_RESERVE_DRIVERS.length)));
+  const base = [...AI_DRIVERS, ...AI_RESERVE_DRIVERS];
+  const out: AiDriverDef[] = [];
+  const want = Math.max(1, Math.min(n, 80));
+  for (let i = 0; i < want; i++) {
+    if (i < base.length) { out.push(base[i]); continue; }
+    const code = EXTRA_CODES[(i - base.length) % EXTRA_CODES.length] ?? `C${String(i).padStart(2, '0')}`;
+    const hue = (i * 47) % 360;
+    const h=hue/360, sat=0.68, lig=0.56; const q=lig<0.5?lig*(1+sat):lig+sat-lig*sat; const p=2*lig-q; const hk=(t:number)=>{let tt=t; if(tt<0)tt+=1; if(tt>1)tt-=1; if(tt<1/6) return p+(q-p)*6*tt; if(tt<1/2) return q; if(tt<2/3) return p+(q-p)*(2/3-tt)*6; return p;}; const color = '#'+[h+1/3,h,h-1/3].map((t)=>Math.round(hk(t)*255).toString(16).padStart(2,'0')).join('');
+    out.push({
+      code,
+      teamColorHex: color,
+      pace: 0.9 + ((i % 9) * 0.006),
+      aggression: ((i % 7) - 3) * 0.12,
+      consistencyBias: ((i % 5) - 2) * 0.03,
+    });
+  }
+  return out;
 }
 
 /**
