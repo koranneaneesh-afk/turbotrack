@@ -22,10 +22,10 @@ import type { RawTrackJson } from "./track-json";
 export type { RawTrackJson };
 
 /**
- * The circuit the game opens first: RISE Motordrome's short lap. Hosted on librecorsa.org like every other circuit, so
- * it is fetched as they are (track-registry.ts `activateTrack`).
+ * The circuit the game opens first: Turbotrack's own No Hesi Highway loop (`public/tracks/no_hesi_highway/`,
+ * written by `scripts/tracks/build-turbotrack-tracks.mjs`). Fetched by `track-registry.ts` `activateTrack` like any other.
  */
-export const DEFAULT_TRACK_ID = "rwanda_official_short";
+export const DEFAULT_TRACK_ID = "no_hesi_highway";
 
 /** Where the default circuit's track data sits on disk, from the repository root: hosted, so only where it was put */
 export const DEFAULT_TRACK_FILE = `public/tracks/${DEFAULT_TRACK_ID}/track_data.json`;
@@ -254,23 +254,23 @@ export const RWANDA_SPAWN_GRID: GridSlotDef[] = [...(startRaw.spawnGrid as GridS
 
 /**
  * The F1 liveries:
- * - House originals (LibreCorsa, Aurora, Verdant)
+ * - House originals (Turbotrack, Aurora, Verdant)
  * - 2026 Grid: 11 broadcast-grade liveries inspired by the 11-team 2026 grid (100% original teams & fictional sponsors)
  * - Retro: 6 iconic classic-era inspired liveries (1988, 1978, 1993, 2005, 2009, 1999) with fictional retro sponsors
  */
 export const LIVERIES: LiveryConfig[] = [
   // ---- House originals
   {
-    id: "librecorsa",
-    name: "LibreCorsa #26",
-    team: "LibreCorsa",
+    id: "turbotrack",
+    name: "Turbotrack #26",
+    team: "Turbotrack",
     primary: "#ccff00",
     secondary: "#11131a",
     accent: "#ff2a3c",
     number: "26",
     category: "house",
     visual: {
-      pattern: "librecorsa",
+      pattern: "turbotrack",
       finish: "satin",
       bodyBase: "#ccff00",
       bodySecondary: "#12151d",
@@ -285,7 +285,7 @@ export const LIVERIES: LiveryConfig[] = [
       numberColor: "#ccff00",
       carbonExposure: 0.85,
       sponsors: {
-        title: "LIBRECORSA",
+        title: "TURBOTRACK",
         wing: "APEX LABS",
         nose: "VELOX",
         halo: "KRONOS",
@@ -986,7 +986,7 @@ export const LIVERIES: LiveryConfig[] = [
 ];
 
 export const LIVERY_CATEGORY_LABELS: Readonly<Record<Exclude<LiveryCategory, "custom">, string>> = {
-  house: "LibreCorsa",
+  house: "Turbotrack",
   get grid2026() { return tx("game.livery.grid2026"); },
   get retro() { return tx("game.livery.retro"); },
   get mod() { return tx("game.carQuality.mod"); },
@@ -1057,7 +1057,7 @@ export function buildCustomLivery(colors: CustomLiveryColors): LiveryConfig {
       numberColor: clean.accent,
       carbonExposure: 0.75,
       sponsors: {
-        title: "LIBRECORSA",
+        title: "TURBOTRACK",
         wing: "APEX LABS",
         nose: "VELOX",
         halo: "KRONOS",
@@ -1593,7 +1593,7 @@ export function trackSampleCount(lengthM: number, numSamples = GAME_TRACK_SAMPLE
 export function getActiveTrackData(numSamples = GAME_TRACK_SAMPLES): BuiltTrackData {
   if (!ACTIVE_TRACK_ID) {
     throw new Error(
-      `No circuit is active: activate one first. The default, ${DEFAULT_TRACK_ID}, is hosted on librecorsa.org (npm run fetch-dev-content puts it in public/ for scripts)`
+      `No circuit is active: activate one first. The default, ${DEFAULT_TRACK_ID}, is hosted on turbotrack.org (npm run fetch-dev-content puts it in public/ for scripts)`
     );
   }
   const count = trackSampleCount(activeRaw.metadata.lengthMeters, numSamples);

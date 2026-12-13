@@ -121,7 +121,7 @@ export function resolveLiveryVisual(livery: LiveryConfig): LiveryVisualSpec {
     numberColor: livery.accent,
     carbonExposure: 0.7,
     sponsors: {
-      title: livery.team.toUpperCase().slice(0, 12) || "LIBRECORSA",
+      title: livery.team.toUpperCase().slice(0, 12) || "TURBOTRACK",
       wing: "APEX LABS",
       nose: "VELOX",
       halo: "KRONOS",
@@ -650,7 +650,7 @@ function drawEmblem(
       break;
     }
     case "volt": {
-      // LibreCorsa diagonal double-chevron speed mark
+      // Turbotrack diagonal double-chevron speed mark
       ctx.fillStyle = accent;
       for (const off of [-r * 0.28, r * 0.24]) {
         ctx.beginPath();
@@ -2767,7 +2767,7 @@ function paintPatternGraphics(
     }
 
     // ---- HOUSE ORIGINALS & CUSTOM ----
-    case "librecorsa":
+    case "turbotrack":
     case "aurora":
     case "verdant":
     case "custom":
@@ -2952,7 +2952,7 @@ function paintBrandingAndNumbers(
       case "retro99_hornet":
       case "bianco26":
       case "aurora":
-      case "librecorsa":
+      case "turbotrack":
         return "#11131a";
       case "retro05_sky":
         return "#0e224a";
