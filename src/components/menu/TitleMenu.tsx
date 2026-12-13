@@ -931,7 +931,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
   const items: MenuItem[] = [
     {
       id: "drive",
-      label: "No Hesi Run",
+      label: "Start Run",
       detail: `Endless highway traffic � ${Math.min(50, Math.max(15, raceSetup.opponents))} cars`,
       icon: "drive" as const,
       run: () => {
@@ -939,6 +939,14 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
         onRaceAi();
       },
       primary: true,
+    },
+    {
+      id: "track",
+      label: "Track",
+      detail: track.name,
+      icon: "drive" as const,
+      panel: "circuit",
+      run: () => openPanel("circuit"),
     },
     {
       id: "traffic",
@@ -1336,7 +1344,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
                     <EngineersGarage
                       {...props}
                       // Change car opens the Car panel, which comes back here
-                      onOpenCarBrowser={() => openPanel("car", { returnTo: "garage" })}
+  
                     />
                   ) : null}
                   {panel === "multiplayer" ? (

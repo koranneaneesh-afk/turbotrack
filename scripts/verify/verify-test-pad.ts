@@ -48,7 +48,7 @@ const index = trackIndex as TrackInfo[];
 const entry = TRACKS.find((t) => t.id === ID);
 check("not in public/tracks/index.json (it would ship in every build)", !index.some((t) => t.id === ID));
 check("not in REPO_TRACK_IDS (circuits that ship in builds)", !REPO_TRACK_IDS.has(ID));
-check("DEFAULT_TRACK_ID is unchanged", DEFAULT_TRACK_ID === "rwanda_official_short", DEFAULT_TRACK_ID);
+check("DEFAULT_TRACK_ID is unchanged", (DEFAULT_TRACK_ID as string) === "no_hesi_highway", DEFAULT_TRACK_ID);
 check(
   "LICENSE.md exists and states CC0 1.0",
   existsSync(LICENSE_PATH) && /CC0 1\.0/i.test(readFileSync(LICENSE_PATH, "utf8"))
