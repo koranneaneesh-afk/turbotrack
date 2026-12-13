@@ -36,16 +36,16 @@ export function createHighwayAsphaltTexture(): THREE.CanvasTexture {
       ctx.fillRect(x, y, 2, 2);
     }
 
-    // Darker polished wheel tracks in each lane (3 lanes)
-    for (const centre of [1/6, 3/6, 5/6]) {
+    // Darker polished wheel tracks in each lane (4 lanes)
+    for (const centre of [0.125, 0.375, 0.625, 0.875]) {
       const x = centre * size;
-      const grad = ctx.createLinearGradient(x - 70, 0, x + 70, 0);
+      const grad = ctx.createLinearGradient(x - 60, 0, x + 60, 0);
       grad.addColorStop(0, "rgba(10,12,16,0)");
-      grad.addColorStop(0.35, "rgba(10,12,16,0.30)");
-      grad.addColorStop(0.65, "rgba(10,12,16,0.30)");
+      grad.addColorStop(0.35, "rgba(10,12,16,0.28)");
+      grad.addColorStop(0.65, "rgba(10,12,16,0.28)");
       grad.addColorStop(1, "rgba(10,12,16,0)");
       ctx.fillStyle = grad;
-      ctx.fillRect(x - 70, 0, 140, size);
+      ctx.fillRect(x - 60, 0, 120, size);
     }
 
     // Solid edge lines, just inside the asphalt
@@ -53,8 +53,8 @@ export function createHighwayAsphaltTexture(): THREE.CanvasTexture {
     ctx.fillRect(14, 0, 10, size);
     ctx.fillRect(size - 24, 0, 10, size);
 
-    // Dashed lane dividers (2 dividers = 3 lanes)
-    for (const centre of [1/3, 2/3]) {
+    // Dashed lane dividers (3 dividers = 4 lanes)
+    for (const centre of [0.25, 0.5, 0.75]) {
       const x = centre * size;
       ctx.fillStyle = "#d6dbe2";
       for (let y = 0; y < size; y += 300) ctx.fillRect(x - 4, y, 8, 110);

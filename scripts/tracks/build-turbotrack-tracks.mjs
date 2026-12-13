@@ -35,7 +35,7 @@ const CIRCUITS = [
     country: "Turbotrack",
     type: "permanent",
     direction: "anticlockwise",
-    width: [10.8, 11.4],
+    width: [14.5, 15.5],
     baseAltitudeM: 18,
     timeOfDay: "golden_hour",
     description:

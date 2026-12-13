@@ -2286,30 +2286,31 @@ export class AiOpponentField implements AiRace {
     return st;
   }
 
-  /** Highway traffic: dense motorway grid around the player, with one clear cut-up lane near the start. */
+  /** Highway traffic: dispersed motorway grid around the player, with room to cut through. */
   private highwayTrafficSlots(): { d: number; lane: number }[] {
     const slots: { d: number; lane: number }[] = [];
     const clearLane = 1; // leave a readable line to cut up through at the start
     const push = (d: number, lane: number, force = false) => {
-      if (!force && lane === clearLane && d > -25 && d < 170) return;
+      if (!force && lane === clearLane && d > -30 && d < 220) return;
       slots.push({ d, lane });
     };
-    // Dense pack ahead and behind: three lanes, staggered so cars sit in realistic gaps.
-    for (let i = 0; i < 20; i++) {
-      const base = 24 + i * 34;
-      const jitter = (i % 3) * 6;
-      push(base + jitter, i % 3);
-      push(base + 16 + ((i % 2) * 5), (i + 2) % 3);
-      if (i % 2 === 0) push(base + 8, (i + 1) % 3, base > 190);
+    // Dispersed pack ahead: 4 lanes, random-ish gaps (about half-car to 2-car lengths minimum).
+    for (let i = 0; i < 22; i++) {
+      const base = 90 + i * 55;
+      const gapA = 6 + (i % 5) * 3;   // 6..18m extra stagger
+      const gapB = 10 + (i % 4) * 4;  // 10..22m
+      push(base + gapA, i % 4);
+      push(base + gapB + 28, (i + 2) % 4);
+      if (i % 3 === 0) push(base + 40, (i + 1) % 4, base > 320);
     }
     for (let i = 0; i < 16; i++) {
-      const base = -(30 + i * 40);
-      push(base - (i % 3) * 5, (i + 1) % 3, true);
-      push(base - 18, (i + 2) % 3, true);
-      if (i % 2 === 0) push(base - 8, i % 3, true);
+      const base = -(80 + i * 65);
+      push(base - (i % 5) * 4, (i + 1) % 4, true);
+      push(base - 34, (i + 3) % 4, true);
+      if (i % 3 === 0) push(base - 18, i % 4, true);
     }
-    // A couple of cars beside/just behind the player in other lanes so it feels populated immediately.
-    push(-18, 0, true); push(-22, 2, true); push(18, 0, true); push(18, 2, true);
+    // A couple of cars in other lanes so it feels populated, but not jammed.
+    push(-60, 0, true); push(-90, 2, true); push(120, 0, true); push(160, 3, true);
     return slots;
   }
 
@@ -2318,7 +2319,7 @@ export class AiOpponentField implements AiRace {
     if (!sim || car.removed) return;
     const sample = this.track.getSampleAtDistance(targetS);
     const st = this.highwayStateOf(car, sample.width);
-    st.lane = st.target = clamp(lane, 0, 2);
+    st.lane = st.target = clamp(lane, 0, 3);
     st.cruiseMs = speed;
     st.nextChangeS = this.raceTimeS + 6 + car.rng() * 10;
     const laneM = this.highwayLaneOffset(sample.width, st.lane);
@@ -2353,7 +2354,7 @@ export class AiOpponentField implements AiRace {
       const slot = slots[n % slots.length];
       n++;
       const targetS = (((playerS + slot.d) % L) + L) % L;
-      const speed = 21 + (n % 7) * 1.6 + (slot.lane === 3 ? 1.5 : 0);
+      const speed = 22 + (n % 7) * 1.4 + (slot.lane === 3 ? 1.2 : 0);
       this.placeTrafficCar(car, targetS, slot.lane, speed);
     }
   }
@@ -2371,17 +2372,18 @@ export class AiOpponentField implements AiRace {
       if (!sim || car.removed) continue;
       const ds = (((sim.sMeters - playerS) % L) + 1.5 * L) % L - 0.5 * L;
       const behindBy = -ds;
-      // Rule: once you're 10m in front of a car, respawn that car 30m in front of you.
-      // Also recycle cars that are too far ahead to keep density around the player.
-      if (behindBy <= 10 && ds < 420) continue;
-      const lane = this.trafficSpawnCursor % 3;
-      const aheadBand = 30 + (Math.floor(this.trafficSpawnCursor / 3) % 12) * 12; // 30..156m ahead, spread out
+      // Once you're 10m in front of a car, respawn it well ahead (dispersed, not a jam).
+      // Also recycle cars that are too far ahead.
+      if (behindBy <= 10 && ds < 520) continue;
+      const lane = this.trafficSpawnCursor % 4;
+      const gap = 18 + (this.trafficSpawnCursor % 5) * 6; // ~18-42m spacing step
+      const aheadBand = 120 + (Math.floor(this.trafficSpawnCursor / 4) % 16) * gap;
       this.trafficSpawnCursor++;
       const targetS = (((playerS + aheadBand) % L) + L) % L;
-      const speed = clamp(playerV * (0.72 + (lane % 5) * 0.05) + (lane === 3 ? 2 : 0), 18, 36);
-      // Keep the chosen "clear line" lane less cluttered very close in front.
+      const speed = clamp(playerV * (0.70 + (lane % 4) * 0.05) + (lane === 3 ? 2 : 0), 18, 38);
+      // Keep the chosen "clear line" lane less cluttered close in front.
       const clearLane = 1;
-      const useLane = (lane === clearLane && aheadBand < 90) ? ((lane + 1) % 3) : lane;
+      const useLane = (lane === clearLane && aheadBand < 180) ? ((lane + 1) % 4) : lane;
       this.placeTrafficCar(car, targetS, useLane, speed);
     }
   }
