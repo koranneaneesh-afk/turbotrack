@@ -382,7 +382,7 @@ export function addHighwayScenery(group: THREE.Group, track: BuiltTrackData, opt
   group.add(buildings);
 
   // ---- Street lights along both shoulders ---------------------------------------------------
-  const poleCount = 90;
+  const poleCount = 40;
   const poleGeom = new THREE.CylinderGeometry(0.09, 0.15, 11, 6);
   const poleMat = new THREE.MeshStandardMaterial({ color: 0x353b43, roughness: 0.55, metalness: 0.7 });
   const poles = new THREE.InstancedMesh(poleGeom, poleMat, poleCount);
@@ -400,7 +400,7 @@ export function addHighwayScenery(group: THREE.Group, track: BuiltTrackData, opt
   const heads = new THREE.InstancedMesh(headGeom, headMat, poleCount);
   heads.name = "HighwayLampHeads";
   let lamps = 0;
-  const spacing = 110;
+  const spacing = 220;
   for (let s = 24; s < L && lamps < poleCount; s += spacing) {
     const sample = track.getSampleAtDistance(s);
     const side = lamps % 2 === 0 ? -1 : 1;

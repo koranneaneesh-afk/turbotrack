@@ -1384,7 +1384,7 @@ export const TurbotrackSimulator: React.FC<TurbotrackSimulatorProps> = ({ trackI
       // No Hesi mode: dense endless highway traffic, no race procedure.
       const noHesiSetup = {
         ...settingsRef.current.race,
-        opponents: Math.min(50, Math.max(15, settingsRef.current.race.opponents || 35)),
+        opponents: Math.min(30, Math.max(10, settingsRef.current.race.opponents || 20)),
         laps: 999,
         grid: "back" as const,
         aiGrid: "pace" as const,

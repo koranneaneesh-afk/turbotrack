@@ -1860,30 +1860,11 @@ export class DriveSession {
       return peers;
     };
     /** A new AI field round the player's car, of the race setup's size, at the player's chosen skill */
-    const buildAiField = (car: SimulatorCar) => {
-      const highway = track.id === 'no_hesi_highway' || (track.id ?? '').endsWith('_highway');
-      // Everyday/road traffic mix (only models available in this build; no sealed bmw-m6-gt3).
-      const trafficModels: VehicleModelId[] = [
-        'nissan-r33-jgtc',
-        'nissan-r32-jtcc',
-        'vw-scirocco-gtx',
-        'liana',
-        'bmw-m1-procar',
-        'porsche-934-rsr',
-        'nissan-r33-jgtc',
-        'vw-scirocco-gtx',
-      ];
-      return new AiOpponentField(track, car, driversNow(raceSetupNow().opponents), getTrackEnv(), {
+    const buildAiField = (car: SimulatorCar) =>
+      new AiOpponentField(track, car, driversNow(raceSetupNow().opponents), getTrackEnv(), {
         skill: aiSkillNow(),
-        peers: highway ? undefined : takeSparePeers(car),
-        peerFactory: highway
-          ? (i) => {
-              const model = trafficModels[i % trafficModels.length] ?? (car.vehicleId as VehicleModelId | undefined) ?? 'porsche-934-rsr';
-              try { return createVehicleSim(model, track, null); } catch { return null; }
-            }
-          : undefined,
+        peers: takeSparePeers(car),
       });
-    };
     /**
      * The next race's grid slots, settled ahead on a throwaway AI car each, one per idle slice once the spare field is
      * built. A new field's AI cars are all alike, so the start then copies these settles (`settle-memo.ts`) instead of

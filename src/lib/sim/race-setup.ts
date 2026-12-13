@@ -42,7 +42,7 @@ export interface RaceSetup {
 
 export const DEFAULT_RACE_SETUP: RaceSetup = {
   laps: 99,
-  opponents: 35,
+  opponents: 20,
   grid: 'middle',
   aiGrid: 'pace',
   damage: 'reduced',

@@ -932,10 +932,10 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
     {
       id: "drive",
       label: "Start Run",
-      detail: `Endless highway traffic � ${Math.min(50, Math.max(15, raceSetup.opponents))} cars`,
+      detail: `Endless highway traffic � ${Math.min(30, Math.max(10, raceSetup.opponents))} cars`,
       icon: "drive" as const,
       run: () => {
-        props.onChangeRaceSetup?.({ opponents: Math.min(50, Math.max(15, raceSetup.opponents)), laps: 999, grid: "back", aiGrid: "pace", startMode: "standing", damage: "reduced", qualifying: 0 });
+        props.onChangeRaceSetup?.({ opponents: Math.min(30, Math.max(10, raceSetup.opponents)), laps: 999, grid: "back", aiGrid: "pace", startMode: "standing", damage: "reduced", qualifying: 0 });
         onRaceAi();
       },
       primary: true,
@@ -951,7 +951,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
     {
       id: "traffic",
       label: "Traffic Density",
-      detail: `${Math.min(50, Math.max(15, raceSetup.opponents))} cars (15�50)`,
+      detail: `${Math.min(30, Math.max(10, raceSetup.opponents))} cars (10�30)`,
       icon: "car" as const,
       panel: "traffic",
       run: () => openPanel("traffic"),
@@ -1331,7 +1331,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
                         min={30}
                         max={75}
                         step={1}
-                        value={Math.min(50, Math.max(15, raceSetup.opponents))}
+                        value={Math.min(30, Math.max(10, raceSetup.opponents))}
                         onChange={(e) => props.onChangeRaceSetup?.({ opponents: Number(e.target.value) })}
                         className="w-full accent-[#9fff1a]"
                       />
