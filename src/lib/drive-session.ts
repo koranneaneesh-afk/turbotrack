@@ -1860,11 +1860,20 @@ export class DriveSession {
       return peers;
     };
     /** A new AI field round the player's car, of the race setup's size, at the player's chosen skill */
-    const buildAiField = (car: SimulatorCar) =>
-      new AiOpponentField(track, car, driversNow(raceSetupNow().opponents), getTrackEnv(), {
+    const buildAiField = (car: SimulatorCar) => {
+      const highway = track.id === 'no_hesi_highway';
+      const trafficModels: VehicleModelId[] = ['porsche-934-rsr', 'lc25', 'lc-lmdh', 'amg-gt3', 'porsche-934-rsr', 'lc25'];
+      return new AiOpponentField(track, car, driversNow(raceSetupNow().opponents), getTrackEnv(), {
         skill: aiSkillNow(),
-        peers: takeSparePeers(car),
+        peers: highway ? undefined : takeSparePeers(car),
+        peerFactory: highway
+          ? (i) => {
+              const model = trafficModels[i % trafficModels.length] ?? (car.vehicleId as VehicleModelId | undefined) ?? 'porsche-934-rsr';
+              try { return createVehicleSim(model, track, null); } catch { return null; }
+            }
+          : undefined,
       });
+    };
     /**
      * The next race's grid slots, settled ahead on a throwaway AI car each, one per idle slice once the spare field is
      * built. A new field's AI cars are all alike, so the start then copies these settles (`settle-memo.ts`) instead of
@@ -1877,7 +1886,7 @@ export class DriveSession {
      * The worker can run the next race: it has the car ready (on any device: a wheel's car runs there in lockstep with
      * the frames, its force feedback with it, unless WebHID plays the force)
      */
-    const workerRaceLink = () => (simHost && !hidPlaysForce(settings) ? simHost.raceLink() : null);
+    const workerRaceLink = () => ((track.id === 'no_hesi_highway') ? null : (simHost && !hidPlaysForce(settings) ? simHost.raceLink() : null));
     /** The car and field size the worker was last asked to build a spare field for */
     let workerPrepared: { physics: SimulatorCar; opponents: number } | null = null;
     this.prepareAiField = () => {
