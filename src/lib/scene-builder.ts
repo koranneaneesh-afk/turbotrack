@@ -909,7 +909,7 @@ export function buildCircuitScene(
   const samples = track.samples;
   const n = samples.length;
   const proceduralOnly = !track.meshUrl;
-  const isHighway = track.id === "no_hesi_highway";
+  const isHighway = track.id === "no_hesi_highway" || (track.id ?? "").endsWith("_highway");
   const asphaltVRepeat = Math.max(30, Math.round(track.totalLengthM / 30));
 
   // ============================================================================

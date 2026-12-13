@@ -1331,7 +1331,7 @@ export class AiOpponentField implements AiRace {
     this.spectate = options.spectate ?? false;
     this.classId = options.classId ?? classOf(player);
     this.trackId = options.trackId ?? track.id ?? DEFAULT_TRACK_ID;
-    this.highway = this.trackId === 'no_hesi_highway';
+    this.highway = this.trackId === 'no_hesi_highway' || this.trackId.endsWith('_highway');
     this.skillLevel = clamp(options.skill ?? AI_SKILL_DEFAULT, 0, 100);
     this.mods = aiSkillModifiers(this.skillLevel);
     this.seed = (options.seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;

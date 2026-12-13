@@ -1434,6 +1434,21 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
                   </div>
                 </div>
               </div>
+              {LISTED_TRACKS.length > 1 ? (
+                <div className="flex flex-wrap gap-2 border-t border-lc-line pt-3">
+                  {LISTED_TRACKS.filter((t) => t.id.endsWith('_highway') || t.id === 'no_hesi_highway').map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      data-sound="select"
+                      onClick={() => onSelectTrack?.(t.id)}
+                      className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${t.id === trackId ? 'border-[#ff6a6a]/60 bg-[#5a1018]/55 text-[#ffe3e3]' : 'border-white/10 bg-black/20 text-white/65 hover:text-white'}`}
+                    >
+                      {t.name}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2.5 border-t border-lc-line pt-3.5">
                 <dt className="lc-hint">{tn("car")}</dt>
                 <dd className="m-0 flex min-w-0 items-center justify-end gap-2 text-[14px] font-semibold">
