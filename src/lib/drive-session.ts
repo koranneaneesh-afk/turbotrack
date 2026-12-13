@@ -1862,7 +1862,17 @@ export class DriveSession {
     /** A new AI field round the player's car, of the race setup's size, at the player's chosen skill */
     const buildAiField = (car: SimulatorCar) => {
       const highway = track.id === 'no_hesi_highway' || (track.id ?? '').endsWith('_highway');
-      const trafficModels: VehicleModelId[] = ['porsche-934-rsr', 'lc25', 'lc-lmdh', 'amg-gt3', 'porsche-934-rsr', 'lc25'];
+      // Everyday/road traffic mix (only models available in this build; no sealed bmw-m6-gt3).
+      const trafficModels: VehicleModelId[] = [
+        'nissan-r33-jgtc',
+        'nissan-r32-jtcc',
+        'vw-scirocco-gtx',
+        'liana',
+        'bmw-m1-procar',
+        'porsche-934-rsr',
+        'nissan-r33-jgtc',
+        'vw-scirocco-gtx',
+      ];
       return new AiOpponentField(track, car, driversNow(raceSetupNow().opponents), getTrackEnv(), {
         skill: aiSkillNow(),
         peers: highway ? undefined : takeSparePeers(car),

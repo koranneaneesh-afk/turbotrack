@@ -92,6 +92,14 @@ function createSlot(container: HTMLDivElement): NameplateSlot {
 }
 
 function applySlot(slot: NameplateSlot, entry: OverheadNameplateEntry): void {
+  // No nameplates above AI traffic cars.
+  if (entry.ai) {
+    if (slot.visible) {
+      slot.root.style.display = "none";
+      slot.visible = false;
+    }
+    return;
+  }
   if (!slot.visible) {
     slot.root.style.display = "inline-flex";
     slot.visible = true;
