@@ -56,10 +56,10 @@ export const metadata: Metadata = {
   ...(BUILD_ID ? { other: { "lc-build": BUILD_ID } } : {}),
   icons: {
     icon: [
-      { url: withBasePath("/branding/turbotrack-mark.svg"), type: "image/svg+xml" },
-      { url: withBasePath("/favicon.ico"), sizes: "16x16 32x32 48x48" },
+      { url: withBasePath("/branding/turbotrack-mark.svg?v=2"), type: "image/svg+xml" },
+      { url: withBasePath("/favicon.ico?v=2"), sizes: "16x16 32x32 48x48" },
     ],
-    apple: [{ url: withBasePath("/branding/apple-touch-icon.png"), sizes: "180x180" }],
+    apple: [{ url: withBasePath("/branding/apple-touch-icon.png?v=2"), sizes: "180x180" }],
   },
 };
 
