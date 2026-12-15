@@ -30,7 +30,7 @@ TAGLINE_OUT = os.path.join(ROOT, "scripts", "site", "brand", "tagline-outline.ts
 
 SLANT_DEG = 12  # the one slant of the logo: emblem, wordmark and bars
 WORD_TRACKING = 0.05  # em, as `.font-f1-display` sets it in the app
-TAGLINE = "Open-source 500 Hz motorsport sim"
+TAGLINE = "Cut through traffic. Own the highway."
 TAGLINE_TRACKING = 0.24  # em
 
 
@@ -42,9 +42,12 @@ def _brotli_decompress(data: bytes) -> bytes:
     return subprocess.run(["node", "-e", js], input=data, capture_output=True, check=True).stdout
 
 
-_brotli = types.ModuleType("brotli")
-_brotli.decompress = _brotli_decompress  # type: ignore[attr-defined]
-sys.modules.setdefault("brotli", _brotli)
+try:
+    import brotli  # type: ignore[import-not-found]  # noqa: F401
+except ImportError:
+    _brotli = types.ModuleType("brotli")
+    _brotli.decompress = _brotli_decompress  # type: ignore[attr-defined]
+    sys.modules.setdefault("brotli", _brotli)
 
 from fontTools.pens.svgPathPen import SVGPathPen  # noqa: E402
 from fontTools.pens.transformPen import TransformPen  # noqa: E402
@@ -136,12 +139,12 @@ def outline(font: TTFont, text: str, tracking_em: float, slant_deg: float, x0: f
 
 def main() -> None:
     orbitron = load("orbitron-variable.woff2", 900)
-    libre, x_libre, base, upm = outline(orbitron, "LIBRE", WORD_TRACKING, SLANT_DEG)
-    # the browser kerns across the colour change too, so the pair E C counts
+    turbo, x_turbo, base, upm = outline(orbitron, "TURBO", WORD_TRACKING, SLANT_DEG)
+    # the browser kerns across the colour change too, so the pair O T counts
     pairs = kern_pairs(orbitron)
     cmap = orbitron.getBestCmap()
-    x_corsa = x_libre + pairs.get((cmap[ord("E")], cmap[ord("C")]), 0)
-    corsa, width, _, _ = outline(orbitron, "CORSA", WORD_TRACKING, SLANT_DEG, x_corsa)
+    x_track = x_turbo + pairs.get((cmap[ord("O")], cmap[ord("T")]), 0)
+    track, width, _, _ = outline(orbitron, "TRACK", WORD_TRACKING, SLANT_DEG, x_track)
     cap = orbitron["OS/2"].sCapHeight
     overhang = cap * math.tan(math.radians(SLANT_DEG))
 
@@ -157,8 +160,8 @@ def main() -> None:
             f"  capHeight: {cap},",
             f"  /** How far the slanted capitals reach right of the advance box at cap height */",
             f"  overhang: {fmt(overhang)},",
-            f"  libre: \"{libre}\",",
-            f"  corsa: \"{corsa}\",",
+            f"  turbo: \"{turbo}\",",
+            f"  track: \"{track}\",",
             "} as const;",
             "// </wordmark:generated>",
         ]
@@ -192,7 +195,7 @@ def main() -> None:
                 ]
             )
         )
-    print(f"wordmark {fmt(width)} x {upm} units, kerned E-C {pairs.get((cmap[ord('E')], cmap[ord('C')]), 0)}")
+    print(f"wordmark {fmt(width)} x {upm} units, kerned O-T {pairs.get((cmap[ord('O')], cmap[ord('T')]), 0)}")
     print(f"tagline {fmt(tag_width)} x {tag_upm} units")
 
 

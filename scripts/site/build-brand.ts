@@ -5,7 +5,7 @@
  *   turbotrack-mark.svg          the emblem; switches to the small drawing below 32 px (favicon use)
  *   turbotrack-mark-mono.svg     the emblem in one colour (currentColor, black on its own); the manifest's monochrome icon
  *   turbotrack-logo.svg          full lock-up for dark backgrounds, wordmark and tagline as outlines
- *   turbotrack-logo-on-light.svg full lock-up for light backgrounds (LIBRE in void)
+ *   turbotrack-logo-on-light.svg full lock-up for light backgrounds (TURBO in void)
  *   turbotrack-logo-mono.svg     full lock-up in one colour
  *   icon-192.png, icon-512.png   "any" app icons: the emblem edge to edge on transparency
  *   icon-maskable-192.png, icon-maskable-512.png

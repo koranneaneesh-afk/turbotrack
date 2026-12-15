@@ -76,7 +76,7 @@ export const TurbotrackLogo: React.FC<TurbotrackLogoProps> = ({
   variant = "full",
   size,
   className = "",
-  subtitle = "Built to be driven hard",
+  subtitle = "Cut through traffic. Own the highway.",
   tone = "on-dark",
 }) => {
   if (variant === "mark") return <TurbotrackMark className={className || "h-10 w-10"} tone={tone} />;

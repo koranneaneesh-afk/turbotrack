@@ -18,8 +18,8 @@ const BACKGROUNDS = [
 ] as const;
 
 const TONES: { tone: LogoTone; title: string; hint: string }[] = [
-  { tone: "on-dark", title: "On dark", hint: "The default: LIBRE in chalk, CORSA in volt. For the game, the site and dark pictures." },
-  { tone: "on-light", title: "On light", hint: "LIBRE in void for white paper and light pages. CORSA stays volt, which is faint on white." },
+  { tone: "on-dark", title: "On dark", hint: "The default: TURBO in chalk, TRACK in orange. For the game, the site and dark pictures." },
+  { tone: "on-light", title: "On light", hint: "TURBO in void for white paper and light pages. TRACK stays orange." },
   { tone: "mono", title: "One colour", hint: "Everything in the current text colour, the emblem as a cut-out badge. For one-colour print and engraving." },
 ];
 
@@ -53,29 +53,6 @@ function LockupRow({ tone }: { tone: LogoTone }) {
           <Caption>{bg.label}</Caption>
         </div>
       ))}
-    </div>
-  );
-}
-
-/** One favicon pairing, today's file beside the new drawing, at the size a browser tab shows */
-function FaviconPair({ px }: { px: 16 | 32 }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h4 className="lc-h3">{px} px</h4>
-      <div className="flex flex-wrap gap-3">
-        {(["bg-lc-titanium", "bg-lc-chalk"] as const).map((strip) => (
-          <div key={strip} className={`flex items-center gap-6 rounded-lc-row px-4 py-3 ${strip}`}>
-            <figure className="flex flex-col items-center gap-1">
-              <img src={withBasePath(`/branding/legacy/favicon-before-${px}.png`)} width={px} height={px} alt="Today's favicon" />
-              <figcaption className="lc-hint">Today</figcaption>
-            </figure>
-            <figure className="flex flex-col items-center gap-1">
-              <img src={withBasePath(`/branding/favicon-${px}.png`)} width={px} height={px} alt="New favicon" />
-              <figcaption className="lc-hint">New</figcaption>
-            </figure>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -127,7 +104,7 @@ export function LogoSection() {
         <div className="flex flex-col gap-1">
           <h3 className="lc-h3">Emblem sizes</h3>
           <Caption>
-            Under 32 px the emblem switches by itself to the small drawing: no kerb, no exit streaks, a heavier L and C
+            Under 32 px the emblem switches by itself to the small drawing with a heavier badge edge
             with clear space between them, so it stays sharp in a browser tab and on the HUD.
           </Caption>
         </div>
@@ -143,17 +120,6 @@ export function LogoSection() {
             ))}
           </div>
         ))}
-      </div>
-
-      <div className={`${CARD} flex flex-col gap-4`}>
-        <div className="flex flex-col gap-1">
-          <h3 className="lc-h3">Favicon, today and new</h3>
-          <Caption>At the real size of a tab icon, on a dark and a light tab strip. Today's file is a downsample of the full emblem.</Caption>
-        </div>
-        <div className="flex flex-wrap gap-8">
-          <FaviconPair px={16} />
-          <FaviconPair px={32} />
-        </div>
       </div>
 
       <div className={`${CARD} flex flex-col gap-4`}>

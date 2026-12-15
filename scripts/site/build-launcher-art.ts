@@ -196,8 +196,8 @@ async function renderPlates(plates: string, only?: string): Promise<void> {
 // ---- The logo
 
 const wordmarkPaths = () =>
-  `<path d="${WORDMARK.libre}" fill="${WORDMARK_TONES["on-dark"].libre}"/>` +
-  `<path d="${WORDMARK.corsa}" fill="${WORDMARK_TONES["on-dark"].corsa}"/>`;
+  `<path d="${WORDMARK.turbo}" fill="${WORDMARK_TONES["on-dark"].turbo}"/>` +
+  `<path d="${WORDMARK.track}" fill="${WORDMARK_TONES["on-dark"].track}"/>`;
 
 interface Box {
   x: number;

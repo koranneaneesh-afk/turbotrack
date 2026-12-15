@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { tokenColor } from "@/components/ui/token-color";
-import { withBasePath } from "@/lib/base-path";
 
 /** The hall round the car (m): wide and deep enough that every showroom shot stays inside it */
 const HALL_W = 36;
@@ -275,23 +274,6 @@ export class ShowroomGarage {
     roof.rotation.x = Math.PI / 2;
     roof.position.y = HALL_H;
     g.add(roof);
-
-    // The wordmark on the back wall (loads after; the hall shows without it until then)
-    const logoMat = this.keep(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }));
-    const logo = new THREE.Mesh(this.keep(new THREE.PlaneGeometry(1, 1)), logoMat);
-    logo.position.set(0, 4.4, -HALL_D / 2 + 0.08);
-    logo.visible = false;
-    g.add(logo);
-    new THREE.TextureLoader().load(withBasePath("/branding/turbotrack-logo.svg"), (tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      this.keep(tex);
-      const img = tex.image as { width?: number; height?: number };
-      const aspect = img.width && img.height ? img.width / img.height : 4;
-      logo.scale.set(8, 8 / aspect, 1);
-      logoMat.map = tex;
-      logoMat.needsUpdate = true;
-      logo.visible = true;
-    });
 
     // Along the walls: tyre stacks on the left, tool chests on the right, a pit board rack at the back
     const tyreMat = this.keep(new THREE.MeshStandardMaterial({ color: tokenColor("well"), roughness: 0.85, envMapIntensity: 0.4 }));

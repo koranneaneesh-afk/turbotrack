@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2a2f3a"/>
-      <stop offset="100%" stop-color="#0b0d12"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff8a45"/>
-      <stop offset="100%" stop-color="#ff4d1f"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="112" height="112" rx="18" fill="url(#bg)"/>
-  <rect x="8" y="8" width="112" height="112" rx="18" fill="none" stroke="#3a4157" stroke-width="2"/>
-  <path d="M34 38H94L88 56H71L58 92H40L53 56H28L34 38Z" fill="url(#accent)"/>
-  <path d="M82 58L104 72L78 90L83 75L95 72L85 67L82 58Z" fill="#f5f7fa" opacity="0.95"/>
-  <rect x="24" y="98" width="80" height="6" rx="2" fill="#00d4c7" opacity="0.9"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 9 110 110" width="110" height="110" fill="none"><title>Turbotrack</title><style>@media (max-width: 31.98px) { .lc-full { display: none } .lc-small { display: inline } }</style><defs><linearGradient id="lc-badge" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A2F3D"/><stop offset="1" stop-color="#0B0D12"/></linearGradient><linearGradient id="lc-volt" x1="30" y1="24" x2="96" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient><linearGradient id="lc-sheen" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><g class="lc-full"><path d="M24 10H118L104 118H10L24 10Z" fill="url(#lc-badge)"/><path d="M24 10H118L104 118H10L24 10Z" stroke="#3A4157" stroke-width="2"/><g transform="translate(0 0)"><path d="M86 30H108L103 46H86L74 96H54L66 46H38L42 30H86Z" fill="#FF5A1F"/><path d="M90 56L112 72L84 92L88 76L100 72L92 66L90 56Z" fill="#F5F7FA"/><path d="M18 104L110 104L107 112L15 112L18 104Z" fill="#00D4C7"/></g></g><g class="lc-small" display="none"><path d="M24 10H118L104 118H10L24 10Z" fill="url(#lc-badge)"/><path d="M24 10H118L104 118H10L24 10Z" stroke="#3A4157" stroke-width="3"/><g transform="translate(0 0)"><path d="M86 30H108L103 46H86L74 96H54L66 46H38L42 30H86Z" fill="#FF5A1F"/><path d="M90 56L112 72L84 92L88 76L100 72L92 66L90 56Z" fill="#F5F7FA"/><path d="M18 104L110 104L107 112L15 112L18 104Z" fill="#00D4C7"/></g></g></svg>

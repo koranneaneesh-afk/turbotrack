@@ -140,7 +140,7 @@ export function fullLockup(tone: LogoTone): { inner: string; viewBox: string; wi
   const fills = WORDMARK_TONES[tone];
   const wordmark =
     `<g transform="translate(${n(x0)} ${n(colTop)}) scale(${n(ws)})">` +
-    `<path d="${WORDMARK.libre}" fill="${fills.libre}"/><path d="${WORDMARK.corsa}" fill="${fills.corsa}"/></g>`;
+    `<path d="${WORDMARK.turbo}" fill="${fills.turbo}"/><path d="${WORDMARK.track}" fill="${fills.track}"/></g>`;
 
   const rowMid = colTop + word + L.rowGap * s + rowH / 2;
   const bw = BARS.width * s;
