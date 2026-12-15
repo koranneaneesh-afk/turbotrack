@@ -1,6 +1,6 @@
 # Porting a circuit from an F1 25 mod
 
-Qiddiya Speed Park in LibreCorsa originates from an F1 25 track mod (circuit by Maxim555, scenery by Zhenix, hosted with their permission). F1 25 track mods are distributed as `.erp` archives. `scripts/tracks/extract_erp_track.py` unpacks an `.erp` archive into a raw `.glb` and settings `.json`, which `scripts/tracks/build_blender_track.py` then builds into a playable circuit using the standard pipeline (see [Porting circuits](PORTING-TRACKS.md)).
+Qiddiya Speed Park in Turbotrack originates from an F1 25 track mod (circuit by Maxim555, scenery by Zhenix, hosted with their permission). F1 25 track mods are distributed as `.erp` archives. `scripts/tracks/extract_erp_track.py` unpacks an `.erp` archive into a raw `.glb` and settings `.json`, which `scripts/tracks/build_blender_track.py` then builds into a playable circuit using the standard pipeline (see [Porting circuits](PORTING-TRACKS.md)).
 
 Because the extractor was written specifically for Qiddiya, porting a different F1 25 mod requires editing the material and texture classification tables at the top of the script.
 
@@ -8,7 +8,7 @@ Because the extractor was written specifically for Qiddiya, porting a different 
 
 > Any circuit you extract with this tool is strictly for local, personal use on your own machine. Do not commit it to a repository or fork, upload it to a file host, or serve it publicly.
 
-- Permission granted by Maxim555 and Zhenix covers the official Qiddiya files hosted by LibreCorsa only; it does not extend to third-party copies.
+- Permission granted by Maxim555 and Zhenix covers the official Qiddiya files hosted by Turbotrack only; it does not extend to third-party copies.
 - Only extract mods that are their authors' original creations, and only with their permission. Because `.erp` archives can also bundle base-game assets, the extractor intentionally reads only the mod's own `tracks/<id>/` directory and prefixed materials; preserve that boundary.
 - All [circuit licensing rules](PORTING-TRACKS.md#licences) apply equally here.
 
@@ -25,7 +25,7 @@ Because the extractor was written specifically for Qiddiya, porting a different 
 - **Textures:** Decodes diffuse maps only (`BC1`, `BC3`, `BC5`, or `BC7`) restricted strictly to the mod's own folder.
 - **Surface classification:** Maps textures to road, run-off, kerb, grass, gravel, and wall surfaces using the lookup tables at the top of the script. Dual-purpose wall/run-off meshes are split by face normal so tunnel ceilings are never treated as drivable ground.
 
-The mod's own cameras and physics definitions are ignored; `build_blender_track.py` generates colliders, kerbs, track widths, and racing lines using LibreCorsa's shared builder.
+The mod's own cameras and physics definitions are ignored; `build_blender_track.py` generates colliders, kerbs, track widths, and racing lines using Turbotrack's shared builder.
 
 ## Extracting the archive
 

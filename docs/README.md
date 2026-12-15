@@ -1,12 +1,12 @@
-# LibreCorsa Documentation
+# Turbotrack Documentation
 
-LibreCorsa is a free, open-source racing simulator that runs directly in your browser at [librecorsa.org](https://librecorsa.org/). These docs cover everything from setting up a wheel and racing online to porting hardware or content and inspecting the physics engine.
+Turbotrack is a free, open-source racing simulator that runs directly in your browser at [turbotrack.org](https://turbotrack.org/). These docs cover everything from setting up a wheel and racing online to porting hardware or content and inspecting the physics engine.
 
-Everything here is maintained alongside the source code and published at [docs.librecorsa.org](https://docs.librecorsa.org/) directly from the repository's `docs/` directory.
+Everything here is maintained alongside the source code and published at [docs.turbotrack.org](https://docs.turbotrack.org/) directly from the repository's `docs/` directory.
 
 ## Start here
 
-- [FAQ](FAQ.md): short answers on what LibreCorsa is, playing it, the cars and circuits, and the licence.
+- [FAQ](FAQ.md): short answers on what Turbotrack is, playing it, the cars and circuits, and the licence.
 - [Features](FEATURES.md): everything in the game: the physics, the cars and circuits, the ways to race, and the hardware it works with.
 
 ## Playing
@@ -32,7 +32,7 @@ Everything here is maintained alongside the source code and published at [docs.l
 
 - [Get involved](GET-INVOLVED.md): reporting bugs, bringing a circuit or car, translating, code and docs.
 - [Translating](TRANSLATING.md): adding a language, translating it with an AI model, and adding text to the game.
-- [Self-hosting and the online backend](SELF-HOSTING.md): deploying LibreCorsa as static files, or with the optional Cloudflare Worker (D1, R2, Durable Objects and TURN).
+- [Self-hosting and the online backend](SELF-HOSTING.md): deploying Turbotrack as static files, or with the optional Cloudflare Worker (D1, R2, Durable Objects and TURN).
 
 ## How it works
 
@@ -49,6 +49,6 @@ Everything here is maintained alongside the source code and published at [docs.l
 
 ## Elsewhere
 
-- **Source code, issues, and releases:** [github.com/librecorsa/librecorsa](https://github.com/librecorsa/librecorsa)
+- **Source code, issues, and releases:** [github.com/turbotrack/turbotrack](https://github.com/turbotrack/turbotrack)
 - **Contributing guide:** [CONTRIBUTING.md](../CONTRIBUTING.md)
 - **Reporting a security issue:** [SECURITY.md](../SECURITY.md)

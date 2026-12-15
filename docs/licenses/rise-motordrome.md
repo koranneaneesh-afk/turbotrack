@@ -4,14 +4,14 @@ RISE Motordrome © 2026 Alp Yalay. All rights reserved.
 
 It is made to be played in two places, and you may play it in both:
 
-- in **LibreCorsa**, at [librecorsa.org](https://librecorsa.org) and in LibreCorsa's own apps;
+- in **Turbotrack**, at [turbotrack.org](https://turbotrack.org) and in Turbotrack's own apps;
 - in **Assetto Corsa**, from [its release on OverTake](https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/).
 
 Anything else needs my written permission first. That includes copying, rehosting or sharing its files, porting or
 converting it to another game or simulator, changing it, and putting it in a website, a mod pack or any other product,
-free or paid. To ask, write in [GitHub Discussions](https://github.com/librecorsa/librecorsa/discussions).
+free or paid. To ask, write in [GitHub Discussions](https://github.com/turbotrack/turbotrack/discussions).
 
-The circuit is served on librecorsa.org only, at `/tracks/rwanda_official/` and `/tracks/rwanda_official_short/`, each
+The circuit is served on turbotrack.org only, at `/tracks/rwanda_official/` and `/tracks/rwanda_official_short/`, each
 folder with a copy of this licence.
 
 ## What it covers
@@ -34,7 +34,7 @@ folder with a copy of this licence.
 
 ## Copies published before December 2026
 
-Until December 2026 the circuit's files and build scripts were in the LibreCorsa repository under
+Until December 2026 the circuit's files and build scripts were in the Turbotrack repository under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). A Creative Commons licence can't be withdrawn,
 so copies taken from the repository keep it, on its terms. It covers those copies only: not what has changed or been
 added since, and not the Assetto Corsa releases.

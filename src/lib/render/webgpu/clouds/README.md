@@ -33,4 +33,4 @@ port's credits to three.js, three-csm, GLM, TileableVolumeNoise, Structured Volu
 - `// @ts-nocheck` on the 27 vendored takram files that don't type-check against @types/three 0.187 (they were written
   against their own build typings): every file under `takram/` with that line at the top. The port's own files
   type-check.
-- Further LibreCorsa edits are marked `LibreCorsa:` in the code.
+- Further Turbotrack edits are marked `Turbotrack:` in the code.

@@ -8,7 +8,7 @@ import (
 )
 
 func TestLogRotates(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "LibreCorsa", logFileName)
+	path := filepath.Join(t.TempDir(), "Turbotrack", logFileName)
 	l := &appLog{path: path}
 	if err := l.open(); err != nil {
 		t.Fatal(err)

@@ -231,7 +231,7 @@ func TestMakeImportDir(t *testing.T) {
 }
 
 // earlierReadmeText is the README the launchers of November 2026 wrote
-const earlierReadmeText = `Circuits and cars to convert for LibreCorsa
+const earlierReadmeText = `Circuits and cars to convert for Turbotrack
 ==========================================
 
 Copy a circuit's or a car's folder from another game here, then open the game's Mods panel: it lists each folder

@@ -94,7 +94,7 @@ export const ModsPanel: React.FC = () => {
   const listReq = useRef(0);
   const mounted = useRef(true);
   const storage = modsStorageAvailable();
-  // Under the launcher, in its own window: the mods folder is the player's (Documents/LibreCorsa/mods), opened from here
+  // Under the launcher, in its own window: the mods folder is the player's (Documents/Turbotrack/mods), opened from here
   const [launcher, setLauncher] = useState<LauncherPresence>("none");
   useEffect(() => {
     void launcherPresence().then((p) => {

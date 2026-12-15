@@ -289,13 +289,13 @@ export function assertWebGPUSupported(renderer: unknown): void {
  */
 export class CloudsPassNode extends Node {
   /**
-   * LibreCorsa: a function of the resolved cloud sample (premultiplied rgba) the composite blends instead of the
+   * Turbotrack: a function of the resolved cloud sample (premultiplied rgba) the composite blends instead of the
    * sample itself; read when a composite builds
    */
   compositeFilter: ((clouds: Node<'vec4'>) => Node<'vec4'>) | null = null
 
   /**
-   * LibreCorsa: the size of the picture the clouds are drawn for (one of three screens), read every frame; null or
+   * Turbotrack: the size of the picture the clouds are drawn for (one of three screens), read every frame; null or
    * unset sizes them by the canvas's drawing buffer, as upstream
    */
   sizeSource: (() => { width: number; height: number } | null) | null = null
@@ -919,7 +919,7 @@ export class CloudsPassNode extends Node {
     marchH: number
   } {
     const ctx = this.cloudsContext
-    // LibreCorsa: one screen of three marches at its own size (sizeSource)
+    // Turbotrack: one screen of three marches at its own size (sizeSource)
     const own = this.sizeSource?.()
     const size =
       own != null && own.width > 0 && own.height > 0

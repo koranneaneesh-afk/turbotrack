@@ -505,7 +505,7 @@ ${PACKAGE_USAGE}
         license: terms.license,
         url: sourceUrl ?? "https://www.speed-dreams.net/",
         licenseUrl: terms.licenseUrl,
-        note: terms.note ?? `Speed Dreams' ${title}, converted to LibreCorsa (model, liveries, sound and physics on the ${phys.base} model).`,
+        note: terms.note ?? `Speed Dreams' ${title}, converted to Turbotrack (model, liveries, sound and physics on the ${phys.base} model).`,
       },
       { authorUrl: "https://www.speed-dreams.net/" }
     );

@@ -37,7 +37,7 @@ const ANYWHERE = [
   "aminakoy",
   "pezevenk",
   // Passing for the game's own
-  "librecorsa",
+  "turbotrack",
 ];
 
 /** Refused only as a word of their own, with an optional plural s ("Dick" and "Dicks", not "Dickens") */

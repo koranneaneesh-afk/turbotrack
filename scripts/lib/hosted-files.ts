@@ -1,5 +1,5 @@
 /**
- * Hosted-only cars and circuits (src/lib/hosted-content.ts) live on librecorsa.org, not in the repository. A suite that
+ * Hosted-only cars and circuits (src/lib/hosted-content.ts) live on turbotrack.org, not in the repository. A suite that
  * reads one of their files skips that part, with a note, when the file isn't there, so `npm run verify` passes in a
  * clone and in CI and still checks everything on a machine that has the hosted files in public/. Paths are relative to
  * the repository root, the working directory the suites run in.
@@ -26,7 +26,7 @@ export function missingCircuitFile(id: string): string | null {
 
 /** Prints why a check was skipped */
 export function noteSkip(what: string, missing: string): void {
-  console.log(`  SKIP  ${what}: hosted on librecorsa.org only, not in this copy (${missing})`);
+  console.log(`  SKIP  ${what}: hosted on turbotrack.org only, not in this copy (${missing})`);
 }
 
 /** Ends the suite as passed, with a note, when any of these files is missing */

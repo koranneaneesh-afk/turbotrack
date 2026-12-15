@@ -1,6 +1,6 @@
 # UDP telemetry and the local bridge
 
-LibreCorsa streams 60 Hz vehicle telemetry as compact JSON UDP datagrams for external dashboards, SimHub plugins, bass shakers, and motion rigs. Because browsers cannot open raw UDP sockets directly, telemetry goes through the repository's lightweight Node.js bridge (`scripts/ffb-bridge/ffb-bridge.ts`), the same bridge that drives DirectInput force-feedback wheels on Windows.
+Turbotrack streams 60 Hz vehicle telemetry as compact JSON UDP datagrams for external dashboards, SimHub plugins, bass shakers, and motion rigs. Because browsers cannot open raw UDP sockets directly, telemetry goes through the repository's lightweight Node.js bridge (`scripts/ffb-bridge/ffb-bridge.ts`), the same bridge that drives DirectInput force-feedback wheels on Windows.
 
 UDP telemetry relay works on **Windows, macOS, and Linux**, with or without a racing wheel connected.
 
@@ -21,21 +21,21 @@ The **desktop app** on Windows runs the same bridge by itself, on the same port 
      npm run ffb -- --telemetry-only
      ```
 
-   - For **`https://librecorsa.org`** (set `FFB_ALLOW_ORIGIN` to the site's address; the bridge reads it the way a browser sends it, so a trailing slash, a path or upper case are fine):
+   - For **`https://turbotrack.org`** (set `FFB_ALLOW_ORIGIN` to the site's address; the bridge reads it the way a browser sends it, so a trailing slash, a path or upper case are fine):
 
      ```bash
      # macOS / Linux
-     FFB_ALLOW_ORIGIN=https://librecorsa.org npm run ffb -- --telemetry-only
+     FFB_ALLOW_ORIGIN=https://turbotrack.org npm run ffb -- --telemetry-only
      ```
 
      ```powershell
      # Windows (PowerShell)
-     $env:FFB_ALLOW_ORIGIN="https://librecorsa.org"; npm run ffb -- --telemetry-only
+     $env:FFB_ALLOW_ORIGIN="https://turbotrack.org"; npm run ffb -- --telemetry-only
      ```
 
      ```cmd
      :: Windows (cmd)
-     set "FFB_ALLOW_ORIGIN=https://librecorsa.org"
+     set "FFB_ALLOW_ORIGIN=https://turbotrack.org"
      npm run ffb -- --telemetry-only
      ```
 
@@ -46,7 +46,7 @@ The **desktop app** on Windows runs the same bridge by itself, on the same port 
 
 Once you go on track, the bridge logs `Telemetry → udp://127.0.0.1:20790` and emits one UTF-8 JSON packet per frame at 60 Hz.
 
-> **Why port `20790` instead of `20777`?** Port `20777` is used by the commercial F1 games' binary UDP protocol, and sending JSON there confuses SimHub and dashboards expecting binary F1 structs. LibreCorsa defaults to `20790` and warns in Settings if you enter `20777`.
+> **Why port `20790` instead of `20777`?** Port `20777` is used by the commercial F1 games' binary UDP protocol, and sending JSON there confuses SimHub and dashboards expecting binary F1 structs. Turbotrack defaults to `20790` and warns in Settings if you enter `20777`.
 
 ## CLI flags and environment variables
 
@@ -67,7 +67,7 @@ Once you go on track, the bridge logs `Telemetry → udp://127.0.0.1:20790` and 
 | Variable | Default | Description |
 | :-- | :-- | :-- |
 | `FFB_PORT` | `18500` | Localhost WebSocket port between the browser and the bridge (`ws://127.0.0.1:<port>`) |
-| `FFB_ALLOW_ORIGIN` | Localhost only | Allowed web origins, separated by commas, semicolons or spaces (e.g., `https://librecorsa.org`). Each is read as a browser sends it: quotes, a trailing slash, a path, upper case and a default port are dropped, and an address without a scheme is read as `https://`. Pages on this PC (`localhost`, `127.0.0.1`) are always allowed |
+| `FFB_ALLOW_ORIGIN` | Localhost only | Allowed web origins, separated by commas, semicolons or spaces (e.g., `https://turbotrack.org`). Each is read as a browser sends it: quotes, a trailing slash, a path, upper case and a default port are dropped, and an address without a scheme is read as `https://`. Pages on this PC (`localhost`, `127.0.0.1`) are always allowed |
 | `FFB_TELEMETRY_HOST` | `127.0.0.1` | Target IPv4 address for UDP datagrams. Accepts private LAN addresses (`10.x`, `172.16–31.x`, `192.168.x`) so you can stream directly to a tablet dashboard or second PC on your local network; public IPs are ignored for safety |
 
 ### Bridge behaviour and safety

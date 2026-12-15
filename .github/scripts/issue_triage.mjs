@@ -96,7 +96,7 @@ function isOpenLicenseText(license) {
 }
 
 const OFFLINE_MOD_NOTE =
-  "*(In the meantime, the LibreCorsa desktop app lets you import unencrypted Assetto Corsa mods locally for offline hotlapping.)*";
+  "*(In the meantime, the Turbotrack desktop app lets you import unencrypted Assetto Corsa mods locally for offline hotlapping.)*";
 
 /**
  * Evaluate a GitHub issue and decide whether to auto-close, label `needs-more-info`, or leave open.
@@ -141,7 +141,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
     for (const url of [...linkUrls, ...allUrls]) {
       const verdict = classifyUrl(url);
       if (verdict.kind === "piracy") {
-        const marker = "<!-- librecorsa-triage:piracy -->";
+        const marker = "<!-- turbotrack-triage:piracy -->";
         return {
           action: "close",
           reason: "piracy",
@@ -152,7 +152,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
             marker,
             "Thanks for the request!",
             "",
-            `\`${verdict.host}\` is a mod reupload site (not the original creator's page), so LibreCorsa can't host or redistribute content from it. Everything shipped in LibreCorsa must either carry an open Creative Commons / CC0 license or have explicit written permission from the original modder.`,
+            `\`${verdict.host}\` is a mod reupload site (not the original creator's page), so Turbotrack can't host or redistribute content from it. Everything shipped in Turbotrack must either carry an open Creative Commons / CC0 license or have explicit written permission from the original modder.`,
             "",
             "Closing this one for now until you get permission from the original modder. If you contact the creator (for example on OverTake, Patreon, or a modding Discord) and they agree, comment here with a link to their original page and their reply so we can reopen it.",
             "",
@@ -166,7 +166,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
     for (const url of linkUrls) {
       const verdict = classifyUrl(url);
       if (verdict.kind === "file-host") {
-        const marker = "<!-- librecorsa-triage:file-host -->";
+        const marker = "<!-- turbotrack-triage:file-host -->";
         return {
           action: "close",
           reason: "file-host",
@@ -186,7 +186,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
         };
       }
       if (verdict.kind === "commercial-store") {
-        const marker = "<!-- librecorsa-triage:commercial-store -->";
+        const marker = "<!-- turbotrack-triage:commercial-store -->";
         return {
           action: "close",
           reason: "commercial-store",
@@ -197,7 +197,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
             marker,
             "Thanks for the request!",
             "",
-            `\`${verdict.host}\` sells commercial 3D assets whose licenses don't permit open redistribution in LibreCorsa.`,
+            `\`${verdict.host}\` sells commercial 3D assets whose licenses don't permit open redistribution in Turbotrack.`,
             "",
             "Closing this one for now. If you find an openly licensed model or an original sim modder who grants written permission, feel free to open a new request with their page and reply.",
           ].join("\n"),
@@ -208,7 +208,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
     // 1c. Commercial game / studio / placeholder listed as creator
     const normCreator = normalizePhrase(creator);
     if (normCreator && BLOCKED_CREATOR_SET.has(normCreator)) {
-      const marker = "<!-- librecorsa-triage:blocked-creator -->";
+      const marker = "<!-- turbotrack-triage:blocked-creator -->";
       return {
         action: "close",
         reason: "blocked-creator",
@@ -219,7 +219,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
           marker,
           "Thanks for the request!",
           "",
-          `\`${creator.trim()}\` isn't an eligible independent modder—models ripped from commercial games or with an unknown creator can't be hosted or redistributed in LibreCorsa.`,
+          `\`${creator.trim()}\` isn't an eligible independent modder—models ripped from commercial games or with an unknown creator can't be hosted or redistributed in Turbotrack.`,
           "",
           "Closing this one for now until you get permission from an original creator/modder. Comment here with their original page and written reply if you do!",
           "",
@@ -230,7 +230,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
 
     // 1d. Missing model URL
     if (linkUrls.length === 0) {
-      const marker = "<!-- librecorsa-triage:missing-link -->";
+      const marker = "<!-- turbotrack-triage:missing-link -->";
       return {
         action: "close",
         reason: "missing-link",
@@ -266,8 +266,8 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
         ? `You selected **"The license allows it"**, but the license field (\`${license || "empty"}\`) doesn't list an open Creative Commons / CC0 license.`
         : missingWrittenProof
           ? `You selected **"The creator gave written permission"**, but there is no link or quote of the creator's reply in **Anything else?**.`
-          : `LibreCorsa can only add cars and tracks that either carry an open Creative Commons / CC0 license or have **explicit written permission from the original modder**.`;
-      const marker = "<!-- librecorsa-triage:needs-permission -->";
+          : `Turbotrack can only add cars and tracks that either carry an open Creative Commons / CC0 license or have **explicit written permission from the original modder**.`;
+      const marker = "<!-- turbotrack-triage:needs-permission -->";
       return {
         action: "close",
         reason: "needs-permission",
@@ -316,7 +316,7 @@ export function triageIssue({ title = "", body = "", labels = [], authorAssociat
     }
 
     if (missing.length > 0) {
-      const marker = "<!-- librecorsa-triage:needs-more-info -->";
+      const marker = "<!-- turbotrack-triage:needs-more-info -->";
       return {
         action: "needs_more_info",
         reason: "low-effort-bug",

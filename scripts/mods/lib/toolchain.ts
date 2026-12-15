@@ -82,7 +82,7 @@ export function failureReason(errorOutput: string): string | undefined {
 }
 
 function run(cmd: string, args: string[], what: string): void {
-  const dir = mkdtempSync(join(tmpdir(), "librecorsa-run-"));
+  const dir = mkdtempSync(join(tmpdir(), "turbotrack-run-"));
   const tail = join(dir, "stderr.txt");
   try {
     const r = spawnSync(process.execPath, ["-e", TEE, "--", tail, cmd, ...args], { cwd: REPO_ROOT, stdio: "inherit", env: process.env });

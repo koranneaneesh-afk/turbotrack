@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-// "Add to Steam": LibreCorsa as a non-Steam game in the player's Steam library, with the release's art, when they
+// "Add to Steam": Turbotrack as a non-Steam game in the player's Steam library, with the release's art, when they
 // ask for it (Settings in the game, appapi.go). It is what Steam ROM Manager, BoilR and Heroic do:
 //
 //   - Steam is found where it installs itself: on Windows where the registry says (HKCU\Software\Valve\Steam,
@@ -22,9 +22,9 @@ import (
 //     by default: a shortcut shows only to the account it is written for, and the launcher can't tell which of the
 //     computer's players asked.
 //   - Each account's config/shortcuts.vdf (binary VDF, steamvdf.go) is read, the game's entry added or brought up
-//     to date (one that runs this launcher, or one named LibreCorsa: never a second one), and written whole, every
+//     to date (one that runs this launcher, or one named Turbotrack: never a second one), and written whole, every
 //     other entry and field as it was, after a copy of the old file is kept beside it
-//     (shortcuts.vdf.librecorsa-backup).
+//     (shortcuts.vdf.turbotrack-backup).
 //   - A new entry's id is crc32(Exe + AppName) | 0x80000000, Exe as written (quoted), as Steam and those tools make
 //     it. An entry already there keeps its id: Steam keeps the play time, collections and pictures by it.
 //   - The art goes in config/grid/, named by that id: <id>p.jpg (the cover), <id>.jpg (the wide cover),
@@ -34,20 +34,20 @@ import (
 //     Steam runs, and the player is asked to quit it first. Steam is never closed for them.
 
 // steamAppName is the entry's name in the library
-const steamAppName = "LibreCorsa"
+const steamAppName = "Turbotrack"
 
 // steamDirEnv names a Steam folder to use instead of finding one: for tests, which must never touch a real Steam
-const steamDirEnv = "LIBRECORSA_STEAM_DIR"
+const steamDirEnv = "TURBOTRACK_STEAM_DIR"
 
 // steamBackupSuffix names the copy of shortcuts.vdf kept before it is written
-const steamBackupSuffix = ".librecorsa-backup"
+const steamBackupSuffix = ".turbotrack-backup"
 
 // steamGridArt are the art folder's pictures and the names Steam's grid folder takes them by, after the id
 var steamGridArt = []struct{ file, slot, ext string }{
-	{"librecorsa-cover-600x900.jpg", "p", ".jpg"},
-	{"librecorsa-header-920x430.jpg", "", ".jpg"},
-	{"librecorsa-hero-3840x1240.jpg", "_hero", ".jpg"},
-	{"librecorsa-logo-1280.png", "_logo", ".png"},
+	{"turbotrack-cover-600x900.jpg", "p", ".jpg"},
+	{"turbotrack-header-920x430.jpg", "", ".jpg"},
+	{"turbotrack-hero-3840x1240.jpg", "_hero", ".jpg"},
+	{"turbotrack-logo-1280.png", "_logo", ".png"},
 }
 
 // steamImageExts are the picture files Steam reads for a slot: another one in a slot the art goes in would be shown
@@ -194,9 +194,9 @@ func (s *steam) target(root string) steamTarget {
 		t.Exe = "flatpak-spawn"
 		t.LaunchPrefix = "--host " + quote(s.exe)
 	}
-	icon := "librecorsa-icon-512.png"
+	icon := "turbotrack-icon-512.png"
 	if s.goos == "windows" {
-		icon = "librecorsa-icon.ico"
+		icon = "turbotrack-icon.ico"
 	}
 	if p := filepath.Join(s.artDir, icon); s.artDir != "" && isFile(p) {
 		t.Icon = p
@@ -243,7 +243,7 @@ func (s *steam) runsLauncher(entry []*vdfNode) bool {
 	return false
 }
 
-// findEntry is the shortcuts map's entry for LibreCorsa: one that runs this launcher, else one named LibreCorsa (an
+// findEntry is the shortcuts map's entry for Turbotrack: one that runs this launcher, else one named Turbotrack (an
 // older copy's, or one added by hand)
 func (s *steam) findEntry(shortcuts *vdfNode) (entry *vdfNode, current bool) {
 	var named *vdfNode
@@ -302,7 +302,7 @@ type steamStatus struct {
 	// Found: Steam is installed, with Accounts accounts
 	Found    bool `json:"found"`
 	Accounts int  `json:"accounts"`
-	// Added: accounts whose entry runs this launcher; Other: accounts whose LibreCorsa entry runs another copy
+	// Added: accounts whose entry runs this launcher; Other: accounts whose Turbotrack entry runs another copy
 	Added int `json:"added"`
 	Other int `json:"other"`
 	// Running: Steam runs, so nothing can be written until it quits
@@ -343,7 +343,7 @@ func (s *steam) status() steamStatus {
 var (
 	errSteamRunning     = errors.New("Steam is running: quit Steam (Steam > Exit), then try again")
 	errSteamNotFound    = errors.New("Steam isn't installed for this user, or has no account yet")
-	errSteamUnavailable = errors.New("this LibreCorsa can't add itself to Steam")
+	errSteamUnavailable = errors.New("this Turbotrack can't add itself to Steam")
 )
 
 // steamResult is what an add did
@@ -353,7 +353,7 @@ type steamResult struct {
 	Accounts int    `json:"accounts"`
 }
 
-// add puts LibreCorsa in every account's library, or brings its entry and art up to date
+// add puts Turbotrack in every account's library, or brings its entry and art up to date
 func (s *steam) add() (*steamResult, error) {
 	if s.reason != "" {
 		return nil, fmt.Errorf("%w (%s)", errSteamUnavailable, s.reason)

@@ -1,4 +1,4 @@
-"""Put GRIP420's Sketchfab "Go Kart" on LibreCorsa's ported-car rig (the KA100 kart's body).
+"""Put GRIP420's Sketchfab "Go Kart" on Turbotrack's ported-car rig (the KA100 kart's body).
 
 usage: uv run --no-project --python 3.12 --with numpy --with pillow python -I scripts/cars/port_sketchfab_kart.py \
            <go-kart.glb> public/cars/ka100/model/ka100.glb [<f1-2007-honda.glb>]

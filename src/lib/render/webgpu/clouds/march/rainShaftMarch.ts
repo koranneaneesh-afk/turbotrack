@@ -28,7 +28,7 @@ export interface RainShaftMarchDeps {
   // The lowest layer's altitude, so the band's top IS the cell base and a
   // taller deck lifts the shafts with it
   baseHeight: Node<'float'>
-  // LibreCorsa: false when no shadow-length march runs (lightShafts off)
+  // Turbotrack: false when no shadow-length march runs (lightShafts off)
   sunLit?: boolean
   maxRayDistance: Node<'float'>
 }
@@ -85,7 +85,7 @@ export function createRainShaftMarch(deps: RainShaftMarchDeps) {
       // The cloud between this pixel and the sun, as the marched shadow length
       // the aerial perspective already computed. Without lightShafts there is
       // no such length, and the shafts stay lit under the deck
-      // LibreCorsa: without that length (sunLit false) the sun is left out
+      // Turbotrack: without that length (sunLit false) the sun is left out
       // instead: the shafts show only under a closed rain deck, which blocks it
       const sunTransmittance =
         deps.sunLit === false

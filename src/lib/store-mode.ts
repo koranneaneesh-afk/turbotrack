@@ -16,7 +16,7 @@
 /** The App Store build of the game, bundled in the iPhone, iPad and Mac app (`apple/`) */
 export const APPLE_APP = process.env.NEXT_PUBLIC_STORE_BUILD === "apple";
 
-const ANDROID_APP_REFERRER = "android-app://org.librecorsa.app";
+const ANDROID_APP_REFERRER = "android-app://org.turbotrack.app";
 const STORE_FLAG_KEY = "lc-store-build";
 
 let storeBuild: boolean | undefined;

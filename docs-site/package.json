@@ -1,7 +1,7 @@
 {
-  "name": "librecorsa-docs",
+  "name": "turbotrack-docs",
   "version": "0.0.0",
-  "description": "docs.librecorsa.org, built from the Markdown in ../docs",
+  "description": "docs.turbotrack.org, built from the Markdown in ../docs",
   "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",

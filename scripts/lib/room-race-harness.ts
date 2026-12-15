@@ -269,7 +269,7 @@ export class RoomRaceHarness {
     return this.guest ? [this.host, this.guest] : [this.host];
   }
 
-  /** The manager's events, as LibreCorsaSimulator.tsx hooks them up */
+  /** The manager's events, as TurbotrackSimulator.tsx hooks them up */
   private wire(s: Side): void {
     const mp = s.mp;
     mp.onRaceStart = (start) => this.startSide(s, start);

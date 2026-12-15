@@ -1,6 +1,6 @@
 /**
  * Keyboard steering (#64) and the keyboard / controller steering assist, as the game runs them: the assist settings
- * are built from the player's settings by `steeringAssistSettings`, as LibreCorsaSimulator builds them, and the keys
+ * are built from the player's settings by `steeringAssistSettings`, as TurbotrackSimulator builds them, and the keys
  * reach the cars the way the game sends them (`kbSteer`, with `padSteer` only when a controller is connected).
  *
  * On every vehicle model (AMG GT3, F1 2026 Rigid-Body, the 2026 Prototype on both engines, MTR 496R, Suzuki Liana), on

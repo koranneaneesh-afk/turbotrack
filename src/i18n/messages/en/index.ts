@@ -8,7 +8,7 @@
  *   setup      first-run setup and the device steps (wheel, controller, DualSense, touch)
  *   hud        the driving HUD, its notices and the lap and race screens
  *   hudStyles  the HUD layouts' own labels
- *   home       the home page (librecorsa.org)
+ *   home       the home page (turbotrack.org)
  *   board      the lap boards, the Hall of Fame and badges
  *   game       messages the simulation and its systems raise (track limits, penalties, connection, loading)
  *

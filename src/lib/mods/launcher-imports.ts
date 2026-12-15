@@ -8,7 +8,7 @@
  * browser sends by itself: the launcher refuses a call without either.
  */
 
-const HEADER = { "X-LibreCorsa-Launcher": "1" } as const;
+const HEADER = { "X-Turbotrack-Launcher": "1" } as const;
 
 /** The importers a folder can be recognised for (scripts/mods/importers/<kind>.ts), and what isn't one */
 export type ImportKind = "ac-track" | "ac-car" | "sd-track" | "sd-car" | "blender-track" | "unknown" | "archive" | "file" | "link";
@@ -230,7 +230,7 @@ async function askLauncher(): Promise<LauncherIdentity | null> {
     const res = await fetch("/__launcher", { cache: "no-store" });
     if (!res.ok) return null;
     const id = (await res.json()) as LauncherIdentity;
-    return id.app === "librecorsa-launcher" ? id : null;
+    return id.app === "turbotrack-launcher" ? id : null;
   } catch {
     return null;
   }
@@ -274,7 +274,7 @@ export const startConvert = async (folder: string, item?: string, lines?: LineMo
 export async function putInImportFolder(file: File): Promise<string> {
   const res = await fetch("/__launcher/import-file", {
     method: "POST",
-    headers: { ...HEADER, "Content-Type": "application/octet-stream", "X-LibreCorsa-File": encodeURIComponent(file.name) },
+    headers: { ...HEADER, "Content-Type": "application/octet-stream", "X-Turbotrack-File": encodeURIComponent(file.name) },
     body: file,
     cache: "no-store",
     credentials: "same-origin",
@@ -321,7 +321,7 @@ export const restartLauncherForUpdate = async (): Promise<void> => {
   await call("POST", "/__launcher/update/restart");
 };
 
-/** LibreCorsa in the player's Steam library (launcher/steam.go), as GET /__launcher/steam answers */
+/** Turbotrack in the player's Steam library (launcher/steam.go), as GET /__launcher/steam answers */
 export interface LauncherSteam {
   /** This launcher can add itself; `reason` says why not: "dev" (a clone), "translocated" (a macOS app run from Downloads) */
   available: boolean;
@@ -329,7 +329,7 @@ export interface LauncherSteam {
   /** Steam is installed, with this many accounts (each gets the game) */
   found: boolean;
   accounts: number;
-  /** Accounts whose entry runs this launcher, and accounts whose LibreCorsa entry runs another copy */
+  /** Accounts whose entry runs this launcher, and accounts whose Turbotrack entry runs another copy */
   added: number;
   other: number;
   /** Steam runs: nothing can be written until it quits */
@@ -338,11 +338,11 @@ export interface LauncherSteam {
   problem?: string;
 }
 
-/** Whether LibreCorsa is in Steam; a launcher released before this answers 404 (a LauncherError) */
+/** Whether Turbotrack is in Steam; a launcher released before this answers 404 (a LauncherError) */
 export const readLauncherSteam = (): Promise<LauncherSteam> => call("GET", "/__launcher/steam");
 
 /**
- * Adds LibreCorsa to Steam as a non-Steam game, with its art, or brings its entry and art up to date. Refused with
+ * Adds Turbotrack to Steam as a non-Steam game, with its art, or brings its entry and art up to date. Refused with
  * "steam-running" while Steam runs (it writes its shortcuts from memory when it quits), "no-steam", "unavailable"
  * or "steam-failed" (with the launcher's words).
  */

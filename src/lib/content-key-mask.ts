@@ -1,5 +1,5 @@
 /**
- * How the content keys (docs/HOSTED-CONTENT.md) reach the game's bundle: next.config.ts masks LIBRECORSA_CONTENT_KEY
+ * How the content keys (docs/HOSTED-CONTENT.md) reach the game's bundle: next.config.ts masks TURBOTRACK_CONTENT_KEY
  * into LC_CONTENT_SEAL, and the game unmasks it here (sealed-content.ts). A mask, not a lock: anyone who reads the
  * bundle and this file gets the key back. It only keeps the key from being a plain string to search the bundle for.
  */
@@ -38,7 +38,7 @@ function xorEach(keys: readonly Uint8Array[]): string {
 }
 
 /**
- * The bundle's form of LIBRECORSA_CONTENT_KEY (base64 keys, comma- or space-separated; "" when unset). Throws on a
+ * The bundle's form of TURBOTRACK_CONTENT_KEY (base64 keys, comma- or space-separated; "" when unset). Throws on a
  * key that isn't 32 bytes, so a mistyped secret stops the build rather than shipping a build that can't open anything.
  */
 export function maskContentKeys(raw: string | undefined): string {
@@ -48,9 +48,9 @@ export function maskContentKeys(raw: string | undefined): string {
     try {
       key = fromBase64(part);
     } catch {
-      throw new Error(`LIBRECORSA_CONTENT_KEY: key ${i + 1} is not base64`);
+      throw new Error(`TURBOTRACK_CONTENT_KEY: key ${i + 1} is not base64`);
     }
-    if (key.length !== KEY_BYTES) throw new Error(`LIBRECORSA_CONTENT_KEY: key ${i + 1} is ${key.length} bytes, expected ${KEY_BYTES}`);
+    if (key.length !== KEY_BYTES) throw new Error(`TURBOTRACK_CONTENT_KEY: key ${i + 1} is ${key.length} bytes, expected ${KEY_BYTES}`);
     return key;
   });
   return xorEach(keys);

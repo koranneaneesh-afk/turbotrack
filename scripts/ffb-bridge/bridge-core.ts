@@ -79,8 +79,8 @@ export function isOptionalPropertyNote(line: string): boolean {
 
 /**
  * An origin as a browser sends it in its Origin header (scheme://host[:port], lower case, default port left out, no
- * path or trailing slash), from what a player may type: "https://librecorsa.org/", " HTTPS://LibreCorsa.org ",
- * "librecorsa.org" (https assumed), quoted or not. Null when it can't be one.
+ * path or trailing slash), from what a player may type: "https://turbotrack.org/", " HTTPS://Turbotrack.org ",
+ * "turbotrack.org" (https assumed), quoted or not. Null when it can't be one.
  */
 export function normaliseOrigin(raw: string): string | null {
   let s = raw.trim().replace(/^["']+|["']+$/g, "").trim();

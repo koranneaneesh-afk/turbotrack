@@ -1,7 +1,7 @@
 /**
- * What has been written, filmed or discussed about LibreCorsa, for the press page (src/app/press/page.tsx).
- * Add an entry here and it shows up on librecorsa.org/press. Only list pages that are live and actually mention
- * LibreCorsa; the developer's own posts don't count as coverage. Written pieces go in COVERAGE, videos in CREATORS.
+ * What has been written, filmed or discussed about Turbotrack, for the press page (src/app/press/page.tsx).
+ * Add an entry here and it shows up on turbotrack.org/press. Only list pages that are live and actually mention
+ * Turbotrack; the developer's own posts don't count as coverage. Written pieces go in COVERAGE, videos in CREATORS.
  */
 
 export type CoverageKind = "Article" | "Review" | "News" | "Newsletter" | "Blog" | "Podcast" | "Listing";
@@ -37,37 +37,37 @@ export interface DiscussionItem {
 export const COVERAGE: CoverageItem[] = [
   {
     outlet: "Sim Racing Nation",
-    title: "LibreCorsa v0.3.0 Adds Offline Play and Mod Support",
-    url: "https://www.simracingnation.com/articles/librecorsa-v030-adds-offline-play-and-mod-support-4392",
+    title: "Turbotrack v0.3.0 Adds Offline Play and Mod Support",
+    url: "https://www.simracingnation.com/articles/turbotrack-v030-adds-offline-play-and-mod-support-4392",
     date: "2026-11-29",
     kind: "News",
   },
   {
     outlet: "Sim Racing Nation",
-    title: "LibreCorsa Adds Native Desktop and Android Apps",
-    url: "https://www.simracingnation.com/articles/librecorsa-adds-native-desktop-and-android-apps-2322",
+    title: "Turbotrack Adds Native Desktop and Android Apps",
+    url: "https://www.simracingnation.com/articles/turbotrack-adds-native-desktop-and-android-apps-2322",
     date: "2026-11-26",
     kind: "News",
   },
   {
     outlet: "Sim Racing Nation",
-    title: "LibreCorsa Plans WebGPU Upgrade for 24-Car Grids",
-    url: "https://www.simracingnation.com/articles/librecorsa-plans-webgpu-upgrade-for-24-car-grids-9895",
+    title: "Turbotrack Plans WebGPU Upgrade for 24-Car Grids",
+    url: "https://www.simracingnation.com/articles/turbotrack-plans-webgpu-upgrade-for-24-car-grids-9895",
     date: "2026-11-25",
     kind: "News",
   },
   {
     outlet: "simRacer.es",
-    title: "LibreCorsa: el simulador gratis en navegador con físicas a 500 Hz, clima dinámico y Force Feedback",
-    url: "https://simracer.es/librecorsa-el-simulador-gratis-en-navegador-con-fisicas-a-500-hz-clima-dinamico-y-force-feedback/",
+    title: "Turbotrack: el simulador gratis en navegador con físicas a 500 Hz, clima dinámico y Force Feedback",
+    url: "https://simracer.es/turbotrack-el-simulador-gratis-en-navegador-con-fisicas-a-500-hz-clima-dinamico-y-force-feedback/",
     date: "2026-11-05",
     kind: "Article",
     lang: "es",
   },
   {
     outlet: "Punto Informatico",
-    title: "LibreCorsa: la F1 open source nel browser, senza download",
-    url: "https://www.punto-informatico.it/librecorsa-corse-f1-browser-senza-download/",
+    title: "Turbotrack: la F1 open source nel browser, senza download",
+    url: "https://www.punto-informatico.it/turbotrack-corse-f1-browser-senza-download/",
     date: "2026-11-02",
     kind: "Article",
     author: "Davide Tommasi",
@@ -75,8 +75,8 @@ export const COVERAGE: CoverageItem[] = [
   },
   {
     outlet: "Q-Gin",
-    title: "LibreCorsa, il simulatore di guida gratis nel browser: F1, GT3 e fisica a 500 Hz senza installare nulla",
-    url: "https://www.q-gin.info/librecorsa-simulatore-guida-gratis-browser-f1-gt3/",
+    title: "Turbotrack, il simulatore di guida gratis nel browser: F1, GT3 e fisica a 500 Hz senza installare nulla",
+    url: "https://www.q-gin.info/turbotrack-simulatore-guida-gratis-browser-f1-gt3/",
     date: "2026-11-02",
     kind: "Article",
     author: "Flavio Lavoratori",
@@ -84,8 +84,8 @@ export const COVERAGE: CoverageItem[] = [
   },
   {
     outlet: "Automoto.it",
-    title: "L'anno di Le Mans Ultimate, LibreCorsa un sim nel browser, nuovo Asetek DD10 e Gran Turismo 7",
-    url: "https://www.automoto.it/news/l-anno-di-le-mans-ultimate-librecorsa-un-sim-nel-browser-nuovo-asetek-dd10-e-gran-turismo-7.html",
+    title: "L'anno di Le Mans Ultimate, Turbotrack un sim nel browser, nuovo Asetek DD10 e Gran Turismo 7",
+    url: "https://www.automoto.it/news/l-anno-di-le-mans-ultimate-turbotrack-un-sim-nel-browser-nuovo-asetek-dd10-e-gran-turismo-7.html",
     date: "2026-11-02",
     kind: "News",
     author: "Daniele Pascucci",
@@ -93,47 +93,47 @@ export const COVERAGE: CoverageItem[] = [
   },
   {
     outlet: "Computer Flash",
-    title: "LibreCorsa porta le corse di F1 nel browser, senza download",
-    url: "https://www.computerflash.net/librecorsa-porta-le-corse-di-f1-nel-browser-senza-download/",
+    title: "Turbotrack porta le corse di F1 nel browser, senza download",
+    url: "https://www.computerflash.net/turbotrack-porta-le-corse-di-f1-nel-browser-senza-download/",
     date: "2026-11-02",
     kind: "News",
     lang: "it",
   },
   {
     outlet: "SIGNAL news",
-    title: "LibreCorsa, il simulatore di guida gratis che gira nel browser",
-    url: "https://signalnews.it/articoli/librecorsa-simulatore-guida-browser-2026-11-01",
+    title: "Turbotrack, il simulatore di guida gratis che gira nel browser",
+    url: "https://signalnews.it/articoli/turbotrack-simulatore-guida-browser-2026-11-01",
     date: "2026-11-01",
     kind: "Article",
     lang: "it",
   },
   {
     outlet: "Sim Racing Nation",
-    title: "LibreCorsa Brings 500 Hz Sim Physics to Browsers",
-    url: "https://www.simracingnation.com/articles/librecorsa-brings-500-hz-sim-physics-to-browsers-3847",
+    title: "Turbotrack Brings 500 Hz Sim Physics to Browsers",
+    url: "https://www.simracingnation.com/articles/turbotrack-brings-500-hz-sim-physics-to-browsers-3847",
     date: "2026-11-01",
     kind: "News",
   },
   {
     outlet: "TuttoXAndroid",
-    title: "LibreCorsa: il simulatore di guida open source nel browser",
-    url: "https://www.tuttoxandroid.com/2026/11/librecorsa-il-simulatore-di-guida-open.html",
+    title: "Turbotrack: il simulatore di guida open source nel browser",
+    url: "https://www.tuttoxandroid.com/2026/11/turbotrack-il-simulatore-di-guida-open.html",
     date: "2026-11-01",
     kind: "Article",
     lang: "it",
   },
   {
     outlet: "Hardware Upgrade",
-    title: "Da zero al tracciato in secondi: LibreCorsa gira in qualsiasi browser",
-    url: "https://gaming.hwupgrade.it/news/videogames/da-zero-al-tracciato-in-secondi-librecorsa-gira-in-qualsiasi-browser_161375.html",
+    title: "Da zero al tracciato in secondi: Turbotrack gira in qualsiasi browser",
+    url: "https://gaming.hwupgrade.it/news/videogames/da-zero-al-tracciato-in-secondi-turbotrack-gira-in-qualsiasi-browser_161375.html",
     date: "2026-10-31",
     kind: "Review",
     lang: "it",
   },
   {
     outlet: "Computer Flash",
-    title: "Da zero al tracciato in secondi: LibreCorsa gira in qualsiasi browser",
-    url: "https://www.computerflash.net/da-zero-al-tracciato-in-secondi-librecorsa-gira-in-qualsiasi-browser/",
+    title: "Da zero al tracciato in secondi: Turbotrack gira in qualsiasi browser",
+    url: "https://www.computerflash.net/da-zero-al-tracciato-in-secondi-turbotrack-gira-in-qualsiasi-browser/",
     date: "2026-10-31",
     kind: "News",
     lang: "it",
@@ -149,8 +149,8 @@ export const COVERAGE: CoverageItem[] = [
   },
   {
     outlet: "Automoto.it",
-    title: "LibreCorsa: Simulatore gratis ed open source direttamente nel vostro browser",
-    url: "https://www.automoto.it/news/librecorsa-simulatore-gratis-ed-open-source-direttamente-nel-vostro-browser.html",
+    title: "Turbotrack: Simulatore gratis ed open source direttamente nel vostro browser",
+    url: "https://www.automoto.it/news/turbotrack-simulatore-gratis-ed-open-source-direttamente-nel-vostro-browser.html",
     date: "2026-10-29",
     kind: "Review",
     author: "Daniele Pascucci",
@@ -158,16 +158,16 @@ export const COVERAGE: CoverageItem[] = [
   },
   {
     outlet: "Eventi e News",
-    title: "LibreCorsa: Simulatore gratis ed open source direttamente nel vostro browser",
-    url: "https://www.eventi.news/librecorsa-simulatore-gratis-ed-open-source-direttamente-nel-vostro-browser",
+    title: "Turbotrack: Simulatore gratis ed open source direttamente nel vostro browser",
+    url: "https://www.eventi.news/turbotrack-simulatore-gratis-ed-open-source-direttamente-nel-vostro-browser",
     date: "2026-10-29",
     kind: "News",
     lang: "it",
   },
   {
     outlet: "BoxThisLap",
-    title: "LibreCorsa: Free Browser Racing Sim With 500 Hz Physics",
-    url: "https://boxthislap.org/librecorsa-free-browser-racing-simulator/",
+    title: "Turbotrack: Free Browser Racing Sim With 500 Hz Physics",
+    url: "https://boxthislap.org/turbotrack-free-browser-racing-simulator/",
     date: "2026-10-29",
     kind: "Article",
     author: "Alberto C.",
@@ -177,7 +177,7 @@ export const COVERAGE: CoverageItem[] = [
 /** Where a creator posted a video */
 export type CreatorPlatform = "YouTube" | "Instagram" | "TikTok";
 
-/** One video about LibreCorsa */
+/** One video about Turbotrack */
 export interface CreatorVideo {
   platform: CreatorPlatform;
   /** The video's own title or its caption's headline, as the creator wrote it; an English line when it has neither */
@@ -192,9 +192,9 @@ export interface CreatorVideo {
 }
 
 /**
- * Someone who made videos about LibreCorsa, shown as one card on the press page with each of their videos (the same
+ * Someone who made videos about Turbotrack, shown as one card on the press page with each of their videos (the same
  * video posted on several platforms included). Listed: public channels and accounts whose video passed about 1,000
- * views. Players' own lap clips belong on r/librecorsa instead.
+ * views. Players' own lap clips belong on r/turbotrack instead.
  */
 export interface Creator {
   /** The channel's name on YouTube; the account's handle on Instagram and TikTok, as its posts show it */
@@ -429,7 +429,7 @@ export const CREATORS: Creator[] = [
     videos: [
       {
         platform: "YouTube",
-        title: "LibreCorsa: O SIMULADOR de CORRIDA que RODA no NAVEGADOR!",
+        title: "Turbotrack: O SIMULADOR de CORRIDA que RODA no NAVEGADOR!",
         url: "https://www.youtube.com/watch?v=fVjHB4Owy1U",
         date: "2026-11-26",
         views: 31_351,
@@ -476,7 +476,7 @@ export const CREATORS: Creator[] = [
     videos: [
       {
         platform: "YouTube",
-        title: "LibreCorsa: Die Sim Racing Revolution im Browser? (Direct Drive)",
+        title: "Turbotrack: Die Sim Racing Revolution im Browser? (Direct Drive)",
         url: "https://www.youtube.com/watch?v=jEGIvq_EIkA",
         date: "2026-12-02",
         views: 10_773,
@@ -490,7 +490,7 @@ export const CREATORS: Creator[] = [
     videos: [
       {
         platform: "YouTube",
-        title: "LibreCorsa: un SIMULATORE nel browser, fatto con l’IA!",
+        title: "Turbotrack: un SIMULATORE nel browser, fatto con l’IA!",
         url: "https://www.youtube.com/watch?v=jb6DIh6-2wg",
         date: "2026-10-31",
         views: 9_087,
@@ -503,7 +503,7 @@ export const CREATORS: Creator[] = [
     videos: [
       {
         platform: "Instagram",
-        title: "Giornata pesante? Con LibreCorsa ti fai due giri in pista direttamente dal browser",
+        title: "Giornata pesante? Con Turbotrack ti fai due giri in pista direttamente dal browser",
         url: "https://www.instagram.com/p/DgX_7j6x3MJ/",
         date: "2026-11-30",
         views: 5_490,
@@ -515,14 +515,14 @@ export const CREATORS: Creator[] = [
     videos: [
       {
         platform: "YouTube",
-        title: "LibreCorsa - open-source racing simulator in your Browser",
+        title: "Turbotrack - open-source racing simulator in your Browser",
         url: "https://www.youtube.com/watch?v=-_mMah4gYg4",
         date: "2026-11-12",
         views: 3_998,
       },
       {
         platform: "YouTube",
-        title: "LibreCorsa - Okayama - GT3 - AI Race - Simracing in your Browser!",
+        title: "Turbotrack - Okayama - GT3 - AI Race - Simracing in your Browser!",
         url: "https://www.youtube.com/watch?v=XZqgtjHzPaU",
         date: "2026-11-14",
         views: 1_900,
@@ -547,14 +547,14 @@ export const CREATORS: Creator[] = [
 export const DISCUSSIONS: DiscussionItem[] = [
   {
     where: "X · CarManToday",
-    title: "Racing simulation in your browser: a post introducing LibreCorsa",
+    title: "Racing simulation in your browser: a post introducing Turbotrack",
     url: "https://x.com/CarManToday/status/2127186459010502873",
     date: "2026-11-29",
   },
   {
     where: "Open Web Arcade",
     title: "Listed in its directory of open-source browser games",
-    url: "https://openwebarcade.com/games/librecorsa",
+    url: "https://openwebarcade.com/games/turbotrack",
     date: "2026-11-23",
   },
   {
@@ -566,13 +566,13 @@ export const DISCUSSIONS: DiscussionItem[] = [
   {
     where: "Three.js Resources",
     title: "Listed among the games built with Three.js",
-    url: "https://threejsresources.com/tool/librecorsa",
+    url: "https://threejsresources.com/tool/turbotrack",
     date: "2026-11-11",
   },
   {
     // A plain repost has no page of its own: this links the trailer post it shared
     where: "X · three.js",
-    title: "The official three.js account reposted the LibreCorsa trailer",
+    title: "The official three.js account reposted the Turbotrack trailer",
     url: "https://x.com/alpyalay/status/2119537946831343645",
     date: "2026-11-08",
   },
@@ -590,7 +590,7 @@ export const DISCUSSIONS: DiscussionItem[] = [
   },
   {
     where: "GitHub · Game Night Access Adapter",
-    title: "An accessibility hackathon project that lets players drive LibreCorsa by camera, voice or phone",
+    title: "An accessibility hackathon project that lets players drive Turbotrack by camera, voice or phone",
     url: "https://github.com/Isomkevin/game-night-access-adapter",
     date: "2026-11-03",
   },
@@ -615,7 +615,7 @@ export const PRESS_SCREENSHOTS: { file: string; alt: string }[] = [
 ];
 
 /** The press kit download: every screenshot plus the logos (made by `npm run press-kit`) */
-export const PRESS_KIT_ZIP = "/press/librecorsa-press-kit.zip";
+export const PRESS_KIT_ZIP = "/press/turbotrack-press-kit.zip";
 
 /**
  * RISE Motordrome's own kit: Cycles renders of the Blender model the game's circuit is built from, in public/press/rise/.
@@ -650,18 +650,18 @@ export interface LauncherArtFile {
 /**
  * Art for game launchers (Playnite, Steam shortcuts, Heroic, Lutris, SteamGridDB), made by
  * `npm run launcher-art` (scripts/site/build-launcher-art.ts) and put in the press kit by `npm run press-kit`.
- * The renders show the LC26 prototype in the LibreCorsa #26 livery on RISE Motordrome's Bowl.
+ * The renders show the LC26 prototype in the Turbotrack #26 livery on RISE Motordrome's Bowl.
  */
 export const LAUNCHER_ART_DIR = "/press/launcher";
 export const LAUNCHER_ART: LauncherArtFile[] = [
-  { file: "librecorsa-cover-600x900.jpg", label: "Cover", width: 600, height: 900, use: "Playnite, Steam, Heroic, Lutris" },
-  { file: "librecorsa-header-920x430.jpg", label: "Wide cover", width: 920, height: 430, use: "Steam header, SteamGridDB" },
-  { file: "librecorsa-hero-3840x1240.jpg", label: "Background", width: 3840, height: 1240, use: "Steam hero, Playnite background" },
-  { file: "librecorsa-logo-1280.png", label: "Logo", width: 1280, height: 190, use: "Steam logo, transparent" },
-  { file: "librecorsa-logo.svg", label: "Logo", width: 1280, height: 190, use: "Any size" },
-  { file: "librecorsa-icon-512.png", label: "Icon", width: 512, height: 512, use: "Playnite, Steam shortcut" },
-  { file: "librecorsa-icon-256.png", label: "Icon", width: 256, height: 256, use: "Lutris, Steam shortcut" },
-  { file: "librecorsa-icon.ico", label: "Icon", width: 256, height: 256, use: "Windows shortcuts" },
+  { file: "turbotrack-cover-600x900.jpg", label: "Cover", width: 600, height: 900, use: "Playnite, Steam, Heroic, Lutris" },
+  { file: "turbotrack-header-920x430.jpg", label: "Wide cover", width: 920, height: 430, use: "Steam header, SteamGridDB" },
+  { file: "turbotrack-hero-3840x1240.jpg", label: "Background", width: 3840, height: 1240, use: "Steam hero, Playnite background" },
+  { file: "turbotrack-logo-1280.png", label: "Logo", width: 1280, height: 190, use: "Steam logo, transparent" },
+  { file: "turbotrack-logo.svg", label: "Logo", width: 1280, height: 190, use: "Any size" },
+  { file: "turbotrack-icon-512.png", label: "Icon", width: 512, height: 512, use: "Playnite, Steam shortcut" },
+  { file: "turbotrack-icon-256.png", label: "Icon", width: 256, height: 256, use: "Lutris, Steam shortcut" },
+  { file: "turbotrack-icon.ico", label: "Icon", width: 256, height: 256, use: "Windows shortcuts" },
 ];
 
 const newestFirst =<T extends { date: string }>(items: T[]) => [...items].sort((a, b) => b.date.localeCompare(a.date));

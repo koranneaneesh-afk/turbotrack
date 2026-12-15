@@ -243,7 +243,7 @@ export class ProbeGrid {
       let worker: Worker;
       try {
         // The bundler finds the worker's code by this exact `new Worker(new URL(...))` form
-        worker = new Worker(new URL("./probe-bake-worker.ts", import.meta.url), { type: "module", name: "librecorsa-probes" });
+        worker = new Worker(new URL("./probe-bake-worker.ts", import.meta.url), { type: "module", name: "turbotrack-probes" });
       } catch (e) {
         reject(e);
         return;

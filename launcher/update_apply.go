@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/librecorsa/librecorsa/launcher/internal/release"
+	"github.com/turbotrack/turbotrack/launcher/internal/release"
 )
 
 // Putting an update in place, and handing over to it. The staged release (update.go) replaces the installed one:
 //
-//   - macOS: the app bundle, whole. LibreCorsa.app moves aside to .LibreCorsa.app.update-old beside it, and the new one
+//   - macOS: the app bundle, whole. Turbotrack.app moves aside to .Turbotrack.app.update-old beside it, and the new one
 //     takes its name.
 //   - Linux: the launcher's folder, whole, the same way.
-//   - Windows: each thing in the launcher's folder the release brings (LibreCorsa.exe, game, converter). A running
+//   - Windows: each thing in the launcher's folder the release brings (Turbotrack.exe, game, converter). A running
 //     program can be renamed but not deleted, so each moves aside into .update-old-<time> in the folder first, the
 //     launcher itself with the rest, and the new one takes its place.
 //
@@ -43,7 +43,7 @@ const (
 	reasonDev          = "dev"          // a build with no version, or run in a clone
 	reasonNoKey        = "no-key"       // built without update-key.pub: it can only say a newer release is out
 	reasonUnsupported  = "unsupported"  // no release is built for this system
-	reasonNotApp       = "not-app"      // macOS: not run from LibreCorsa.app
+	reasonNotApp       = "not-app"      // macOS: not run from Turbotrack.app
 	reasonTranslocated = "translocated" // macOS: run from where it was downloaded, through App Translocation
 	reasonReadOnly     = "read-only"    // the folder it is in can't be written to
 	reasonLayout       = "layout"       // its folder isn't laid out as a release's
@@ -101,7 +101,7 @@ func (in *installation) changedDir() string {
 
 // canWrite reports whether a file can be created (and removed) in dir
 func canWrite(dir string) bool {
-	f, err := os.CreateTemp(dir, ".librecorsa-write-*")
+	f, err := os.CreateTemp(dir, ".turbotrack-write-*")
 	if err != nil {
 		return false
 	}
@@ -141,13 +141,13 @@ type appliedUpdate struct {
 	finish func()
 }
 
-// swap puts the staged release (the folder an archive held: LibreCorsa.app or LibreCorsa) in the installation's place
+// swap puts the staged release (the folder an archive held: Turbotrack.app or Turbotrack) in the installation's place
 func (in *installation) swap(staged string) (*appliedUpdate, error) {
 	next := in.newPath()
 	os.RemoveAll(next)
 	if err := moveTree(staged, next); err != nil {
 		os.RemoveAll(next)
-		return nil, fmt.Errorf("couldn't copy the update beside LibreCorsa: %w", err)
+		return nil, fmt.Errorf("couldn't copy the update beside Turbotrack: %w", err)
 	}
 	if in.goos == "windows" {
 		return in.swapItems(next)
@@ -159,11 +159,11 @@ func (in *installation) swap(staged string) (*appliedUpdate, error) {
 	}
 	if err := os.Rename(in.root, old); err != nil {
 		os.RemoveAll(next)
-		return nil, fmt.Errorf("couldn't move the installed LibreCorsa aside: %w", err)
+		return nil, fmt.Errorf("couldn't move the installed Turbotrack aside: %w", err)
 	}
 	if err := os.Rename(next, in.root); err != nil {
 		if rerr := os.Rename(old, in.root); rerr != nil {
-			return nil, fmt.Errorf("couldn't put the update in place (%v), nor the old LibreCorsa back (%v): it is in %s", err, rerr, old)
+			return nil, fmt.Errorf("couldn't put the update in place (%v), nor the old Turbotrack back (%v): it is in %s", err, rerr, old)
 		}
 		os.RemoveAll(next)
 		return nil, fmt.Errorf("couldn't put the update in place: %w", err)
@@ -255,7 +255,7 @@ func moveTree(src, dst string) error {
 
 // handoffEnv carries what a launcher tells the one it starts after an update (in the environment: other users can't
 // read it, as they can a command line)
-const handoffEnv = "LIBRECORSA_HANDOFF"
+const handoffEnv = "TURBOTRACK_HANDOFF"
 
 // handoff is what the launcher that installed an update passes to the new one
 type handoff struct {

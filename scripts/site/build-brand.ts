@@ -2,11 +2,11 @@
  * Writes every logo file from the one geometry (src/components/ui/logo/geometry.ts): `npm run brand`.
  *
  * public/branding/
- *   librecorsa-mark.svg          the emblem; switches to the small drawing below 32 px (favicon use)
- *   librecorsa-mark-mono.svg     the emblem in one colour (currentColor, black on its own); the manifest's monochrome icon
- *   librecorsa-logo.svg          full lock-up for dark backgrounds, wordmark and tagline as outlines
- *   librecorsa-logo-on-light.svg full lock-up for light backgrounds (LIBRE in void)
- *   librecorsa-logo-mono.svg     full lock-up in one colour
+ *   turbotrack-mark.svg          the emblem; switches to the small drawing below 32 px (favicon use)
+ *   turbotrack-mark-mono.svg     the emblem in one colour (currentColor, black on its own); the manifest's monochrome icon
+ *   turbotrack-logo.svg          full lock-up for dark backgrounds, wordmark and tagline as outlines
+ *   turbotrack-logo-on-light.svg full lock-up for light backgrounds (LIBRE in void)
+ *   turbotrack-logo-mono.svg     full lock-up in one colour
  *   icon-192.png, icon-512.png   "any" app icons: the emblem edge to edge on transparency
  *   icon-maskable-192.png, icon-maskable-512.png
  *                                full-bleed void square, emblem inside the 80 % safe circle
@@ -26,7 +26,7 @@ import { fullLockup, svgDoc } from "./brand/svg";
 
 const PUBLIC = join(process.cwd(), "public");
 const BRANDING = join(PUBLIC, "branding");
-const TITLE = "LibreCorsa";
+const TITLE = "Turbotrack";
 
 /**
  * A full-bleed void square with the emblem centred and scaled so its farthest drawn pixel stays inside the safe
@@ -70,16 +70,16 @@ async function main(): Promise<void> {
     );
   };
 
-  put(join(BRANDING, "librecorsa-mark.svg"), emblemSvg("color", "adaptive"));
+  put(join(BRANDING, "turbotrack-mark.svg"), emblemSvg("color", "adaptive"));
   put(
-    join(BRANDING, "librecorsa-mark-mono.svg"),
+    join(BRANDING, "turbotrack-mark-mono.svg"),
     emblemSvg("mono", "adaptive"),
   );
 
   for (const [tone, file] of [
-    ["on-dark", "librecorsa-logo.svg"],
-    ["on-light", "librecorsa-logo-on-light.svg"],
-    ["mono", "librecorsa-logo-mono.svg"],
+    ["on-dark", "turbotrack-logo.svg"],
+    ["on-light", "turbotrack-logo-on-light.svg"],
+    ["mono", "turbotrack-logo-mono.svg"],
   ] as const) {
     const l = fullLockup(tone);
     put(

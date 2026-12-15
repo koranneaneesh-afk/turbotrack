@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Port Assetto Corsa FMOD Studio (.bank / FSB5) car sound mods into LibreCorsa's Web Audio bank format.
+Port Assetto Corsa FMOD Studio (.bank / FSB5) car sound mods into Turbotrack's Web Audio bank format.
 
 Decodes embedded FSB5 audio streams (PCM16 or FMOD Vorbis) directly without requiring the Windows
 FMOD runtime, inspects FMOD Studio PMLB parameter layouts and INST autopitch reference RPMs when
@@ -380,7 +380,7 @@ def rebuild_vorbis(sample: Any) -> bytes:
     channels, rate = int(sample.channels), int(sample.frequency)
     ident = b"\x01vorbis" + struct.pack("<IBIiii", 0, channels, rate, 0, 0, 0)
     ident += bytes([(short.bit_length() - 1) | ((long_.bit_length() - 1) << 4), 1])
-    vendor = b"LibreCorsa port_ac_bank"
+    vendor = b"Turbotrack port_ac_bank"
     comment = b"\x03vorbis" + struct.pack("<I", len(vendor)) + vendor + struct.pack("<I", 0) + b"\x01"
 
     # The audio packets (each after its 16-bit length) and the granule position each ends on
@@ -3000,7 +3000,7 @@ def port_car(
             }
         )
 
-    # Sections this bank lacks, taken from another LibreCorsa bank (`reuse`: its folder, the loops named in `sections`
+    # Sections this bank lacks, taken from another Turbotrack bank (`reuse`: its folder, the loops named in `sections`
     # copied with their manifest entries, and its one-shots of the `oneshotRoles` this port did not make), and manifest
     # sections passed through as they are (`manifestExtras`)
     reuse = cfg.get("reuse")

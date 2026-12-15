@@ -1,8 +1,8 @@
 # Making mods
 
-Mod packages let you add new circuits, cars, liveries, and physics variants to LibreCorsa without modifying the game's source code. Mods are played in the **LibreCorsa desktop app** (the offline launcher, [launcher/README.md](../launcher/README.md)): drop an unpacked package into `Documents/LibreCorsa/mods/`, or import a `.zip` or folder in the game's **Mods** panel (or get one there from a [catalogue](#sharing-packages-through-a-catalogue)). The game on librecorsa.org takes no mods: like other sims, mods are files on the player's own computer. When you make mods in a clone, the dev server (`npm run dev`) has the Mods panel too.
+Mod packages let you add new circuits, cars, liveries, and physics variants to Turbotrack without modifying the game's source code. Mods are played in the **Turbotrack desktop app** (the offline launcher, [launcher/README.md](../launcher/README.md)): drop an unpacked package into `Documents/Turbotrack/mods/`, or import a `.zip` or folder in the game's **Mods** panel (or get one there from a [catalogue](#sharing-packages-through-a-catalogue)). The game on turbotrack.org takes no mods: like other sims, mods are files on the player's own computer. When you make mods in a clone, the dev server (`npm run dev`) has the Mods panel too.
 
-> **Data only, never code:** Because LibreCorsa's browser origin stores your driver identity key and saved data, mod packages are strictly data-only. Scripts, custom shaders, and HTML are never accepted or executed.
+> **Data only, never code:** Because Turbotrack's browser origin stores your driver identity key and saved data, mod packages are strictly data-only. Scripts, custom shaders, and HTML are never accepted or executed.
 
 ## How mods behave in-game and online
 
@@ -97,9 +97,9 @@ Package constraints enforced by the importer:
 
 ### Core fields
 
-- **`id`:** Uses the format `author.name`, containing only lowercase letters, digits, `-`, and `_`, with each segment starting with a letter or digit (`author` max 16 characters, `name` max 24 characters). This also serves as the folder name in `mods/`. Never change a package's `id` across releases: LibreCorsa treats a changed ID as a completely separate package.
+- **`id`:** Uses the format `author.name`, containing only lowercase letters, digits, `-`, and `_`, with each segment starting with a letter or digit (`author` max 16 characters, `name` max 24 characters). This also serves as the folder name in `mods/`. Never change a package's `id` across releases: Turbotrack treats a changed ID as a completely separate package.
 - **`version`:** Freeform string up to 32 characters (e.g., `1.0.0` or `2024-rc2`). Displayed in the Mods panel and in multiplayer rooms when a guest has a version mismatch.
-- **Internal item IDs (`tracks`, `cars`, `skins`):** Lowercase letters, digits, `-`, and `_`, starting with a letter or digit, up to 16 characters. At runtime, LibreCorsa namespaces every entry as `mod:<package>/<id>`, preventing collisions with built-in content or other mods.
+- **Internal item IDs (`tracks`, `cars`, `skins`):** Lowercase letters, digits, `-`, and `_`, starting with a letter or digit, up to 16 characters. At runtime, Turbotrack namespaces every entry as `mod:<package>/<id>`, preventing collisions with built-in content or other mods.
 - **`credit`:** Requires `author` and `license`; `url`, `authorUrl`, `licenseUrl`, and `note` are optional. All URLs must use `https://`. Credits appear on each circuit and car (and in the main credits list for circuits). Individual circuits or cars can override `credit` when created by a different author.
 
 ### Circuits (`tracks`)
@@ -134,9 +134,9 @@ For texture files:
 
 ### Cars (`cars`)
 
-A mod car pairs a custom 3D body and audio bank with one of LibreCorsa's built-in vehicle physics models (`physics`): `lc26`, `lc25`, `f12026-car`, `amg-gt3`, `liana`, `mtr-496r`, `lc-lmdh`, `nissan-r33-jgtc`, `nissan-r32-jtcc`, `bmw-m1-procar`, `vw-scirocco-gtx`, `chaparral-2d`, `chaparral-2d-67`, or `porsche-934-rsr`. By default, it inherits that base model's handling, garage setup ranges, tyres, and AI.
+A mod car pairs a custom 3D body and audio bank with one of Turbotrack's built-in vehicle physics models (`physics`): `lc26`, `lc25`, `f12026-car`, `amg-gt3`, `liana`, `mtr-496r`, `lc-lmdh`, `nissan-r33-jgtc`, `nissan-r32-jtcc`, `bmw-m1-procar`, `vw-scirocco-gtx`, `chaparral-2d`, `chaparral-2d-67`, or `porsche-934-rsr`. By default, it inherits that base model's handling, garage setup ranges, tyres, and AI.
 
-- **`model`:** Path to a GLB matching LibreCorsa's car rig. `scripts/cars/port_ac_car.py` generates compatible models (see [Porting cars](PORTING-CARS.md)).
+- **`model`:** Path to a GLB matching Turbotrack's car rig. `scripts/cars/port_ac_car.py` generates compatible models (see [Porting cars](PORTING-CARS.md)).
 - **`bodyPlan`:** Optional barrier-height outline polygon so wall collisions match your custom bodywork instead of the base car's shape. Generate one with `scripts/cars/measure-car-plans.ts`.
 - **`sound`:** Either a package-local audio bank with its recorded rev limiter (`{ "dir": "cars/gt-x/audio", "limiterRpm": 7500 }`) or a reference to any built-in car's audio, including `lc26` (`{ "car": "amg-gt3" }`). In either case, the sound bank automatically scales to the car's active rev limiter.
 - **`skins`:** The first entry describes the default paint baked into the GLB; subsequent entries are file-based liveries stored in `<model folder>/skins/<id>/` by default.
@@ -144,7 +144,7 @@ A mod car pairs a custom 3D body and audio bank with one of LibreCorsa's built-i
 
 #### Custom sound bank format
 
-When a mod car uses its own audio (`"sound": { "dir": "cars/gt-x/audio", "limiterRpm": 7500 }`), LibreCorsa loads a multi-grid Web Audio sound bank (`src/lib/sim/lc26-audio.ts`) from `sound.dir`. The folder holds a `manifest.json` alongside the audio files it names:
+When a mod car uses its own audio (`"sound": { "dir": "cars/gt-x/audio", "limiterRpm": 7500 }`), Turbotrack loads a multi-grid Web Audio sound bank (`src/lib/sim/lc26-audio.ts`) from `sound.dir`. The folder holds a `manifest.json` alongside the audio files it names:
 
 ```text
 cars/gt-x/audio/
@@ -185,7 +185,7 @@ cars/gt-x/audio/
     - `backfire_int`, `backfire_ext`, `pop_ext`: played on throttle lifts, downshift blips, and coasting crackles above `lift.popMinRpm` / `lift.crackleMinRpm` (`pop_ext` falls back to `backfire_ext` if omitted).
   - `mgu`: `{ "file", "channels", "rms", "baseRpm", "fullKw", "gain" }` for hybrid / electric motor whine.
   - `granular`: an engine recorded as rev sweeps, played cycle by cycle at the car's revs instead of crossfading the `engine` loops: `{ "tracks": [{ "file", "layer": "on" | "off", "source", "samples", "grains" }], "mix": { "int": { "<source>": gain }, "ext": { … } }, "trigger"?, "window"? }`. Each track is one mono sweep; `grains` lists the sample (at `sampleRate`) where each engine cycle (two crank turns) starts, one more entry than there are cycles; `source` names its microphone and `mix` sets each microphone's level per view. The player's car plays the sweeps where the browser has an AudioWorklet (a secure page); the other cars, and a browser without one, play the `engine` loops, which the bank still needs. `scripts/audio/port_ego_bdl.py` builds both from an EGO `.bdl` bundle.
-  - Raw ambient / assist loops: `skid` (`{ "int"?, "ext"? }`), `tractionControl`, `wind`, `tyreRolling`, and `bodywork` (`{ "file", "channels", "rms" }`). Any omitted loop leaves LibreCorsa's built-in procedural layer active.
+  - Raw ambient / assist loops: `skid` (`{ "int"?, "ext"? }`), `tractionControl`, `wind`, `tyreRolling`, and `bodywork` (`{ "file", "channels", "rms" }`). Any omitted loop leaves Turbotrack's built-in procedural layer active.
   - Mixing & shift tuning: `shift` (`{ "style": "sequential" | "manual", "clutchS"?, "cutS"? }`), `lift` (`{ "popMinRpm", "crackleMinRpm", "downshiftPopChance"? }`), `limiterRetriggerS`, `loadFilter` (`{ "coastHz", "loadHz", "tauS"? }`), and `viewTone` (`{ "int"?, "ext"? }` with `peakHz`, `peakDb`, `peakQ`, `shelfHz`, `shelfDb`).
 
 Minimal `manifest.json` example:
@@ -231,7 +231,7 @@ Minimal `manifest.json` example:
 }
 ```
 
-- **How `limiterRpm` scales pitch:** `sound.limiterRpm` in `mod.json` (valid from `1000` to `25000`) records the top rev limiter of the audio bank itself. At runtime (`src/lib/sim/CarAudio.ts`), LibreCorsa scales the live engine RPM by `sound.limiterRpm / physicsLimiterRpm` before feeding it to the bank, where `physicsLimiterRpm` is your car's active physics redline (`config.gearbox.gears.redline_rpm`, or the base model's limiter). That ensures the recording sweeps its full RPM grid and hits its `limiter` one-shot right at the physics rev limiter, even if the bank was recorded for a different redline. The same scaling applies when borrowing a built-in car's sound with `{ "car": "<id>" }`.
+- **How `limiterRpm` scales pitch:** `sound.limiterRpm` in `mod.json` (valid from `1000` to `25000`) records the top rev limiter of the audio bank itself. At runtime (`src/lib/sim/CarAudio.ts`), Turbotrack scales the live engine RPM by `sound.limiterRpm / physicsLimiterRpm` before feeding it to the bank, where `physicsLimiterRpm` is your car's active physics redline (`config.gearbox.gears.redline_rpm`, or the base model's limiter). That ensures the recording sweeps its full RPM grid and hits its `limiter` one-shot right at the physics rev limiter, even if the bank was recorded for a different redline. The same scaling applies when borrowing a built-in car's sound with `{ "car": "<id>" }`.
 - **Converting FMOD banks:** In a clone of the repository, `scripts/audio/port_ac_bank.py` decodes Assetto Corsa FMOD `.bank` (FSB5) files directly into this folder layout and `manifest.json` format.
 
 ### Custom physics patches
@@ -437,7 +437,7 @@ A catalogue lists data packages only: as with any package, nothing in one ever r
 
 Mod packages cannot currently:
 
-- Add physics features outside what LibreCorsa's vehicle simulation already models (patches tune existing parameters rather than adding new physics subsystems).
+- Add physics features outside what Turbotrack's vehicle simulation already models (patches tune existing parameters rather than adding new physics subsystems).
 - Define custom garage setup ranges, AI behaviour tables, or custom HUD layouts (inherited from the base car).
 - Replace or override built-in circuits, cars, or liveries (mods are strictly additive).
 - Execute scripts, shaders, or any other code.

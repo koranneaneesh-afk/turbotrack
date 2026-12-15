@@ -9,7 +9,7 @@
  * car's own dials (TC and ABS levels, brake bias, engine map) stay the driver's in practice, on the grid and in the race,
  * as in practice under the same preset (checked on a GT3 car).
  *
- * The steps follow LibreCorsaSimulator's: the save is `savePlayerSettings(own)` after every change of the player's own
+ * The steps follow TurbotrackSimulator's: the save is `savePlayerSettings(own)` after every change of the player's own
  * settings, every edit goes through `setSettings` (`holdRulesOverlay` while a race holds its rules), the entry's
  * overlay through `scheduledEntryOverlay`, and the settings reach the car as drive-session.ts's applySettings does.
  *
@@ -77,7 +77,7 @@ function applyToCar(car: Car, prev: PlayerSettings, next: PlayerSettings): void 
 }
 
 /**
- * The simulator's settings state, as LibreCorsaSimulator keeps it: the player's own (saved on every change), the drive's
+ * The simulator's settings state, as TurbotrackSimulator keeps it: the player's own (saved on every change), the drive's
  * overlay, and what holds it (a scheduled race's entry, the week's AI race while it runs). `car`: the car on track
  */
 class SimulatorSettings {

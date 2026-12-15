@@ -1,5 +1,5 @@
 /**
- * LC-LMDH (LibreCorsa LMDh Prototype) vehicle data for `VehiclePhysics` (same data model as the f12026-car, see
+ * LC-LMDH (Turbotrack LMDh Prototype) vehicle data for `VehiclePhysics` (same data model as the f12026-car, see
  * `F12026CarConfig`): a closed-cockpit endurance prototype to the LMDh technical regulations, with a twin-turbo V8, the
  * class's spec hybrid system on a seven-speed spec gearbox, rear-wheel drive and brake-by-wire rear brakes.
  *

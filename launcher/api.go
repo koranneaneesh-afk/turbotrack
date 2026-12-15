@@ -32,7 +32,7 @@ import (
 //     the browser marks as from another site (`Sec-Fetch-Site`) is refused.
 
 // apiHeader is the header every call to the API carries, with the value "1"
-const apiHeader = "X-LibreCorsa-Launcher"
+const apiHeader = "X-Turbotrack-Launcher"
 
 const (
 	importsPath   = identityPath + "/imports"
@@ -258,7 +258,7 @@ func writeAPIError(w http.ResponseWriter, status int, code, message string) {
 }
 
 // uploadNameHeader carries an uploaded archive's file name, URI-encoded (a header holds ASCII only)
-const uploadNameHeader = "X-LibreCorsa-File"
+const uploadNameHeader = "X-Turbotrack-File"
 
 // maxUploadBytes bounds an archive put in the import folder
 const maxUploadBytes = 32 << 30

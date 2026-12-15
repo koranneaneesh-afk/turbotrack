@@ -1,7 +1,7 @@
 /**
  * Browser half of `npm run launcher-art` (scripts/site/build-launcher-art.ts bundles and serves it).
  *
- * Draws one still of the LC26 prototype in the LibreCorsa #26 livery on RISE Motordrome with the game's desktop-High
+ * Draws one still of the LC26 prototype in the Turbotrack #26 livery on RISE Motordrome with the game's desktop-High
  * pipeline (`buildCircuitScene`, the golden-hour environment with the physical sky and clouds, `createPostFx` with 4x
  * MSAA), at the size and framing the runner asks for, so each launcher format is rendered at its own aspect.
  *

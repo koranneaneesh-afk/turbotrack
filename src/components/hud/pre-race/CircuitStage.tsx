@@ -18,7 +18,7 @@ import {
 } from "@/lib/show/circuit-stage";
 
 /**
- * The F1-style 3D holographic circuit stage (circuit-stage.ts), in LibreCorsa's colours: a projected 3D telemetry
+ * The F1-style 3D holographic circuit stage (circuit-stage.ts), in Turbotrack's colours: a projected 3D telemetry
  * grid floor, a real-width elevated 3D track ribbon with tall facing-shaded translucent holographic walls, glowing
  * sector rails (cyan S1 / volt S2 / pink S3), a chequered start/finish gantry strip, S1/S2/S3 callouts, clean
  * anti-overlap turn badges, and a high-speed comet streaking along the deck.

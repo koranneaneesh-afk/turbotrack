@@ -614,7 +614,7 @@ def build_glb(
 
     pad4()
     gltf = {
-        "asset": {"version": "2.0", "generator": "LibreCorsa extract_erp_track.py"},
+        "asset": {"version": "2.0", "generator": "Turbotrack extract_erp_track.py"},
         "scene": 0,
         "scenes": [{"nodes": root_children}],
         "nodes": nodes,

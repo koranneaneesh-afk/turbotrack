@@ -1,8 +1,8 @@
 # Porting wheels
 
-Steering, pedals, and buttons reach LibreCorsa through the browser's standard Gamepad API, so almost any wheel recognized by your OS can drive. Force feedback is different: the browser has to speak the wheel base's own HID protocol over WebHID (Chrome and Edge on HTTPS or `localhost`).
+Steering, pedals, and buttons reach Turbotrack through the browser's standard Gamepad API, so almost any wheel recognized by your OS can drive. Force feedback is different: the browser has to speak the wheel base's own HID protocol over WebHID (Chrome and Edge on HTTPS or `localhost`).
 
-This guide covers how LibreCorsa's WebHID force-feedback stack works, how to diagnose a wheel that pairs without moving, and how to implement and test a new protocol driver.
+This guide covers how Turbotrack's WebHID force-feedback stack works, how to diagnose a wheel that pairs without moving, and how to implement and test a new protocol driver.
 
 ## Code architecture
 
@@ -23,7 +23,7 @@ Wheel bases are commonly plugged into a Windows PC while your dev server runs on
 
 1. On the Windows PC, open `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, add `http://<LAN IP>:3000`, set the flag to **Enabled**, and relaunch Chrome.
 2. Disable the desktop centring spring in your wheel base's vendor software (MOZA Pit House, Fanatec Control Panel, etc.).
-3. In LibreCorsa, open **Settings > Force feedback**, enable **Force feedback**, click **Connect wheel**, select your wheel, hold the rim firmly, and click **Test** in the **Test direction** row. The wheel should pull right, then left.
+3. In Turbotrack, open **Settings > Force feedback**, enable **Force feedback**, click **Connect wheel**, select your wheel, hold the rim firmly, and click **Test** in the **Test direction** row. The wheel should pull right, then left.
 4. Switch Settings to **Advanced**, set **Damping** to `100%`, and turn the wheel by hand. If resistance increases noticeably while **Test direction** does nothing, the base is running condition effects properly and the bug is isolated to constant force.
 5. Click **Copy diagnostics** and save the output: it is your baseline for debugging.
 
@@ -65,7 +65,7 @@ Each D-pad above is a POV hat and steps the MFD. Chrome on Windows and macOS rea
 
 Most modern direct-drive bases speak USB HID PID. `webhid-ffb.ts` already handles three subtle firmware and OS traps; check diagnostics carefully for similar quirks:
 
-- **Chrome on Windows shuffles HID array usages:** Chrome does not have access to raw HID descriptors on Windows. Instead, Chromium reconstructs reports from Windows preparsed data (one item per usage) and orders them by bit offset using an unstable sort (`CreateReportDescriptions` in Chromium's `services/device/hid/hid_service_win.cc`). Because usages inside a single array share the same bit position, their order comes out scrambled. On the MOZA R9, effect types arrived reversed: requesting Constant Force sent Friction and requesting Damper sent Square, both silently accepted with zero motor output. On Windows, LibreCorsa now restores `Effect Type`, `Effect Operation`, `Block Load`, and `Device Control` to the canonical USB PID spec order (`UsageOrder`, `SPEC_SELECTOR_ORDER`), matching the spec's reference descriptor used by most firmware. If a base defines a non-standard usage order in firmware, inspect its raw descriptor on Linux, macOS, or via `hidapi` on Windows.
+- **Chrome on Windows shuffles HID array usages:** Chrome does not have access to raw HID descriptors on Windows. Instead, Chromium reconstructs reports from Windows preparsed data (one item per usage) and orders them by bit offset using an unstable sort (`CreateReportDescriptions` in Chromium's `services/device/hid/hid_service_win.cc`). Because usages inside a single array share the same bit position, their order comes out scrambled. On the MOZA R9, effect types arrived reversed: requesting Constant Force sent Friction and requesting Damper sent Square, both silently accepted with zero motor output. On Windows, Turbotrack now restores `Effect Type`, `Effect Operation`, `Block Load`, and `Device Control` to the canonical USB PID spec order (`UsageOrder`, `SPEC_SELECTOR_ORDER`), matching the spec's reference descriptor used by most firmware. If a base defines a non-standard usage order in firmware, inspect its raw descriptor on Linux, macOS, or via `hidapi` on Windows.
 - **1-bit flags declared as `0..0`:** The MOZA R9 declares its 1-bit `X`, `Y`, `Direction Enable`, and `Device Control` flags with a logical range of `0..0`. The parser treats `0..0` as full bit-width so `1` can still be encoded.
 - **Device Control exposed as bit flags:** Some wheel descriptors declare `Reset`, `Stop All`, `Enable Actuators`, etc. as individual 1-bit flags rather than a selector array. The parser supports both layouts.
 

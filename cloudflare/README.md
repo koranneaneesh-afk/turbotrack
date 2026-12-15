@@ -1,16 +1,16 @@
 # The online side
 
-`cloudflare/worker.js` serves librecorsa.org: the static export, the large files from R2, and under `/api` the
+`cloudflare/worker.js` serves turbotrack.org: the static export, the large files from R2, and under `/api` the
 game's online side (`cloudflare/api`). Every part of it is optional and has its own switch.
 
 | Part | What players get | Runs on | Switch (`vars` in `wrangler.jsonc`) |
 | :-- | :-- | :-- | :-- |
 | Room server (`api/room.ts`) | Room codes paired by this site, "room not found" at once, relay servers for networks that block a direct link | A Durable Object per room, asleep between messages; Cloudflare TURN for the relay | `ONLINE_ROOMS` |
-| Lap boards (`api/board.ts`) | The online leaderboard and the weekly challenge's board | D1 (`librecorsa-board`) and R2 (`librecorsa-ghosts`) | `ONLINE_BOARD` |
+| Lap boards (`api/board.ts`) | The online leaderboard and the weekly challenge's board | D1 (`turbotrack-board`) and R2 (`turbotrack-ghosts`) | `ONLINE_BOARD` |
 | Race server (`api/race.ts`) | Scheduled races | A Durable Object per race, which passes every car's state on while it runs | `ONLINE_RACES` |
-| Usage counter (`api/usage.ts`) | Nothing they see: minutes driven per day, circuit, car, mode and country, and on their own input, screen, weather, assists and build, for the owner | D1 (`librecorsa-board`, tables `usage_daily`, `usage_extra` and `usage_reports`), added up by the Worker's cron | `ONLINE_USAGE` |
+| Usage counter (`api/usage.ts`) | Nothing they see: minutes driven per day, circuit, car, mode and country, and on their own input, screen, weather, assists and build, for the owner | D1 (`turbotrack-board`, tables `usage_daily`, `usage_extra` and `usage_reports`), added up by the Worker's cron | `ONLINE_USAGE` |
 | Live count (`api/presence.ts`) | "LIVE · 23 driving now" on the title screen | One Durable Object that counts the tabs' connections pinged in the last minute | `ONLINE_LIVE` |
-| Player accounts (`api/accounts/`) | Optional sign-in with Discord, Google, Steam or a passkey: names kept on the account (they never lapse), a save the account's devices share, link codes for the desktop app | D1 (`librecorsa-accounts`, plus `drivers.account_id` and `account_keys` on `librecorsa-board`) and R2 (`librecorsa-ghosts`, under `accounts/ghosts/`) | `ONLINE_ACCOUNTS` |
+| Player accounts (`api/accounts/`) | Optional sign-in with Discord, Google, Steam or a passkey: names kept on the account (they never lapse), a save the account's devices share, link codes for the desktop app | D1 (`turbotrack-accounts`, plus `drivers.account_id` and `account_keys` on `turbotrack-board`) and R2 (`turbotrack-ghosts`, under `accounts/ghosts/`) | `ONLINE_ACCOUNTS` |
 
 The game asks `GET /api/config` at run time, so a switch set to `"off"` (then `npx wrangler deploy`, or a push to
 main) takes effect without a new build of the game, which falls back by itself: room codes go through the public
@@ -48,9 +48,9 @@ no account.
 ## Setting it up on another account
 
 ```sh
-npx wrangler d1 create librecorsa-board            # put the id it prints in wrangler.jsonc
-npx wrangler r2 bucket create librecorsa-ghosts
-npx wrangler d1 migrations apply librecorsa-board --remote
+npx wrangler d1 create turbotrack-board            # put the id it prints in wrangler.jsonc
+npx wrangler r2 bucket create turbotrack-ghosts
+npx wrangler d1 migrations apply turbotrack-board --remote
 npx wrangler secret put TURN_KEY_ID                # optional: a TURN key from the Cloudflare dashboard (Realtime > TURN)
 npx wrangler secret put TURN_KEY_API_TOKEN
 npx wrangler secret put ADMIN_KEY                  # optional: the key of the private /admin page (a long random string)
@@ -66,9 +66,9 @@ game never asks for an online side.
 ### Player accounts
 
 ```sh
-npx wrangler d1 create librecorsa-accounts                    # put the id it prints in wrangler.jsonc (ACCOUNTS_DB)
-npx wrangler d1 migrations apply librecorsa-accounts --remote
-npx wrangler d1 migrations apply librecorsa-board --remote    # migration 0011: drivers.account_id and account_keys
+npx wrangler d1 create turbotrack-accounts                    # put the id it prints in wrangler.jsonc (ACCOUNTS_DB)
+npx wrangler d1 migrations apply turbotrack-accounts --remote
+npx wrangler d1 migrations apply turbotrack-board --remote    # migration 0011: drivers.account_id and account_keys
 npx wrangler secret put DISCORD_CLIENT_ID                     # optional: Discord sign-in shows once both are set
 npx wrangler secret put DISCORD_CLIENT_SECRET
 npx wrangler secret put GOOGLE_CLIENT_ID                      # optional: Google sign-in shows once both are set
@@ -80,17 +80,17 @@ The redirect each provider must allow, exactly:
 
 | Provider | Redirect URI |
 | :-- | :-- |
-| Discord | `https://librecorsa.org/api/auth/callback/discord` |
-| Google | `https://librecorsa.org/api/auth/callback/google` |
-| Steam | `https://librecorsa.org/api/auth/callback/steam` (sent with each sign-in; nothing to register) |
+| Discord | `https://turbotrack.org/api/auth/callback/discord` |
+| Google | `https://turbotrack.org/api/auth/callback/google` |
+| Steam | `https://turbotrack.org/api/auth/callback/steam` (sent with each sign-in; nothing to register) |
 
 - **Discord** ([developer portal](https://discord.com/developers/applications)): **New Application** (call it
-  LibreCorsa). Under **OAuth2**, copy the **Client ID**, press **Reset Secret** and copy the **Client Secret**, and add
+  Turbotrack). Under **OAuth2**, copy the **Client ID**, press **Reset Secret** and copy the **Client Secret**, and add
   the redirect above under **Redirects**. Leave **Public Client** off. No bot is needed. The game asks for the scope
   `identify` only, which gives the user id; the server keeps that id and nothing else.
 - **Google** ([Cloud console](https://console.cloud.google.com/)): make a project. Under **Google Auth Platform**, set
-  up the consent screen: the app name LibreCorsa, a support email, `librecorsa.org` as an authorised domain, the privacy
-  policy `https://librecorsa.org/privacy`, the audience **External**, and publish it to production. Add no scopes: the
+  up the consent screen: the app name Turbotrack, a support email, `turbotrack.org` as an authorised domain, the privacy
+  policy `https://turbotrack.org/privacy`, the audience **External**, and publish it to production. Add no scopes: the
   game asks for `openid` only, which needs no review, and Google then sends the account's `sub` and no email or name.
   Under **Clients**, make an OAuth client of type **Web application** with the redirect above under **Authorized
   redirect URIs** (no JavaScript origins are needed), and copy its client ID and secret.
@@ -99,7 +99,7 @@ The redirect each provider must allow, exactly:
 
 ```sh
 npm run build                                       # once, so ./out exists (or pass --assets <an empty folder>)
-npx wrangler d1 migrations apply librecorsa-board --local
+npx wrangler d1 migrations apply turbotrack-board --local
 npx wrangler dev --port 8787
 ```
 
@@ -107,9 +107,9 @@ and in `.env.local` for `npm run dev`: `NEXT_PUBLIC_ONLINE_API=http://127.0.0.1:
 committed): `DEV_ORIGINS=http://127.0.0.1:3000,http://localhost:3000`, `ADMIN_KEY=<any local key>` for `/admin`, and `RACE_SLOT_S=120` for a race every two
 minutes instead of twenty.
 
-Accounts locally: `npx wrangler d1 migrations apply librecorsa-accounts --local` as well, and start the Worker with
+Accounts locally: `npx wrangler d1 migrations apply turbotrack-accounts --local` as well, and start the Worker with
 `npx wrangler dev --port 8787 --infer-origin-from-routes=false`: without the flag it sees every request as one to
-librecorsa.org (the route in `wrangler.jsonc`), and passkeys and sign-in redirects then name the wrong site. On plain
+turbotrack.org (the route in `wrangler.jsonc`), and passkeys and sign-in redirects then name the wrong site. On plain
 http the session cookie is `lc_session` (not `__Host-lc_session`, which needs https). Cookies and passkeys go by host
 name, so use
 `localhost` for both the game and the Worker (`NEXT_PUBLIC_ONLINE_API=http://localhost:8787/api`, and

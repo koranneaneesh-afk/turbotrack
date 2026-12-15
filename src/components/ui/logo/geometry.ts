@@ -1,6 +1,6 @@
 /**
- * The one source of the LibreCorsa logo: the LC emblem (full and small), the outlined wordmark, the bars and the
- * lock-up proportions. `LibreCorsaLogo.tsx` draws from it at runtime and `scripts/site/build-brand.ts` writes every file in
+ * The one source of the Turbotrack logo: the LC emblem (full and small), the outlined wordmark, the bars and the
+ * lock-up proportions. `TurbotrackLogo.tsx` draws from it at runtime and `scripts/site/build-brand.ts` writes every file in
  * public/branding and public/favicon.ico from it (`npm run brand`), so no rendition is kept by hand.
  *
  * The hex values below are the mark's own colours and are defined only here. Chalk, volt, void, cyan, crimson and

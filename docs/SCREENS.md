@@ -1,6 +1,6 @@
 # Triple screens
 
-LibreCorsa can draw three monitors side by side as three separate views, one per screen. Each side screen gets a view turned and framed for where that monitor actually stands, so the world runs straight across the seams and the cars beside you look the right size and speed. A single wide view stretched across three angled monitors cannot do this. Menus and the HUD stay on the centre screen.
+Turbotrack can draw three monitors side by side as three separate views, one per screen. Each side screen gets a view turned and framed for where that monitor actually stands, so the world runs straight across the seams and the cars beside you look the right size and speed. A single wide view stretched across three angled monitors cannot do this. Menus and the HUD stay on the centre screen.
 
 Set it up under **Settings > Display > Screens**.
 

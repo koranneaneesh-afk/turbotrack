@@ -23,8 +23,8 @@ const EXECUTABLES = new Set(EXECUTABLE_EXTENSIONS);
 /** People with a role in the repo or a merged commit. Everyone else (NONE, FIRST_TIMER, ...) is checked. */
 const TRUSTED_ASSOCIATIONS = new Set(["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"]);
 
-const OWN_ORG = "librecorsa";
-const OWN_DOMAIN = "librecorsa.org";
+const OWN_ORG = "turbotrack";
+const OWN_DOMAIN = "turbotrack.org";
 
 // Stops at whitespace, quotes and the brackets that close a Markdown link or an HTML attribute.
 const URL_RE = /https?:\/\/[^\s<>()[\]"'`]+/gi;
@@ -143,7 +143,7 @@ export function noticeFor({ links, login, where }) {
     NOTICE_MARKER,
     what,
     "",
-    "If you got that file in an email notification, don't open it. LibreCorsa runs in the browser and never needs you to download a tool or patch from a comment.",
+    "If you got that file in an email notification, don't open it. Turbotrack runs in the browser and never needs you to download a tool or patch from a comment.",
     "",
     "To share logs, paste them as text or attach a screenshot.",
   ].join("\n");

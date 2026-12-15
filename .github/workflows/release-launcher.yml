@@ -27,8 +27,8 @@ permissions:
 
 env:
   SIGNPATH_ORGANIZATION_ID: 915def1d-d8da-483d-9c78-1533563d92de
-  SIGNPATH_PROJECT_SLUG: librecorsa
-  # The artifact configuration that signs LibreCorsa.exe and ffb/FfbHelper.exe (a zip holding both, as upload-artifact
+  SIGNPATH_PROJECT_SLUG: turbotrack
+  # The artifact configuration that signs Turbotrack.exe and ffb/FfbHelper.exe (a zip holding both, as upload-artifact
   # makes it)
   SIGNPATH_ARTIFACT_CONFIGURATION_SLUG: launcher
 
@@ -63,7 +63,7 @@ jobs:
 
       # Tag builds are signed with release-signing once the repository variable SIGNPATH_SIGN_RELEASES is "true",
       # which waits for SignPath's production certificate. Until then a tag build ships unsigned. SignPath's artifact
-      # configuration signs only a LibreCorsa.exe whose product version is the one passed. No policy: the Windows
+      # configuration signs only a Turbotrack.exe whose product version is the one passed. No policy: the Windows
       # package job packs the launcher unsigned and Sign the Windows launcher is skipped.
       - name: Pick SignPath signing policy
         id: signing
@@ -101,21 +101,21 @@ jobs:
       - name: Build static export
         env:
           NEXT_PUBLIC_BASE_PATH: ""
-          # The online side, which the launcher passes on to librecorsa.org
+          # The online side, which the launcher passes on to turbotrack.org
           NEXT_PUBLIC_ONLINE_API: "/api"
-          # List every car and circuit, the ones not in the repository served from librecorsa.org
+          # List every car and circuit, the ones not in the repository served from turbotrack.org
           NEXT_PUBLIC_HOSTED_CONTENT: "1"
           NEXT_PUBLIC_BUILD: ${{ github.sha }}
           # The key the hosted models are sealed with (docs/HOSTED-CONTENT.md): the app opens them with it
-          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+          TURBOTRACK_CONTENT_KEY: ${{ secrets.TURBOTRACK_CONTENT_KEY }}
         run: npm run build
 
-      # RISE Motordrome, the LC26 and the LC25 as librecorsa.org serves them, so a fresh install drives offline on its
+      # RISE Motordrome, the LC26 and the LC25 as turbotrack.org serves them, so a fresh install drives offline on its
       # first start. Fails if a model isn't sealed on the site (or, made from a Creative Commons model, isn't plain) or
       # doesn't open with this build's key
       - name: Put RISE Motordrome, the LC26 and the LC25 in the export
         env:
-          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+          TURBOTRACK_CONTENT_KEY: ${{ secrets.TURBOTRACK_CONTENT_KEY }}
         run: node scripts/site/fetch-launcher-seed.mjs out
 
       - name: Pack the export
@@ -136,7 +136,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      # The Windows leg's unsigned LibreCorsa.exe, which Sign the Windows launcher sends to SignPath. Only that leg sets
+      # The Windows leg's unsigned Turbotrack.exe, which Sign the Windows launcher sends to SignPath. Only that leg sets
       # it, and a matrix job's outputs combine its legs' (an empty one overwrites nothing).
       unsigned_launcher_id: ${{ steps.unsigned.outputs.artifact-id }}
     strategy:
@@ -221,7 +221,7 @@ jobs:
             echo "::error::Apple signing secrets missing:$missing (set all six, or none to sign ad hoc)"
             exit 1
           fi
-          keychain="$RUNNER_TEMP/librecorsa-signing.keychain-db"
+          keychain="$RUNNER_TEMP/turbotrack-signing.keychain-db"
           keychain_password="$(openssl rand -hex 32)"
           echo "::add-mask::$keychain_password"
           security create-keychain -p "$keychain_password" "$keychain"
@@ -264,8 +264,8 @@ jobs:
           node launcher/build.mjs --bundle --only "${{ matrix.targets }}" --version "$VERSION" $extra
 
       # Signed in a job of its own (Sign the Windows launcher), so a signing request waiting for its approver holds up
-      # nothing here: this leg hands over the unsigned LibreCorsa.exe and its force feedback helper ffb/FfbHelper.exe
-      # (the zip SignPath takes, LibreCorsa.exe at its root), and the unpacked app they
+      # nothing here: this leg hands over the unsigned Turbotrack.exe and its force feedback helper ffb/FfbHelper.exe
+      # (the zip SignPath takes, Turbotrack.exe at its root), and the unpacked app they
       # goes back into. Both are kept a week, for "Re-run failed jobs" on a request nobody approved in time. Neither
       # name starts with launcher-, which the release job downloads.
       - name: Upload unsigned launcher for SignPath
@@ -275,8 +275,8 @@ jobs:
         with:
           name: signpath-unsigned-launcher
           path: |
-            launcher/dist/windows-amd64/LibreCorsa/LibreCorsa.exe
-            launcher/dist/windows-amd64/LibreCorsa/ffb/FfbHelper.exe
+            launcher/dist/windows-amd64/Turbotrack/Turbotrack.exe
+            launcher/dist/windows-amd64/Turbotrack/ffb/FfbHelper.exe
           if-no-files-found: error
           retention-days: 7
 
@@ -309,8 +309,8 @@ jobs:
         run: |
           export NOTARY_API_KEY="$RUNNER_TEMP/notary-api-key.p8"
           for target in ${TARGETS//,/ }; do
-            app="launcher/dist/$target/LibreCorsa.app"
-            zip="$RUNNER_TEMP/LibreCorsa-$target.zip"
+            app="launcher/dist/$target/Turbotrack.app"
+            zip="$RUNNER_TEMP/Turbotrack-$target.zip"
             ditto -c -k --keepParent "$app" "$zip"
             launcher/tools/notarise.sh "$zip"
             rm -f "$zip"
@@ -335,7 +335,7 @@ jobs:
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
         run: |
           export NOTARY_API_KEY="$RUNNER_TEMP/notary-api-key.p8"
-          for dmg in launcher/dist/LibreCorsa-*.dmg; do
+          for dmg in launcher/dist/Turbotrack-*.dmg; do
             launcher/tools/notarise.sh "$dmg"
             xcrun stapler staple "$dmg"
             xcrun stapler validate "$dmg"
@@ -364,18 +364,18 @@ jobs:
               fi
             fi
           }
-          for zip in launcher/dist/LibreCorsa-*-mac-*.zip; do
+          for zip in launcher/dist/Turbotrack-*-mac-*.zip; do
             dir="$(mktemp -d)"
             ditto -x -k "$zip" "$dir"
-            codesign --verify --deep --strict --verbose=2 "$dir/LibreCorsa.app"
-            codesign --display --verbose=2 "$dir/LibreCorsa.app" 2>&1 | grep -E "^(Identifier|Authority|TeamIdentifier|Timestamp|Runtime Version|CodeDirectory)"
-            xcrun stapler validate "$dir/LibreCorsa.app"
-            assess "$dir/LibreCorsa.app" --type execute
+            codesign --verify --deep --strict --verbose=2 "$dir/Turbotrack.app"
+            codesign --display --verbose=2 "$dir/Turbotrack.app" 2>&1 | grep -E "^(Identifier|Authority|TeamIdentifier|Timestamp|Runtime Version|CodeDirectory)"
+            xcrun stapler validate "$dir/Turbotrack.app"
+            assess "$dir/Turbotrack.app" --type execute
             rm -rf "$dir"
             # As an update puts it in place (unpackUpdate, and copyTree to another disk): signature and ticket whole
             (cd launcher && LAUNCHER_UPDATE_ARCHIVE="$GITHUB_WORKSPACE/$zip" go test -count=1 -run TestUpdateKeepsMacSignature .)
           done
-          for dmg in launcher/dist/LibreCorsa-*.dmg; do
+          for dmg in launcher/dist/Turbotrack-*.dmg; do
             assess "$dmg" --type open --context context:primary-signature
           done
 
@@ -387,15 +387,15 @@ jobs:
           name: launcher-${{ matrix.platform }}
           if-no-files-found: error
           path: |
-            launcher/dist/LibreCorsa-*.zip
-            launcher/dist/LibreCorsa-*.tar.gz
-            launcher/dist/LibreCorsa-*.dmg
+            launcher/dist/Turbotrack-*.zip
+            launcher/dist/Turbotrack-*.tar.gz
+            launcher/dist/Turbotrack-*.dmg
 
       - name: Remove the signing keychain (mac)
         if: always() && matrix.platform == 'mac'
         shell: bash
         run: |
-          keychain="$RUNNER_TEMP/librecorsa-signing.keychain-db"
+          keychain="$RUNNER_TEMP/turbotrack-signing.keychain-db"
           if [ -f "$keychain" ]; then security delete-keychain "$keychain"; fi
           rm -f "$RUNNER_TEMP/notary-api-key.p8" "$RUNNER_TEMP/developer-id.p12" "$RUNNER_TEMP/DeveloperIDG2CA.cer"
 
@@ -473,24 +473,24 @@ jobs:
       - name: Use the signed launcher
         shell: bash
         run: |
-          if [ ! -f launcher/dist-signed/LibreCorsa.exe ]; then
-            echo "::error::SignPath returned no LibreCorsa.exe"
+          if [ ! -f launcher/dist-signed/Turbotrack.exe ]; then
+            echo "::error::SignPath returned no Turbotrack.exe"
             ls -R launcher/dist-signed
             exit 1
           fi
-          cp launcher/dist-signed/LibreCorsa.exe launcher/dist/windows-amd64/LibreCorsa/LibreCorsa.exe
+          cp launcher/dist-signed/Turbotrack.exe launcher/dist/windows-amd64/Turbotrack/Turbotrack.exe
           if [ ! -f launcher/dist-signed/ffb/FfbHelper.exe ]; then
             echo "::error::SignPath returned no ffb/FfbHelper.exe"
             ls -R launcher/dist-signed
             exit 1
           fi
-          cp launcher/dist-signed/ffb/FfbHelper.exe launcher/dist/windows-amd64/LibreCorsa/ffb/FfbHelper.exe
+          cp launcher/dist-signed/ffb/FfbHelper.exe launcher/dist/windows-amd64/Turbotrack/ffb/FfbHelper.exe
 
       - name: Check the signatures (windows)
         shell: pwsh
         run: |
-          foreach ($file in @("LibreCorsa.exe", "ffb/FfbHelper.exe")) {
-            $signature = Get-AuthenticodeSignature "launcher/dist/windows-amd64/LibreCorsa/$file"
+          foreach ($file in @("Turbotrack.exe", "ffb/FfbHelper.exe")) {
+            $signature = Get-AuthenticodeSignature "launcher/dist/windows-amd64/Turbotrack/$file"
             if (-not $signature.SignerCertificate) {
               Write-Error "$file has no Authenticode signature"
               exit 1
@@ -509,7 +509,7 @@ jobs:
         with:
           name: launcher-win
           if-no-files-found: error
-          path: launcher/dist/LibreCorsa-*.zip
+          path: launcher/dist/Turbotrack-*.zip
 
   release:
     name: Update manifest and release
@@ -570,7 +570,7 @@ jobs:
           retention-days: 1
 
       # A signed SLSA build provenance attestation for each file people download, so anyone can check a file came
-      # from this workflow at this tag: gh attestation verify <file> -R librecorsa/librecorsa
+      # from this workflow at this tag: gh attestation verify <file> -R turbotrack/turbotrack
       - name: Attest build provenance
         if: github.event_name == 'push'
         continue-on-error: true
@@ -593,6 +593,6 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --latest \
-            --title "LibreCorsa $VERSION ($GITHUB_REF_NAME)" \
+            --title "Turbotrack $VERSION ($GITHUB_REF_NAME)" \
             --notes-file launcher/release-notes.md \
             --generate-notes

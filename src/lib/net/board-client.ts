@@ -622,7 +622,7 @@ export function pinOwnRow<R extends { rank: number; mine?: boolean; gapBefore?: 
 }
 
 /** Browser storage key for the player's saved online leaderboard filter toggles */
-export const BOARD_FILTER_PREFS_KEY = "librecorsa.boardFilters";
+export const BOARD_FILTER_PREFS_KEY = "turbotrack.boardFilters";
 
 /** Saved toggle state for OnlineBoard filters (unfiltered by default) */
 export interface BoardFilterPrefs {

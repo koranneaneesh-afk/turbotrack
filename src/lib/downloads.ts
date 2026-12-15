@@ -82,8 +82,8 @@ export const RELEASE_LINKS = {
   appGuideUrl: `${DOCS_URL}/playing/downloads/`,
 } as const;
 
-/** A desktop file's name, as launcher/build.mjs makes it: LibreCorsa-<version>-<platform>.<format> */
-const desktopFile = (platform: string): string => `LibreCorsa-${DESKTOP_RELEASE.version}-${platform}`;
+/** A desktop file's name, as launcher/build.mjs makes it: Turbotrack-<version>-<platform>.<format> */
+const desktopFile = (platform: string): string => `Turbotrack-${DESKTOP_RELEASE.version}-${platform}`;
 
 export const PLATFORM_DOWNLOADS: readonly PlatformDownload[] = [
   {
@@ -128,7 +128,7 @@ export const PLATFORM_DOWNLOADS: readonly PlatformDownload[] = [
     name: "Linux",
     release: DESKTOP_RELEASE,
     get installNote() { return t("game.downloads.linuxTarNote"); },
-    installCommand: `tar -xzf ${desktopFile("linux-x64.tar.gz")} && ./LibreCorsa/librecorsa`,
+    installCommand: `tar -xzf ${desktopFile("linux-x64.tar.gz")} && ./Turbotrack/turbotrack`,
     artifacts: [
       {
         id: "linux-x64",
@@ -149,7 +149,7 @@ export const PLATFORM_DOWNLOADS: readonly PlatformDownload[] = [
         id: "android-apk",
         get label() { return t("game.downloads.androidApkLabel"); },
         get detail() { return t("game.downloads.androidApkDetail"); },
-        file: "LibreCorsa-0.2.2-android.apk",
+        file: "Turbotrack-0.2.2-android.apk",
         sizeBytes: 1_329_339,
       },
     ],

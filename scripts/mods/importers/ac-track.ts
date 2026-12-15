@@ -194,7 +194,7 @@ export function trackLicence(folder: string, layoutDirs: string | string[], sett
 export function licenceNotice(entry: AutoEntry, lic: TrackLicence, gameCircuits: { id: string; author: string }[] = entry._auto.gameCircuit ? [entry._auto.gameCircuit] : []): string[] {
   const lines: string[] = [];
   for (const g of gameCircuits) {
-    lines.push(`LibreCorsa hosts this circuit as "${g.id}", with ${g.author}'s permission for the game. That permission is the game's: it doesn't cover your copy.`);
+    lines.push(`Turbotrack hosts this circuit as "${g.id}", with ${g.author}'s permission for the game. That permission is the game's: it doesn't cover your copy.`);
   }
   if (lic.kunos) {
     lines.push(

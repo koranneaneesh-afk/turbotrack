@@ -1,231 +1,8 @@
 @import "tailwindcss";
 @import "./palette.css";
 
-/*
- * Latin Extended and Vietnamese for the UI fonts (Turkish ş ğ İ, Polish, Czech, Romanian; Vietnamese ế ữ ặ and the
- * like). The fonts next/font loads (layout.tsx) are the Latin subset only; these faces cover the extended ranges and sit
- * first in every stack below, so a browser downloads one only when a page shows one of its letters. Chinese, Korean
- * and Arabic come from the system's fonts.
- */
-@font-face {
-  font-family: "LC Geist Ext";
-  src: url("./fonts/geist-latin-ext-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "LC Geist Mono Ext";
-  src: url("./fonts/geist-mono-latin-ext-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-latin-ext-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-latin-ext-600-italic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-latin-ext-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-latin-ext-700-italic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Vietnamese: declared after Latin Extended, so these answer first for the letters both cover */
-@font-face {
-  font-family: "LC Geist Ext";
-  src: url("./fonts/geist-vietnamese-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: "LC Geist Mono Ext";
-  src: url("./fonts/geist-mono-vietnamese-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-vietnamese-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-vietnamese-600-italic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-vietnamese-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: "LC Chakra Ext";
-  src: url("./fonts/chakra-petch-vietnamese-700-italic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/*
- * The rest of Geist and Geist Mono (Cyrillic, Greek, more symbols): the files layout.tsx loads hold Latin and the
- * symbols the UI's own text uses (scripts/site/subset-ui-fonts.py, which also writes these ranges), so a name on a lap
- * board in Cyrillic still draws in Geist, from a file downloaded only then
- */
-@font-face {
-  font-family: "LC Geist Ext";
-  src: url("./fonts/geist-more-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+02D8-02D9, U+02DB, U+0306, U+030B-030C, U+0312, U+031B, U+0326, U+0328, U+0335-0338, U+039B, U+03A9, U+03BB, U+0400-045F, U+0462-0463, U+046A-046B, U+0472-0475, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B3, U+04B6-04B7, U+04BA-04BB, U+04C0, U+04CF, U+04D8-04D9, U+04E2-04E3, U+04E8-04E9, U+04EE-04EF, U+0E3F, U+2070, U+2077-2079, U+2082-2089, U+2116-2117, U+2126, U+2153-2155, U+215B-215E, U+2195-2199, U+219D, U+21A9-21AA, U+21B0-21B1, U+21B3-21B5, U+21E4-21E5, U+21E7, U+2206, U+220F, U+2211, U+221E, U+222B, U+2236, U+2260, U+2460-2468, U+24EA, U+24FF, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25CF, U+2639-263A, U+2776-277E, U+3003, U+301C, U+F8FF, U+FB01-FB02;
-}
-@font-face {
-  font-family: "LC Geist Mono Ext";
-  src: url("./fonts/geist-mono-more-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+02D8-02D9, U+02DB, U+0306, U+030B-030C, U+0312, U+031B, U+0326, U+0328, U+0335-0338, U+039B, U+03A9, U+03BB, U+0400-045F, U+0462-0463, U+046A-046B, U+0472-0475, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B3, U+04B6-04B7, U+04BA-04BB, U+04C0, U+04CF, U+04D8-04D9, U+04E2-04E3, U+04E8-04E9, U+04EE-04EF, U+0E3F, U+2070, U+2077-2079, U+2082-2089, U+2107, U+2116-2117, U+2153-2155, U+215B-215E, U+2195-2199, U+219D, U+21A9-21AA, U+21B0-21B1, U+21B3-21B5, U+21E4-21E5, U+21E7, U+2206, U+220F, U+2211, U+221E, U+222B, U+2236, U+2260, U+2326-2327, U+23CE, U+240B-240C, U+2423, U+2460-2468, U+24EA, U+24FF, U+2501-259F, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25CF, U+2776-277E, U+3003, U+301C, U+F8FF;
-}
+/* Display font is loaded via next/font in layout.tsx (Orbitron). Body/mono use system stacks defined below. */
 
-/*
- * Scripts the UI fonts don't draw. Their glyphs come from the system's fonts, which have no italic: a slanted copy
- * reads badly in Chinese, Korean and Arabic, so the display font's italic stays upright there. Arabic letters join, and
- * letter-spacing pulls them apart. Korean breaks lines between words, not inside them. These sit outside the Tailwind
- * layers so they win over the tracking utilities.
- */
-:lang(zh), :lang(ko), :lang(ar) {
-  font-synthesis-style: none;
-}
-html:lang(ar) * {
-  letter-spacing: normal;
-}
-:lang(ko) {
-  word-break: keep-all;
-}
-
-
-/*
- * Design tokens (docs/DESIGN.md §2-§5). Every colour, radius, shadow and easing a component uses comes from here:
- * `bg-lc-volt`, `text-lc-fog`, `border-lc-line`, `rounded-lc-card`, `shadow-lc-sheet`, `ease-lc`.
- * No hex value belongs in a component.
- */
-@theme {
-  /* Brand and focus */
-  --color-lc-volt: #ccff00; /* the cursor, the main action, the player */
-  --color-lc-volt-hi: #d9ff33; /* volt under the pointer */
-  --color-lc-volt-dim: #99bf00; /* volt pressed */
-
-  /* Meaning */
-  --color-lc-crimson: #ff2a3c; /* losing time, invalid, braking, alerts, destructive */
-  --color-lc-cyan: #00e5ff; /* information, an open panel, ERS and aero */
-  --color-lc-purple: #b845ff; /* overall fastest */
-  --color-lc-green: #00e676; /* personal best, gaining time, success */
-  --color-lc-amber: #ffb300; /* caution, warnings */
-  --color-lc-pink: #ff6b8a; /* third sector on maps */
-  /* Text in a soft badge: crimson and purple a quarter of the way to chalk, so they hold 4.5:1 on a 12 % fill */
-  --color-lc-crimson-hi: #fc5d6c;
-  --color-lc-purple-hi: #c772fe;
-
-  /* Podium tiers (overhead nameplates, rankings) */
-  --color-lc-podium-gold: #ffd43b;
-  --color-lc-podium-silver: #cfd6e3;
-  --color-lc-podium-bronze: #e09152;
-
-  /* Colour-blind palettes only (palette.css): the pairs that stay apart without red against green */
-  --color-lc-azure: #4da6ff;
-  --color-lc-tangerine: #ff8a1f;
-  --color-lc-lemon: #f2e24a;
-  --color-lc-copper: #d98162; /* best, apart from caution, the player's volt and information in red-green vision */
-
-  /* Surfaces, darkest first */
-  --color-lc-well: #050608; /* inset wells inside a card: inputs, stat tiles */
-  --color-lc-void: #08090d; /* the canvas, ink on volt */
-  --color-lc-carbon: #11131a; /* panels and cards */
-  --color-lc-titanium: #1b1f2b; /* raised wells, slider track, an off switch */
-  --color-lc-line: #262b3d; /* hairlines inside a sheet, a chosen pill */
-  --color-lc-keyline: #3a4157; /* key caps, prompt outlines, hairline under the pointer */
-
-  /* Text, dimmest first */
-  --color-lc-dim: #5b6275; /* placeholders, disabled text */
-  --color-lc-slate: #8e96aa; /* labels, secondary text */
-  --color-lc-fog: #c5cbd8; /* body copy on dark sheets */
-  --color-lc-chalk: #f5f7fa; /* primary text */
-
-  /* Shape */
-  --radius-lc-sheet: 26px; /* a sheet over the scene */
-  --radius-lc-card: 20px; /* a card inside a sheet */
-  --radius-lc-tile: 16px; /* choice tiles, content cards, rail entries, cards nested in a card */
-  --radius-lc-row: 12px; /* setting rows, wells, inputs */
-  --radius-lc-nub: 8px; /* badges, small tiles inside a row or a HUD panel */
-
-  /* Depth: one shadow per level, hairline or shadow but not both for the same edge */
-  --shadow-lc-pop: 0 10px 28px rgba(0, 0, 0, 0.52); /* popovers, toasts, HUD panels */
-  --shadow-lc-sheet: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --shadow-lc-focus: 0 0 0 3px rgba(204, 255, 0, 0.18); /* the cursor's halo */
-
-  /* Motion: 200 ms on this curve for every state change */
-  --ease-lc: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Faces, set on <html> by next/font (layout.tsx) */
-@theme inline {
-  /* Semantic colours (palette.css): `text-lc-gain`, `bg-lc-loss/15`, `border-lc-best` */
-  --color-lc-gain: var(--lc-sem-gain);
-  --color-lc-loss: var(--lc-sem-loss);
-  --color-lc-best: var(--lc-sem-best);
-  /* The same meanings as text on their own 12 % fill (soft badges) */
-  --color-lc-best-ink: var(--lc-sem-best-ink);
-  --color-lc-loss-ink: var(--lc-sem-loss-ink);
-  --color-lc-caution: var(--lc-sem-caution);
-  --color-lc-info: var(--lc-sem-info);
-  --color-lc-cold: var(--lc-sem-cold);
-  --color-lc-ideal: var(--lc-sem-ideal);
-  --color-lc-hot: var(--lc-sem-hot);
-  --font-lc-display: "LC Chakra Ext", var(--font-chakra), "Segoe UI", system-ui, sans-serif;
-  --font-lc-body: "LC Geist Ext", var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-lc-mono: "LC Geist Mono Ext", var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-/* Stacking order of the fixed layers: `z-(--z-lc-menu)` */
 :root {
   --z-lc-hud: 10;
   --z-lc-touch: 20;
@@ -296,9 +73,9 @@ html:lang(ar) * {
 :root {
   color-scheme: dark;
 
-  /* ---- LibreCorsa Brand & Telemetry Palette ---- */
-  --lc-volt: #ccff00;          /* Primary Brand: Endurance Pro-Class Acid Volt */
-  --lc-volt-dim: #99bf00;      /* Pressed / Secondary Volt */
+  /* ---- Turbotrack Brand & Telemetry Palette ---- */
+  --lc-volt: #ff5a1f;          /* Primary Brand: Endurance Pro-Class Acid Volt */
+  --lc-volt-dim: #d94a18;      /* Pressed / Secondary Volt */
   --lc-crimson: #ff2a3c;       /* Secondary Brand: Monza Rosso / Braking Zone */
   --lc-cyan: #00e5ff;          /* Engineering / Aero X-Mode / WebRTC Telemetry */
   --lc-void: #08090d;          /* Deepest Asphalt Canvas */
@@ -359,7 +136,7 @@ body {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
 
-/* ---- LibreCorsa In-Race Telemetry HUD ---- */
+/* ---- Turbotrack In-Race Telemetry HUD ---- */
 .hud-panel {
   background: linear-gradient(165deg, rgba(17, 19, 26, 0.88) 0%, rgba(8, 9, 13, 0.93) 100%);
   border: 1px solid rgba(38, 43, 61, 0.95);
@@ -451,8 +228,8 @@ body {
     outline: 2px solid var(--lc-volt);
     outline-offset: 2px;
     box-shadow:
-      0 0 0 5px rgba(204, 255, 0, 0.14),
-      0 0 22px rgba(204, 255, 0, 0.28);
+      0 0 0 5px rgba(255, 90, 31, 0.14),
+      0 0 22px rgba(255, 90, 31, 0.28);
   }
   /* Toggles and sliders hide their input inside a label: ring the whole row */
   :where(label):has(:where(input):focus-visible),
@@ -460,7 +237,7 @@ body {
     outline: 2px solid var(--lc-volt);
     outline-offset: 1px;
     border-radius: 12px;
-    background-color: rgba(204, 255, 0, 0.06);
+    background-color: rgba(255, 90, 31, 0.06);
   }
   :where(label) :where(input[type="range"]):focus-visible,
   :where(html[data-input="pad"]) :where(label) :where(input[type="range"]):focus {
@@ -811,7 +588,7 @@ body {
     border-radius: 50%;
     background: #f5f7fa;
     border: 4px solid #ccff00;
-    box-shadow: 0 0 0 5px rgba(204, 255, 0, 0.14);
+    box-shadow: 0 0 0 5px rgba(255, 90, 31, 0.14);
   }
   .lc-range::-moz-range-thumb {
     width: 13px;
@@ -887,10 +664,10 @@ body {
   @keyframes lc-listen {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.5);
+      box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.5);
     }
     50% {
-      box-shadow: 0 0 0 6px rgba(204, 255, 0, 0);
+      box-shadow: 0 0 0 6px rgba(255, 90, 31, 0);
     }
   }
   /* Flags */
@@ -1075,7 +852,7 @@ body {
 }
 
 /*
- * The career's pre-race show (hud/pre-race/): F1-broadcast motion grammar in LibreCorsa's colours — razor-sharp wipes,
+ * The career's pre-race show (hud/pre-race/): F1-broadcast motion grammar in Turbotrack's colours — razor-sharp wipes,
  * angled speed-blade cuts, corner-bracket reveals, carbon speedline backdrops, and the wheel-hub dive blackout.
  */
 .lc-show-stripes {

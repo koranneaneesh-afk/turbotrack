@@ -1,5 +1,5 @@
 /**
- * Puts RISE Motordrome and the LC26 and LC25 Prototypes, as librecorsa.org serves them, into the export the desktop app
+ * Puts RISE Motordrome and the LC26 and LC25 Prototypes, as turbotrack.org serves them, into the export the desktop app
  * carries (release-launcher.yml, before the export is packed), so a fresh install drives offline on its first start.
  * The launcher serves that export when it has no copy of its own (launcher/mirror.go), byte for byte.
  *
@@ -9,7 +9,7 @@
  * one from the site. The exception is a model made from a Creative Commons model (the LC26's and LC25's bodies, RISE
  * Motordrome's trees), which must arrive plain: its licence doesn't allow sealing it (PLAIN_MODELS in
  * scripts/lib/content-seal.mjs).
- * With the content key at hand (LIBRECORSA_CONTENT_KEY, as the export's build has it) each sealed GLB must also open
+ * With the content key at hand (TURBOTRACK_CONTENT_KEY, as the export's build has it) each sealed GLB must also open
  * with it, so the app never ships models its own build can't open.
  *
  * With no dev-content.json the repository still carries RISE and the LC26 itself, and the export already has them.

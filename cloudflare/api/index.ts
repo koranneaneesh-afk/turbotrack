@@ -1,5 +1,5 @@
 /**
- * librecorsa.org's online API, served by the site Worker under /api (cloudflare/worker.js):
+ * turbotrack.org's online API, served by the site Worker under /api (cloudflare/worker.js):
  *   GET /api/config               which online features this deployment has switched on
  *   GET /api/rooms/<CODE>         WebSocket to a private room's server (room.ts)
  *   POST /api/laps, GET /api/laps, GET /api/laps/<id>   the lap boards (board.ts)
@@ -117,11 +117,11 @@ async function liveCount(ns: DurableObjectNamespace, url: URL): Promise<number |
 }
 
 /**
- * The App Store app's origin: the iPhone, iPad and Mac app runs the game at librecorsa://app
- * (apple/LibreCorsa/GameServer.swift). It passes its HTTP calls on with the site's own Origin, but a WebSocket can't go
+ * The App Store app's origin: the iPhone, iPad and Mac app runs the game at turbotrack://app
+ * (apple/Turbotrack/GameServer.swift). It passes its HTTP calls on with the site's own Origin, but a WebSocket can't go
  * that way, so it opens its sockets here (NEXT_PUBLIC_ONLINE_SOCKET_BASE) with its own. No browser page can claim it.
  */
-const APP_ORIGINS: readonly string[] = ["librecorsa://app"];
+const APP_ORIGINS: readonly string[] = ["turbotrack://app"];
 
 /**
  * The request's Origin when it may call the API: the site itself, the App Store app, or a development origin from

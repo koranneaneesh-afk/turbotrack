@@ -32,7 +32,7 @@ export const GT7_SDR_TARGET_FB = GT7_SDR_PAPER_WHITE / GT7_REFERENCE_LUMINANCE;
 export const GT7_SDR_CORRECTION_FACTOR = 1.0 / GT7_SDR_TARGET_FB;
 
 /**
- * Scales LibreCorsa's exposed PBR Linear sRGB scene values into GT7 framebuffer units
+ * Scales Turbotrack's exposed PBR Linear sRGB scene values into GT7 framebuffer units
  * (`1.0 = 100 cd/m²`). At `1.75`, a `1.0` linear surface maps to `175 cd/m²` (~0.826 sRGB output,
  * matching our existing golden-hour exposure calibration) while preserving highlight roll-off up to
  * ~2.1x linear (direct noon white paint and clouds) before full white convergence.
@@ -242,7 +242,7 @@ export function gt7ToneMap(
   return [clamp(oR, 0.0, hi), clamp(oG, 0.0, hi), clamp(oB, 0.0, hi)];
 }
 
-/** Convenience SDR GT7 tone mapper with LibreCorsa's calibrated defaults */
+/** Convenience SDR GT7 tone mapper with Turbotrack's calibrated defaults */
 export function gt7ToneMapSdr(r: number, g: number, b: number): [number, number, number] {
   return gt7ToneMap(r, g, b, GT7_SDR_DEFAULTS);
 }

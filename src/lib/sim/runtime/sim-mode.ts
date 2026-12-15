@@ -9,7 +9,7 @@
  */
 export type SimMode = "main" | "worker";
 
-const STORAGE_KEY = "librecorsa.simMode";
+const STORAGE_KEY = "turbotrack.simMode";
 
 export function simMode(): SimMode {
   if (typeof window === "undefined" || typeof Worker === "undefined") return "main";

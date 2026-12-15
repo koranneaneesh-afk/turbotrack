@@ -258,7 +258,7 @@ async function main() {
     assert.match(read('src/lib/home/drive-link.ts'), /CAREER_PARAM = "career"/);
     assert.match(read('src/components/home/play.ts'), /CAREER_HREF = careerHref\(PLAY_HREF\)/);
     assert.match(read('src/components/home/HomeHub.tsx'), /href=\{CAREER_HREF\}/);
-    assert.match(read('src/components/LibreCorsaSimulator.tsx'), /if \(takeCareerLink\(\)\) career\.openScreen\(\)/);
+    assert.match(read('src/components/TurbotrackSimulator.tsx'), /if \(takeCareerLink\(\)\) career\.openScreen\(\)/);
     const tile = JSON.parse(read('src/i18n/messages/en/home.json')).hub.careerTile;
     const notes = JSON.parse(read('src/i18n/notes/home.json'));
     for (const key of ['title', 'hint', 'label']) {

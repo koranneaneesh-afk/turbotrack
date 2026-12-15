@@ -125,9 +125,9 @@ function main1(): void {
     let seen = 0;
     for (const file of files) {
       const text = readFileSync(file, "utf8");
-      for (const m of text.matchAll(/["'`]((?:bugesera|librecorsa|lc)\.[A-Za-z0-9_.-]*)/g)) {
+      for (const m of text.matchAll(/["'`]((?:bugesera|turbotrack|lc)\.[A-Za-z0-9_.-]*)/g)) {
         const key = m[1];
-        if (key === "librecorsa.org" || STORAGE_PREFIXES.includes(key as (typeof STORAGE_PREFIXES)[number])) continue;
+        if (key === "turbotrack.org" || STORAGE_PREFIXES.includes(key as (typeof STORAGE_PREFIXES)[number])) continue;
         seen++;
         // A template literal's head ("lc.garage.presets.") stands for its family
         if (classifyKey(key.endsWith(".") ? `${key}x` : key) === null) unplaced.add(key);
@@ -145,23 +145,23 @@ function main1(): void {
         "lc.garage.chassis.<car>",
         "lc.garage.presets.<car>",
         "lc.garage.aids.<car>",
-        "librecorsa.carSkins",
-        "librecorsa.raceHistory",
-        "librecorsa.driverStats",
-        "librecorsa.career",
-        "librecorsa.f1ModPhysics",
+        "turbotrack.carSkins",
+        "turbotrack.raceHistory",
+        "turbotrack.driverStats",
+        "turbotrack.career",
+        "turbotrack.f1ModPhysics",
         "bugesera.vehicle",
         "bugesera.track",
       ])),
       synced.join(", ")
     );
     const rebuilt = Object.entries(KEY_CLASSES).filter(([, c]) => c === "rebuilt").map(([k]) => k);
-    check("the rebuilt keys are the plan's", same(sorted(rebuilt), sorted(["librecorsa.bestLapSummaries.v1", "librecorsa.bestLapsUpdatedAt", "lc.boardBest", "lc.challengeBest"])));
+    check("the rebuilt keys are the plan's", same(sorted(rebuilt), sorted(["turbotrack.bestLapSummaries.v1", "turbotrack.bestLapsUpdatedAt", "lc.boardBest", "lc.challengeBest"])));
     check(
       "credentials, hardware and one-time prompts stay on the device",
-      ["bugesera.driverKey", "bugesera.turn", "lc.roomHostToken", "bugesera.gpu", "bugesera.rumble", "bugesera.onboarded", "librecorsa.adminKey", SYNC_STATE_KEY, "librecorsa.ai-learn.v1.t.c.d"].every((k) => classifyKey(k) === "device")
+      ["bugesera.driverKey", "bugesera.turn", "lc.roomHostToken", "bugesera.gpu", "bugesera.rumble", "bugesera.onboarded", "turbotrack.adminKey", SYNC_STATE_KEY, "turbotrack.ai-learn.v1.t.c.d"].every((k) => classifyKey(k) === "device")
     );
-    check("a key the game doesn't know is never synced", classifyKey("librecorsa.somethingNew") === null && classifyKey("other.key") === null);
+    check("a key the game doesn't know is never synced", classifyKey("turbotrack.somethingNew") === null && classifyKey("other.key") === null);
     check("the settings key and limits agree with the game's", SETTINGS_KEY === SETTINGS_STORAGE_KEY && PRESETS_MAX === GARAGE_PRESETS_MAX && RACE_HISTORY_MAX === 50);
 
     check("every PlayerSettings field is placed", same(sorted(Object.keys(SETTINGS_SPLIT)), sorted(Object.keys(DEFAULT_PLAYER_SETTINGS))));
@@ -190,17 +190,17 @@ function main1(): void {
       "bugesera.vehicle": "amg-gt3",
       "bugesera.tyreSetup.amg-gt3": '{"camberDeg":{"front":-3,"rear":-2}}',
       "lc.garage.presets.amg-gt3": JSON.stringify([preset("p1", "Quali", 5)]),
-      "librecorsa.raceHistory": JSON.stringify([race("r1", 100)]),
+      "turbotrack.raceHistory": JSON.stringify([race("r1", 100)]),
       "bugesera.driverKey": "secret-key-of-device-a-0123456789abcdef",
       "bugesera.gpu": "Apple M3",
-      "librecorsa.ai-learn.v1.t.gt3.ALP": "{}",
+      "turbotrack.ai-learn.v1.t.gt3.ALP": "{}",
       "other.app": "x",
     });
     let state = emptySyncState();
     const first = collect(a, state, { now: 1000, savedBy: "A" });
     state = first.state;
     const d = first.doc;
-    check("only synced keys go in", same(sorted(Object.keys(d.keys)), ["bugesera.tyreSetup.amg-gt3", "bugesera.vehicle", "lc.garage.presets.amg-gt3", "librecorsa.raceHistory"]));
+    check("only synced keys go in", same(sorted(Object.keys(d.keys)), ["bugesera.tyreSetup.amg-gt3", "bugesera.vehicle", "lc.garage.presets.amg-gt3", "turbotrack.raceHistory"]));
     check("the driver key, GPU and AI learning stay out", !JSON.stringify(d).includes("secret-key") && !JSON.stringify(d).includes("Apple M3"));
     check("only the account's settings go in", same(sorted(Object.keys(d.settings)), sorted(ACCOUNT_SETTINGS_FIELDS)));
     const audio = d.settings.audio?.value as Record<string, unknown>;
@@ -215,7 +215,7 @@ function main1(): void {
     const second = collect(a, state, { now: 2000, savedBy: "A" });
     state = second.state;
     check("a changed value takes the time of the collect", second.doc.keys["bugesera.vehicle"].t === 2000);
-    check("an unchanged value keeps its time", second.doc.keys["librecorsa.raceHistory"].t === 0 && second.doc.settings.profile.t === 0);
+    check("an unchanged value keeps its time", second.doc.keys["turbotrack.raceHistory"].t === 0 && second.doc.settings.profile.t === 0);
     check("a key new since tracking began is a change", second.doc.keys["lc.garage.chassis.lc26"].t === 2000);
     check("a removed key becomes a tombstone", second.doc.removed["bugesera.tyreSetup.amg-gt3"] === 2000 && !second.doc.keys["bugesera.tyreSetup.amg-gt3"]);
     const third = collect(a, state, { now: 3000, savedBy: "A" });
@@ -235,7 +235,7 @@ function main1(): void {
     const bState = collect(b, emptySyncState(), { now: 500, savedBy: "B" }).state;
     const applied = apply(b, third.doc, bState);
     const bSettings = JSON.parse(b.getItem(SETTINGS_KEY) as string);
-    check("applying writes the synced keys", b.getItem("bugesera.vehicle") === "lc26" && b.getItem("librecorsa.raceHistory") === a.getItem("librecorsa.raceHistory"));
+    check("applying writes the synced keys", b.getItem("bugesera.vehicle") === "lc26" && b.getItem("turbotrack.raceHistory") === a.getItem("turbotrack.raceHistory"));
     check("applying removes what the save removed", b.getItem("bugesera.tyreSetup.amg-gt3") === null);
     check("applying takes the account's settings", bSettings.profile.name === "Alp" && same(bSettings.audio.musicOff, ["t1"]) && bSettings.ui.palette === "deutan");
     check("applying keeps this device's own settings", bSettings.graphics.quality === "high" && bSettings.audio.volume === 0.9 && bSettings.ui.scale === 0.9);
@@ -326,7 +326,7 @@ function main1(): void {
       const mineDoc = doc({
         keys: {
           [presetsKey]: { value: JSON.stringify([preset("p1", "Sibling setup", 5)]), t: 9 },
-          "librecorsa.raceHistory": { value: JSON.stringify([race("r-local", 5)]), t: 9 },
+          "turbotrack.raceHistory": { value: JSON.stringify([race("r-local", 5)]), t: 9 },
           "bugesera.tyreSetup.amg-gt3": { value: '{"local":1}', t: 9 },
         },
         settings: { assistPreset: { value: "assisted", t: 9 }, ghost: { value: false, t: 9 } },
@@ -335,7 +335,7 @@ function main1(): void {
       const theirsDoc = doc({
         keys: {
           [presetsKey]: { value: JSON.stringify([preset("p2", "Mine", 4)]), t: 1 },
-          "librecorsa.raceHistory": { value: JSON.stringify([race("r-cloud", 4)]), t: 1 },
+          "turbotrack.raceHistory": { value: JSON.stringify([race("r-cloud", 4)]), t: 1 },
           "lc.garage.chassis.lc26": { value: '{"cloud":1}', t: 1 },
         },
         removed: { "bugesera.track": 3 },
@@ -346,7 +346,7 @@ function main1(): void {
       check(
         "Use the cloud save: the account's setups, races and settings as they are, newer local changes or not",
         cloudWins.keys[presetsKey].value === theirsDoc.keys[presetsKey].value &&
-          cloudWins.keys["librecorsa.raceHistory"].value === theirsDoc.keys["librecorsa.raceHistory"].value &&
+          cloudWins.keys["turbotrack.raceHistory"].value === theirsDoc.keys["turbotrack.raceHistory"].value &&
           cloudWins.settings.assistPreset.value === "pro" &&
           cloudWins.removed["bugesera.track"] === 3
       );
@@ -356,7 +356,7 @@ function main1(): void {
       check(
         "Keep this device's save: this device's setups, races and settings as they are, and the account's other keys go",
         localWins.keys[presetsKey].value === mineDoc.keys[presetsKey].value &&
-          localWins.keys["librecorsa.raceHistory"].value === mineDoc.keys["librecorsa.raceHistory"].value &&
+          localWins.keys["turbotrack.raceHistory"].value === mineDoc.keys["turbotrack.raceHistory"].value &&
           localWins.settings.assistPreset.value === "assisted" &&
           !localWins.keys["lc.garage.chassis.lc26"] &&
           localWins.removed["bugesera.track"] === undefined
@@ -367,8 +367,8 @@ function main1(): void {
       );
     }
 
-    const kept = combineSaves(doc({ keys: { "bugesera.track": { value: "a", t: 3 } } }), doc({ keys: { "librecorsa.carSkins": { value: "{}", t: 3 } } }), "combine");
-    check("a value on one side only is kept", kept.keys["bugesera.track"]?.value === "a" && kept.keys["librecorsa.carSkins"]?.value === "{}");
+    const kept = combineSaves(doc({ keys: { "bugesera.track": { value: "a", t: 3 } } }), doc({ keys: { "turbotrack.carSkins": { value: "{}", t: 3 } } }), "combine");
+    check("a value on one side only is kept", kept.keys["bugesera.track"]?.value === "a" && kept.keys["turbotrack.carSkins"]?.value === "{}");
 
     // Tombstones
     const gone = doc({ removed: { "bugesera.tyreSetup": 50 } });
@@ -399,9 +399,9 @@ function main1(): void {
   console.log("The first sync");
   {
     const empty = doc({ keys: { "bugesera.vehicle": { value: "lc26", t: 0 } }, settings: { realism: { value: "full", t: 0 } } });
-    const full = doc({ keys: { "librecorsa.raceHistory": { value: JSON.stringify([race("r", 1)]), t: 0 }, "lc.garage.presets.lc26": { value: JSON.stringify([preset("1", "A", 1), preset("2", "B", 2)]), t: 0 } }, bestLaps: { k: lapRef(1, sha("a")) } });
+    const full = doc({ keys: { "turbotrack.raceHistory": { value: JSON.stringify([race("r", 1)]), t: 0 }, "lc.garage.presets.lc26": { value: JSON.stringify([preset("1", "A", 1), preset("2", "B", 2)]), t: 0 } }, bestLaps: { k: lapRef(1, sha("a")) } });
     check("settings and the last car alone are an empty save", isEmptySave(empty) && !isEmptySave(full));
-    check("a car setup or a livery is not empty", !isEmptySave(doc({ keys: { "lc.garage.chassis.lc26": { value: "{}", t: 0 } } })) && !isEmptySave(doc({ keys: { "librecorsa.carSkins": { value: '{"a":"b"}', t: 0 } } })));
+    check("a car setup or a livery is not empty", !isEmptySave(doc({ keys: { "lc.garage.chassis.lc26": { value: "{}", t: 0 } } })) && !isEmptySave(doc({ keys: { "turbotrack.carSkins": { value: '{"a":"b"}', t: 0 } } })));
     check("this device has a save, the cloud none: upload", firstSyncDecision(full, null) === "upload");
     check("this device empty, the cloud has one: download", firstSyncDecision(empty, full) === "download");
     check("both have one: ask", firstSyncDecision(full, full) === "ask");
@@ -427,15 +427,15 @@ function main1(): void {
     const edge = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
     const firefox = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0";
     const android = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
-    const electron = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) librecorsa-desktop/1.2.0 Chrome/130.0.0.0 Electron/33.0.0 Safari/537.36";
+    const electron = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) turbotrack-desktop/1.2.0 Chrome/130.0.0.0 Electron/33.0.0 Safari/537.36";
     check("Chrome on macOS", deviceLabelFor(mac) === "Chrome on macOS");
     check("Safari on iOS", deviceLabelFor(iphone) === "Safari on iOS");
     check("Safari on iPadOS (a Mac agent with touch)", deviceLabelFor(ipad, { maxTouchPoints: 5 }) === "Safari on iPadOS" && deviceLabelFor(ipad) === "Safari on macOS");
     check("Edge on Windows", deviceLabelFor(edge) === "Edge on Windows");
     check("Firefox on Linux", deviceLabelFor(firefox) === "Firefox on Linux");
     check("Chrome on Android", deviceLabelFor(android) === "Chrome on Android");
-    check("the desktop app", deviceLabelFor(electron) === "LibreCorsa app on Windows");
-    check("the store app", deviceLabelFor(android, { storeBuild: true }) === "LibreCorsa app on Android");
+    check("the desktop app", deviceLabelFor(electron) === "Turbotrack app on Windows");
+    check("the store app", deviceLabelFor(android, { storeBuild: true }) === "Turbotrack app on Android");
 
     check("accounts are off unless the server says true", !parseOnlineConfig({ board: true }).accounts && !parseOnlineConfig({ accounts: "yes" }).accounts && !parseOnlineConfig(null).accounts);
     const cfg = parseOnlineConfig({ board: true, accounts: true, accountProviders: ["steam", "myspace", "passkey", "steam", 3] });
@@ -618,7 +618,7 @@ async function main2(): Promise<void> {
     [SETTINGS_KEY]: settingsWith({ profile: { name: "Alp", code: "ALP", color: "#112233", generated: false, autoUpload: true } }),
     "bugesera.vehicle": "amg-gt3",
     "lc.garage.presets.lc26": JSON.stringify([preset("1", "Quali", 1), preset("2", "Race", 2)]),
-    "librecorsa.raceHistory": JSON.stringify([race("r1", 100)]),
+    "turbotrack.raceHistory": JSON.stringify([race("r1", 100)]),
     "bugesera.driverKey": "device-a-key",
   });
   const aLaps = memoryGhosts([lap("t1", 90_000)]);
@@ -662,7 +662,7 @@ async function main2(): Promise<void> {
   check("a ghost already here is not fetched again", again.kind === "synced" && server.ghostGets === 1 && !again.changedLocal);
 
   // Ghost dedupe: a third device with the same lap and saves of its own
-  const cStore = memoryStorage({ "lc.garage.presets.lc26": JSON.stringify([preset("9", "Quali", 9, "low")]), "librecorsa.raceHistory": JSON.stringify([race("r9", 900)]) });
+  const cStore = memoryStorage({ "lc.garage.presets.lc26": JSON.stringify([preset("9", "Quali", 9, "low")]), "turbotrack.raceHistory": JSON.stringify([race("r9", 900)]) });
   const cLaps = memoryGhosts([lap("t1", 90_000), lap("t2", 70_000)]);
   const c = device(server, "Device C", cStore, cLaps, clock);
   const ask = await c.sync({ accountId: "acc1", apply: true });
@@ -675,7 +675,7 @@ async function main2(): Promise<void> {
   check("a ghost the cloud has (same hash) is not sent again", server.ghostPuts === ghostPutsBefore + 1 && server.ghosts.size === 2);
   const cPresets = JSON.parse(cStore.getItem("lc.garage.presets.lc26") as string).map((p: { name: string }) => p.name);
   check("Combine: saved setups of both, the clash renamed", sorted(cPresets).join() === ["Quali", "Quali (2)", "Race"].join(), cPresets.join());
-  check("Combine: races of both", JSON.parse(cStore.getItem("librecorsa.raceHistory") as string).length === 2);
+  check("Combine: races of both", JSON.parse(cStore.getItem("turbotrack.raceHistory") as string).length === 2);
 
   // 409: another device writes between this one's read and write
   clock.t = 5_000;
@@ -683,7 +683,7 @@ async function main2(): Promise<void> {
   aStore.setItem("bugesera.track", "monza");
   server.beforePut = () => {
     const d = structuredClone(cloudDoc(server));
-    d.keys["librecorsa.f1ModPhysics"] = { value: "lc26", t: 5_500 };
+    d.keys["turbotrack.f1ModPhysics"] = { value: "lc26", t: 5_500 };
     server.doc = d;
     server.rev++;
   };
@@ -691,8 +691,8 @@ async function main2(): Promise<void> {
   clock.t = 6_000;
   const raced = await a.sync({ accountId: "acc1", apply: true });
   check("409: combined with what the cloud has now and written again", raced.kind === "synced" && raced.pushed && server.savePuts === putsAt + 2, JSON.stringify(raced));
-  check("409: both devices' changes are in the save", cloudDoc(server).keys["bugesera.track"]?.value === "monza" && cloudDoc(server).keys["librecorsa.f1ModPhysics"]?.value === "lc26");
-  check("409: the other device's change reached this one", aStore.getItem("librecorsa.f1ModPhysics") === "lc26");
+  check("409: both devices' changes are in the save", cloudDoc(server).keys["bugesera.track"]?.value === "monza" && cloudDoc(server).keys["turbotrack.f1ModPhysics"]?.value === "lc26");
+  check("409: the other device's change reached this one", aStore.getItem("turbotrack.f1ModPhysics") === "lc26");
 
   server.alwaysConflict = true;
   aStore.setItem("bugesera.track", "spa");
@@ -815,12 +815,12 @@ async function main2(): Promise<void> {
 
     // Use the cloud save: this device's own setups go, its keys the account lacks too; nothing of them goes up
     const cloudSave = () =>
-      doc({ savedBy: "PC", keys: { "lc.garage.presets.lc26": { value: JSON.stringify([preset("p2", "Mine", 4)]), t: 1 }, "librecorsa.raceHistory": { value: JSON.stringify([race("r-cloud", 4)]), t: 1 } } });
+      doc({ savedBy: "PC", keys: { "lc.garage.presets.lc26": { value: JSON.stringify([preset("p2", "Mine", 4)]), t: 1 }, "turbotrack.raceHistory": { value: JSON.stringify([race("r-cloud", 4)]), t: 1 } } });
     const own = () =>
       memoryStorage({
         "lc.garage.presets.lc26": JSON.stringify([preset("p1", "Sibling setup", 5)]),
         "bugesera.tyreSetup.amg-gt3": '{"local":1}',
-        "librecorsa.raceHistory": JSON.stringify([race("r-local", 5)]),
+        "turbotrack.raceHistory": JSON.stringify([race("r-local", 5)]),
       });
     const s1 = fakeServer();
     s1.doc = cloudSave();
@@ -831,7 +831,7 @@ async function main2(): Promise<void> {
     const took = await d1.sync({ accountId: "acc1", apply: true, choice: "cloud" });
     check(
       "Use the cloud save: this device's setups and races are replaced, its own tyre setup goes",
-      asked.kind === "ask" && took.kind === "synced" && took.changedLocal && st1.getItem("lc.garage.presets.lc26") === cloudSave().keys["lc.garage.presets.lc26"].value && st1.getItem("bugesera.tyreSetup.amg-gt3") === null && st1.getItem("librecorsa.raceHistory") === cloudSave().keys["librecorsa.raceHistory"].value
+      asked.kind === "ask" && took.kind === "synced" && took.changedLocal && st1.getItem("lc.garage.presets.lc26") === cloudSave().keys["lc.garage.presets.lc26"].value && st1.getItem("bugesera.tyreSetup.amg-gt3") === null && st1.getItem("turbotrack.raceHistory") === cloudSave().keys["turbotrack.raceHistory"].value
     );
     check("Use the cloud save: nothing of this device's went up", s1.savePuts === 0 && s1.rev === 1);
 
@@ -854,19 +854,19 @@ async function main2(): Promise<void> {
 
     // Keep this device's save on another device: the account's keys that device lacks leave this one at its next start
     const s3 = fakeServer();
-    const st3 = memoryStorage({ "lc.garage.chassis.lc26": '{"a":1}', "librecorsa.raceHistory": JSON.stringify([race("r1", 1)]) });
+    const st3 = memoryStorage({ "lc.garage.chassis.lc26": '{"a":1}', "turbotrack.raceHistory": JSON.stringify([race("r1", 1)]) });
     const pc = device(s3, "PC", st3, memoryGhosts(), clock);
     await pc.sync({ accountId: "acc1", apply: true });
-    const phoneStore = memoryStorage({ "librecorsa.raceHistory": JSON.stringify([race("r2", 2)]) });
+    const phoneStore = memoryStorage({ "turbotrack.raceHistory": JSON.stringify([race("r2", 2)]) });
     const keeper = device(s3, "Phone", phoneStore, memoryGhosts(), clock);
     clock.t = 4_000;
     const kept = await keeper.sync({ accountId: "acc1", apply: true, choice: "local" });
-    check("Keep this device's save: the account holds this device's save as it is", kept.kind === "synced" && kept.pushed && !(s3.doc as SaveDoc).keys["lc.garage.chassis.lc26"] && (s3.doc as SaveDoc).keys["librecorsa.raceHistory"].value === phoneStore.getItem("librecorsa.raceHistory"));
+    check("Keep this device's save: the account holds this device's save as it is", kept.kind === "synced" && kept.pushed && !(s3.doc as SaveDoc).keys["lc.garage.chassis.lc26"] && (s3.doc as SaveDoc).keys["turbotrack.raceHistory"].value === phoneStore.getItem("turbotrack.raceHistory"));
     clock.t = 5_000;
     const pcLater = await pc.sync({ accountId: "acc1", apply: false });
     check("the other device doesn't send back what the account let go", pcLater.kind === "synced" && !pcLater.pushed && !(s3.doc as SaveDoc).keys["lc.garage.chassis.lc26"] && pcLater.deferred);
     const pcStart = await pc.sync({ accountId: "acc1", apply: () => true });
-    check("the other device takes the account's save at its next start", pcStart.kind === "synced" && st3.getItem("lc.garage.chassis.lc26") === null && st3.getItem("librecorsa.raceHistory") === phoneStore.getItem("librecorsa.raceHistory"));
+    check("the other device takes the account's save at its next start", pcStart.kind === "synced" && st3.getItem("lc.garage.chassis.lc26") === null && st3.getItem("turbotrack.raceHistory") === phoneStore.getItem("turbotrack.raceHistory"));
   }
 
   {
@@ -1235,15 +1235,15 @@ async function main3(): Promise<void> {
 
     // The first-sync choice made over the pause menu waits too
     const s3 = fakeServer();
-    s3.doc = doc({ savedBy: "PC", keys: { "librecorsa.raceHistory": { value: JSON.stringify([race("r1", 1)]), t: 1 } } });
+    s3.doc = doc({ savedBy: "PC", keys: { "turbotrack.raceHistory": { value: JSON.stringify([race("r1", 1)]), t: 1 } } });
     s3.rev = 1;
-    const h = fakeEnv(s3, { accounts: true, storage: memoryStorage({ "librecorsa.raceHistory": JSON.stringify([race("r2", 2)]) }) });
+    const h = fakeEnv(s3, { accounts: true, storage: memoryStorage({ "turbotrack.raceHistory": JSON.stringify([race("r2", 2)]) }) });
     h.screen.title = false;
     const st3 = createAccountStore(() => h.env);
     st3.actions.start();
     await settle(() => st3.getState().firstSync !== null);
     await st3.actions.chooseFirstSync("cloud");
-    check("a first-sync choice over the pause menu doesn't reload; the choice waits for the next start", h.log.reloads === 0 && JSON.parse(h.storage.getItem("librecorsa.raceHistory") as string)[0].id === "r2" && st3.getState().firstSync === null);
+    check("a first-sync choice over the pause menu doesn't reload; the choice waits for the next start", h.log.reloads === 0 && JSON.parse(h.storage.getItem("turbotrack.raceHistory") as string)[0].id === "r2" && st3.getState().firstSync === null);
   }
   {
     // The device's key changed under a joined session (saved data cleared, a key file imported)
@@ -1390,11 +1390,11 @@ async function main3(): Promise<void> {
   {
     // Both hold a save: the first-sync question, then Combine, which reloads once to use what it wrote
     const server = fakeServer();
-    const seed = fakeEnv(server, { accounts: true, storage: memoryStorage({ "librecorsa.raceHistory": JSON.stringify([race("r1", 1)]) }) });
+    const seed = fakeEnv(server, { accounts: true, storage: memoryStorage({ "turbotrack.raceHistory": JSON.stringify([race("r1", 1)]) }) });
     const seedStore = createAccountStore(() => seed.env);
     seedStore.actions.start();
     await settle(() => server.rev === 1);
-    const f = fakeEnv(server, { accounts: true, storage: memoryStorage({ "librecorsa.raceHistory": JSON.stringify([race("r2", 2)]) }) });
+    const f = fakeEnv(server, { accounts: true, storage: memoryStorage({ "turbotrack.raceHistory": JSON.stringify([race("r2", 2)]) }) });
     const store = createAccountStore(() => f.env);
     store.actions.start();
     await settle(() => store.getState().firstSync !== null);

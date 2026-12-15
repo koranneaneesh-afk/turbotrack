@@ -1,7 +1,7 @@
 # Sealed hosted models
 
-The hosted cars and circuits (the ones on librecorsa.org only, see `src/lib/hosted-content.ts`) are uploaded to the
-`librecorsa-assets` R2 bucket **sealed**: every GLB is gzip-compressed and then encrypted with a key that is not in the
+The hosted cars and circuits (the ones on turbotrack.org only, see `src/lib/hosted-content.ts`) are uploaded to the
+`turbotrack-assets` R2 bucket **sealed**: every GLB is gzip-compressed and then encrypted with a key that is not in the
 repository. A file copied from the site, from the browser's cache or from the desktop app's cache folder doesn't
 open in Blender or any other glTF tool. The game opens it in memory and loads it as before.
 
@@ -59,16 +59,16 @@ For a moment the decrypted and decompressed copies are in memory together, about
 
 ## The key
 
-One AES-256 key: 32 random bytes, written as base64. It lives in the repository secret **`LIBRECORSA_CONTENT_KEY`**,
+One AES-256 key: 32 random bytes, written as base64. It lives in the repository secret **`TURBOTRACK_CONTENT_KEY`**,
 in the maintainer's own copy (an environment variable, or a file), and in nothing that is committed.
 
 - CI hands it to every build that serves hosted models: `deploy-pages.yml` (the site), the export job of
   `release-launcher.yml` (the desktop app) and `release-apple.yml` (the App Store app). The Android app opens the site.
-- `next.config.ts` reads `LIBRECORSA_CONTENT_KEY` and puts it in the bundle masked, as `LC_CONTENT_SEAL`. The name has
+- `next.config.ts` reads `TURBOTRACK_CONTENT_KEY` and puts it in the bundle masked, as `LC_CONTENT_SEAL`. The name has
   no `NEXT_PUBLIC_` prefix on purpose: Next copies a `NEXT_PUBLIC_` value into the bundle as written wherever code reads
   it.
 - A build without the key (a clone, a fork, the pull-request checks) can't open sealed files. Its loading screen says
-  "This copy of LibreCorsa can't open the cars and circuits hosted on librecorsa.org", the console says why, and stand-in
+  "This copy of Turbotrack can't open the cars and circuits hosted on turbotrack.org", the console says why, and stand-in
   geometry is shown. The repository's own content plays as usual. A copy built from the public repository therefore
   can't use the hosted content, which is intended.
 - Changing the key: set the secret to `new,old` (comma-separated; the first one seals, every one opens), deploy and
@@ -83,7 +83,7 @@ npm run upload-hosted -- --dry-run public/tracks/<id>            # what would be
 npm run upload-hosted -- --plain public/cars/<id>                # unsealed, as before sealing
 npm run seal-hosted -- --dry-run public/cars public/tracks      # which models on the site are still plain
 npm run seal-hosted -- public/cars public/tracks                # seal the site's own copies in place
-npm run content-seal -- check https://librecorsa.org/tracks/<id>/<id>.glb   # is the live file sealed, and does it open
+npm run content-seal -- check https://turbotrack.org/tracks/<id>/<id>.glb   # is the live file sealed, and does it open
 ```
 
 `upload-hosted` sends the files in `public/` as they are on this machine, track data and sounds included: a local copy
@@ -91,17 +91,17 @@ older than R2's would replace it. To seal what is already hosted, use `seal-host
 site, seals those bytes and puts them back at the same path, and touches nothing but GLBs. The folders only name the
 models (a hosted model with no local file isn't seen), and models committed to the repository are left out.
 
-The key comes from `LIBRECORSA_CONTENT_KEY`, else from the file `LIBRECORSA_CONTENT_KEY_FILE` names, else from
+The key comes from `TURBOTRACK_CONTENT_KEY`, else from the file `TURBOTRACK_CONTENT_KEY_FILE` names, else from
 `.content-key` at the repository's root (gitignored). Without one, an upload stops before sending anything. Files in
 `public/` stay plain on disk. As before, Cloudflare keeps the old file at the edge until the next deploy.
 
 ## Working with a key (contributors)
 
 The owner hands the key to trusted contributors privately: never in an issue, a pull request, a commit, a log or a
-public chat. With it, `npm run dev` opens sealed files fetched from librecorsa.org. Put it in `.env.local` (gitignored):
+public chat. With it, `npm run dev` opens sealed files fetched from turbotrack.org. Put it in `.env.local` (gitignored):
 
 ```bash
-LIBRECORSA_CONTENT_KEY=<the key>
+TURBOTRACK_CONTENT_KEY=<the key>
 ```
 
 Without the key, plain files in `public/` still work as before.
@@ -118,8 +118,8 @@ support goes live first and the files are sealed after. Nothing here is automati
 
 1. **Make the key**: `npm run content-seal -- keygen` (or `openssl rand -base64 32`). Keep a copy somewhere safe (a
    password manager): a lost key means re-uploading every GLB with a new one.
-2. **Add the repository secret** `LIBRECORSA_CONTENT_KEY` (Settings, Secrets and variables, Actions) with that value,
-   and keep the same value locally (`LIBRECORSA_CONTENT_KEY`, or `.content-key`).
+2. **Add the repository secret** `TURBOTRACK_CONTENT_KEY` (Settings, Secrets and variables, Actions) with that value,
+   and keep the same value locally (`TURBOTRACK_CONTENT_KEY`, or `.content-key`).
 3. **Deploy the site** with this change (push to `main`). The game now opens sealed files and still loads plain ones;
    nothing on R2 changes. Check a page source or two for the key: it must not appear as written.
 4. **Wait a day or two.** Web players get the new game with their next page load, and the service worker's offline

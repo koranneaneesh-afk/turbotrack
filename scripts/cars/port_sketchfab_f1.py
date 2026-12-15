@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Port a Sketchfab F1 car GLB (Dave Love / @Tyler_Dave export layout) into the
-LibreCorsa generic ported-car rig format consumed by `src/lib/ported-car-model.ts`.
+Turbotrack generic ported-car rig format consumed by `src/lib/ported-car-model.ts`.
 
 Run with:
   uv run --python 3.14 --no-project --with numpy --with scipy --with opencv-python-headless --with pillow \
@@ -998,7 +998,7 @@ def port_f1_car(
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Port a Sketchfab F1 GLB to LibreCorsa ported-car layout.")
+    p = argparse.ArgumentParser(description="Port a Sketchfab F1 GLB to Turbotrack ported-car layout.")
     p.add_argument("src", help="Source Sketchfab GLB path")
     p.add_argument("dst", help="Destination GLB path (public/cars/<id>/model/<id>.glb)")
     p.add_argument("--car", default=None, help="Car preset ID (sf26, w17, rb22, sf71h, rb8, r25, f2004)")

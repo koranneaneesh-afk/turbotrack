@@ -39,7 +39,7 @@ check(
       p.artifacts.length > 0 &&
       p.artifacts.every((a) => {
         const href = artifactHref(a, p.release);
-        return href.startsWith("https://github.com/librecorsa/librecorsa/releases") && !href.includes("undefined");
+        return href.startsWith("https://github.com/turbotrack/turbotrack/releases") && !href.includes("undefined");
       }),
   ),
 );
@@ -56,7 +56,7 @@ check(
 check(
   "Desktop files are named as launcher/build.mjs makes them",
   JSON.stringify(PLATFORM_DOWNLOADS.filter((p) => p.release === DESKTOP_RELEASE).flatMap((p) => p.artifacts.map((a) => a.file))) ===
-    JSON.stringify(["win-x64.zip", "mac-arm64.dmg", "mac-x64.dmg", "linux-x64.tar.gz"].map((f) => `LibreCorsa-${DESKTOP_RELEASE.version}-${f}`)),
+    JSON.stringify(["win-x64.zip", "mac-arm64.dmg", "mac-x64.dmg", "linux-x64.tar.gz"].map((f) => `Turbotrack-${DESKTOP_RELEASE.version}-${f}`)),
 );
 check(
   "A published release has its date; an unpublished one none",
@@ -67,7 +67,7 @@ check(
   PLATFORM_DOWNLOADS.every((p) =>
     p.artifacts
       .filter((a) => isDirectDownload(a, p.release))
-      .every((a) => artifactHref(a, p.release) === `https://github.com/librecorsa/librecorsa/releases/download/${p.release.tag}/${a.file}`),
+      .every((a) => artifactHref(a, p.release) === `https://github.com/turbotrack/turbotrack/releases/download/${p.release.tag}/${a.file}`),
   ),
 );
 check(
@@ -78,7 +78,7 @@ check(
 );
 const unpublished: AppRelease = { tag: "launcher-v9.9.9", version: "9.9.9", date: null, published: false };
 const published: AppRelease = { tag: "launcher-v9.9.9", version: "9.9.9", date: "2026-12-01", published: true };
-const someFile: DownloadArtifact = { id: "t", label: "Download .zip", detail: "Windows x64", file: "LibreCorsa-9.9.9-win-x64.zip", sizeBytes: null };
+const someFile: DownloadArtifact = { id: "t", label: "Download .zip", detail: "Windows x64", file: "Turbotrack-9.9.9-win-x64.zip", sizeBytes: null };
 const noFile: DownloadArtifact = { ...someFile, file: null };
 check(
   "An unpublished release links the releases page, for its files and its own page",
@@ -86,8 +86,8 @@ check(
 );
 check(
   "Once published, a file links itself and a missing one the release's page",
-  artifactHref(someFile, published) === "https://github.com/librecorsa/librecorsa/releases/download/launcher-v9.9.9/LibreCorsa-9.9.9-win-x64.zip" &&
-    artifactHref(noFile, published) === "https://github.com/librecorsa/librecorsa/releases/tag/launcher-v9.9.9",
+  artifactHref(someFile, published) === "https://github.com/turbotrack/turbotrack/releases/download/launcher-v9.9.9/Turbotrack-9.9.9-win-x64.zip" &&
+    artifactHref(noFile, published) === "https://github.com/turbotrack/turbotrack/releases/tag/launcher-v9.9.9",
 );
 
 // --- Size formatting ---

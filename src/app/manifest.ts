@@ -26,11 +26,11 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: withBasePath("/branding/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
       { src: withBasePath("/branding/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: withBasePath("/branding/librecorsa-mark.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: withBasePath("/branding/turbotrack-mark.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: withBasePath("/branding/icon-maskable-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: withBasePath("/branding/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
       { src: withBasePath("/branding/icon-monochrome-512.png"), sizes: "512x512", type: "image/png", purpose: "monochrome" },
-      { src: withBasePath("/branding/librecorsa-mark-mono.svg"), sizes: "any", type: "image/svg+xml", purpose: "monochrome" },
+      { src: withBasePath("/branding/turbotrack-mark-mono.svg"), sizes: "any", type: "image/svg+xml", purpose: "monochrome" },
     ],
   };
 }

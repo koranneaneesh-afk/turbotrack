@@ -15,7 +15,7 @@ import { HudStep } from "./steps/HudStep";
 import { usePhoneLayout } from "@/components/hud/styles/PhoneHud";
 import type { SetupStepProps } from "./steps/types";
 import { isTouchDevice } from "@/lib/input/touch-input";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { Button, SettingsDetailProvider } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { KeyCap, PadGlyph, PromptBar } from "@/components/ui/prompts";
@@ -47,7 +47,7 @@ export interface FirstRunWizardProps extends SetupStepProps {
   /** Skip the rest with defaults (first run only) */
   onSkip?: () => void;
   onStepChange?: (step: WizardStepId) => void;
-  /** First run in the desktop app: loads the Save all file from librecorsa.org (the page then starts again on it) */
+  /** First run in the desktop app: loads the Save all file from turbotrack.org (the page then starts again on it) */
   onLoadSave?: (file: File) => void;
   /** What the last load said */
   loadSaveNotice?: string | null;
@@ -193,7 +193,7 @@ export const FirstRunWizard: React.FC<FirstRunWizardProps> = (props) => {
               <div className="flex min-h-0 flex-1 gap-8 lg:gap-10">
                 {/* Step rail (roomy screens): clickable motorsport step index */}
                 <aside className="hidden w-52 shrink-0 flex-col gap-8 not-compact:flex">
-                  <LibreCorsaLogo variant="compact" size="sm" />
+                  <TurbotrackLogo variant="compact" size="sm" />
                   <nav aria-label={tx("steps")} className="flex flex-col gap-1">
                     {steps.map((s, i) => {
                       const done = i < stepIndex;
@@ -233,7 +233,7 @@ export const FirstRunWizard: React.FC<FirstRunWizardProps> = (props) => {
 
                 <div className="flex min-h-0 min-w-0 flex-1 flex-col">
                   <span className="not-compact:hidden pointer-coarse:short:hidden">
-                    <LibreCorsaLogo variant="compact" size="sm" className="hidden sm:inline-flex" />
+                    <TurbotrackLogo variant="compact" size="sm" className="hidden sm:inline-flex" />
                   </span>
                   <h1 className="lc-h1 mt-3 short:mt-1 pointer-coarse:short:mt-0">{title}</h1>
 

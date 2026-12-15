@@ -14,8 +14,8 @@ const ENDPOINT = "https://api.cloudflare.com/client/v4/graphql";
 const DAY_MS = 86_400_000;
 export const CLOUDFLARE_DAYS = 7;
 /** The site's Worker and its R2 buckets (wrangler.jsonc) */
-const SCRIPT = "librecorsa";
-const BUCKETS = ["librecorsa-assets", "librecorsa-ghosts"];
+const SCRIPT = "turbotrack";
+const BUCKETS = ["turbotrack-assets", "turbotrack-ghosts"];
 
 export type Fetcher = (input: string, init: RequestInit) => Promise<Response>;
 

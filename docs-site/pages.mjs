@@ -1,4 +1,4 @@
-// The published pages: repository file → page on docs.librecorsa.org, in sidebar order within each group.
+// The published pages: repository file → page on docs.turbotrack.org, in sidebar order within each group.
 // scripts/sync-docs.mjs builds them; astro.config.mjs lays out the sidebar from the same list.
 export const PAGES = [
   { source: "docs/README.md", slug: "" },

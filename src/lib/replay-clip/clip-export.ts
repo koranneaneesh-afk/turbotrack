@@ -474,12 +474,12 @@ export class ClipEncoder {
   }
 }
 
-/** The clip's file name: "librecorsa-<circuit>-<yyyy-mm-dd-hhmm>.<ext>" */
+/** The clip's file name: "turbotrack-<circuit>-<yyyy-mm-dd-hhmm>.<ext>" */
 export function clipFileName(trackId: string, ext: string, at: Date = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   const stamp = `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}-${pad(at.getHours())}${pad(at.getMinutes())}`;
   const circuit = trackId.replace(/[^a-z0-9_-]+/gi, "").slice(0, 40) || "replay";
-  return `librecorsa-${circuit}-${stamp}.${ext}`;
+  return `turbotrack-${circuit}-${stamp}.${ext}`;
 }
 
 /** The index past the last of `items` from `from` on whose time is at most `untilUs` (they are in time order) */

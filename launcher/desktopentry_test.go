@@ -13,16 +13,16 @@ func TestDesktopEntry(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("a Linux release's menu entry (and folder names with quotes)")
 	}
-	dir := filepath.Join(t.TempDir(), "LibreCorsa")
-	writeFiles(t, dir, map[string]string{"librecorsa.desktop": "[Desktop Entry]\nType=Application\nName=LibreCorsa\nExec=librecorsa\nIcon=librecorsa\nTerminal=false\n"})
+	dir := filepath.Join(t.TempDir(), "Turbotrack")
+	writeFiles(t, dir, map[string]string{"turbotrack.desktop": "[Desktop Entry]\nType=Application\nName=Turbotrack\nExec=turbotrack\nIcon=turbotrack\nTerminal=false\n"})
 	entry := desktopEntry(dir)
-	want := fmt.Sprintf("Exec=\"%s\"\n", filepath.Join(dir, "librecorsa"))
-	if !strings.Contains(entry, want) || !strings.Contains(entry, "Icon="+filepath.Join(dir, "librecorsa.png")+"\n") || !strings.Contains(entry, "Name=LibreCorsa\n") {
+	want := fmt.Sprintf("Exec=\"%s\"\n", filepath.Join(dir, "turbotrack"))
+	if !strings.Contains(entry, want) || !strings.Contains(entry, "Icon="+filepath.Join(dir, "turbotrack.png")+"\n") || !strings.Contains(entry, "Name=Turbotrack\n") {
 		t.Errorf("entry:\n%s", entry)
 	}
 	for _, bad := range []string{`a"b`, "a$b", "a%b", "a`b"} {
 		odd := filepath.Join(t.TempDir(), bad)
-		writeFiles(t, odd, map[string]string{"librecorsa.desktop": "[Desktop Entry]\nExec=librecorsa\n"})
+		writeFiles(t, odd, map[string]string{"turbotrack.desktop": "[Desktop Entry]\nExec=turbotrack\n"})
 		if desktopEntry(odd) != "" {
 			t.Errorf("%q: an entry for a path it can't write", bad)
 		}

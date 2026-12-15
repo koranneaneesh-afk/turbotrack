@@ -28,25 +28,25 @@ func TestUpdateKeepsMacSignature(t *testing.T) {
 	archive := os.Getenv("LAUNCHER_UPDATE_ARCHIVE")
 	release := archive != ""
 	if !release {
-		archive = filepath.Join(dir, "LibreCorsa.zip")
+		archive = filepath.Join(dir, "Turbotrack.zip")
 		packRelease(t, signedTestApp(t, filepath.Join(dir, "built")), archive)
 	}
 
 	staged := filepath.Join(dir, "staged")
-	if err := unpackUpdate(archive, "zip", "LibreCorsa.app", staged); err != nil {
+	if err := unpackUpdate(archive, "zip", "Turbotrack.app", staged); err != nil {
 		t.Fatal(err)
 	}
-	app := filepath.Join(staged, "LibreCorsa.app")
+	app := filepath.Join(staged, "Turbotrack.app")
 	checkMacSignature(t, app, release)
 
-	copied := filepath.Join(dir, "copied", "LibreCorsa.app")
+	copied := filepath.Join(dir, "copied", "Turbotrack.app")
 	if err := copyTree(app, copied); err != nil {
 		t.Fatal(err)
 	}
 	checkMacSignature(t, copied, release)
 }
 
-// signedTestApp lays out a small LibreCorsa.app in dir and signs it as build.mjs signApp does, ad hoc: a program in
+// signedTestApp lays out a small Turbotrack.app in dir and signs it as build.mjs signApp does, ad hoc: a program in
 // Resources first, then the app, both with the hardened runtime. The ticket stapler would add after notarisation is
 // stood in for by a file of the same name.
 func signedTestApp(t *testing.T, dir string) string {
@@ -56,17 +56,17 @@ func signedTestApp(t *testing.T, dir string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	app := filepath.Join(dir, "LibreCorsa.app")
+	app := filepath.Join(dir, "Turbotrack.app")
 	files := map[string]string{
 		"Contents/Info.plist": `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleExecutable</key><string>librecorsa</string>
-<key>CFBundleIdentifier</key><string>org.librecorsa.launcher.test</string>
+<key>CFBundleExecutable</key><string>turbotrack</string>
+<key>CFBundleIdentifier</key><string>org.turbotrack.launcher.test</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
 `,
-		"Contents/Resources/game/index.html":   "<!doctype html><title>LibreCorsa</title>",
+		"Contents/Resources/game/index.html":   "<!doctype html><title>Turbotrack</title>",
 		"Contents/Resources/converter/run.sh":  "#!/bin/sh\necho converting\n",
 		"Contents/Resources/converter/a/b.mjs": "export {};\n",
 	}
@@ -77,7 +77,7 @@ func signedTestApp(t *testing.T, dir string) string {
 		t.Fatal(err)
 	}
 	program := filepath.Join(app, "Contents/Resources/converter/bin/tool")
-	for _, p := range []string{filepath.Join(app, "Contents/MacOS/librecorsa"), program} {
+	for _, p := range []string{filepath.Join(app, "Contents/MacOS/turbotrack"), program} {
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 			t.Fatal(err)
 		}

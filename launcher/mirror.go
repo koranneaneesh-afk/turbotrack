@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-// The site mirror. With an upstream (--site; https://librecorsa.org in a release), every page and file outside
+// The site mirror. With an upstream (--site; https://turbotrack.org in a release), every page and file outside
 // /mods/, /__launcher and /api comes from the live site, as the website would serve it, and is kept on disk: online
 // the game is the live one, hosted cars and circuits included (they live in the site's R2 bucket, not in the export),
 // and offline it is what was kept, else the export bundled with the launcher (the seed), else the export's 404 page.
@@ -38,7 +38,7 @@ import (
 // offline for upstreamDownFor, so offline play doesn't wait on every request.
 
 // defaultSite is the upstream a release mirrors
-const defaultSite = "https://librecorsa.org"
+const defaultSite = "https://turbotrack.org"
 
 const (
 	// upstreamHeaderTimeout is how long the site has to start answering (a body then takes what it takes)
@@ -105,7 +105,7 @@ func (s *server) enableSite(m *mirror) {
 	s.api = newAPIProxy(s, m)
 }
 
-// parseSite checks a --site value and returns its origin ("https://librecorsa.org"): http or https, a host, nothing
+// parseSite checks a --site value and returns its origin ("https://turbotrack.org"): http or https, a host, nothing
 // else ("" stays "": no upstream)
 func parseSite(raw string) (string, error) {
 	raw = strings.TrimSpace(raw)
@@ -135,7 +135,7 @@ func resolveSite(value string, given, clone bool) (string, error) {
 // defaultSiteCacheDir is where the site's files are kept: beside the browser profile and the converter's tools
 func defaultSiteCacheDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(profileRoot(runtime.GOOS, home), "LibreCorsa", "site")
+	return filepath.Join(profileRoot(runtime.GOOS, home), "Turbotrack", "site")
 }
 
 func (m *mirror) wasChecked(name string) bool {
@@ -303,7 +303,7 @@ func (m *mirror) fetch(r *http.Request, kept *keptFile, passThrough bool) (*http
 		}
 	}
 	if req.Header.Get("User-Agent") == "" {
-		req.Header.Set("User-Agent", "librecorsa-launcher/"+version)
+		req.Header.Set("User-Agent", "turbotrack-launcher/"+version)
 	}
 	switch {
 	case passThrough:

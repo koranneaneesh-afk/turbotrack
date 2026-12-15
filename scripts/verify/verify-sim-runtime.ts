@@ -381,12 +381,12 @@ console.log('\n== Where the simulation runs');
   const kept = new Map<string, string>();
   const inBrowser = (search: string, stored?: string, workers = true) => {
     kept.clear();
-    if (stored) kept.set('librecorsa.simMode', stored);
+    if (stored) kept.set('turbotrack.simMode', stored);
     const had = g.Worker;
     g.window = { location: { search } };
     g.localStorage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
     g.Worker = workers ? class {} : undefined;
-    const out = { mode: simMode(), kept: kept.get('librecorsa.simMode') };
+    const out = { mode: simMode(), kept: kept.get('turbotrack.simMode') };
     delete g.window;
     delete g.localStorage;
     g.Worker = had;

@@ -18,9 +18,9 @@ Each fact has one of three labels:
 
 Where sources disagree the label is **conflict**, where what a device is remains open it is **unclear**, and **not found** marks something that was looked for and not found. The [open questions](#open-questions) list what is still missing.
 
-## In LibreCorsa
+## In Turbotrack
 
-LibreCorsa acts only on facts labelled confirmed here, and only on a device's own (PC-mode) id; the table it reads is `src/lib/input/wheel-devices.ts`. [Porting wheels](PORTING-WHEELS.md) covers the code, and [Controls](CONTROLS.md) covers setting a wheel up.
+Turbotrack acts only on facts labelled confirmed here, and only on a device's own (PC-mode) id; the table it reads is `src/lib/input/wheel-devices.ts`. [Porting wheels](PORTING-WHEELS.md) covers the code, and [Controls](CONTROLS.md) covers setting a wheel up.
 
 - **Steering:** auto-setup steers with a listed base whatever its name. Pedals, shifters, handbrakes, hubs, flight gear and rims on their own USB never take the steering. An id in a console mode, or one not listed, goes by the device's name.
 - **Buttons:** the first time a wheel is set up with no buttons bound, it gets its shift paddles, and its D-pad steps the MFD:
@@ -892,7 +892,7 @@ The V12's paddles are the last two of Chrome's 32 buttons.
 
 ## Sending a readout
 
-Players with any of these wheels can help settle the open questions. Open any Gamepad API tester page in the browser you play in, then file a [wheel report](https://github.com/librecorsa/librecorsa/issues/new?template=wheel-report.yml) with:
+Players with any of these wheels can help settle the open questions. Open any Gamepad API tester page in the browser you play in, then file a [wheel report](https://github.com/turbotrack/turbotrack/issues/new?template=wheel-report.yml) with:
 
 - the browser and operating system;
 - `Gamepad.id` exactly as the page shows it, for every device the wheel appears as (base, rim, pedals, shifter);

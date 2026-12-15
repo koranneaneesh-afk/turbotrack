@@ -1,4 +1,4 @@
--- Player accounts (cloudflare/api/accounts), in their own database `librecorsa-accounts` (binding ACCOUNTS_DB). The lap
+-- Player accounts (cloudflare/api/accounts), in their own database `turbotrack-accounts` (binding ACCOUNTS_DB). The lap
 -- boards' database only learns which account a name and a driver key belong to (cloudflare/migrations/0011_accounts.sql).
 --
 -- No email, user name or avatar is kept: a sign-in is the provider's account id and nothing else. Times are ms since
@@ -105,7 +105,7 @@ CREATE TABLE pending_saves (
 CREATE INDEX pending_saves_account ON pending_saves (account_id);
 
 -- Recordings of an account's personal bests, by the SHA-256 of their JSON text; the text itself is in the
--- librecorsa-ghosts R2 bucket under `r2_key` (accounts/ghosts/<uuid>.json)
+-- turbotrack-ghosts R2 bucket under `r2_key` (accounts/ghosts/<uuid>.json)
 CREATE TABLE cloud_ghosts (
   account_id TEXT NOT NULL,
   sha256 TEXT NOT NULL,

@@ -118,30 +118,30 @@ await check("the cases the desktop app's relay is tested on too (scripts/ffb-bri
 });
 
 await check("origins: trailing slash, case, quotes, spaces and a bare host all read as the browser's Origin", () => {
-  for (const raw of ["https://librecorsa.org/", " HTTPS://LibreCorsa.org ", '"https://librecorsa.org"', "'https://librecorsa.org/'", "librecorsa.org", "https://librecorsa.org/play?x=1", "https://librecorsa.org:443"]) {
-    assert.equal(normaliseOrigin(raw), "https://librecorsa.org", raw);
+  for (const raw of ["https://turbotrack.org/", " HTTPS://Turbotrack.org ", '"https://turbotrack.org"', "'https://turbotrack.org/'", "turbotrack.org", "https://turbotrack.org/play?x=1", "https://turbotrack.org:443"]) {
+    assert.equal(normaliseOrigin(raw), "https://turbotrack.org", raw);
   }
   assert.equal(normaliseOrigin("http://192.168.1.20:3000/"), "http://192.168.1.20:3000");
   assert.equal(normaliseOrigin(""), null);
-  assert.equal(normaliseOrigin("ftp://librecorsa.org"), null);
+  assert.equal(normaliseOrigin("ftp://turbotrack.org"), null);
   assert.equal(normaliseOrigin("https://"), null);
 });
 
 await check("FFB_ALLOW_ORIGIN: commas, semicolons or spaces between origins; unreadable ones reported, duplicates once", () => {
-  const { origins, rejected } = parseAllowedOrigins('https://librecorsa.org/, https://LIBRECORSA.org;http://10.0.0.5:3000/ "ftp://x"');
-  assert.deepEqual(origins, ["https://librecorsa.org", "http://10.0.0.5:3000"]);
+  const { origins, rejected } = parseAllowedOrigins('https://turbotrack.org/, https://TURBOTRACK.org;http://10.0.0.5:3000/ "ftp://x"');
+  assert.deepEqual(origins, ["https://turbotrack.org", "http://10.0.0.5:3000"]);
   assert.deepEqual(rejected, ['"ftp://x"']);
   assert.deepEqual(parseAllowedOrigins(undefined), { origins: [], rejected: [] });
 });
 
 await check("pages on this PC always connect; others only when allowed", () => {
-  const allowed = parseAllowedOrigins("https://librecorsa.org/").origins;
-  assert.ok(originAllowed("https://librecorsa.org", allowed), "the site, set with a trailing slash");
+  const allowed = parseAllowedOrigins("https://turbotrack.org/").origins;
+  assert.ok(originAllowed("https://turbotrack.org", allowed), "the site, set with a trailing slash");
   assert.ok(originAllowed("http://127.0.0.1:47826", []), "the desktop app");
   assert.ok(originAllowed("http://localhost:3000", []), "a dev server");
-  assert.ok(!originAllowed("https://librecorsa.org", []), "the site without FFB_ALLOW_ORIGIN");
+  assert.ok(!originAllowed("https://turbotrack.org", []), "the site without FFB_ALLOW_ORIGIN");
   assert.ok(!originAllowed("https://evil.example", allowed));
-  assert.ok(!originAllowed("https://librecorsa.org.evil.example", allowed));
+  assert.ok(!originAllowed("https://turbotrack.org.evil.example", allowed));
   assert.ok(!originAllowed(undefined, allowed));
   assert.ok(!originAllowed("null", allowed), "an opaque origin");
 });
@@ -209,10 +209,10 @@ await check("a direction test opens the wheel at once and holds it through the p
 await check("the setup screen's lines start the bridge in each shell, with the site's origin when the page is not on this PC", () => {
   assert.equal(defaultBridgeShell(true), "powershell");
   assert.equal(defaultBridgeShell(false), "unix");
-  const site = "https://librecorsa.org";
-  assert.equal(bridgeCommands("powershell", site), 'npm install\n$env:FFB_ALLOW_ORIGIN="https://librecorsa.org"; npm run ffb');
-  assert.equal(bridgeCommands("cmd", site), 'npm install\nset "FFB_ALLOW_ORIGIN=https://librecorsa.org"\nnpm run ffb');
-  assert.equal(bridgeCommands("unix", site), "npm install\nFFB_ALLOW_ORIGIN=https://librecorsa.org npm run ffb");
+  const site = "https://turbotrack.org";
+  assert.equal(bridgeCommands("powershell", site), 'npm install\n$env:FFB_ALLOW_ORIGIN="https://turbotrack.org"; npm run ffb');
+  assert.equal(bridgeCommands("cmd", site), 'npm install\nset "FFB_ALLOW_ORIGIN=https://turbotrack.org"\nnpm run ffb');
+  assert.equal(bridgeCommands("unix", site), "npm install\nFFB_ALLOW_ORIGIN=https://turbotrack.org npm run ffb");
   for (const shell of ["powershell", "cmd", "unix"] as const) {
     assert.equal(bridgeCommands(shell, null), "npm install\nnpm run ffb", shell);
     assert.ok(!bridgeCommands(shell, site).includes("--telemetry-only"), shell);
@@ -341,7 +341,7 @@ if (process.platform === "win32") {
   await check("the bridge takes a page allowed with a trailing slash, refuses another, and says it relays telemetry only", async () => {
     const port = await freePort();
     const bridge = spawn(process.execPath, ["--import", "tsx", resolve("scripts/ffb-bridge/ffb-bridge.ts")], {
-      env: { ...process.env, FFB_PORT: String(port), FFB_ALLOW_ORIGIN: "https://librecorsa.org/" },
+      env: { ...process.env, FFB_PORT: String(port), FFB_ALLOW_ORIGIN: "https://turbotrack.org/" },
       stdio: ["ignore", "pipe", "pipe"],
     });
     let log = "";
@@ -350,8 +350,8 @@ if (process.platform === "win32") {
     try {
       const started = Date.now();
       while (!log.includes("Pages it takes") && Date.now() - started < 20_000) await new Promise((r) => setTimeout(r, 50));
-      assert.ok(log.includes("Pages it takes: pages on this PC (localhost, 127.0.0.1), https://librecorsa.org."), log);
-      const site = await handshake(port, "https://librecorsa.org");
+      assert.ok(log.includes("Pages it takes: pages on this PC (localhost, 127.0.0.1), https://turbotrack.org."), log);
+      const site = await handshake(port, "https://turbotrack.org");
       assert.equal(site.status, 101);
       assert.equal(site.first?.type, "status");
       assert.equal(site.first?.code, "telemetryOnly");

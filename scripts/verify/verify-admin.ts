@@ -66,7 +66,7 @@ async function seen(res: Response): Promise<string> {
 }
 
 function call(env: Env, path: string, o: { ip?: string; key?: string; method?: string; headers?: Record<string, string>; body?: BodyInit } = {}): Promise<Response> {
-  const url = new URL(`https://librecorsa.org${path}`);
+  const url = new URL(`https://turbotrack.org${path}`);
   const headers: Record<string, string> = { 'CF-Connecting-IP': o.ip ?? '10.0.0.1', ...o.headers };
   if (o.key !== undefined) headers.Authorization = `Bearer ${o.key}`;
   return handleApi(new Request(url, { method: o.method ?? 'GET', headers, body: o.body, ...(o.body instanceof ReadableStream ? { duplex: 'half' } : {}) } as RequestInit), env, url);
@@ -128,14 +128,14 @@ async function main(): Promise<void> {
       (await adminKeyMatches(KEY, KEY)) && !(await adminKeyMatches(KEY.slice(0, -1), KEY)) && !(await adminKeyMatches(`${KEY}x`.repeat(50), KEY)) && !(await adminKeyMatches('', KEY)) && !(await adminKeyMatches(KEY, '')),
     );
     const preflight = await handleApi(
-      new Request('https://librecorsa.org/api/admin/stats', { method: 'OPTIONS', headers: { Origin: 'https://librecorsa.org' } }),
+      new Request('https://turbotrack.org/api/admin/stats', { method: 'OPTIONS', headers: { Origin: 'https://turbotrack.org' } }),
       env,
-      new URL('https://librecorsa.org/api/admin/stats'),
+      new URL('https://turbotrack.org/api/admin/stats'),
     );
     const otherPreflight = await handleApi(
-      new Request('https://librecorsa.org/api/nothing', { method: 'OPTIONS', headers: { Origin: 'https://librecorsa.org' } }),
+      new Request('https://turbotrack.org/api/nothing', { method: 'OPTIONS', headers: { Origin: 'https://turbotrack.org' } }),
       env,
-      new URL('https://librecorsa.org/api/nothing'),
+      new URL('https://turbotrack.org/api/nothing'),
     );
     check('admin: its preflight is any path\'s preflight', (await seen(preflight)) === (await seen(otherPreflight)) && !/x-admin-key/i.test(await seen(preflight)));
   }
@@ -173,7 +173,7 @@ async function main(): Promise<void> {
       await server.connect(ws, peer, peer.slice(-1).repeat(16), slot, String(PROTOCOL_VERSION));
       await server.webSocketMessage(ws, JSON.stringify({ ctl: { type: 'hello', name, code: 'XXX', color: '#00FF00' }, from: peer }));
     }
-    const look = (await (await server.fetch(new Request('https://librecorsa.test/api/races/waiting?peek=1'))).json()) as { names: string[] };
+    const look = (await (await server.fetch(new Request('https://turbotrack.test/api/races/waiting?peek=1'))).json()) as { names: string[] };
     names.push(...look.names);
     check('race: a name the boards refuse races as "Driver"; others as written', names.join() === 'Driver,Bea', names.join());
   }
@@ -181,7 +181,7 @@ async function main(): Promise<void> {
   // 4. The numbers ---------------------------------------------------------------------------------------------------------
   {
     const db = fakeD1(FULL);
-    const read = async (d: D1Database = db, query = '?days=7') => (await adminStats({ db: d, now: () => NOW }, new URL(`https://librecorsa.org/api/admin/stats${query}`))).body as AdminStats;
+    const read = async (d: D1Database = db, query = '?days=7') => (await adminStats({ db: d, now: () => NOW }, new URL(`https://turbotrack.org/api/admin/stats${query}`))).body as AdminStats;
     const use = (day: string, track: string, country: string, sessions: number, minutes: number, laps = 0, mode = 'practice', vehicle = 'lc26') =>
       db
         .prepare('INSERT INTO usage_daily (day, track_id, vehicle, mode, country, sessions, minutes, laps) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
@@ -348,7 +348,7 @@ async function main(): Promise<void> {
       return { prepare: (sqlText) => statement(sqlText, []), batch: (list) => inner.batch(list) };
     };
     const waits: number[] = [];
-    const statsOf = (d: D1Database) => adminStats({ db: d, now: () => NOW, wait: async (ms) => void waits.push(ms) }, new URL('https://librecorsa.org/api/admin/stats?days=7'));
+    const statsOf = (d: D1Database) => adminStats({ db: d, now: () => NOW, wait: async (ms) => void waits.push(ms) }, new URL('https://turbotrack.org/api/admin/stats?days=7'));
     const boardsRead = (sqlText: string) => sqlText.includes('GROUP BY track_id, vehicle, physics, event');
     const retried = await statsOf(watched(db, { n: 2, when: boardsRead }));
     check('numbers: one read at a time', mostInFlight === 1, `${mostInFlight} at once`);
@@ -457,7 +457,7 @@ async function main(): Promise<void> {
     const source = readFileSync(join(__dirname, '..', '..', 'src', 'app', 'admin', 'page.tsx'), 'utf8');
     const meta = /export const metadata[^=]*=\s*(\{[\s\S]*?\n\});/.exec(source)?.[1] ?? '';
     check('page: noindex, nofollow, Googlebot included', /index: false/.test(meta) && /follow: false/.test(meta) && /googleBot: \{ index: false, follow: false/.test(meta), meta.replace(/\s+/g, ' '));
-    check('page: the title says nothing about the page', /title: \{ absolute: "LibreCorsa" \}/.test(meta) && !/numbers|admin|stats/i.test(meta.replace(/robots[\s\S]*/, '')));
+    check('page: the title says nothing about the page', /title: \{ absolute: "Turbotrack" \}/.test(meta) && !/numbers|admin|stats/i.test(meta.replace(/robots[\s\S]*/, '')));
   }
 
   if (failures.length > 0) {

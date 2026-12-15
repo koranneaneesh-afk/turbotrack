@@ -140,10 +140,10 @@ check('board class', real.conditions !== undefined && lapBoardClass(real.conditi
   const kept = new Map<string, string>();
   const inBrowser = (search: string, stored?: string) => {
     kept.clear();
-    if (stored) kept.set('librecorsa.lc26Engine', stored);
+    if (stored) kept.set('turbotrack.lc26Engine', stored);
     g.window = { location: { search } };
     g.localStorage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
-    const out = { lc26: lapPhysicsVersion('lc26', TRACK), others: lapPhysicsVersion('f12026-car', TRACK), kept: kept.get('librecorsa.lc26Engine'), restarted: inRestart() };
+    const out = { lc26: lapPhysicsVersion('lc26', TRACK), others: lapPhysicsVersion('f12026-car', TRACK), kept: kept.get('turbotrack.lc26Engine'), restarted: inRestart() };
     delete g.window;
     delete g.localStorage;
     return out;
@@ -198,7 +198,7 @@ check('board class', real.conditions !== undefined && lapBoardClass(real.conditi
   );
   const classicV1 = (() => {
     g.window = { location: { search: '' } };
-    g.localStorage = { getItem: (k: string) => (k === 'librecorsa.lc26Engine' ? 'classic' : null), setItem: () => {} };
+    g.localStorage = { getItem: (k: string) => (k === 'turbotrack.lc26Engine' ? 'classic' : null), setItem: () => {} };
     const out = boardPhysicsVersion(v1.physics, 'lc26');
     delete g.window;
     delete g.localStorage;
@@ -517,7 +517,7 @@ let ipCounter = 0;
 const post = async (rec: unknown, driverKey: string | null = KEY_A, extra: Record<string, unknown> = {}, ip?: string) => {
   const res = await submitLap(
     deps,
-    new Request('https://librecorsa.test/api/laps', {
+    new Request('https://turbotrack.test/api/laps', {
       method: 'POST',
       body: JSON.stringify({ rec, ...(driverKey === null ? {} : { driverKey }), ...extra }),
       headers: { 'CF-Connecting-IP': ip ?? `10.0.${Math.floor(ipCounter / 250)}.${ipCounter++ % 250}` },
@@ -528,7 +528,7 @@ const post = async (rec: unknown, driverKey: string | null = KEY_A, extra: Recor
 type Row = { id: string; name: string; lapTimeMs: number; conditions: { assists: string; realism: string; surface: string; physicsVersion: number; input?: string } };
 type ListAnswer = { laps: Row[]; total: number; physics: number[]; me: { rank: number; lap: Row; aboveMs: number | null } | null };
 const list = async (query = '', physics = CURRENT) => {
-  const res = await listLaps(deps, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${physics}${query}`));
+  const res = await listLaps(deps, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${physics}${query}`));
   return { status: res.status, body: res.body as ListAnswer };
 };
 /** The real lap driven by someone else, a little slower or faster, under other conditions */
@@ -728,7 +728,7 @@ async function main(): Promise<void> {
     const mgPostReq = async (rec: LapRecording, driverKey: string, event: string) => {
       const res = await submitLap(
         mgDeps,
-        new Request('https://librecorsa.test/api/laps', {
+        new Request('https://turbotrack.test/api/laps', {
           method: 'POST',
           body: JSON.stringify({ rec, driverKey, event }),
           headers: { 'CF-Connecting-IP': `10.8.0.${ipCounter++ % 250}` },
@@ -737,7 +737,7 @@ async function main(): Promise<void> {
       return { status: res.status, body: res.body as PostAnswer };
     };
     const mgPost = await mgPostReq(mgLap, 'e'.repeat(43), MIDDLE_GEAR_CHALLENGE_ID);
-    const mgBoard = await listLaps(mgDeps, new URL(`https://librecorsa.test/api/laps?track=dunsfold&vehicle=liana&physics=${lianaPhys}&event=${MIDDLE_GEAR_CHALLENGE_ID}&name=Stig%20Cousin`));
+    const mgBoard = await listLaps(mgDeps, new URL(`https://turbotrack.test/api/laps?track=dunsfold&vehicle=liana&physics=${lianaPhys}&event=${MIDDLE_GEAR_CHALLENGE_ID}&name=Stig%20Cousin`));
     const mgBody = mgBoard.body as ListAnswer;
     check(
       'middle-gear: board API accepts and lists permanent event laps cleanly',
@@ -811,12 +811,12 @@ async function main(): Promise<void> {
     const send = async (rec: LapRecording, key: string, extra: Record<string, unknown> = {}) => {
       const res = await submitLap(
         own,
-        new Request('https://librecorsa.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key, ...extra }), headers: { 'CF-Connecting-IP': `10.7.0.${ipCounter++ % 250}` } })
+        new Request('https://turbotrack.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key, ...extra }), headers: { 'CF-Connecting-IP': `10.7.0.${ipCounter++ % 250}` } })
       );
       return { status: res.status, body: res.body as PostAnswer };
     };
     const read = async (query: string) => {
-      const res = await listLaps(own, new URL(`https://librecorsa.test/api/laps?track=${TRACK}${query}`));
+      const res = await listLaps(own, new URL(`https://turbotrack.test/api/laps?track=${TRACK}${query}`));
       return { status: res.status, body: res.body as ListAnswer & { current?: Record<string, number> } };
     };
     // Before the restart: a lap on the board as it was
@@ -848,7 +848,7 @@ async function main(): Promise<void> {
       );
       const asked = await Promise.all(['1009', '8', '7', '1008', '1007', '2009'].map(async (v) => (await read(`&vehicle=all&version=${v}`)).status));
       check('circuit restart: a board the circuit never had is refused', asked.join() === '200,200,200,400,400,400', asked.join());
-      const elsewhere = (await listLaps(own, new URL('https://librecorsa.test/api/laps?track=spielberg&vehicle=all&version=1009'))).status;
+      const elsewhere = (await listLaps(own, new URL('https://turbotrack.test/api/laps?track=spielberg&vehicle=all&version=1009'))).status;
       check('circuit restart: and another circuit has no restarted board', elsewhere === 400);
     } finally {
       delete RESETS[TRACK];
@@ -874,7 +874,7 @@ async function main(): Promise<void> {
     // may read is kept half a minute: verify-board-stats.ts)
     const env = { ONLINE_BOARD: 'on', BOARD_DB: deps.db, GHOSTS: ghosts } as unknown as Env;
     const api = (path: string, e: Env) => {
-      const url = new URL(`https://librecorsa.org${path}`);
+      const url = new URL(`https://turbotrack.org${path}`);
       return handleApi(new Request(url), e, url);
     };
     const listed = await api(`/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}&name=Test%20Driver`, env);
@@ -917,7 +917,7 @@ async function main(): Promise<void> {
     const mira = await db.prepare("SELECT key_hash FROM drivers WHERE name_key = 'mira tanaka'").first<{ key_hash: string }>();
     check('migration: a name keeps the hash of its key', mira?.key_hash === hash('a'));
     const migrated: BoardDeps = { db, ghosts: fakeR2(), eventRule: challengeProblem, now: () => nowMs };
-    const listed = (await listLaps(migrated, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}&name=Mira%20Tanaka`))).body as ListAnswer;
+    const listed = (await listLaps(migrated, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}&name=Mira%20Tanaka`))).body as ListAnswer;
     check('migration: the carried-over laps show on the new board', listed.total === 2 && listed.laps[0].name === 'Mira Tanaka' && listed.me?.rank === 1);
 
     // Later: the driver went faster on the old board from a browser still on the old game; someone else took a name here
@@ -940,7 +940,7 @@ async function main(): Promise<void> {
     const r: BoardDeps = { db: fakeD1(`${schema}\n${raceSchema}`), ghosts: fakeR2(), eventRule: challengeProblem, now: () => weekNow };
     let ip = 0;
     const req = (path: string, body: unknown) =>
-      new Request(`https://librecorsa.test${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'CF-Connecting-IP': `10.9.${Math.floor(ip / 250)}.${ip++ % 250}` } });
+      new Request(`https://turbotrack.test${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'CF-Connecting-IP': `10.9.${Math.floor(ip / 250)}.${ip++ % 250}` } });
     const upload = async (rec: LapRecording, driverKey = KEY_A) => {
       const a = await submitLap(r, req('/api/laps', { rec, driverKey, event: week.id }));
       return { status: a.status, body: a.body as PostAnswer & { taken?: boolean } };
@@ -972,7 +972,7 @@ async function main(): Promise<void> {
       moved.body.ok === true && moved.body.moved === 3 && after.every((l) => l.name === 'Mira Tanaka' && l.k === 'mira tanaka' && l.code === 'MIR') && race?.name === 'Mira Tanaka' && race.code === 'MIR' && race.name_key === 'mira tanaka' && oldClaim === null,
       `${moved.body.error ?? `${moved.body.moved} moved`}: ${after.map((l) => l.name).join(', ')}`
     );
-    const list = (await listLaps(r, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}&name=Mira%20Tanaka`))).body as ListAnswer;
+    const list = (await listLaps(r, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}&name=Mira%20Tanaka`))).body as ListAnswer;
     check('names: the board lists the driver once, under the new name', list.total === 1 && list.laps[0].name === 'Mira Tanaka' && list.me?.rank === 1);
 
     const freed = await upload(fit(1.04, 'Apex Falcon 27'), KEY_B);
@@ -1009,7 +1009,7 @@ async function main(): Promise<void> {
     const realNames = ['Daniel Johansson', 'Gabrius78', 'Cockburn', 'Dickens', 'Hancock', 'Scunthorpe', 'Therapist Joe', 'Nazir', 'Niger Delta', 'Sikora', 'Amina', 'Titan', 'Spicer', 'Şükrü Ağaoğlu', 'İsmail'];
     const caught = realNames.filter((n) => nameProblem(n) !== null);
     check('names: every made-up name and the real names tried pass the filter', madeUp.size === 256 && refusedMadeUp.length === 0 && caught.length === 0, [...refusedMadeUp, ...caught].join(', ') || `${madeUp.size} made-up names`);
-    const rudeNames = ['F.u.u.c.k', 'a$$', 'Big Dicks', 'Orospu Çocuğu', 'AMK', 'amına koyayım', 'LibreCorsa', 'Libre Corsa', 'Admin'];
+    const rudeNames = ['F.u.u.c.k', 'a$$', 'Big Dicks', 'Orospu Çocuğu', 'AMK', 'amına koyayım', 'Turbotrack', 'Libre Corsa', 'Admin'];
     const missed = rudeNames.filter((n) => nameProblem(n) === null);
     check('names: spelled with symbols, spaces, repeats or Turkish letters, refused names are still caught', missed.length === 0, missed.join(', '));
   }
@@ -1018,9 +1018,9 @@ async function main(): Promise<void> {
     // What drove the lap, on a board of its own: kept with the row, never part of its class
     const own: BoardDeps = { db: fakeD1(schema), ghosts: fakeR2(), eventRule: challengeProblem, now: () => nowMs };
     const send = async (rec: LapRecording, key: string) =>
-      (await submitLap(own, new Request('https://librecorsa.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key }), headers: { 'CF-Connecting-IP': `10.9.0.${ipCounter++ % 250}` } }))).body as PostAnswer;
+      (await submitLap(own, new Request('https://turbotrack.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key }), headers: { 'CF-Connecting-IP': `10.9.0.${ipCounter++ % 250}` } }))).body as PostAnswer;
     const rows = async () =>
-      ((await listLaps(own, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as ListAnswer).laps;
+      ((await listLaps(own, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as ListAnswer).laps;
     const wheel = await send(variant(1.02, 'Wheel Driver', { input: 'wheel' }), KEY_A);
     const bare = await send(variant(1.03, 'Old Build', { input: undefined }), KEY_B);
     let laps = await rows();
@@ -1039,7 +1039,7 @@ async function main(): Promise<void> {
     // Shared setups attached to laps (#148): sanitized on upload, flagged `hasSetup` on rows, preserved in R2 ghost JSON
     const own: BoardDeps = { db: fakeD1(schema), ghosts: fakeR2(), eventRule: challengeProblem, now: () => nowMs };
     const post = async (rec: unknown, key: string) =>
-      submitLap(own, new Request('https://librecorsa.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key }), headers: { 'CF-Connecting-IP': `10.10.0.${ipCounter++ % 250}` } }));
+      submitLap(own, new Request('https://turbotrack.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key }), headers: { 'CF-Connecting-IP': `10.10.0.${ipCounter++ % 250}` } }));
     const withSetup: LapRecording = {
       ...variant(1.01, 'Setup Sharer'),
       setup: {
@@ -1053,7 +1053,7 @@ async function main(): Promise<void> {
       },
     };
     const posted = await post(withSetup, KEY_A);
-    const listRes = (await listLaps(own, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as { laps: Array<{ id: string; name: string; hasSetup?: boolean }> };
+    const listRes = (await listLaps(own, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as { laps: Array<{ id: string; name: string; hasSetup?: boolean }> };
     const row = listRes.laps.find((l) => l.name === 'Setup Sharer');
     const storedText = row ? await (await own.ghosts.get(`laps/${row.id}.json`))?.text() : null;
     const storedLap = storedText ? validateLapRecording(JSON.parse(storedText)) : null;
@@ -1080,7 +1080,7 @@ async function main(): Promise<void> {
     // Pre-0009 database (without has_setup column) still accepts uploads with setups cleanly (zero-downtime deploy)
     const pre0009 = ['0001_lap_boards.sql', '0007_lap_input.sql'].map((f) => readFileSync(join(__dirname, '../../cloudflare/migrations', f), 'utf8')).join('\n');
     const oldDeps: BoardDeps = { db: fakeD1(pre0009), ghosts: fakeR2(), eventRule: challengeProblem, now: () => nowMs };
-    const oldPost = await submitLap(oldDeps, new Request('https://librecorsa.test/api/laps', { method: 'POST', body: JSON.stringify({ rec: withSetup, driverKey: KEY_A }), headers: { 'CF-Connecting-IP': '10.10.1.1' } }));
+    const oldPost = await submitLap(oldDeps, new Request('https://turbotrack.test/api/laps', { method: 'POST', body: JSON.stringify({ rec: withSetup, driverKey: KEY_A }), headers: { 'CF-Connecting-IP': '10.10.1.1' } }));
     check('setup: pre-0009 schema without has_setup column still stores lap cleanly', oldPost.status === 200);
   }
 
@@ -1149,7 +1149,7 @@ async function main(): Promise<void> {
     const env = { BOARD_DB: db, GHOSTS: deps.ghosts, ONLINE_BOARD: 'on' } as unknown as Env;
     let ip = 1;
     const postJson = (path: string, body: unknown) =>
-      new Request(`https://librecorsa.test${path}`, {
+      new Request(`https://turbotrack.test${path}`, {
         method: 'POST',
         body: JSON.stringify(body),
         headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `10.12.0.${ip++}` },
@@ -1171,7 +1171,7 @@ async function main(): Promise<void> {
     const posted = await submitLap(deps, postJson('/api/laps', { rec: blazingLap, driverKey: KEY_A }));
     check('driver key lookup: test lap uploaded under BlazinG', posted.status === 200);
 
-    const foundViaApi = await handleApi(postJson('/api/drivers/lookup', { driverKey: KEY_A }), env, new URL('https://librecorsa.test/api/drivers/lookup'));
+    const foundViaApi = await handleApi(postJson('/api/drivers/lookup', { driverKey: KEY_A }), env, new URL('https://turbotrack.test/api/drivers/lookup'));
     const foundText = await foundViaApi.text();
     const foundBody = JSON.parse(foundText) as LookupBody;
     check(
@@ -1257,7 +1257,7 @@ async function main(): Promise<void> {
 
     // Bad inputs and board-off gate
     const badKey = await lookup({ driverKey: 'short' });
-    const offRes = await handleApi(postJson('/api/drivers/lookup', { driverKey: KEY_A }), { ...env, ONLINE_BOARD: 'off' }, new URL('https://librecorsa.test/api/drivers/lookup'));
+    const offRes = await handleApi(postJson('/api/drivers/lookup', { driverKey: KEY_A }), { ...env, ONLINE_BOARD: 'off' }, new URL('https://turbotrack.test/api/drivers/lookup'));
     check('driver key lookup: rejects malformed key (400) and respects ONLINE_BOARD=off (404)', badKey.status === 400 && offRes.status === 404);
 
     // Client key import + profile restoration (#227)
@@ -1270,13 +1270,13 @@ async function main(): Promise<void> {
     };
     try {
       const makeFile = (obj: unknown) =>
-        new File([JSON.stringify(obj)], 'librecorsa-driver-key.json', { type: 'application/json' });
-      const imp = await importDriverKeyFile(makeFile({ type: 'librecorsa-driver-key', version: 1, name: 'BlazinG', key: KEY_A }));
+        new File([JSON.stringify(obj)], 'turbotrack-driver-key.json', { type: 'application/json' });
+      const imp = await importDriverKeyFile(makeFile({ type: 'turbotrack-driver-key', version: 1, name: 'BlazinG', key: KEY_A }));
       check(
         'driver key client: imports v1 file, saves key to localStorage, and returns saved name',
         imp.ok === true && imp.name === 'BlazinG' && imp.code === '' && loadDriverKey() === KEY_A,
       );
-      const impWithCode = await importDriverKeyFile(makeFile({ type: 'librecorsa-driver-key', version: 1, name: 'BlazinG', code: 'BLZ', key: KEY_B }));
+      const impWithCode = await importDriverKeyFile(makeFile({ type: 'turbotrack-driver-key', version: 1, name: 'BlazinG', code: 'BLZ', key: KEY_B }));
       check(
         'driver key client: imports optional code field when present',
         impWithCode.ok === true && impWithCode.name === 'BlazinG' && impWithCode.code === 'BLZ' && loadDriverKey() === KEY_B,
@@ -1325,13 +1325,13 @@ async function main(): Promise<void> {
     const b: BoardDeps = { db: fakeD1(`${schema}\n${banSchema}`), ghosts: fakeR2(), eventRule: challengeProblem, now: () => nowMs };
     let ip = 0;
     const req = (path: string, body: unknown, method = 'POST') =>
-      new Request(`https://librecorsa.test${path}`, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { 'CF-Connecting-IP': `10.14.${Math.floor(ip / 250)}.${ip++ % 250}` } });
+      new Request(`https://turbotrack.test${path}`, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { 'CF-Connecting-IP': `10.14.${Math.floor(ip / 250)}.${ip++ % 250}` } });
     const upload = async (rec: LapRecording, driverKey: string) => {
       const a = await submitLap(b, req('/api/laps', { rec, driverKey }));
       return { status: a.status, body: a.body as PostAnswer };
     };
     const names = async () =>
-      ((await listLaps(b, new URL(`https://librecorsa.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as ListAnswer).laps.map((l) => l.name);
+      ((await listLaps(b, new URL(`https://turbotrack.test/api/laps?track=rwanda_official_short&vehicle=lc26&physics=${CURRENT}`))).body as ListAnswer).laps.map((l) => l.name);
     const KEY_C = 'c'.repeat(43);
     const KEY_D = 'd'.repeat(43);
     const KEY_E = 'e'.repeat(43);
@@ -1527,7 +1527,7 @@ async function main(): Promise<void> {
     const wPost = async (rec: LapRecording, key: string) => {
       const res = await submitLap(
         wDeps,
-        new Request('https://librecorsa.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key, event: week.id }), headers: { 'CF-Connecting-IP': `10.11.0.${wIp++}` } })
+        new Request('https://turbotrack.test/api/laps', { method: 'POST', body: JSON.stringify({ rec, driverKey: key, event: week.id }), headers: { 'CF-Connecting-IP': `10.11.0.${wIp++}` } })
       );
       return { status: res.status, body: res.body as PostAnswer };
     };
@@ -1544,7 +1544,7 @@ async function main(): Promise<void> {
       fresh.status === 200 && fresh.body.ok === true && fresh.body.eventRank === 1 && fresh.body.eventTotal === 1 && fresh.body.eventError === undefined,
       JSON.stringify(fresh.body)
     );
-    const weekBoard = (await listLaps(wDeps, new URL(`https://librecorsa.test/api/laps?track=${TRACK}&vehicle=lc26&physics=${CURRENT}&event=${week.id}`))).body as ListAnswer;
+    const weekBoard = (await listLaps(wDeps, new URL(`https://turbotrack.test/api/laps?track=${TRACK}&vehicle=lc26&physics=${CURRENT}&event=${week.id}`))).body as ListAnswer;
     check('worker: the week\'s board lists only the fixed-setup lap', weekBoard.total === 1 && weekBoard.laps[0]?.name === 'New Client', weekBoard.laps.map((l) => l.name).join());
     const ghost = await wDeps.ghosts.get(`laps/${(weekBoard.laps[0] as { id?: string })?.id}.json`).catch(() => null);
     check('worker: the stored lap keeps the field (no migration: the board\'s columns are unchanged)', ghost !== null && (await ghost.text()).includes('"fixedSetup":true'));
@@ -1740,7 +1740,7 @@ async function main(): Promise<void> {
     const send = async (rec: LapRecording) => {
       const res = await submitLap(
         solo,
-        new Request('https://librecorsa.test/api/laps', {
+        new Request('https://turbotrack.test/api/laps', {
           method: 'POST',
           body: JSON.stringify({ rec, driverKey: KEY_A }),
           headers: { 'CF-Connecting-IP': `10.9.${Math.floor(ipCounter / 250)}.${ipCounter++ % 250}` },
@@ -1803,8 +1803,8 @@ async function main(): Promise<void> {
         trialOfLap(chang, { trackId: 'vir', vehicle: 'mtr-496r' as VehicleModelId }) === null &&
         trialOfLap(null, { trackId: 'chang', vehicle: 'mtr-496r' as VehicleModelId }) === null
     );
-    // The silent returns in the lap's path each tell the panel now (LibreCorsaSimulator.tsx onLapCompleted)
-    const sim = readFileSync(join(process.cwd(), 'src/components/LibreCorsaSimulator.tsx'), 'utf8');
+    // The silent returns in the lap's path each tell the panel now (TurbotrackSimulator.tsx onLapCompleted)
+    const sim = readFileSync(join(process.cwd(), 'src/components/TurbotrackSimulator.tsx'), 'utf8');
     check(
       'time trial: not faster, a board that is off and a failed save each reach the panel',
       sim.includes('return tell?.({ state: "notFaster" })') &&

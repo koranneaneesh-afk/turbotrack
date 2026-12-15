@@ -2,7 +2,7 @@
  * The Assisted TC and ABS for AI cars on their plans (`RacecraftParams.planAids`): with it on, the field gives them to
  * an AI Liana on its plan and to no other car; off (the default), to none. The player's car is never given them.
  *
- * Grobnik is hosted on librecorsa.org only: skipped where this copy has no track file or mesh.
+ * Grobnik is hosted on turbotrack.org only: skipped where this copy has no track file or mesh.
  *
  * Usage: NEXT_PUBLIC_HOSTED_CONTENT=1 npx tsx scripts/verify/verify-ai-plan-aids.ts
  */

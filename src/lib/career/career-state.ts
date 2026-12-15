@@ -17,7 +17,7 @@
  *   championship place, its objectives and a first-time clear, times a multiplier for the attempts it took. The career
  *   score is the seasons' sum.
  *
- * Saved as one localStorage key (`librecorsa.career`), synced in the account's cloud save (account/save-model.ts).
+ * Saved as one localStorage key (`turbotrack.career`), synced in the account's cloud save (account/save-model.ts).
  * Pure: no React, no DOM besides the save.
  */
 import type { CarId } from "@/lib/cars/car-registry";
@@ -44,7 +44,7 @@ import {
 } from "./ladder";
 import { careerRng, drawGrid, makeRivals, rivalCode, rivalPace, type CareerRival } from "./rivals";
 
-export const CAREER_STORAGE_KEY = "librecorsa.career";
+export const CAREER_STORAGE_KEY = "turbotrack.career";
 export const MAX_ATTEMPTS = 3;
 export const MAX_MULLIGANS = 6;
 

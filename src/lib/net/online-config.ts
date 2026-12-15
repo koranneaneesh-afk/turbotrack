@@ -1,7 +1,7 @@
 /**
  * The game's online side (cloudflare/api): where it lives and which parts of it are switched on.
  *
- * NEXT_PUBLIC_ONLINE_API is its base URL ("/api" on librecorsa.org, a full URL in development). Without it every
+ * NEXT_PUBLIC_ONLINE_API is its base URL ("/api" on turbotrack.org, a full URL in development). Without it every
  * feature is off and the game uses what needs no server: room codes through the public PeerJS broker, lap times kept
  * in this browser. The switches are read at run time (GET <base>/config), so a feature can be turned off on the
  * server without a new build.
@@ -84,9 +84,9 @@ export function parseApiBase(raw: string | undefined): string | null {
 export const onlineApiBase = parseApiBase(process.env.NEXT_PUBLIC_ONLINE_API);
 
 /**
- * Where the sockets open when it isn't the API's base: the App Store app serves "/api" itself from librecorsa://app
- * (apple/LibreCorsa/GameServer.swift), which can't carry a WebSocket, so its build names the site's
- * ("wss://librecorsa.org/api")
+ * Where the sockets open when it isn't the API's base: the App Store app serves "/api" itself from turbotrack://app
+ * (apple/Turbotrack/GameServer.swift), which can't carry a WebSocket, so its build names the site's
+ * ("wss://turbotrack.org/api")
  */
 const onlineSocketBase = parseSocketBase(process.env.NEXT_PUBLIC_ONLINE_SOCKET_BASE);
 

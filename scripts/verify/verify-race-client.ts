@@ -51,7 +51,7 @@ class FakeWebSocket {
 }
 
 let clock = 10_000;
-process.env.NEXT_PUBLIC_ONLINE_API = 'https://librecorsa.test/api';
+process.env.NEXT_PUBLIC_ONLINE_API = 'https://turbotrack.test/api';
 Object.assign(globalThis, {
   window: globalThis,
   WebSocket: FakeWebSocket,

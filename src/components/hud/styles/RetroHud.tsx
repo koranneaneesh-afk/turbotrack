@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Retro UI: a recreation, for LibreCorsa's own telemetry, of the look and layout of "Retro UI" by toastbuilds
+ * Retro UI: a recreation, for Turbotrack's own telemetry, of the look and layout of "Retro UI" by toastbuilds
  * (https://github.com/toastbuilds/assetto-corsa-retro-engineering-hud), MIT licence, Copyright (c) 2026 Kevin. The
  * project's own notices also credit "CMRT Retro Delta Bar contributors" (the delta bar recreated here) and "Kevin /
  * yukkine0704 (Retro Engineering Leaderboard)" (the relative / leaderboard panel recreated here). The full notices are

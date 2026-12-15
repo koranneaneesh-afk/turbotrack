@@ -76,7 +76,7 @@ function transformType(type: FnLayoutType): string {
   throw new Error(`Unsupported layout type: ${type}`)
 }
 
-// LibreCorsa: three r187 builds a layout function's body (buildFunctionNode) before the arguments of its first call,
+// Turbotrack: three r187 builds a layout function's body (buildFunctionNode) before the arguments of its first call,
 // so a struct-typed parameter's members were looked up before anything had registered that struct in the builder's
 // current stage ("Member ... not found in struct ..."), and the clouds' pipeline failed. The wrapper below registers
 // each struct the layout names (and the structs nested in it, registerStructDependencies) before the body builds.

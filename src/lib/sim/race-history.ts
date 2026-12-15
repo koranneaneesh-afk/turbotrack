@@ -5,7 +5,7 @@
  */
 import type { RaceResultEntry } from "@/types/f1";
 
-const STORAGE_KEY = "librecorsa.raceHistory";
+const STORAGE_KEY = "turbotrack.raceHistory";
 /** Races kept, newest first */
 export const RACE_HISTORY_MAX = 50;
 

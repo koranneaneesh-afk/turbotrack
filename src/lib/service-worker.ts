@@ -28,7 +28,7 @@ const SHELL_SYNC_FALLBACK_MS = 60_000;
 
 let shellAsked = false;
 
-const askShellSync = (worker: ServiceWorker | null | undefined) => worker?.postMessage({ type: "librecorsa:sync-shell" });
+const askShellSync = (worker: ServiceWorker | null | undefined) => worker?.postMessage({ type: "turbotrack:sync-shell" });
 
 /**
  * Brings the worker's offline copy of the game up to the build the server lists (a no-op when it is already), once per

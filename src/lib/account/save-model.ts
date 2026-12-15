@@ -24,16 +24,16 @@ export type KeyClass = "synced" | "device" | "rebuilt";
 /** The settings save (player-settings.ts SETTINGS_STORAGE_KEY): synced, but only its account fields */
 export const SETTINGS_KEY = "bugesera.settings.v1";
 /** This device's change times and its last sync with the account (device only) */
-export const SYNC_STATE_KEY = "librecorsa.syncState";
+export const SYNC_STATE_KEY = "turbotrack.syncState";
 /** sessionStorage: the cloud save a reload was made for in this tab, so a save that won't stick can't loop */
-export const RELOAD_MARK_KEY = "librecorsa.accountReload";
+export const RELOAD_MARK_KEY = "turbotrack.accountReload";
 /** Saved setups kept per car (car-setup.ts GARAGE_PRESETS_MAX; the verify suite checks they agree) */
 export const PRESETS_MAX = 24;
 /** Longest saved setup name (EngineersGarage) */
 const PRESET_NAME_MAX = 32;
 
 /**
- * Every key the game keeps under its prefixes (`bugesera.`, `librecorsa.`, `lc.`), by class. A key written with a
+ * Every key the game keeps under its prefixes (`bugesera.`, `turbotrack.`, `lc.`), by class. A key written with a
  * placeholder ("<car>") stands for a family: every key that starts with the text before the "<". The list in Settings
  * (src/components/settings/storage.ts STORAGE_KEYS) is checked against this one, so a key added there must be added
  * here too.
@@ -50,12 +50,12 @@ export const KEY_CLASSES: Readonly<Record<string, KeyClass>> = {
   "lc.garage.presets.<car>": "synced",
   // The player's TC and ABS levels per car and assist preset (sim/player-aids.ts)
   "lc.garage.aids.<car>": "synced",
-  "librecorsa.carSkins": "synced",
-  "librecorsa.raceHistory": "synced",
-  "librecorsa.driverStats": "synced",
+  "turbotrack.carSkins": "synced",
+  "turbotrack.raceHistory": "synced",
+  "turbotrack.driverStats": "synced",
   // Careers (career/career-state.ts): combined per career, the newer of the two copies of one winning
-  "librecorsa.career": "synced",
-  "librecorsa.f1ModPhysics": "synced",
+  "turbotrack.career": "synced",
+  "turbotrack.f1ModPhysics": "synced",
   // Credentials and network: each device keeps its own key and registers it with the account
   "bugesera.driverKey": "device",
   "bugesera.turn": "device",
@@ -69,7 +69,7 @@ export const KEY_CLASSES: Readonly<Record<string, KeyClass>> = {
   "bugesera.trackLoad": "device",
   // A WebGPU failure (the Ultra preset) is this GPU and browser's, never the account's
   "bugesera.webgpuFail": "device",
-  "librecorsa.weakGpuStart": "device",
+  "turbotrack.weakGpuStart": "device",
   // Written and removed at once by the browser check (browser-support.ts): never there to sync
   "bugesera.storage-probe": "device",
   "bugesera.ffb_polarity_v2": "device",
@@ -78,35 +78,35 @@ export const KEY_CLASSES: Readonly<Record<string, KeyClass>> = {
   "bugesera.ffb_belt_min_v1": "device",
   // Head movement moved to Locked once (player-settings.ts): this device's settings were migrated
   "bugesera.head_locked_v1": "device",
-  "librecorsa.browserAdvice": "device",
+  "turbotrack.browserAdvice": "device",
   "bugesera.rumble": "device",
   // First run and one-time prompts
   "bugesera.onboarded": "device",
-  "librecorsa.install-hint": "device",
-  "librecorsa.update-reload": "device",
-  "librecorsa.dualsense-prompt": "device",
-  "librecorsa.triple-prompt": "device",
+  "turbotrack.install-hint": "device",
+  "turbotrack.update-reload": "device",
+  "turbotrack.dualsense-prompt": "device",
+  "turbotrack.triple-prompt": "device",
   // The first-cockpit note on the seat and field of view (hud/SeatPrompt.tsx): shown once on this device
-  "librecorsa.seat-prompt": "device",
+  "turbotrack.seat-prompt": "device",
   // The second-stall note on Auto clutch (hud/StallPrompt.tsx): shown once on this device
-  "librecorsa.stall-prompt": "device",
+  "turbotrack.stall-prompt": "device",
   // A wheel in a browser with no force feedback (hud/FfbBrowserNotice.tsx): dismissed on this device
-  "librecorsa.ffb-browser-notice": "device",
+  "turbotrack.ffb-browser-notice": "device",
   // The retired Electron app's notice (menu/RetiredAppNotice.tsx): when each place's was dismissed
-  "librecorsa.retired-app-notice": "device",
-  "librecorsa.supportPrompt": "device",
+  "turbotrack.retired-app-notice": "device",
+  "turbotrack.supportPrompt": "device",
   // The support card's session count and last ask (support-card.ts): asked on this device
   "lc.supportCard": "device",
   // The once-only support line under a set-up wheel (support/WheelSupportLine.tsx): shown on this device
   "lc.wheelSupportLine": "device",
-  "librecorsa.whatsNewSeen": "device",
-  "librecorsa.signInHintShown": "device",
+  "turbotrack.whatsNewSeen": "device",
+  "turbotrack.signInHintShown": "device",
   // Mod packages are on this device only (the launcher's folder, its browser's storage), and so is which are off
-  "librecorsa.mods.disabled": "device",
+  "turbotrack.mods.disabled": "device",
   // The racing-line mode the player last converted with (LauncherImports.tsx): this device's launcher converts
-  "librecorsa.convert-lines": "device",
-  // The player's own rules while a challenge or a career round has its own (LibreCorsaSimulator.tsx): put back on this device
-  "librecorsa.ownRules": "device",
+  "turbotrack.convert-lines": "device",
+  // The player's own rules while a challenge or a career round has its own (TurbotrackSimulator.tsx): put back on this device
+  "turbotrack.ownRules": "device",
   // UI state
   "lc.mfd": "device",
   // The MFD's three pit stop plans (tyres and repair each)
@@ -117,23 +117,23 @@ export const KEY_CLASSES: Readonly<Record<string, KeyClass>> = {
   "lc.endurancePage": "device",
   "lc.hud.racing-line.page": "device",
   "lc.seatHintCars": "device",
-  "librecorsa.boardFilters": "device",
+  "turbotrack.boardFilters": "device",
   // URL flags
-  "librecorsa.simMode": "device",
-  "librecorsa.lc26Engine": "device",
-  "librecorsa.vf26Engine": "device",
+  "turbotrack.simMode": "device",
+  "turbotrack.lc26Engine": "device",
+  "turbotrack.vf26Engine": "device",
   // What the AI learnt per corner: it drives back in on this device only
-  "librecorsa.ai-learn.v1.<circuit>.<class>.<driver>": "device",
+  "turbotrack.ai-learn.v1.<circuit>.<class>.<driver>": "device",
   // Laps waiting to post
   "lc.boardMiss": "device",
   // Not game data
-  "librecorsa.adminKey": "device",
+  "turbotrack.adminKey": "device",
   // The sync's own records
   [SYNC_STATE_KEY]: "device",
   [RELOAD_MARK_KEY]: "device",
   // Rebuilt from IndexedDB, or fetched from the boards
-  "librecorsa.bestLapSummaries.v1": "rebuilt",
-  "librecorsa.bestLapsUpdatedAt": "rebuilt",
+  "turbotrack.bestLapSummaries.v1": "rebuilt",
+  "turbotrack.bestLapsUpdatedAt": "rebuilt",
   "lc.boardBest": "rebuilt",
   "lc.challengeBest": "rebuilt",
 };
@@ -160,7 +160,7 @@ export function classifyKey(key: string): KeyClass | null {
 export const isSyncedKey = (key: string): boolean => key !== SETTINGS_KEY && classifyKey(key) === "synced";
 
 const PRESETS_PREFIX = "lc.garage.presets.";
-const RACE_HISTORY_KEY = "librecorsa.raceHistory";
+const RACE_HISTORY_KEY = "turbotrack.raceHistory";
 /** Lists two devices can each add to: combined entry by entry instead of one side winning */
 const isPresetsKey = (key: string) => key.startsWith(PRESETS_PREFIX);
 
@@ -356,7 +356,7 @@ function priorFieldHash(field: string, value: unknown): string | null {
 const REMOVED_HASH = "-";
 
 // ---------------------------------------------------------------------------------------------------------------
-// This device's change times (librecorsa.syncState)
+// This device's change times (turbotrack.syncState)
 
 /** A value as last seen: its hash, and when it changed (0 = it was already there when tracking began) */
 export interface SeenValue {
@@ -1037,7 +1037,7 @@ export function summarizeSave(doc: SaveDoc | null, side: "local" | "cloud"): Sav
   };
 }
 
-const CAREER_KEY = "librecorsa.career";
+const CAREER_KEY = "turbotrack.career";
 
 /**
  * Two devices' careers: every career either holds, and of a career both hold (the same id), the copy last changed. The
@@ -1086,7 +1086,7 @@ export function isEmptySave(doc: SaveDoc): boolean {
     }
     if (key === RACE_HISTORY_KEY || isPresetsKey(key)) {
       if ((parseList(s.value)?.length ?? 0) > 0) return false;
-    } else if (key === "librecorsa.carSkins") {
+    } else if (key === "turbotrack.carSkins") {
       try {
         const v: unknown = JSON.parse(s.value);
         if (isObj(v) && Object.keys(v).length) return false;

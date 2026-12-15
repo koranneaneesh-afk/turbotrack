@@ -1,13 +1,13 @@
 # Racing online and lap boards
 
-LibreCorsa has four online parts: private rooms for racing friends, open races that start every 15 minutes, lap boards with Time Trials (the rotating weekly challenge plus the permanent Middle Gear Lap Board), and optional accounts that keep your names and your save across devices. On `librecorsa.org`, they run on the site's Cloudflare Worker (see [Self-hosting and the online backend](SELF-HOSTING.md) to run your own). Self-hosted copies without that backend still support peer-to-peer private rooms (via the public PeerJS broker) and save personal best laps locally in the browser.
+Turbotrack has four online parts: private rooms for racing friends, open races that start every 15 minutes, lap boards with Time Trials (the rotating weekly challenge plus the permanent Middle Gear Lap Board), and optional accounts that keep your names and your save across devices. On `turbotrack.org`, they run on the site's Cloudflare Worker (see [Self-hosting and the online backend](SELF-HOSTING.md) to run your own). Self-hosted copies without that backend still support peer-to-peer private rooms (via the public PeerJS broker) and save personal best laps locally in the browser.
 
 ## Driver profile
 
 In rooms and open races, other drivers see your **Name**, three-letter **Code**, and **Colour**. The lap boards display your name and code. New players start with a randomly generated profile (such as `Apex Falcon 27` / `FAL`).
 
 - Customize your identity under **Settings > Profile and data > Driver**: **Name** (up to 16 characters), **Code** (3 letters), and **Colour**.
-- The lap boards reject slurs, profanity, and names that impersonate official LibreCorsa accounts, prompting `"Pick another name"`.
+- The lap boards reject slurs, profanity, and names that impersonate official Turbotrack accounts, prompting `"Pick another name"`.
 
 ## Private rooms
 
@@ -21,9 +21,9 @@ In rooms and open races, other drivers see your **Name**, three-letter **Code**,
 A few ground rules for rooms:
 
 - **Host presence:** The host must keep the game tab open. If a room cannot be found, the client reminds guests to double-check the code and ensure the host still has the game open on screen.
-- **Capacity and reconnects:** On `librecorsa.org`, a room takes the host plus up to 23 guests (24 cars), or as many as the circuit's starting grid has places: every circuit's grid has 20 today, so 20 is the most for now. AI cars only fill places the players leave free. If the host briefly loses connectivity, their client re-opens the room automatically under the same code.
+- **Capacity and reconnects:** On `turbotrack.org`, a room takes the host plus up to 23 guests (24 cars), or as many as the circuit's starting grid has places: every circuit's grid has 20 today, so 20 is the most for now. AI cars only fill places the players leave free. If the host briefly loses connectivity, their client re-opens the room automatically under the same code.
 - **Big rooms go through the server:** Up to 8 cars, the cars go straight between the players (the host passes them on), which is the quickest. Once a 9th car joins, the room server tells everyone and the cars go through it instead, 20 times a second, as in the open races, so nobody's upload has to carry the whole room. It goes back to direct when the room is down to 6. The lobby, the start and race control stay with the host either way.
-- **Version matching:** Everyone in a room must run the same build. A mismatched client sees `"This room runs another version of LibreCorsa. Everyone in it needs to reload the page."`
+- **Version matching:** Everyone in a room must run the same build. A mismatched client sees `"This room runs another version of Turbotrack. Everyone in it needs to reload the page."`
 - **Hill climbs:** Multiplayer races are disabled on hill-climb venues, which are single-car timed runs.
 
 ### The lobby
@@ -188,7 +188,7 @@ The **Time Trials** view pairs the rotating **Weekly challenge** with permanent 
 
 ## Public stats
 
-LibreCorsa publishes live and 30-day aggregate statistics at [librecorsa.org/stats](https://librecorsa.org/stats). Everything shown on `/stats` comes from anonymous single-dimension daily totals or public lap board and open-race aggregates; no individual player names, accounts, IP addresses, or cross-tabulated slices are exposed.
+Turbotrack publishes live and 30-day aggregate statistics at [turbotrack.org/stats](https://turbotrack.org/stats). Everything shown on `/stats` comes from anonymous single-dimension daily totals or public lap board and open-race aggregates; no individual player names, accounts, IP addresses, or cross-tabulated slices are exposed.
 
 The page covers:
 
@@ -218,7 +218,7 @@ An account is optional. Without one, the game works as it always has: each brows
 
 ### Signing in
 
-- Sign in under **Settings > Profile and data > Account**, or on the [account page](https://librecorsa.org/account), with Discord, Google, Steam or a passkey. **Create an account with a passkey** needs nothing else.
+- Sign in under **Settings > Profile and data > Account**, or on the [account page](https://turbotrack.org/account), with Discord, Google, Steam or a passkey. **Create an account with a passkey** needs nothing else.
 - The game keeps the id Discord, Google or Steam gives it for you, and nothing else: no email, no user name, no picture. A passkey leaves only its public key.
 - The desktop app, and the game added to an iPhone home screen, can't open those sign-in pages. On a device that is signed in, choose **Show a code for another device**, then type the code on the other one under **Use a code from another device**. A code works once, for 10 minutes, and the game shows whose account it joins before it does.
 - Adding a second way in while signed in (Google on top of Discord, say) adds it to the account. If that sign-in already had an account of its own, the two become one account, with everything from both.
@@ -245,13 +245,13 @@ An account is optional. Without one, the game works as it always has: each brows
 
 - Open the **Garage** (see [Garage and car setups](DRIVING.md#garage-and-car-setups)) and click **Share code** to copy a portable `LC1-` setup string for your current configuration. Saved setups also have individual **Copy share code** buttons.
 - Click **Import** to open **Paste share code or JSON**, where you can paste an `LC1-` string or click **Load .json** to import a file. Click **Export setup (.json)** to download your current setup.
-- Before applying an imported setup, LibreCorsa previews its name, target car, and key changes. Choose **Apply** to load it immediately or **Save & apply** to store it in your saved list as well.
+- Before applying an imported setup, Turbotrack previews its name, target car, and key changes. Choose **Apply** to load it immediately or **Save & apply** to store it in your saved list as well.
 - Importing a setup built for a different car displays `"Built for ..."` and safely clamps chassis offsets, electronics, and tyre values to your current car's valid ranges while preserving your fuel load.
 - Every uploaded lap embeds its car setup (stripped of setup name and fuel load), which is what **Apply setup** loads from the leaderboards.
 
 ## Data and privacy
 
-See the full [privacy policy](https://librecorsa.org/privacy) for complete details. Specifically for online racing and leaderboards:
+See the full [privacy policy](https://turbotrack.org/privacy) for complete details. Specifically for online racing and leaderboards:
 
 - A posted lap stores your driver name and code, the lap (times, circuit, car, assists, realism, tyre, and whether it was driven on a keyboard, controller, wheel or touch screen) and a recording others can race as a ghost. Names and laps on a board are public. The board also stores a scrambled form of your driver key, which can't be turned back into the key.
 - An open race stores its result: the name you raced under, your place, times and best lap.

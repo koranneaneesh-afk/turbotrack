@@ -51,7 +51,7 @@ export interface RaceRulesSummary {
  * on its own setup unless the server said the race runs the car's own (`fixedSetup`), and for everyone a dry track on
  * the default grip at midday (14:00), or at night on a circuit raced under lights (`circuitTimeOfDay`: its circuit's
  * own time of day, track-registry.ts `trackDefaultTimeOfDay`) (owner decision D5 and the owner's word of 4 Dec 2026).
- * The same rules the game applies at the grid (LibreCorsaSimulator's `applyScheduledRaceRules`, session-rules.ts
+ * The same rules the game applies at the grid (TurbotrackSimulator's `applyScheduledRaceRules`, session-rules.ts
  * `scheduledRaceOverlay`)
  */
 export function scheduledRaceRules(

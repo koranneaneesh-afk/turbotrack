@@ -1,5 +1,5 @@
 /**
- * The core control set of the LibreCorsa UI standard (spec §4). Free of the car and track registries, so the home,
+ * The core control set of the Turbotrack UI standard (spec §4). Free of the car and track registries, so the home,
  * press and admin pages can use it as well as the game.
  */
 export { Button, IconButton, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from "./Button";

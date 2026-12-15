@@ -5,7 +5,7 @@
  * Translated to TypeScript and changed from AssettoServer's AutoModerationPlugin (EntryCarAutoModeration.cs and
  * AutoModerationConfiguration.cs), https://github.com/compujuckel/AssettoServer
  * Copyright (c) compujuckel and the AssettoServer contributors, licensed under the GNU Affero General Public License
- * v3.0, as LibreCorsa is.
+ * v3.0, as Turbotrack is.
  *
  * Changed from the original:
  *  - the conditions are judged from the car's own states in a race (race-steward.ts): the wrong way is the race

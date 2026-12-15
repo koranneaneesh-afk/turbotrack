@@ -18,7 +18,7 @@ import (
 func testArt(t *testing.T) string {
 	t.Helper()
 	dir := filepath.Join(t.TempDir(), "art")
-	files := map[string]string{"librecorsa-icon.ico": "ico", "librecorsa-icon-512.png": "icon", "librecorsa-icon-256.png": "icon256", "librecorsa-logo.svg": "svg"}
+	files := map[string]string{"turbotrack-icon.ico": "ico", "turbotrack-icon-512.png": "icon", "turbotrack-icon-256.png": "icon256", "turbotrack-logo.svg": "svg"}
 	for _, a := range steamGridArt {
 		files[a.file] = "art:" + a.file
 	}
@@ -48,7 +48,7 @@ func testSteam(t *testing.T, goos, exe string) (*steam, string) {
 	return s, root
 }
 
-const linuxExe = "/home/p/Games/LibreCorsa/librecorsa"
+const linuxExe = "/home/p/Games/Turbotrack/turbotrack"
 
 func readVDF(t *testing.T, file string) (*vdfFile, *vdfNode) {
 	t.Helper()
@@ -144,7 +144,7 @@ func TestSteamAddKeepsEveryOtherEntry(t *testing.T) {
 	if string(entry.Key) != "4" || entry.Type != vdfMap {
 		t.Errorf("the new entry's key %q", entry.Key)
 	}
-	wantID := steamAppID(`"`+linuxExe+`"`, "LibreCorsa")
+	wantID := steamAppID(`"`+linuxExe+`"`, "Turbotrack")
 	if id, _ := field(entry.Fields, "appid").u32(); id != wantID {
 		t.Errorf("appid %d, want %d", id, wantID)
 	}
@@ -156,10 +156,10 @@ func TestSteamAddKeepsEveryOtherEntry(t *testing.T) {
 		t.Errorf("fields %q", keys)
 	}
 	for k, want := range map[string]string{
-		"AppName":       "LibreCorsa",
-		"Exe":           `"/home/p/Games/LibreCorsa/librecorsa"`,
-		"StartDir":      `"/home/p/Games/LibreCorsa/"`,
-		"icon":          filepath.Join(s.artDir, "librecorsa-icon-512.png"),
+		"AppName":       "Turbotrack",
+		"Exe":           `"/home/p/Games/Turbotrack/turbotrack"`,
+		"StartDir":      `"/home/p/Games/Turbotrack/"`,
+		"icon":          filepath.Join(s.artDir, "turbotrack-icon-512.png"),
 		"LaunchOptions": "",
 	} {
 		if got := field(entry.Fields, k).str(); got != want {
@@ -216,7 +216,7 @@ func TestSteamAddKeepsEveryOtherEntry(t *testing.T) {
 	}
 }
 
-// A LibreCorsa entry of another copy (moved, or added by hand) is brought to this one: its id, the player's launch
+// A Turbotrack entry of another copy (moved, or added by hand) is brought to this one: its id, the player's launch
 // options and every other field stay, and its art is replaced
 func TestSteamUpdatesAnEntryOfAnotherCopy(t *testing.T) {
 	s, root := testSteam(t, "linux", linuxExe)
@@ -224,7 +224,7 @@ func TestSteamUpdatesAnEntryOfAnotherCopy(t *testing.T) {
 	v := &vdfBytes{}
 	v.open("shortcuts")
 	steamEntry(v, "0", 0x8A11C0DE, "Discord", `"/usr/share/discord/Discord"`, `"/usr/share/discord/"`)
-	steamEntry(v, "1", oldID, "LibreCorsa", `"/old/place/LibreCorsa/librecorsa"`, `"/old/place/LibreCorsa/"`)
+	steamEntry(v, "1", oldID, "Turbotrack", `"/old/place/Turbotrack/turbotrack"`, `"/old/place/Turbotrack/"`)
 	v.end().end()
 	file := shortcutsFile(root, "12345")
 	writeFiles(t, filepath.Dir(file), map[string]string{"shortcuts.vdf": v.String()})
@@ -244,7 +244,7 @@ func TestSteamUpdatesAnEntryOfAnotherCopy(t *testing.T) {
 	}
 	_, sc := readVDF(t, file)
 	if len(sc.Fields) != 2 {
-		t.Fatalf("%d entries: a second LibreCorsa was added", len(sc.Fields))
+		t.Fatalf("%d entries: a second Turbotrack was added", len(sc.Fields))
 	}
 	// The other entry is as it was
 	var before bytes.Buffer
@@ -259,7 +259,7 @@ func TestSteamUpdatesAnEntryOfAnotherCopy(t *testing.T) {
 	if got, _ := field(e, "appid").u32(); got != oldID {
 		t.Errorf("the entry's id changed to %d", got)
 	}
-	for k, want := range map[string]string{"Exe": `"` + linuxExe + `"`, "StartDir": `"/home/p/Games/LibreCorsa/"`, "LaunchOptions": "--fast", "AppName": "LibreCorsa"} {
+	for k, want := range map[string]string{"Exe": `"` + linuxExe + `"`, "StartDir": `"/home/p/Games/Turbotrack/"`, "LaunchOptions": "--fast", "AppName": "Turbotrack"} {
 		if got := field(e, k).str(); got != want {
 			t.Errorf("%s = %q, want %q", k, got, want)
 		}
@@ -270,8 +270,8 @@ func TestSteamUpdatesAnEntryOfAnotherCopy(t *testing.T) {
 	if tags := field(e, "tags"); tags == nil || len(tags.Fields) != 2 {
 		t.Error("the tags went")
 	}
-	// The art is LibreCorsa's again; the player's pictures in those slots went, another game's and the logo position stay
-	if b, _ := os.ReadFile(filepath.Join(grid, id+"p.jpg")); string(b) != "art:librecorsa-cover-600x900.jpg" {
+	// The art is Turbotrack's again; the player's pictures in those slots went, another game's and the logo position stay
+	if b, _ := os.ReadFile(filepath.Join(grid, id+"p.jpg")); string(b) != "art:turbotrack-cover-600x900.jpg" {
 		t.Errorf("cover %q", b)
 	}
 	for _, gone := range []string{id + "p.png", id + "_hero.webp"} {
@@ -350,7 +350,7 @@ func TestSteamNotFoundOrNotAvailable(t *testing.T) {
 	if s := newSteam("linux", linuxExe, "", true); s.reason != steamReasonDev {
 		t.Errorf("a clone: %q", s.reason)
 	}
-	if s := newSteam("darwin", "/private/var/folders/x/T/AppTranslocation/ABC/d/LibreCorsa.app/Contents/MacOS/librecorsa", "", false); s.reason != steamReasonTranslocated {
+	if s := newSteam("darwin", "/private/var/folders/x/T/AppTranslocation/ABC/d/Turbotrack.app/Contents/MacOS/turbotrack", "", false); s.reason != steamReasonTranslocated {
 		t.Errorf("a translocated app: %q", s.reason)
 	}
 	if s := newSteam("linux", "", "", false); s.reason == "" {
@@ -366,12 +366,12 @@ func TestSteamNotFoundOrNotAvailable(t *testing.T) {
 }
 
 func TestSteamWindowsEntry(t *testing.T) {
-	exe := `C:\Games\LibreCorsa\LibreCorsa.exe`
+	exe := `C:\Games\Turbotrack\Turbotrack.exe`
 	s, root := testSteam(t, "windows", exe)
 	// One the player added by hand, the path cased otherwise: it is this launcher's
 	v := &vdfBytes{}
-	v.open("shortcuts").open("0").i32("appid", 0x85555555).str("AppName", "LibreCorsa Racing").
-		str("Exe", `"c:\games\librecorsa\librecorsa.exe"`).str("StartDir", `"c:\games\librecorsa\"`).end().end().end()
+	v.open("shortcuts").open("0").i32("appid", 0x85555555).str("AppName", "Turbotrack Racing").
+		str("Exe", `"c:\games\turbotrack\turbotrack.exe"`).str("StartDir", `"c:\games\turbotrack\"`).end().end().end()
 	file := shortcutsFile(root, "12345")
 	writeFiles(t, filepath.Dir(file), map[string]string{"shortcuts.vdf": v.String()})
 	if st := s.status(); st.Added != 1 {
@@ -382,13 +382,13 @@ func TestSteamWindowsEntry(t *testing.T) {
 	}
 	_, sc := readVDF(t, file)
 	e := sc.Fields[0].Fields
-	if field(e, "Exe").str() != `"C:\Games\LibreCorsa\LibreCorsa.exe"` || field(e, "StartDir").str() != `"C:\Games\LibreCorsa\"` ||
-		field(e, "AppName").str() != "LibreCorsa Racing" || field(e, "icon").str() != filepath.Join(s.artDir, "librecorsa-icon.ico") {
+	if field(e, "Exe").str() != `"C:\Games\Turbotrack\Turbotrack.exe"` || field(e, "StartDir").str() != `"C:\Games\Turbotrack\"` ||
+		field(e, "AppName").str() != "Turbotrack Racing" || field(e, "icon").str() != filepath.Join(s.artDir, "turbotrack-icon.ico") {
 		t.Errorf("entry: %q %q %q %q", field(e, "Exe").str(), field(e, "StartDir").str(), field(e, "AppName").str(), field(e, "icon").str())
 	}
 	// The other account's new entry: the id from the quoted path
 	_, sc = readVDF(t, shortcutsFile(root, "67890"))
-	if id, _ := field(sc.Fields[0].Fields, "appid").u32(); id != steamAppID(`"`+exe+`"`, "LibreCorsa") {
+	if id, _ := field(sc.Fields[0].Fields, "appid").u32(); id != steamAppID(`"`+exe+`"`, "Turbotrack") {
 		t.Errorf("appid %d", id)
 	}
 }
@@ -416,7 +416,7 @@ func TestSteamFlatpakEntry(t *testing.T) {
 		t.Error("the entry doesn't count as this launcher's")
 	}
 	// The player's own options after the path stay through an update; an older copy's path goes
-	e.Fields = setString(e.Fields, "LaunchOptions", `--host "/old/librecorsa" --fullscreen`)
+	e.Fields = setString(e.Fields, "LaunchOptions", `--host "/old/turbotrack" --fullscreen`)
 	s.updateEntry(e, s.target(root))
 	if got := field(e.Fields, "LaunchOptions").str(); got != `--host "`+linuxExe+`" --fullscreen` {
 		t.Errorf("options after an update: %q", got)

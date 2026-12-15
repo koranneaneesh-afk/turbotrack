@@ -1,4 +1,4 @@
--- Player accounts on the lap boards (cloudflare/api/accounts; the accounts themselves live in librecorsa-accounts).
+-- Player accounts on the lap boards (cloudflare/api/accounts; the accounts themselves live in turbotrack-accounts).
 --
 -- A name can belong to an account. Any driver key on that account (`account_keys`) proves the name, as the key that
 -- claimed it does (board.ts claimName, results.ts provenNameKeys, awards.ts's Creator badge), and a name on an

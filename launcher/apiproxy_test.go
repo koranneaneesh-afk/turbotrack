@@ -60,9 +60,9 @@ func TestAPICookiesAndHeaders(t *testing.T) {
 	s, site, cacheDir := apiFixture(t)
 	site.handle("/api/auth/start/discord", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Add("Set-Cookie", "__Host-lc_auth=state123; Path=/; Max-Age=600; HttpOnly; SameSite=Lax; Secure")
-		w.Header().Add("Set-Cookie", "other=1; Domain=librecorsa.org; Path=/; Secure")
+		w.Header().Add("Set-Cookie", "other=1; Domain=turbotrack.org; Path=/; Secure")
 		// A site may not set the launcher's session cookie
-		w.Header().Add("Set-Cookie", "librecorsa_launcher_47826=chosen; Path=/")
+		w.Header().Add("Set-Cookie", "turbotrack_launcher_47826=chosen; Path=/")
 		w.Header().Set("Location", "https://discord.com/oauth2/authorize?state=x")
 		w.WriteHeader(http.StatusFound)
 	})
@@ -71,7 +71,7 @@ func TestAPICookiesAndHeaders(t *testing.T) {
 	})
 	w := get(s, "/api/auth/start/discord?intent=signin&return=/play",
 		"Origin", ownOrigin,
-		"Cookie", "librecorsa_launcher_47826=secret; __Host-lc_session=s1; librecorsa_launcher_9999=x",
+		"Cookie", "turbotrack_launcher_47826=secret; __Host-lc_session=s1; turbotrack_launcher_9999=x",
 		"X-Forwarded-For", "203.0.113.9",
 		"Forwarded", "for=203.0.113.9",
 		"Connection", "keep-alive, X-Hop",
@@ -216,7 +216,7 @@ func TestAPIWebSocket(t *testing.T) {
 	defer conn.Close()
 	conn.SetDeadline(time.Now().Add(5 * time.Second))
 	fmt.Fprintf(conn, "GET /api/race/socket?slot=1 HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nOrigin: %s\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n"+
-		"Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nCookie: librecorsa_launcher_47826=secret\r\n\r\n", testPort, ownOrigin)
+		"Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nCookie: turbotrack_launcher_47826=secret\r\n\r\n", testPort, ownOrigin)
 	br := bufio.NewReader(conn)
 	res, err := http.ReadResponse(br, nil)
 	if err != nil {

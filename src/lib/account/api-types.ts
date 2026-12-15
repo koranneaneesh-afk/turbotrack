@@ -153,7 +153,7 @@ export interface AccountPasskey {
 export interface AccountSession {
   /** Short public id (not the token) */
   id: string;
-  /** What the device said it was when it joined ("Chrome on macOS", "LibreCorsa app on Windows") */
+  /** What the device said it was when it joined ("Chrome on macOS", "Turbotrack app on Windows") */
   label: string;
   createdAt: number;
   lastSeenAt: number;

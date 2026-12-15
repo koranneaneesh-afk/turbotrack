@@ -46,7 +46,7 @@ const NOON = Date.UTC(2026, 10, 11, 12);
 
 /** A request as Cloudflare hands it over, with the country it puts on it */
 function report(body: unknown, country?: string, ip = '10.0.0.1'): Request {
-  const request = new Request('https://librecorsa.org/api/usage', {
+  const request = new Request('https://turbotrack.org/api/usage', {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'CF-Connecting-IP': ip },
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -251,7 +251,7 @@ async function main() {
     check('waiting: a database from before 0018 has nothing to add up', (await rollUpUsage(fakeD1(schemaBefore0018))) === 0);
 
     // The owner's numbers add up what is waiting first; so does the cron
-    const kept = await adminStats({ db: fresh, now: () => NOON }, new URL('https://librecorsa.org/api/admin/stats?days=1'));
+    const kept = await adminStats({ db: fresh, now: () => NOON }, new URL('https://turbotrack.org/api/admin/stats?days=1'));
     const kb = kept.body as AdminStats;
     check('waiting: the admin numbers count the reports still waiting', kb.extras?.input?.[0]?.id === 'wheel' && kb.extras.device?.[0]?.id === 'desktop' && (await waiting(fresh)) === 0, JSON.stringify(kb.extras?.input));
     const cron = fakeD1(schema);
@@ -290,7 +290,7 @@ async function main() {
     check('api: switched off it answers 404', (await post({ ...env, ONLINE_USAGE: 'off' })).status === 404);
     check('api: no database: 404', (await post({ ONLINE_USAGE: 'on' } as unknown as Env)).status === 404);
     check('api: a bad report is 400', (await post(env, { ...good, mode: 'drift' })).status === 400);
-    check('api: GET is not a route', (await handleApi(new Request('https://librecorsa.org/api/usage'), env, new URL('https://librecorsa.org/api/usage'))).status === 404);
+    check('api: GET is not a route', (await handleApi(new Request('https://turbotrack.org/api/usage'), env, new URL('https://turbotrack.org/api/usage'))).status === 404);
 
     // The rate limit is keyed by address (the binding counts; only the key is checked here)
     const seen: string[] = [];
@@ -304,7 +304,7 @@ async function main() {
     check('config: usage on with the switch and the database', onlineConfig(env).usage && !onlineConfig({ ...env, ONLINE_USAGE: 'off' }).usage && !onlineConfig({ ONLINE_USAGE: 'on' } as Env).usage);
     check('config: usage needs no lap board switch', onlineConfig({ ...env, ONLINE_BOARD: 'off' }).usage);
     check('config from the network: usage only when true', parseOnlineConfig({ usage: true }).usage && !parseOnlineConfig({ usage: 'yes' }).usage && !parseOnlineConfig(null).usage);
-    const served = await handleApi(new Request('https://librecorsa.org/api/config'), env, new URL('https://librecorsa.org/api/config'));
+    const served = await handleApi(new Request('https://turbotrack.org/api/config'), env, new URL('https://turbotrack.org/api/config'));
     check('config: GET /api/config says usage', ((await served.json()) as { usage?: boolean }).usage === true);
   }
 
@@ -313,10 +313,10 @@ async function main() {
     const KEY = 'a-test-key-not-a-real-one';
     const env = { ONLINE_USAGE: 'on', BOARD_DB: db, ADMIN_KEY: KEY } as unknown as Env;
     const stats = (e: Env, key?: string, query = '') => {
-      const url = new URL(`https://librecorsa.org/api/admin/stats${query}`);
+      const url = new URL(`https://turbotrack.org/api/admin/stats${query}`);
       return handleApi(new Request(url, { headers: key === undefined ? {} : { Authorization: `Bearer ${key}` } }), e, url);
     };
-    const notFound = await (await handleApi(new Request('https://librecorsa.org/api/nothing'), env, new URL('https://librecorsa.org/api/nothing'))).text();
+    const notFound = await (await handleApi(new Request('https://turbotrack.org/api/nothing'), env, new URL('https://turbotrack.org/api/nothing'))).text();
     const hidden = async (what: string, res: Promise<Response>) => {
       const r = await res;
       check(`admin: ${what}: 404 as any unknown path`, r.status === 404 && (await r.text()) === notFound, String(r.status));
@@ -327,7 +327,7 @@ async function main() {
     await hidden('no secret set', stats({ ...env, ADMIN_KEY: undefined }, KEY));
     await hidden('an empty secret and an empty key', stats({ ...env, ADMIN_KEY: '' }, ''));
     await hidden('the key in the URL instead of the header', stats(env, undefined, `?key=${KEY}`));
-    const url = new URL('https://librecorsa.org/api/admin/stats');
+    const url = new URL('https://turbotrack.org/api/admin/stats');
     await hidden('the key in the old X-Admin-Key header', handleApi(new Request(url, { headers: { 'X-Admin-Key': KEY } }), env, url));
     await hidden('the key without "Bearer"', handleApi(new Request(url, { headers: { Authorization: KEY } }), env, url));
     check('admin: equal keys match, others do not', (await adminKeyMatches(KEY, KEY)) && !(await adminKeyMatches(`${KEY} `, KEY)) && !(await adminKeyMatches(null, KEY)));
@@ -335,9 +335,9 @@ async function main() {
 
     // A preflight from a development page may send the key
     const preflight = await handleApi(
-      new Request('https://librecorsa.org/api/admin/stats', { method: 'OPTIONS', headers: { Origin: 'http://127.0.0.1:3315' } }),
+      new Request('https://turbotrack.org/api/admin/stats', { method: 'OPTIONS', headers: { Origin: 'http://127.0.0.1:3315' } }),
       { ...env, DEV_ORIGINS: 'http://127.0.0.1:3315' } as Env,
-      new URL('https://librecorsa.org/api/admin/stats'),
+      new URL('https://turbotrack.org/api/admin/stats'),
     );
     const allowed = preflight.headers.get('Access-Control-Allow-Headers') ?? '';
     check('admin: the preflight allows the Authorization header and names no admin key', preflight.status === 204 && /Authorization/.test(allowed) && !/admin/i.test(allowed), allowed);
@@ -356,7 +356,7 @@ async function main() {
     const served = (await res.json()) as AdminStats;
     check('admin: the right key gets the numbers, never cached', res.status === 200 && served.ok && served.days === 7 && Array.isArray(served.perDay) && res.headers.get('Cache-Control') === 'no-store');
     nowMs = NOON + 2 * DAY_MS;
-    const read = async (query: string) => (await adminStats({ db, now: () => nowMs }, new URL(`https://librecorsa.org/api/admin/stats${query}`))).body as AdminStats;
+    const read = async (query: string) => (await adminStats({ db, now: () => nowMs }, new URL(`https://turbotrack.org/api/admin/stats${query}`))).body as AdminStats;
     const body = await read('?days=7');
     check('admin: the range is the last 7 UTC days', body.days === 7 && body.from === '2026-11-07' && body.to === '2026-11-13', `${body.from}..${body.to}`);
     const all = (await rows()).filter((r) => r.day >= body.from);
@@ -378,12 +378,12 @@ async function main() {
     check('admin: no weekly challenge laps yet: none listed', body.board.challenges.length === 0);
     check('admin: no race results table: races is null', body.races === null);
     check('admin: no race server: nothing live', body.live === null);
-    const withLive = (await adminStats({ db, now: () => nowMs, nextRace: async () => ({ startsMs: 123, waiting: 4 }) }, new URL('https://librecorsa.org/api/admin/stats'))).body as AdminStats;
+    const withLive = (await adminStats({ db, now: () => nowMs, nextRace: async () => ({ startsMs: 123, waiting: 4 }) }, new URL('https://turbotrack.org/api/admin/stats'))).body as AdminStats;
     check('admin: who waits for the next race', withLive.live?.waiting === 4 && withLive.live.startsMs === 123);
-    const failingLive = (await adminStats({ db, now: () => nowMs, nextRace: async () => { throw new Error('down'); } }, new URL('https://librecorsa.org/api/admin/stats'))).body as AdminStats;
+    const failingLive = (await adminStats({ db, now: () => nowMs, nextRace: async () => { throw new Error('down'); } }, new URL('https://turbotrack.org/api/admin/stats'))).body as AdminStats;
     check('admin: a race server that fails leaves the rest', failingLive.live === null && failingLive.totals.sessions > 0);
     const olderDb = fakeD1(sql('0001_lap_boards.sql', '0003_usage.sql'));
-    const olderStats = (await adminStats({ db: olderDb, now: () => nowMs }, new URL('https://librecorsa.org/api/admin/stats'))).body as AdminStats;
+    const olderStats = (await adminStats({ db: olderDb, now: () => nowMs }, new URL('https://turbotrack.org/api/admin/stats'))).body as AdminStats;
     check('admin: before migration 0004 the extras are null, the rest answers', olderStats.ok && olderStats.extras === null);
     const old = await read('?days=1');
     check('admin: a shorter range leaves the older days out', old.perDay.length === 1 && old.perDay[0].day === '2026-11-13');
@@ -561,7 +561,7 @@ async function main() {
     const realFetch = globalThis.fetch;
     globalThis.fetch = (async (url: string, init: RequestInit) => (calls.push({ url, init }), new Response('{}'))) as typeof fetch;
     try {
-      sendUsage({ ...at, minutes: 3, laps: 2, input: 'wheel', device: 'desktop', weather: 'dry', assists: 'pro' }, 'https://librecorsa.test/api/usage');
+      sendUsage({ ...at, minutes: 3, laps: 2, input: 'wheel', device: 'desktop', weather: 'dry', assists: 'pro' }, 'https://turbotrack.test/api/usage');
       sendUsage({ ...at, minutes: 3, laps: 0 }, null);
     } finally {
       globalThis.fetch = realFetch;
@@ -624,10 +624,10 @@ async function main() {
     globalThis.fetch = (async (url: string, init: RequestInit) => fetcher(url, init)) as typeof fetch;
     try {
       const route = (e: Env, key?: string) => {
-        const url = new URL('https://librecorsa.org/api/admin/cloudflare');
+        const url = new URL('https://turbotrack.org/api/admin/cloudflare');
         return handleApi(new Request(url, { headers: key === undefined ? {} : { Authorization: `Bearer ${key}` } }), e, url);
       };
-      const notFound = await (await handleApi(new Request('https://librecorsa.org/api/nothing'), env, new URL('https://librecorsa.org/api/nothing'))).text();
+      const notFound = await (await handleApi(new Request('https://turbotrack.org/api/nothing'), env, new URL('https://turbotrack.org/api/nothing'))).text();
       for (const [what, res] of [['no key', route(env)], ['a wrong key', route(env, 'nope')], ['no token set', route({ ...env, CF_ANALYTICS_TOKEN: undefined } as Env, KEY)]] as const) {
         const r = await res;
         check(`cloudflare route: ${what}: 404 as any unknown path`, r.status === 404 && (await r.text()) === notFound);

@@ -259,7 +259,7 @@ for (const entry of KTX2_MODELS) {
   const twinPath = `public${ktx2ModelUrl(entry.model)}`;
   const originalPath = `public${entry.model}`;
   if (!existsSync(twinPath) || !existsSync(originalPath)) {
-    console.log(`  SKIP  ${entry.model}: hosted on librecorsa.org only, not in this copy (${!existsSync(twinPath) ? twinPath : originalPath})`);
+    console.log(`  SKIP  ${entry.model}: hosted on turbotrack.org only, not in this copy (${!existsSync(twinPath) ? twinPath : originalPath})`);
     continue;
   }
   const twinBytes = readFileSync(twinPath);
@@ -313,7 +313,7 @@ for (const v of VENUE_MODELS.filter((m) => m.ktx2Build)) {
     for (const [url, webpUrl] of [[kp.layoutUrl, files.layoutUrl], ...(id === v.layouts[0] ? [[kp.sharedUrl, files.sharedUrl]] : [])]) {
       const p = `public${url}`;
       if (!existsSync(p)) {
-        console.log(`  SKIP  ${p}: hosted on librecorsa.org only, not in this copy`);
+        console.log(`  SKIP  ${p}: hosted on turbotrack.org only, not in this copy`);
         continue;
       }
       const glb = ktx.parseGlb(readFileSync(p), p) as { json: GltfJson; bin: Buffer };

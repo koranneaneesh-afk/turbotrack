@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The App Store build of the game, for the iPhone, iPad and Mac app (apple/): the static export built with
 // NEXT_PUBLIC_STORE_BUILD=apple (src/lib/store-mode.ts), copied to apple/build/web with what the app must not carry
-// left out, and web/app-store.json written beside it for the app (apple/LibreCorsa/GameServer.swift).
+// left out, and web/app-store.json written beside it for the app (apple/Turbotrack/GameServer.swift).
 //
 // What it lists is the repository's own cars and circuits, plus the hosted ones named in apple/store-content.json
 // ("hosted"), which the app fetches from the site and keeps. Nothing hosted is bundled: a hosted file in this clone's

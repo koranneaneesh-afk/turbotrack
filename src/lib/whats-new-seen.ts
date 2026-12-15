@@ -10,7 +10,7 @@ import { whatsNewFingerprint, type WhatsNewDay } from "@/components/home/home-da
 export { whatsNewFingerprint };
 
 /** The What's new feed the visitor last opened (its fingerprint), so a new or updated day lights the mark again */
-export const WHATS_NEW_SEEN_KEY = "librecorsa.whatsNewSeen";
+export const WHATS_NEW_SEEN_KEY = "turbotrack.whatsNewSeen";
 
 /** The notes behind this fingerprint have not been opened here (storage unavailable counts as not opened) */
 export function whatsNewUnseen(token: string): boolean {

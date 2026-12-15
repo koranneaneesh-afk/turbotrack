@@ -44,7 +44,7 @@ import { TopDownCar, arcPath, carClassCode, fastestLap, onFinalLap, polar, useEr
 import { usePitGap } from "../pit-clock";
 
 /**
- * F1-Like: the race screen laid out the way a Formula game lays it out, in LibreCorsa's visual language.
+ * F1-Like: the race screen laid out the way a Formula game lays it out, in Turbotrack's visual language.
  * Top-left five-row relative running order with top accent rule and race-state strip; top-right three-sector timing
  * card with position, lap clock, best/last rows and full-bleed delta bar (top centre left open for race control);
  * bottom-left sector-coloured circuit map; bottom-centre unified sculpted twin-ring + gear-bridge dial with battery

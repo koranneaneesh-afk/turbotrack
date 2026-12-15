@@ -7,7 +7,7 @@ import { dualSenseHid } from "@/lib/input/webhid-dualsense";
 import { useGamepads } from "@/components/menu/useMenuNav";
 import { Button } from "@/components/ui";
 
-const DISMISSED_KEY = "librecorsa.dualsense-prompt";
+const DISMISSED_KEY = "turbotrack.dualsense-prompt";
 
 /**
  * Offers the one click WebHID pairing needs when a DualSense is plugged in and not paired yet: without it the pad only

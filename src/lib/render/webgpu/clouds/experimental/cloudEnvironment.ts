@@ -125,7 +125,7 @@ export class CloudEnvironmentNode extends Node {
 
   private cubeTarget: CubeRenderTarget | null = null
   private cubeCamera: CubeCamera | null = null
-  // LibreCorsa: SkyNode, not ReturnType<typeof sky> (the nodeProxy type is lost under the vendored file's ts-nocheck)
+  // Turbotrack: SkyNode, not ReturnType<typeof sky> (the nodeProxy type is lost under the vendored file's ts-nocheck)
   private skyNode: SkyNode | null = null
   private readonly material = new NodeMaterial()
   private readonly mesh = new Mesh(new QuadGeometry(), this.material)

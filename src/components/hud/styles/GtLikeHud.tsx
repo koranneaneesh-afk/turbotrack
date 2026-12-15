@@ -19,7 +19,7 @@ import { pitPanelShown } from "../gt-like/pit-panel";
 import { revCounterKind } from "../gt-like/rev-counter";
 
 /**
- * GT-Like: the race laid out the way a road-racing game lays it out, in LibreCorsa's own Blade look (hard plates, no
+ * GT-Like: the race laid out the way a road-racing game lays it out, in Turbotrack's own Blade look (hard plates, no
  * radius or blur, slanted cuts). Top left the place and the running order (gaps with bars and lap trends, online the
  * connections); top centre the segmented lap timer; top right the session strip, the circuit with its pit lane and the
  * last laps. Bottom centre the cluster (speed, gear, revs digital or analog, fuel E–F, boost or battery, pedals) under

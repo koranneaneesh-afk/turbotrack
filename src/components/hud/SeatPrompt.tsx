@@ -12,7 +12,7 @@ import { t } from "@/i18n/runtime";
 import { keyLabel, padButtonLabel } from "@/lib/input/bindings";
 import type { PlayerSettings } from "@/lib/settings/player-settings";
 
-export const SEAT_PROMPT_KEY = "librecorsa.seat-prompt";
+export const SEAT_PROMPT_KEY = "turbotrack.seat-prompt";
 /** How long the note stays on screen (ms) */
 export const SEAT_PROMPT_MS = 12_000;
 

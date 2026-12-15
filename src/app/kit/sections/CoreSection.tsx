@@ -590,7 +590,7 @@ function FieldsGroup() {
           <TextField label="Driver name" value={name} onChange={setName} hint="Shown on the timing tower and online boards" maxLength={24} />
           <TextField label="Lobby code" value={code} onChange={(v) => setCode(v.toUpperCase())} error={codeError} spellCheck={false} autoComplete="off" />
           <TextField label="Search circuits" value={query} onChange={setQuery} placeholder="Name, country or layout" icon={icon16(Search)} forceCursor />
-          <TextField label="Server address" value="eu-west.librecorsa.net" onChange={() => undefined} disabled hint="Set by the host" />
+          <TextField label="Server address" value="eu-west.turbotrack.net" onChange={() => undefined} disabled hint="Set by the host" />
         </Sheet>
       </Scene>
       <div className="grid gap-5 md:grid-cols-2">
@@ -735,7 +735,7 @@ function FeedbackGroup({ onToast }: { onToast: (message: string, tone: ToastTone
       <ConfirmDialog
         open={explain}
         tone="info"
-        title="Add LibreCorsa to your Home Screen"
+        title="Add Turbotrack to your Home Screen"
         confirmLabel="Got it"
         cancelLabel="Don't show again"
         icon={<Smartphone size={24} strokeWidth={2} />}

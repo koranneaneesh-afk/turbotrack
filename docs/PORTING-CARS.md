@@ -1,6 +1,6 @@
 # Porting cars
 
-A fresh clone of LibreCorsa ships with no car and no circuit; `npm run dev` lists RISE Motordrome and the LC26 and LC25 Prototypes, fetched from librecorsa.org. This guide walks through porting additional cars into a local clone from two common sources:
+A fresh clone of Turbotrack ships with no car and no circuit; `npm run dev` lists RISE Motordrome and the LC26 and LC25 Prototypes, fetched from turbotrack.org. This guide walks through porting additional cars into a local clone from two common sources:
 
 - **Car mods from other racing sims:** Folders containing `.kn5` geometry, skins, and FMOD `.bank` audio.
 - **Sketchfab-style 3D models:** Standalone `.glb` / `.gltf` downloads.
@@ -30,7 +30,7 @@ Coordinate system and metadata contract:
 
 - **Units and orientation:** Metres, `+X` to the car's left, `+Y` up, `+Z` forward, lowest tyre point resting at `y = 0`, and `X` centred across the four wheels.
 - **Root `extras`:** Must include `wheelCentres` (`WHEEL_RF`, `WHEEL_LF`, `WHEEL_RR`, `WHEEL_LR`), `tyreRadius` and `tyreHalfWidth` (`RF`, `LF`, `RR`, `LR`), `wheelbaseM`, and `cameras` (`cockpit`, `tcam`, `dash`, `bumper`, `nearChase`, `farChase`, each `{ pos, pitchDeg, fov }`).
-- **Root discovery:** LibreCorsa locates the root node by the presence of `wheelCentres` in its extras rather than by node name. All porting scripts below produce this structure automatically.
+- **Root discovery:** Turbotrack locates the root node by the presence of `wheelCentres` in its extras rather than by node name. All porting scripts below produce this structure automatically.
 
 ## Route A: Porting a car mod from another sim
 
@@ -183,7 +183,7 @@ export const MY_CAR_SOUND: CarSoundSource = {
 };
 ```
 
-Set `limiterRpm` to the recording's rev limiter. If the underlying physics model revs to a different limit, also provide `physicsLimiterRpm` so LibreCorsa rescales pitch to hit the limiter cleanly. If you haven't ported a dedicated audio bank yet, reuse `F1_2026_SOUND` (included in the repository).
+Set `limiterRpm` to the recording's rev limiter. If the underlying physics model revs to a different limit, also provide `physicsLimiterRpm` so Turbotrack rescales pitch to hit the limiter cleanly. If you haven't ported a dedicated audio bank yet, reuse `F1_2026_SOUND` (included in the repository).
 
 ## Verification and compression
 
@@ -197,7 +197,7 @@ Open `http://localhost:3000/?car=<id>` to inspect your port in-game. For `f1`-cl
 
 Although `scripts/verify/verify-ported-gt3.ts` targets the hosted GT3 models by name (and skips them in a local clone), it is a great checklist for verifying your own port: GLB file size, single-primitive tyres, symmetrical wheel centres, ground clearance, and all six camera viewpoints.
 
-During deployment, car GLBs are meshopt-compressed (LibreCorsa loads both raw and compressed files). Keep raw GLBs locally while iterating, as the porters and verification tools operate on uncompressed meshes. To test compressed file size, run `node scripts/cars/compress-car-glb.mjs <file.glb>` on a copy: it overwrites the input file in place.
+During deployment, car GLBs are meshopt-compressed (Turbotrack loads both raw and compressed files). Keep raw GLBs locally while iterating, as the porters and verification tools operate on uncompressed meshes. To test compressed file size, run `node scripts/cars/compress-car-glb.mjs <file.glb>` on a copy: it overwrites the input file in place.
 
 ## Licences
 

@@ -369,7 +369,7 @@ function buildRainShaftFactory(
     bottomRadius: marchU.bottomRadius,
     baseHeight: layerU.minHeight,
     maxRayDistance: marchU.maxRayDistance,
-    // LibreCorsa: the shafts' sun needs the shadow-length march
+    // Turbotrack: the shafts' sun needs the shadow-length march
     sunLit: ctx.lightShafts
   })
 }

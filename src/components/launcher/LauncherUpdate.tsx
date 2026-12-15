@@ -20,11 +20,11 @@ const READ_EVERY_MS = 5 * 60_000;
 const BACK_WITHIN_MS = 90_000;
 
 /** Only the repository's own releases page is linked to */
-const RELEASES = "https://github.com/librecorsa/librecorsa/releases";
+const RELEASES = "https://github.com/turbotrack/turbotrack/releases";
 const releaseLink = (u: UpdateState): string => (u.releaseUrl.startsWith(`${RELEASES}/`) ? u.releaseUrl : RELEASES);
 
 /**
- * The offline launcher's own update, on the title screen beside the game's (UpdateReady): "LibreCorsa 0.3.0 is
+ * The offline launcher's own update, on the title screen beside the game's (UpdateReady): "Turbotrack 0.3.0 is
  * ready" with "Restart to update" once the launcher has downloaded and checked it (launcher/update.go), or a link to
  * download it when this launcher can't install it itself. The restart keeps this window: the page waits for the new
  * launcher and reloads. Shown only in the launcher's own window (it holds the session); never on the web.

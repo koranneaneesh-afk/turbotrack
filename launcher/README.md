@@ -1,7 +1,7 @@
-# LibreCorsa launcher
+# Turbotrack launcher
 
-The LibreCorsa desktop app: a small native program that runs LibreCorsa online and offline. It serves the live site
-(librecorsa.org) on `127.0.0.1`, keeping on disk every page, car and circuit it fetches, so the game is the live one
+The Turbotrack desktop app: a small native program that runs Turbotrack online and offline. It serves the live site
+(turbotrack.org) on `127.0.0.1`, keeping on disk every page, car and circuit it fetches, so the game is the live one
 when online and the last one seen when not, with the game's static export bundled beside it (`out/` from
 `npm run build`) for what was never fetched. It serves the player's mod packages too, opens the game in a Chromium
 browser as an app window, and quits when that window closes. It converts a circuit or a car copied from another game
@@ -9,32 +9,32 @@ into a mod package, from the game's Mods panel, with nothing for the player to i
 repository's releases. It is written in Go, with the standard library and three modules for archives:
 `github.com/bodgit/sevenzip` (.7z), `github.com/nwaples/rardecode/v2` (.rar) and `golang.org/x/text` (zip names in a DOS
 code page); THIRD_PARTY_NOTICES.md lists them and what they bring in. It replaced an Electron app that opened
-librecorsa.org (`org.librecorsa.desktop`, retired after its last release, desktop-v0.2.3).
+turbotrack.org (`org.turbotrack.desktop`, retired after its last release, desktop-v0.2.3).
 
 ## Running it
 
-A release is an app: LibreCorsa.app on macOS, `LibreCorsa.exe` in its folder on Windows, `librecorsa` in its folder on
+A release is an app: Turbotrack.app on macOS, `Turbotrack.exe` in its folder on Windows, `turbotrack` in its folder on
 Linux. Opened, it shows the game's window; closing the window quits it. Opening it again while it runs opens the game
 in the running one.
 
 A Windows or Linux release is a folder unpacked anywhere, so each start puts it where the system lists programs, with
 the folder's own paths, and moves it along when the folder moves:
 
-- Linux: the app menu, `~/.local/share/applications/org.librecorsa.LibreCorsa.desktop` (`desktopentry.go`), from the
-  `librecorsa.desktop` and `librecorsa.png` beside the launcher.
-- Windows: the Start menu, `LibreCorsa.lnk` in the player's own Programs folder (`FOLDERID_Programs`,
-  `%AppData%\Microsoft\Windows\Start Menu\Programs`; `startmenu.go`): a shortcut to the running `LibreCorsa.exe`,
+- Linux: the app menu, `~/.local/share/applications/org.turbotrack.Turbotrack.desktop` (`desktopentry.go`), from the
+  `turbotrack.desktop` and `turbotrack.png` beside the launcher.
+- Windows: the Start menu, `Turbotrack.lnk` in the player's own Programs folder (`FOLDERID_Programs`,
+  `%AppData%\Microsoft\Windows\Start Menu\Programs`; `startmenu.go`): a shortcut to the running `Turbotrack.exe`,
   starting in its folder, with its icon. Windows search finds the game by it, and Playnite's "scan for installed
   programs" lists it. The shortcut is written by the launcher itself, as [MS-SHLLINK] lays a `.lnk` out
-  (`shelllink.go`, no COM), and written again only when the one there doesn't open this `LibreCorsa.exe`.
+  (`shelllink.go`, no COM), and written again only when the one there doesn't open this `Turbotrack.exe`.
 
 Neither is made by `go run` or in a clone. Deleting the folder leaves the entry behind, pointing nowhere.
 
 From a terminal, or in a clone:
 
 ```sh
-./librecorsa              # serve and open the game; quits with its window
-./librecorsa --no-browser # serve only, until Ctrl+C; open the printed URL yourself
+./turbotrack              # serve and open the game; quits with its window
+./turbotrack --no-browser # serve only, until Ctrl+C; open the printed URL yourself
 ```
 
 It prints the URL (`http://127.0.0.1:47826/play`). With `--no-browser` it prints the address that opens the game with
@@ -45,13 +45,13 @@ command prompt it prints there, started from Explorer only to the log.
 | Flag           | Default                                         | What it does                                       |
 | -------------- | ----------------------------------------------- | -------------------------------------------------- |
 | `--game <dir>` | `game/` beside the launcher (in the macOS app, `Contents/Resources/game`), else `../out` | The game's static export |
-| `--mods <dir>` | `Documents/LibreCorsa/mods` (created if missing, with a README); in a clone or with `go run`, `../public/mods` | Mod packages, one folder each |
-| `--import <dir>` | `Documents/LibreCorsa/import` (created if missing, with a README); in a clone, `launcher/import` | Circuits and cars to convert |
+| `--mods <dir>` | `Documents/Turbotrack/mods` (created if missing, with a README); in a clone or with `go run`, `../public/mods` | Mod packages, one folder each |
+| `--import <dir>` | `Documents/Turbotrack/import` (created if missing, with a README); in a clone, `launcher/import` | Circuits and cars to convert |
 | `--converter <dir>` | `converter/` beside the launcher (in the macOS app, `Contents/Resources/converter`); in a clone, `launcher/dist/converter` | The converter bundle |
 | `--art <dir>` | `art/` beside the launcher (in the macOS app, `Contents/Resources/art`); in a clone, `public/press/launcher` | The launcher art: cover, wide cover, background, logo, icons |
-| `--toolchain <dir>` | `<config dir>/LibreCorsa/toolchain` | Where the converter's tools are downloaded |
-| `--site <origin>` | `https://librecorsa.org`; none in a clone       | The live site to mirror ([below](#the-live-site-online-and-offline)); `--site ""` for none |
-| `--cache <dir>` | `<config dir>/LibreCorsa/site`                 | Where the site's files are kept                    |
+| `--toolchain <dir>` | `<config dir>/Turbotrack/toolchain` | Where the converter's tools are downloaded |
+| `--site <origin>` | `https://turbotrack.org`; none in a clone       | The live site to mirror ([below](#the-live-site-online-and-offline)); `--site ""` for none |
+| `--cache <dir>` | `<config dir>/Turbotrack/site`                 | Where the site's files are kept                    |
 | `--offline`    | off                                             | Never contact the site: what is kept, else the export |
 | `--port <n>`   | `47826`                                         | Port on 127.0.0.1                                  |
 | `--no-browser` | off                                             | Don't open a browser, and serve until stopped     |
@@ -63,12 +63,12 @@ command prompt it prints there, started from Explorer only to the log.
 
 In a clone, after `npm run build`: `cd launcher && go run . --no-browser` serves `../out` and nothing else (no site,
 so a developer sees their own build), with the packages in `../public/mods` (where `npm run mod -- index` lists them
-for the dev server too). `--site https://librecorsa.org` mirrors the live site over it, as a release does. A clone
+for the dev server too). `--site https://turbotrack.org` mirrors the live site over it, as a release does. A clone
 never updates itself.
 
 ## Where things are
 
-The player's own folders are in **Documents/LibreCorsa** on every system, where people look for them: `mods/` and
+The player's own folders are in **Documents/Turbotrack** on every system, where people look for them: `mods/` and
 `import/`, made on the first start. Documents is the system's own: Windows' Documents known folder
 (`SHGetKnownFolderPath`, so one moved to OneDrive or a network share is followed), `XDG_DOCUMENTS_DIR` from
 `~/.config/user-dirs.dirs` on Linux (a desktop in another language names it otherwise), else `~/Documents`. The Mods
@@ -77,29 +77,29 @@ panel opens either folder in Finder, Explorer or the file manager ("Open folder"
 The program's own files sit beside it, and are replaced by an update:
 
 ```
-macOS    LibreCorsa.app/Contents/MacOS/librecorsa          the launcher
+macOS    Turbotrack.app/Contents/MacOS/turbotrack          the launcher
                         Contents/Resources/game/           the game's static export (a copy of out/), served when the site can't be
                         Contents/Resources/converter/      the converter (launcher/converter/build.mjs)
                         Contents/Resources/art/            the launcher art (public/press/launcher)
-Windows  LibreCorsa/LibreCorsa.exe, game/, converter/, art/
-Linux    LibreCorsa/librecorsa, game/, converter/, art/, librecorsa.desktop, librecorsa.png
+Windows  Turbotrack/Turbotrack.exe, game/, converter/, art/
+Linux    Turbotrack/turbotrack, game/, converter/, art/, turbotrack.desktop, turbotrack.png
 ```
 
 `art/` holds the pictures game launchers show, as the press page offers them (`npm run launcher-art`, without its web
-thumbnails): `librecorsa-cover-600x900.jpg`, `librecorsa-header-920x430.jpg`, `librecorsa-hero-3840x1240.jpg`,
-`librecorsa-logo-1280.png` and `.svg`, `librecorsa-icon-256.png`, `-512.png` and `librecorsa-icon.ico`. A player
-adding LibreCorsa to Playnite, Heroic or Lutris by hand finds them there; [Add to Steam](#steam) puts them in Steam
+thumbnails): `turbotrack-cover-600x900.jpg`, `turbotrack-header-920x430.jpg`, `turbotrack-hero-3840x1240.jpg`,
+`turbotrack-logo-1280.png` and `.svg`, `turbotrack-icon-256.png`, `-512.png` and `turbotrack-icon.ico`. A player
+adding Turbotrack to Playnite, Heroic or Lutris by hand finds them there; [Add to Steam](#steam) puts them in Steam
 itself.
 
 The converter writes its working copies inside its own folder, so in the macOS app (signed, and read-only when macOS
-runs it from where it was downloaded) it runs from a copy in `<config dir>/LibreCorsa/converter`, made once per release.
+runs it from where it was downloaded) it runs from a copy in `<config dir>/Turbotrack/converter`, made once per release.
 
-The rest is in the per-user config folder, `<config dir>/LibreCorsa`: `~/Library/Application Support` on macOS,
+The rest is in the per-user config folder, `<config dir>/Turbotrack`: `~/Library/Application Support` on macOS,
 `%LocalAppData%` on Windows (not the roaming profile: it holds the downloaded circuits and cars), `~/.config` on Linux:
 
 - `browser/`: the browser profile the game runs in, and with it the saves (laps, settings, imported mods). A Snap or
-  Flatpak browser can only write inside its own folder, so with one of those it is `~/snap/<name>/common/LibreCorsa`
-  or `~/.var/app/<id>/config/LibreCorsa`.
+  Flatpak browser can only write inside its own folder, so with one of those it is `~/snap/<name>/common/Turbotrack`
+  or `~/.var/app/<id>/config/Turbotrack`.
 - `toolchain/`: the converter's downloaded tools.
 - `site/`: the site's pages, cars and circuits the launcher fetched ([The live site](#the-live-site-online-and-offline)).
 - `update/`: an update downloaded and waiting to be installed.
@@ -142,7 +142,7 @@ the site, which checks the Origin itself.
 
 ## The live site, online and offline
 
-Every page and file outside `/mods/`, `/__launcher…` and `/api/` comes from the site (`--site`, librecorsa.org in a
+Every page and file outside `/mods/`, `/__launcher…` and `/api/` comes from the site (`--site`, turbotrack.org in a
 release), the way the website serves it, hosted cars and circuits included (they live in the site's R2 bucket, which
 `cloudflare/worker.js` serves at the same paths, not in the export). Each is kept in the cache folder, and asked about
 again as `public/sw.js` does in the browser (`mirror.go`):
@@ -167,7 +167,7 @@ network fails, or nothing answers within 6 s, the kept copy is served, else the 
 else the export's 404 page; after a network failure the site isn't asked for 30 s, so offline play doesn't wait on
 every request. `--offline` never asks it.
 
-The cache folder (`<config dir>/LibreCorsa/site`, this user's alone) holds `files/<path>`, the files as served;
+The cache folder (`<config dir>/Turbotrack/site`, this user's alone) holds `files/<path>`, the files as served;
 `meta/<path>.json`, each one's ETag, Last-Modified and type, with the size and time of the file it describes (a file
 whose record doesn't match isn't served); and `tmp/`, downloads in progress, emptied at start. A page is kept as
 `<path>.html` and `/dir/` as `dir/index.html`. Deleting the folder only means downloading again.
@@ -185,7 +185,7 @@ can't be reached.
 - **Cookies.** Account sessions are cookies, `__Host-` and `Secure` on https (`cloudflare/api/accounts/http.ts`).
   Chrome (158, tried on macOS) keeps and sends `Secure` and `__Host-` cookies on `http://127.0.0.1:<port>` and
   `http://localhost:<port>`, which it counts as secure, for navigations and fetches alike. So they pass as they are,
-  with only a `Domain=` taken off (the site sets none today). The launcher's session cookie (`librecorsa_launcher_*`)
+  with only a `Domain=` taken off (the site sets none today). The launcher's session cookie (`turbotrack_launcher_*`)
   is never sent on, and the site can't set one of that name. A browser keeps a host's cookies for all its ports, so
   another launcher on another `--port` shares the account's.
 - **Headers.** `X-Forwarded-*` and `Forwarded` aren't sent, nor hop-by-hop headers (but an `Upgrade`, for sockets).
@@ -230,7 +230,7 @@ pass that on to the ones it starts, where the game runs and draws.
 
 ## Settings and the driver key
 
-The game in the app is served from `127.0.0.1`, another origin than librecorsa.org, so it can't read what the website
+The game in the app is served from `127.0.0.1`, another origin than turbotrack.org, so it can't read what the website
 kept in the player's browser: the app starts with default settings, no progress and a new driver key, and a name the
 player holds on the website reads as taken. Two ways bring it over, both the game's own:
 
@@ -254,7 +254,7 @@ program. A release built on Windows carries the exe; without it the app builds `
 repository's) once with the C# compiler Windows ships, into `ffb/` in its config folder, named by the source's hash.
 Elsewhere the relay passes telemetry only.
 
-Pages from this PC and librecorsa.org always connect, so the website in your usual browser gets force feedback while the app runs; `FFB_ALLOW_ORIGIN` adds more sites, and it and `FFB_TELEMETRY_HOST` work as they do for `npm run ffb`.
+Pages from this PC and turbotrack.org always connect, so the website in your usual browser gets force feedback while the app runs; `FFB_ALLOW_ORIGIN` adds more sites, and it and `FFB_TELEMETRY_HOST` work as they do for `npm run ffb`.
 When another program has the port (`npm run ffb` started first), the app's bridge stays off and says so in the log,
 and the game talks to that one. `GET /__launcher` says `"ffb": true` while the app's bridge has the port, so the
 game's wheel setup tells a player whose bridge is off to restart the app rather than to start one by hand.
@@ -326,7 +326,7 @@ on the way to it, so a program changed or replaced after it was downloaded is ne
 ready, and the next download replaces it. uv then installs Python 3.14 (it checks each Python build against the
 SHA-256 it carries) and fetches the packages, held to what PyPI had on a pinned date (`UV_EXCLUDE_NEWER`), so their
 dependencies are the same on every machine. Python goes only into that folder: no `python3.14` on the player's
-PATH, nothing in the Windows registry. Everything goes into `<config dir>/LibreCorsa/toolchain` (uv, Node, uv's
+PATH, nothing in the Windows registry. Everything goes into `<config dir>/Turbotrack/toolchain` (uv, Node, uv's
 cache and its Pythons; about 770 MB once unpacked on macOS), with a `toolchain.json` saying what was set up: a
 release with other pins or other packages sets up again. Deleting the folder takes it all away. On a fast line the
 whole first use takes under a minute. The folder, the downloads and the programs are this user's alone (0700).
@@ -362,10 +362,10 @@ whole first use takes under a minute. The folder, the downloads and the programs
 
 | Endpoint                          | What                                                            |
 | --------------------------------- | --------------------------------------------------------------- |
-| `GET /__launcher`                 | who answers (`{ "app": "librecorsa-launcher", "version": …, "imports": true, "session": <this request holds it> }`) |
+| `GET /__launcher`                 | who answers (`{ "app": "turbotrack-launcher", "version": …, "imports": true, "session": <this request holds it> }`) |
 | `GET /__launcher/open?code=<code>` | sets the session cookie for a good code (once), then on to `/play`  |
 | `GET /__launcher/imports`         | the import folder, each entry's kind, the converter and the toolchain's state, the last job, `features` (`items`, `upload`, `lines`), each entry's items |
-| `POST /__launcher/import-file`    | put an archive in the import folder: raw body (`application/octet-stream`), its name URI-encoded in `X-LibreCorsa-File`; only archives it can read, by their first bytes; 32 GiB at most; `201` |
+| `POST /__launcher/import-file`    | put an archive in the import folder: raw body (`application/octet-stream`), its name URI-encoded in `X-Turbotrack-File`; only archives it can read, by their first bytes; 32 GiB at most; `201` |
 | `POST /__launcher/toolchain`      | start the first-use download (`202`, then poll)                 |
 | `POST /__launcher/convert`        | start a conversion: `{ "folder": "<name in import/>", "item": "<path in it>", "lines": "<mode>" }` (the item is optional; `lines`, `quick`, `good` or `best`, is how long its circuits' racing lines are searched for: none, the light search, or the full one; without it `good`) |
 | `GET /__launcher/convert`         | the running or last job: steps (one per `==>`), progress per step, warnings, summary, reason, licence notes, packages, problems, log tail |
@@ -374,22 +374,22 @@ whole first use takes under a minute. The folder, the downloads and the programs
 | `POST /__launcher/alive`          | a page of the game is open: `{ "page": "<random id>", "closing": false }` ([Quitting](#quitting-with-the-window)) |
 | `GET /__launcher/update`          | the update's state: `none`, `downloading`, `ready`, `available` or `failed`, with the version |
 | `POST /__launcher/update/restart` | install the downloaded update now, keeping the game's window ([Updates](#updates)) |
-| `GET /__launcher/steam`           | Steam and LibreCorsa in it ([Steam](#steam)): `available` (and `reason`: `dev`, `translocated`), `found`, `accounts`, `added` (accounts whose entry runs this launcher), `other` (whose LibreCorsa entry runs another copy), `running`, `problem` |
-| `POST /__launcher/steam`          | add LibreCorsa to Steam, or bring its entry and art up to date: `{ "result": "added" \| "updated", "accounts": n }`; refused with `steam-running` (409), `no-steam` (404), `unavailable` (409), `busy`, or `steam-failed` (500, with what went wrong) |
+| `GET /__launcher/steam`           | Steam and Turbotrack in it ([Steam](#steam)): `available` (and `reason`: `dev`, `translocated`), `found`, `accounts`, `added` (accounts whose entry runs this launcher), `other` (whose Turbotrack entry runs another copy), `running`, `problem` |
+| `POST /__launcher/steam`          | add Turbotrack to Steam, or bring its entry and art up to date: `{ "result": "added" \| "updated", "accounts": n }`; refused with `steam-running` (409), `no-steam` (404), `unavailable` (409), `busy`, or `steam-failed` (500, with what went wrong) |
 
 Only the game's own page, in the window the launcher opened, may call them:
 
 - the Host check every request passes (DNS rebinding);
 - every call (GET too) carries this run's session cookie (`session.go`). 127.0.0.1 is open to every user of the
   computer, so a header alone would let another user's program in. The launcher opens the game at
-  `/__launcher/open?code=<code>`; that answer sets the cookie (`librecorsa_launcher_<port>`, HttpOnly,
+  `/__launcher/open?code=<code>`; that answer sets the cookie (`turbotrack_launcher_<port>`, HttpOnly,
   SameSite=Strict, a random value minted for this run, kept with the browser profile so opening the game again while
   the launcher runs keeps it) and moves on to `/play`. The code is good once: it is on the browser's command line,
   which other users can list, so a code used a second time ends the session for everyone (the launcher says so)
   until it starts again. `/__launcher` says whether a request holds the session, and the panel tells a window
   without one to open the game from the launcher. `alive` alone doesn't need it: any window of the game keeps the
   launcher running;
-- every call carries `X-LibreCorsa-Launcher: 1`. A page of another site can't send a custom header without a CORS
+- every call carries `X-Turbotrack-Launcher: 1`. A page of another site can't send a custom header without a CORS
   preflight, which the launcher never answers, and a form or a link can't send one at all;
 - a POST must come with `Origin: http://<the Host it was sent to>` (the launcher's own origin), and a browser's
   `Sec-Fetch-Site` other than `same-origin` is refused;
@@ -405,7 +405,7 @@ player installed, and nothing there changes anything.
 ## Steam
 
 Settings > Profile and data > Data has **Add to Steam** under the launcher when Steam is installed
-(`src/components/launcher/SteamShortcut.tsx`): it adds LibreCorsa to the player's Steam library as a non-Steam game,
+(`src/components/launcher/SteamShortcut.tsx`): it adds Turbotrack to the player's Steam library as a non-Steam game,
 with the release's art (`steam.go`), as Steam ROM Manager, BoilR and Heroic do, and only when the player presses it.
 
 - **Where Steam is.** Windows: the registry's `HKCU\Software\Valve\Steam` `SteamPath`, else
@@ -417,36 +417,36 @@ with the release's art (`steam.go`), as Steam ROM Manager, BoilR and Heroic do, 
   shortcut shows only to the account it is written for, and the launcher can't tell which of the computer's players
   pressed the button.
 - **The entry.** `userdata/<account>/config/shortcuts.vdf` is binary VDF (`steamvdf.go`). It is read whole, every
-  entry and field kept as it was, byte for byte, and written back with LibreCorsa's entry added at the end, or the
-  entry already there brought up to date: one whose `Exe` is this launcher, else one named `LibreCorsa` (an older
+  entry and field kept as it was, byte for byte, and written back with Turbotrack's entry added at the end, or the
+  entry already there brought up to date: one whose `Exe` is this launcher, else one named `Turbotrack` (an older
   copy's, or one added by hand). Never a second one. A file it can't read is left as it is, and said so. The old file
-  is copied to `shortcuts.vdf.librecorsa-backup` first, and the new one written under another name and renamed into
+  is copied to `shortcuts.vdf.turbotrack-backup` first, and the new one written under another name and renamed into
   place.
-- **What it says.** `Exe` is the launcher, quoted as Steam writes it: `LibreCorsa.exe` on Windows, the program inside
-  the app on macOS (`LibreCorsa.app/Contents/MacOS/librecorsa`, as Heroic adds one: Steam sees the game run until its
-  window closes), `librecorsa` on Linux; with the Flatpak's Steam, `flatpak-spawn` with `--host "<launcher>"` as the
+- **What it says.** `Exe` is the launcher, quoted as Steam writes it: `Turbotrack.exe` on Windows, the program inside
+  the app on macOS (`Turbotrack.app/Contents/MacOS/turbotrack`, as Heroic adds one: Steam sees the game run until its
+  window closes), `turbotrack` on Linux; with the Flatpak's Steam, `flatpak-spawn` with `--host "<launcher>"` as the
   first launch options, as BoilR does, since that Steam runs its games in its own sandbox. `StartDir` is its folder,
-  quoted, with a separator at the end. `icon` is the art folder's `librecorsa-icon.ico` on Windows,
-  `librecorsa-icon-512.png` elsewhere. A new entry has the fields Steam writes, in its order, no launch options, and
+  quoted, with a separator at the end. `icon` is the art folder's `turbotrack-icon.ico` on Windows,
+  `turbotrack-icon-512.png` elsewhere. A new entry has the fields Steam writes, in its order, no launch options, and
   the id `crc32(Exe + AppName) | 0x80000000` (the quoted `Exe`); an entry already there keeps its id and name (Steam
   keeps the play time and collections by the id), its launch options and every other field.
 - **The art.** In `userdata/<account>/config/grid/`, named by the id: `<id>p.jpg` (the cover), `<id>.jpg` (the wide
   cover), `<id>_hero.jpg` (the background), `<id>_logo.png`, each in place of another picture in that place
   (`<id>p.png`, `.webp`…), which Steam might show instead; and `<id>.json`, where the logo sits, only when there is
-  none (Steam shows no logo for a shortcut without one). Pressing again puts LibreCorsa's art back.
+  none (Steam shows no logo for a shortcut without one). Pressing again puts Turbotrack's art back.
 - **Steam running.** Steam keeps `shortcuts.vdf` in memory and writes it when it quits, over any change. So nothing
   is written while it runs (`steam.exe` on Windows; `steam` on Linux, from `/proc`; `steam_osx` or `Steam` on macOS,
   from `ps`): the game asks the player to quit Steam, then press again. Steam is never closed for them. On a Steam
   Deck that means Desktop Mode with Steam quit (Steam > Exit).
 - **Not from a clone** (the button isn't offered), nor from a macOS app run where it was downloaded (App
-  Translocation runs it from a copy that goes: the button asks to move LibreCorsa to Applications first). Moving or
+  Translocation runs it from a copy that goes: the button asks to move Turbotrack to Applications first). Moving or
   deleting the release leaves the entry pointing nowhere; pressing the button from the new place brings it along.
 
 The entry carries no launch options: the same shortcut opens from the desktop library and from Big Picture, and
 `--fullscreen` there would open a full-screen window from the desktop too. A player who wants it adds it in the
 game's Properties > Launch options in Steam, and an update keeps it.
 
-`LIBRECORSA_STEAM_DIR` names a Steam folder to use instead of looking: for tests, which must never touch a real
+`TURBOTRACK_STEAM_DIR` names a Steam folder to use instead of looking: for tests, which must never touch a real
 Steam.
 
 ## Updates
@@ -456,25 +456,25 @@ address, size and SHA-256. Its Ed25519 signature is `launcher-latest.json.sig` (
 the `LAUNCHER_UPDATE_KEY` secret. The public key is `launcher/update-key.pub`, built into the launcher (`build.mjs`:
 `-X main.updatePublicKeys`). The launcher (`update.go`), when online:
 
-1. fetches the manifest and its signature from `https://github.com/librecorsa/librecorsa/releases/latest/download/`
+1. fetches the manifest and its signature from `https://github.com/turbotrack/turbotrack/releases/latest/download/`
    15 s after it starts and every 6 hours (when the latest release isn't a launcher's, it looks the newest
    `launcher-v*` release up in GitHub's list of releases);
 2. checks the signature against its key, then the version: only a newer one goes further (never a downgrade);
 3. downloads its platform's archive, over HTTPS only and only from this repository's releases, and checks its size
    and SHA-256 against the manifest before opening it;
-4. unpacks it into `<config dir>/LibreCorsa/update/staged` with the rules the converter's tools are held to
+4. unpacks it into `<config dir>/Turbotrack/update/staged` with the rules the converter's tools are held to
    (`update_unpack.go`: folders and regular files only, no link of any kind, no name outside the one folder the
    archive holds, through `os.Root`), and runs the launcher in it with `--version`, which must say the manifest's;
 5. puts it in place at the next start, or when the player presses **Restart to update** on the title screen
    (`update_apply.go`): macOS replaces the app bundle whole, Linux the launcher's folder; Windows renames each thing the
-   release brings (the running `LibreCorsa.exe` too, which can be renamed but not deleted) into
+   release brings (the running `Turbotrack.exe` too, which can be renamed but not deleted) into
    `.update-old-<time>` in the folder and puts the new one in its place. The new launcher is started and must answer
    on the port with the new version within 45 s; if anything fails, the moves are undone, the old version stays, and
    that version isn't tried again. After "Restart to update" the new launcher keeps the game's window, its browser
    and its session, and the page reloads from it.
 
 The update goes where the launcher is, so it can only update itself where it can write: a release unpacked in a folder
-of the player's, or LibreCorsa.app in /Applications for an administrator. Elsewhere (and run by macOS from where it was
+of the player's, or Turbotrack.app in /Applications for an administrator. Elsewhere (and run by macOS from where it was
 downloaded, or built without `update-key.pub`), the title screen only says a newer release is out, with a link to it.
 
 On macOS the staged app is the one the release signed, notarised and stapled: a code signature and a stapled ticket
@@ -507,9 +507,9 @@ writes for the build and removes after. Tests: `cd launcher && go vet ./... && g
 
 | Platform | App                                  | Packed                                                         |
 | -------- | ------------------------------------ | -------------------------------------------------------------- |
-| macOS    | `darwin-<arch>/LibreCorsa.app`: `Info.plist` (`org.librecorsa.launcher`, the version from package.json, `LSUIElement`: no Dock icon or menu, the game's window is the app), `icon.icns` from `launcher/icons` | `LibreCorsa-<version>-mac-<arm64\|x64>.zip`, and `.dmg` on a Mac (hdiutil) |
-| Windows  | `windows-amd64/LibreCorsa/`, its icon from `launcher/icons/icon.ico` | `LibreCorsa-<version>-win-x64.zip`                 |
-| Linux    | `linux-amd64/LibreCorsa/`, with `librecorsa.desktop` and `librecorsa.png` (`launcher/icons/icon.png`) | `LibreCorsa-<version>-linux-x64.tar.gz`      |
+| macOS    | `darwin-<arch>/Turbotrack.app`: `Info.plist` (`org.turbotrack.launcher`, the version from package.json, `LSUIElement`: no Dock icon or menu, the game's window is the app), `icon.icns` from `launcher/icons` | `Turbotrack-<version>-mac-<arm64\|x64>.zip`, and `.dmg` on a Mac (hdiutil) |
+| Windows  | `windows-amd64/Turbotrack/`, its icon from `launcher/icons/icon.ico` | `Turbotrack-<version>-win-x64.zip`                 |
+| Linux    | `linux-amd64/Turbotrack/`, with `turbotrack.desktop` and `turbotrack.png` (`launcher/icons/icon.png`) | `Turbotrack-<version>-linux-x64.tar.gz`      |
 
 Each also gets `art/` (in the macOS app, `Contents/Resources/art`): the files directly in `public/press/launcher`,
 not its `thumbs/`. An update carries it like `game/` and `converter/`: macOS and Linux replace the app or folder
@@ -523,7 +523,7 @@ launcher, and notarises the macOS app, in between. The bundle leaves out source 
 `out/mods/`.
 
 `.github/workflows/release-launcher.yml` makes a release from a `launcher-v<version>` tag: the export once, each
-platform on its own runner (macOS for the app and the dmg), `LibreCorsa.exe` signed through SignPath in a job of its
+platform on its own runner (macOS for the app and the dmg), `Turbotrack.exe` signed through SignPath in a job of its
 own after the builds (artifact configuration `launcher`, the `test-signing` policy on a manual run, `release-signing`
 once `SIGNPATH_SIGN_RELEASES` is `true`; a `release-signing` request waits up to 5 hours for an approver to approve it
 in SignPath's web app, and "Re-run failed jobs" sends a new one without building again), the macOS app and dmg signed with a Developer ID, notarised and stapled once the `APPLE_*` secrets are set
@@ -631,7 +631,7 @@ hoc release asks for it once more.
   release up in GitHub's list of releases (60 calls an hour per address without a token: one every 6 hours is far
   within it).
 - Accounts sign in with a link code from another device (as the Electron app did). A provider's sign-in (Discord,
-  Google, Steam) comes back to librecorsa.org rather than to the launcher, and passkeys belong to librecorsa.org, so
+  Google, Steam) comes back to turbotrack.org rather than to the launcher, and passkeys belong to turbotrack.org, so
   neither can finish in the launcher's window.
 - The cache folder is never trimmed: a car or circuit taken off the site goes when the site answers 404 for it, and
   nothing else goes. The game's service worker (`public/sw.js`) also keeps the hosted files it loads, in the browser

@@ -219,7 +219,7 @@ function replaceFolder(from: string, to: string): void {
 // Downloads
 // ---------------------------------------------------------------------------------------------------------------------
 
-const USER_AGENT = "librecorsa-mod-tool";
+const USER_AGENT = "turbotrack-mod-tool";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** The wait a refusal asks for (Retry-After, in seconds or as a date), else `fallback`; two minutes at most */

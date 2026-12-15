@@ -3,7 +3,7 @@
  *   `npm run venue-heroes [-- <venueId> ...]`
  *
  * Mirrors `scripts/cars/render-car-thumbs.ts`: bundles `scripts/tracks/venue-heroes/render.ts`, serves it next to `public/`,
- * renders each venue's primary layout once in headless Chrome with LibreCorsa's desktop-High renderer (no cars on
+ * renders each venue's primary layout once in headless Chrome with Turbotrack's desktop-High renderer (no cars on
  * track), and writes responsive WebPs beside each venue's track folder:
  * - `public/tracks/<venueId>/hero-1600.webp` (1600 x 900)
  * - `public/tracks/<venueId>/hero-960.webp`  (960 x 540)

@@ -2,7 +2,7 @@
 // line (CURRENT_PROJECT_VERSION, MARKETING_VERSION); a gitignored Local.xcconfig beside this file can set
 // DEVELOPMENT_TEAM to sign on this Mac (apple/README.md).
 
-PRODUCT_BUNDLE_IDENTIFIER = org.librecorsa.app
+PRODUCT_BUNDLE_IDENTIFIER = org.turbotrack.app
 MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 

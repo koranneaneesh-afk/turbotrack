@@ -18,7 +18,7 @@
  * layout's own WebP GLB in everything but the image bytes and type and the converter's `alphaKind` material extras
  * (scripts/verify/verify-ktx2-models.ts checks its textures).
  *
- * Layouts whose files this copy doesn't have (hosted on librecorsa.org only) are skipped.
+ * Layouts whose files this copy doesn't have (hosted on turbotrack.org only) are skipped.
  *
  * Usage: npx tsx scripts/verify/verify-venue-models.ts [layout ...]
  */

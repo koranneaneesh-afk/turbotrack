@@ -1,10 +1,10 @@
 import { unmaskContentKeys } from "@/lib/content-key-mask";
 
 /**
- * Sealed hosted models (docs/HOSTED-CONTENT.md). The car, cockpit and circuit GLBs on librecorsa.org's R2 bucket go up
+ * Sealed hosted models (docs/HOSTED-CONTENT.md). The car, cockpit and circuit GLBs on turbotrack.org's R2 bucket go up
  * sealed (scripts/site/upload-hosted.mjs): AES-256-GCM over the gzip-compressed GLB, so a copied file (from the site,
  * the service worker's cache or the desktop app's) doesn't open in a 3D tool. The game opens them here, with the key
- * the build was given (LIBRECORSA_CONTENT_KEY, masked into the bundle by next.config.ts), and hands the GLB on to the
+ * the build was given (TURBOTRACK_CONTENT_KEY, masked into the bundle by next.config.ts), and hands the GLB on to the
  * loader as before. Every GLB passes through here (render/gltf-loader.ts): one without the seal's magic, such as the
  * repository's own files, a developer's plain files in public/ and players' mod packages, is used as it is.
  *
@@ -77,7 +77,7 @@ export async function importContentKeys(raw: readonly Uint8Array[]): Promise<Con
 
 let bundled: Promise<ContentKey[]> | null = null;
 
-/** The build's own keys (none in a build without LIBRECORSA_CONTENT_KEY) */
+/** The build's own keys (none in a build without TURBOTRACK_CONTENT_KEY) */
 function bundledKeys(): Promise<ContentKey[]> {
   if (!bundled) {
     const raw = unmaskContentKeys(process.env.LC_CONTENT_SEAL);
@@ -142,13 +142,13 @@ export async function openSealed(data: ArrayBuffer, keys?: readonly ContentKey[]
   if (!isSealed(data)) return data;
   const started = typeof performance !== "undefined" ? performance.now() : 0;
   const head = new Uint8Array(data, 0, HEADER_BYTES);
-  if (head[4] !== VERSION) fail("format", `a sealed model of format ${head[4]}: this build of LibreCorsa reads format ${VERSION}; reload the page for the newest build`);
+  if (head[4] !== VERSION) fail("format", `a sealed model of format ${head[4]}: this build of Turbotrack reads format ${VERSION}; reload the page for the newest build`);
   const s = subtle();
   if (!s) fail("no-crypto", "a sealed model can't be opened on this page: WebCrypto needs https or localhost (this page is on plain http)");
   const ring = keys ?? (await bundledKeys());
-  if (!ring.length) fail("no-key", "a sealed model can't be opened: this build of LibreCorsa has no content key (LIBRECORSA_CONTENT_KEY, docs/HOSTED-CONTENT.md)");
+  if (!ring.length) fail("no-key", "a sealed model can't be opened: this build of Turbotrack has no content key (TURBOTRACK_CONTENT_KEY, docs/HOSTED-CONTENT.md)");
   const candidates = ring.filter((k) => k.id === head[5]);
-  if (!candidates.length) fail("wrong-key", "a sealed model was sealed with a key this build of LibreCorsa doesn't have");
+  if (!candidates.length) fail("wrong-key", "a sealed model was sealed with a key this build of Turbotrack doesn't have");
 
   const iv = new Uint8Array(data, 6, 12);
   const additionalData = new Uint8Array(data, 0, HEADER_BYTES);
@@ -171,7 +171,7 @@ export async function openSealed(data: ArrayBuffer, keys?: readonly ContentKey[]
   }
   if (typeof performance !== "undefined" && typeof performance.measure === "function") {
     try {
-      performance.measure("librecorsa:open-sealed", { start: started, detail: { sealedBytes: data.byteLength, bytes: plain.byteLength } });
+      performance.measure("turbotrack:open-sealed", { start: started, detail: { sealedBytes: data.byteLength, bytes: plain.byteLength } });
     } catch {
       // A browser without measure options
     }

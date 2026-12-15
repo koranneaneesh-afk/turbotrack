@@ -40,7 +40,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/apple-v* ]]; then
             version="${GITHUB_REF_NAME#apple-v}"
           else
-            version="$(sed -n 's/^MARKETING_VERSION = //p' apple/Config/LibreCorsa.xcconfig)"
+            version="$(sed -n 's/^MARKETING_VERSION = //p' apple/Config/Turbotrack.xcconfig)"
           fi
           # App Store versions are one to three integers
           if ! [[ "$version" =~ ^[0-9]{1,4}(\.[0-9]{1,4}){0,2}$ ]]; then
@@ -67,7 +67,7 @@ jobs:
         env:
           NEXT_PUBLIC_BUILD: ${{ github.sha }}
           # The key the hosted models are sealed with (docs/HOSTED-CONTENT.md): the app opens the hosted ones it fetches
-          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+          TURBOTRACK_CONTENT_KEY: ${{ secrets.TURBOTRACK_CONTENT_KEY }}
         run: npm run apple:web
 
       - name: Pack the export
@@ -139,11 +139,11 @@ jobs:
         working-directory: apple
         run: |
           xcodebuild archive \
-            -project LibreCorsa.xcodeproj \
-            -scheme LibreCorsa \
+            -project Turbotrack.xcodeproj \
+            -scheme Turbotrack \
             -configuration Release \
             -destination "${{ matrix.destination }}" \
-            -archivePath "$RUNNER_TEMP/LibreCorsa-${{ matrix.platform }}.xcarchive" \
+            -archivePath "$RUNNER_TEMP/Turbotrack-${{ matrix.platform }}.xcarchive" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/asc-api-key.p8" \
             -authenticationKeyID "$APPLE_API_KEY_ID" \
@@ -164,7 +164,7 @@ jobs:
           cp Config/ExportOptions.plist "$options"
           if [ "$UPLOAD" != "true" ]; then plutil -replace destination -string export "$options"; fi
           xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/LibreCorsa-${{ matrix.platform }}.xcarchive" \
+            -archivePath "$RUNNER_TEMP/Turbotrack-${{ matrix.platform }}.xcarchive" \
             -exportOptionsPlist "$options" \
             -exportPath "$RUNNER_TEMP/export-${{ matrix.platform }}" \
             -allowProvisioningUpdates \

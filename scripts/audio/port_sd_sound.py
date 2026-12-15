@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-A Speed Dreams car's engine sound as a LibreCorsa sound bank (manifest.json and Ogg loops, the format port_ac_bank.py
+A Speed Dreams car's engine sound as a Turbotrack sound bank (manifest.json and Ogg loops, the format port_ac_bank.py
 writes and src/lib/sim/lc26-audio.ts plays).
 
 Speed Dreams plays one looping engine sample (`Sound/engine sample`), at a rate that follows the engine linearly:

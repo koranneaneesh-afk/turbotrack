@@ -1,4 +1,4 @@
-"""Port a Speed Dreams car (its AC3D models, textures and XML) into LibreCorsa's ported-car GLB layout.
+"""Port a Speed Dreams car (its AC3D models, textures and XML) into Turbotrack's ported-car GLB layout.
 
 usage: python -P scripts/cars/port_sd_car.py <car folder> <out.glb> --params <params.json> [--skins-out <folder>]
          [--thumb <thumb.webp>] [--info <info.json>] [--shared <folder> ...] [--no-driver]

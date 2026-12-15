@@ -63,14 +63,14 @@ function browserOf(ua: string): string {
 }
 
 /**
- * What this device is called in the account's device list: "Chrome on macOS", "Safari on iOS", and "LibreCorsa app on
- * Windows" for the retired Electron app (its installed copies name Electron in the user agent) or "LibreCorsa app on
+ * What this device is called in the account's device list: "Chrome on macOS", "Safari on iOS", and "Turbotrack app on
+ * Windows" for the retired Electron app (its installed copies name Electron in the user agent) or "Turbotrack app on
  * Android" for the store app (store-mode.ts). Nothing else from the user agent is kept.
  */
 export function deviceLabelFor(userAgent: string, opts: { maxTouchPoints?: number; storeBuild?: boolean } = {}): string {
   const system = systemOf(userAgent, opts.maxTouchPoints ?? 0);
   const app = /Electron\//.test(userAgent) || opts.storeBuild === true;
-  if (app) return `LibreCorsa app on ${system ?? (opts.storeBuild ? "Android" : "a computer")}`;
+  if (app) return `Turbotrack app on ${system ?? (opts.storeBuild ? "Android" : "a computer")}`;
   const browser = browserOf(userAgent);
   return system ? `${browser} on ${system}` : browser;
 }

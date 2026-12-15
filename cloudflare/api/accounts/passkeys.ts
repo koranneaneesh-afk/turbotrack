@@ -20,7 +20,7 @@ import { insertAccount, newAccount } from "./store";
 
 const MODES: readonly PasskeyMode[] = ["signin", "create", "add", "link"];
 /** What the authenticator is told the site is called */
-const RP_NAME = "LibreCorsa";
+const RP_NAME = "Turbotrack";
 /** A browser's answer with its attestation; a packed one with certificates is a few kB */
 const MAX_VERIFY_BYTES = 64 * 1024;
 const CHALLENGE_ID_RE = /^[A-Za-z0-9_-]{22,64}$/;
@@ -58,7 +58,7 @@ export async function passkeyOptions(ctx: Ctx): Promise<Response> {
   await sweep(deps);
 
   const rpID = rpIdOf(ctx);
-  const displayName = cleanLabel(read.body.displayName) || "LibreCorsa driver";
+  const displayName = cleanLabel(read.body.displayName) || "Turbotrack driver";
   let options: unknown;
   let challenge: string;
   let userHandle: string | null = null;

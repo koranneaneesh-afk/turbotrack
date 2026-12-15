@@ -139,7 +139,7 @@ async function main() {
     return ws;
   };
 
-  const before = await (await server.fetch(new Request('https://librecorsa.test/api/races/waiting?peek=1'))).json() as { waiting: number; names: string[] };
+  const before = await (await server.fetch(new Request('https://turbotrack.test/api/races/waiting?peek=1'))).json() as { waiting: number; names: string[] };
   check('a look at the race before anyone joins: nobody waiting, and nothing set up', before.waiting === 0 && before.names.length === 0 && state.alarmMs === null, JSON.stringify(before));
   const al = await join_('peer_al', token('a'), 'Al');
   check('an entrant is welcomed with the start time, then the lobby', al.sent[0].t === 'welcome' && al.sent[0].startsMs === slot.startsMs && sanitizeControl(al.sent[1].ctl)?.type === 'lobby' && al.sent[1].from === RACE_SERVER_ID);
@@ -157,7 +157,7 @@ async function main() {
   nowMs += 1000;
   const bea = await join_('peer_bea', token('b'), 'Bea');
   check('everyone sees a new entrant', lobbyOf(al)?.players.length === 2 && lobbyOf(bea)?.players.length === 2);
-  const look = await (await server.fetch(new Request('https://librecorsa.test/api/races/waiting?peek=1'))).json() as { waiting: number; names: string[] };
+  const look = await (await server.fetch(new Request('https://turbotrack.test/api/races/waiting?peek=1'))).json() as { waiting: number; names: string[] };
   check('someone not in the race sees how many are waiting, and their names', look.waiting === 2 && look.names.join() === 'Al,Bea', JSON.stringify(look));
   check('a bad id or token is refused', (await join_('peer bad!', token('c'))).last()?.t === 'bad' && (await join_(RACE_SERVER_ID, token('c'))).last()?.t === 'bad' && (await join_('peer_c', 'short')).last()?.t === 'bad');
   check("someone else can't take an entrant's id", (await join_('peer_al', token('z'))).last()?.t === 'taken' && al.closed === null);
@@ -440,7 +440,7 @@ async function main() {
   const races = { idFromName: (name: string) => ({ toString: () => name }), get: (id: { toString(): string }) => ({ fetch: async (r: Request) => ((routed = `${id.toString()} ${new URL(r.url).search}`), new Response('race')) }) };
   const live = { ONLINE_RACES: 'on', RACES: races } as unknown as Env;
   const api = (path: string, e: Env) => {
-    const url = new URL(`https://librecorsa.org${path}`);
+    const url = new URL(`https://turbotrack.org${path}`);
     return handleApi(new Request(url), e, url);
   };
   check('config: races on with the switch and the binding, every 15 minutes', onlineConfig(live).races && onlineConfig(live).raceSlotS === 900 && !onlineConfig({ ...live, ONLINE_RACES: 'off' }).races);
@@ -463,7 +463,7 @@ async function main() {
     let accepted: FakeSocket | null = null;
     Object.assign(globalThis, { WebSocketPair: class { 0 = new FakeSocket(); 1 = new FakeSocket(); constructor() { accepted = this[1]; } } });
     // (Node refuses a 101 Response: what matters is what the socket was told)
-    await refuser.fetch(new Request(`https://librecorsa.test/api/races/123?peer=peer_x&token=aaaaaaaaaaaaaaaa&v=${PROTOCOL_VERSION}`, { headers: { Upgrade: 'websocket' } })).catch(() => null);
+    await refuser.fetch(new Request(`https://turbotrack.test/api/races/123?peer=peer_x&token=aaaaaaaaaaaaaaaa&v=${PROTOCOL_VERSION}`, { headers: { Upgrade: 'websocket' } })).catch(() => null);
     const told = accepted as FakeSocket | null;
     check('and that server says "update" and closes, whatever slot was asked for', told !== null && told.last()?.t === 'update' && told.closed !== null, JSON.stringify(told?.sent));
   }
@@ -570,7 +570,7 @@ async function main() {
       await storeRaceResult(cdb, { id: `claim-${++raceN}`, week: rules.id, kind: 'open', trackId: 'chang', vehicle: 'mtr-496r', laps: 3, finishedMs }, rows, entrants, ghosts);
     };
     const record = async (name: string) =>
-      (await driverRecord(cdb, new URL(`https://librecorsa.test/api/drivers/record?name=${encodeURIComponent(name)}`))).body as { starts: number; wins: number; podiums: number };
+      (await driverRecord(cdb, new URL(`https://turbotrack.test/api/drivers/record?name=${encodeURIComponent(name)}`))).body as { starts: number; wins: number; podiums: number };
     const owner = (nameKey: string) => cdb.prepare('SELECT key_hash, claimed_at, last_seen, account_id FROM drivers WHERE name_key = ?').bind(nameKey).first<{ key_hash: string; claimed_at: number; last_seen: number; account_id: string | null }>();
     const credited = async (nameKey: string) => (await cdb.prepare('SELECT COUNT(*) AS n FROM race_cars WHERE name_key = ?').bind(nameKey).first<{ n: number }>())?.n ?? 0;
     const lap = (id: string, nameKey: string) =>

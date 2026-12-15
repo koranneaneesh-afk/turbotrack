@@ -142,7 +142,7 @@ export function createSampleWeather(
         const cellFactor = vec4(1).sub(
           cells.mul(heightScale).mul(coverage.add(convective.cellDensity))
         )
-        // LibreCorsa: the cells shape the lowest lane only (the cumulus, the
+        // Turbotrack: the cells shape the lowest lane only (the cumulus, the
         // scud under a rain deck); the deck and the layers above keep the
         // plain threshold, so a rain deck gets no holes where cells are not
         factor = vec4(cellFactor.x, factor.y, factor.z, factor.w)

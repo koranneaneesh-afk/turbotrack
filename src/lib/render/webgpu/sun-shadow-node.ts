@@ -230,7 +230,7 @@ class SunShadowNodeN extends ShadowNode {
     scene.name = `Shadow Map [ ${light.name || "ID: " + light.id} ]`;
     renderer.autoClear = false;
     const cascadeCount = shadow.activeCount ?? shadow.getViewportCount();
-    // (LibreCorsa) The shadow is drawn inside the scene's own render, which has brought the world matrices up to date
+    // (Turbotrack) The shadow is drawn inside the scene's own render, which has brought the world matrices up to date
     // this frame: each cascade's render would walk the whole scene graph again for nothing
     const autoMatrices = scene.matrixWorldAutoUpdate;
     scene.matrixWorldAutoUpdate = false;

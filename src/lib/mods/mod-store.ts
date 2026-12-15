@@ -24,7 +24,7 @@ import {
  */
 
 /** public/sw.js answers `/mods/` from this cache; keep the two in step */
-export const MODS_CACHE = "librecorsa-mods-v1";
+export const MODS_CACHE = "turbotrack-mods-v1";
 /** The installed packages and their hashes (a name no package id can take: ids start with a letter or digit) */
 export const INSTALLED_PATH = `${MODS_PATH}/_installed.json`;
 /** A folder of packages served as files (`public/mods/`, the launcher's `mods/`) lists them here */
@@ -379,7 +379,7 @@ async function removeNow(id: string): Promise<void> {
 
 // --- Which packages are switched on (a per-browser choice, like the other settings) ---
 
-const DISABLED_KEY = "librecorsa.mods.disabled";
+const DISABLED_KEY = "turbotrack.mods.disabled";
 
 export function disabledPackages(): Set<string> {
   try {

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- the kit shows the exact icon files at their real pixel sizes */
 import React from "react";
-import { LibreCorsaLogo, LibreCorsaMark, type LogoTone } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo, TurbotrackMark, type LogoTone } from "@/components/ui/TurbotrackLogo";
 import { LOGO_TAGLINE } from "@/components/ui/logo/geometry";
 import { withBasePath } from "@/lib/base-path";
 
@@ -46,9 +46,9 @@ function LockupRow({ tone }: { tone: LogoTone }) {
               tone === "mono" ? bg.mono : ""
             }`}
           >
-            <LibreCorsaLogo variant="mark" tone={tone} className="size-12" />
-            <LibreCorsaLogo variant="compact" size="sm" tone={tone} />
-            <LibreCorsaLogo variant="full" tone={tone} />
+            <TurbotrackLogo variant="mark" tone={tone} className="size-12" />
+            <TurbotrackLogo variant="compact" size="sm" tone={tone} />
+            <TurbotrackLogo variant="full" tone={tone} />
           </div>
           <Caption>{bg.label}</Caption>
         </div>
@@ -135,7 +135,7 @@ export function LogoSection() {
           <div key={tone} className={`flex flex-wrap items-end gap-6 ${tone === "mono" ? "text-lc-chalk" : ""}`}>
             {SIZES.map((s) => (
               <figure key={s.px} className="flex flex-col items-center gap-2">
-                <LibreCorsaMark className={s.cls} tone={tone} title={`Emblem at ${s.px} px`} />
+                <TurbotrackMark className={s.cls} tone={tone} title={`Emblem at ${s.px} px`} />
                 <figcaption className={`lc-hint ${s.px < 32 ? "text-lc-chalk" : ""}`}>
                   {s.px} px{s.px < 32 ? ", small" : ""}
                 </figcaption>
@@ -176,7 +176,7 @@ export function LogoSection() {
             <figcaption className="lc-hint">Apple touch, 180 px</figcaption>
           </figure>
           <figure className="flex flex-col items-center gap-2 text-lc-chalk">
-            <img src={withBasePath("/branding/librecorsa-mark-mono.svg")} width={64} height={64} alt="Monochrome icon" className="size-16 rounded-lc-nub bg-lc-chalk p-1" />
+            <img src={withBasePath("/branding/turbotrack-mark-mono.svg")} width={64} height={64} alt="Monochrome icon" className="size-16 rounded-lc-nub bg-lc-chalk p-1" />
             <figcaption className="lc-hint">Monochrome</figcaption>
           </figure>
         </div>
@@ -190,10 +190,10 @@ export function LogoSection() {
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <span className="inline-flex border border-dashed border-lc-fog/60 p-4">
-              <LibreCorsaLogo variant="compact" size="sm" />
+              <TurbotrackLogo variant="compact" size="sm" />
             </span>
             <span className="inline-flex border border-dashed border-lc-fog/60 p-6">
-              <LibreCorsaMark className="size-12" title="" />
+              <TurbotrackMark className="size-12" title="" />
             </span>
           </div>
         </div>
@@ -204,13 +204,13 @@ export function LogoSection() {
           </div>
           <div className="flex flex-wrap items-end gap-8">
             <figure className="flex flex-col items-center gap-2">
-              <LibreCorsaMark className="size-4" title="Emblem at 16 px" />
+              <TurbotrackMark className="size-4" title="Emblem at 16 px" />
               <figcaption className="lc-hint">Emblem, 16 px</figcaption>
             </figure>
             <figure className="flex flex-col items-start gap-2">
               {/* the small lock-up drawn at 96 px wide (it is 187 px at its small size) */}
               <span className="inline-flex [zoom:0.513]">
-                <LibreCorsaLogo variant="compact" size="sm" />
+                <TurbotrackLogo variant="compact" size="sm" />
               </span>
               <figcaption className="lc-hint">Compact lock-up, 96 px</figcaption>
             </figure>

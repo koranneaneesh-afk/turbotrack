@@ -1,6 +1,6 @@
 # Porting a circuit from an rFactor mod
 
-`scripts/tracks/extract_rf1_track.py` converts an rFactor 1 circuit mod into an uncompressed `.glb` and matching settings `.json`, which `scripts/tracks/build_blender_track.py` then builds into a playable LibreCorsa circuit using the shared pipeline described in [Porting circuits](PORTING-TRACKS.md).
+`scripts/tracks/extract_rf1_track.py` converts an rFactor 1 circuit mod into an uncompressed `.glb` and matching settings `.json`, which `scripts/tracks/build_blender_track.py` then builds into a playable Turbotrack circuit using the shared pipeline described in [Porting circuits](PORTING-TRACKS.md).
 
 Valencia Street Circuit (`valencia`) was the first circuit ported this way, from gonzaluigi's [Valencia Street Circuit Revival](https://www.overtake.gg/downloads/valencia-street-circuit-revival.60374/) mod, used with permission. It is used as the worked example throughout this guide.
 
@@ -13,7 +13,7 @@ rFactor 1 circuits use ISI's gMotor 2 format. `extract_rf1_track.py` reads the l
 - **Waypoints (`<layout>.aiw`):** Provides the lap path (`wp_branchID` 0), the pit lane path (`wp_branchID` 1), track widths and perpendicular vectors used to move the lap waypoints onto the middle of the road (`Track_Centreline`), the starting grid positions in `[GRID]`, and each team's pit stall (`PitPos`) in `[PITS]`.
 - **Textures (`.dds`, `.png`, `.tga`, `.jpg`, `.bmp`):** Looked up by filename without extension inside the layout folder. Tiny or uniform maps (such as rFactor's flat colour textures) are turned into plain material colours instead of image files.
 - **Track info (`<layout>.gdb`):** Not read automatically by the extractor, but useful to check by hand for venue metadata and the pit lane speed limit (`RacePitKPH` or `NormalPitKPH`).
-- **`.mas` archives:** Not read by the extractor. Release mods normally ship the same `.gmt` and texture files loose in the layout folder, and LibreCorsa supplies its own sky.
+- **`.mas` archives:** Not read by the extractor. Release mods normally ship the same `.gmt` and texture files loose in the layout folder, and Turbotrack supplies its own sky.
 
 ## Prerequisites
 
@@ -127,6 +127,6 @@ These notes come directly from the Valencia port. For builder settings shared wi
 
 ## Licences and permission
 
-I only ship a ported rFactor circuit in LibreCorsa with the modder's permission and credit to that modder (for Valencia, gonzaluigi and [Valencia Street Circuit Revival](https://www.overtake.gg/downloads/valencia-street-circuit-revival.60374/)). Anything converted without permission or a redistributable licence is strictly for local use on your own machine.
+I only ship a ported rFactor circuit in Turbotrack with the modder's permission and credit to that modder (for Valencia, gonzaluigi and [Valencia Street Circuit Revival](https://www.overtake.gg/downloads/valencia-street-circuit-revival.60374/)). Anything converted without permission or a redistributable licence is strictly for local use on your own machine.
 
 All rules in [Licences](PORTING-TRACKS.md#licences) apply to rFactor ports too.

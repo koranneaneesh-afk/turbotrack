@@ -15,7 +15,7 @@ import { PAGES } from "../pages.mjs";
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = resolve(SITE, "..");
-const REPO_URL = "https://github.com/librecorsa/librecorsa";
+const REPO_URL = "https://github.com/turbotrack/turbotrack";
 
 const CONTENT = join(SITE, "src/content/docs");
 const PUBLIC_FILES = join(SITE, "public/files");
@@ -135,9 +135,9 @@ function splitTitle(text, source) {
 }
 
 const SITE_ASSETS = [
-  ["public/branding/librecorsa-logo.svg", join(BRAND, "librecorsa-logo.svg")],
-  ["public/branding/librecorsa-logo-on-light.svg", join(BRAND, "librecorsa-logo-on-light.svg")],
-  ["public/branding/librecorsa-mark.svg", join(SITE, "public/favicon.svg")],
+  ["public/branding/turbotrack-logo.svg", join(BRAND, "turbotrack-logo.svg")],
+  ["public/branding/turbotrack-logo-on-light.svg", join(BRAND, "turbotrack-logo-on-light.svg")],
+  ["public/branding/turbotrack-mark.svg", join(SITE, "public/favicon.svg")],
   ["public/branding/apple-touch-icon.png", join(SITE, "public/apple-touch-icon.png")],
   ["src/app/opengraph-image.jpg", join(SITE, "public/opengraph-image.jpg")],
 ];
@@ -177,7 +177,7 @@ function main() {
       "---",
       `title: ${JSON.stringify(title)}`,
       ...(description ? [`description: ${JSON.stringify(description)}`] : []),
-      // Starlight titles a page "<page> | <site>", which reads "LibreCorsa docs | LibreCorsa docs" on the front page
+      // Starlight titles a page "<page> | <site>", which reads "Turbotrack docs | Turbotrack docs" on the front page
       ...(slug ? [] : ["prev: false", "head:", "  - tag: title", `    content: ${JSON.stringify(title)}`]),
       `editUrl: ${JSON.stringify(`${REPO_URL}/edit/main/${source}`)}`,
       "---",

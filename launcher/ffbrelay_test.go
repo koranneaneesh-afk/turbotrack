@@ -20,7 +20,7 @@ import (
 // fakeFfbHelperEnv makes the test binary stand in for FfbHelper.exe (TestMain): "ok" opens a Simagic Alpha EVO that
 // refuses its autocentre property with ERROR_BUSY and takes force, saying each line it gets; "busy" finds the wheel
 // held by another program and quits
-const fakeFfbHelperEnv = "LIBRECORSA_FAKE_FFB_HELPER"
+const fakeFfbHelperEnv = "TURBOTRACK_FAKE_FFB_HELPER"
 
 func fakeFfbHelper(scenario string) int {
 	switch scenario {
@@ -337,8 +337,8 @@ func ioReadFull(r *bufio.Reader, b []byte) (int, error) {
 }
 
 func TestFfbRelayOrigins(t *testing.T) {
-	rig := newRelayRig(t, "https://librecorsa.org/", "")
-	if !rig.log.has("Pages it takes: pages on this PC (localhost, 127.0.0.1), https://librecorsa.org.") {
+	rig := newRelayRig(t, "https://turbotrack.org/", "")
+	if !rig.log.has("Pages it takes: pages on this PC (localhost, 127.0.0.1), https://turbotrack.org.") {
 		t.Errorf("start log: %v", rig.log.lines)
 	}
 	if _, status := openPage(t, rig.addr, "https://evil.example", nil); status != http.StatusForbidden {
@@ -348,7 +348,7 @@ func TestFfbRelayOrigins(t *testing.T) {
 	if _, status := openPage(t, rig.addr, "", nil); status != http.StatusForbidden {
 		t.Errorf("no origin: %d", status)
 	}
-	for _, origin := range []string{"https://librecorsa.org", "http://127.0.0.1:47826"} {
+	for _, origin := range []string{"https://turbotrack.org", "http://127.0.0.1:47826"} {
 		page, status := openPage(t, rig.addr, origin, nil)
 		if status != http.StatusSwitchingProtocols {
 			t.Fatalf("%s: %d", origin, status)
@@ -366,16 +366,16 @@ func TestAppAllowedOrigins(t *testing.T) {
 	if len(rejected) != 0 {
 		t.Fatalf("rejected %v", rejected)
 	}
-	for _, origin := range []string{"https://librecorsa.org", "https://www.librecorsa.org", "http://127.0.0.1:47826"} {
+	for _, origin := range []string{"https://turbotrack.org", "https://www.turbotrack.org", "http://127.0.0.1:47826"} {
 		if !originAllowed(origin, allowed) {
 			t.Errorf("%s refused", origin)
 		}
 	}
-	if originAllowed("https://librecorsa.com", allowed) {
+	if originAllowed("https://turbotrack.com", allowed) {
 		t.Error("a look-alike site taken")
 	}
 	more, _ := parseAllowedOrigins(appAllowedOrigins + "," + "https://example.org/")
-	if !originAllowed("https://example.org", more) || !originAllowed("https://librecorsa.org", more) {
+	if !originAllowed("https://example.org", more) || !originAllowed("https://turbotrack.org", more) {
 		t.Errorf("FFB_ALLOW_ORIGIN should add to the website: %v", more)
 	}
 }

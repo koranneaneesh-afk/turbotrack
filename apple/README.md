@@ -1,17 +1,17 @@
-# LibreCorsa for iPhone, iPad and Mac (App Store)
+# Turbotrack for iPhone, iPad and Mac (App Store)
 
-One Xcode target, `LibreCorsa`, builds the iOS/iPadOS app and the Mac App Store app. Both run the game's **App Store
+One Xcode target, `Turbotrack`, builds the iOS/iPadOS app and the Mac App Store app. Both run the game's **App Store
 build** (`npm run apple:web`) in a web view. That build is bundled in the app, so it works offline from the first
 launch. The desktop launcher (`launcher/`) stays the download for the website: it updates itself, downloads the
 converter's toolchain and opens Chrome, and none of those are allowed in the Mac App Store.
 
 ```
 apple/
-  LibreCorsa.xcodeproj      the project (one multiplatform target: iphoneos, iphonesimulator, macosx)
-  LibreCorsa/               Swift sources and assets (a synchronised folder: new files join the target)
-    LibreCorsaApp.swift     the app: one window, idle timer off while in front, audio session
+  Turbotrack.xcodeproj      the project (one multiplatform target: iphoneos, iphonesimulator, macosx)
+  Turbotrack/               Swift sources and assets (a synchronised folder: new files join the target)
+    TurbotrackApp.swift     the app: one window, idle timer off while in front, audio session
     GameWebView.swift       the web view: links out, dialogs, file pickers, downloads, motion permission
-    GameServer.swift        librecorsa://app: the bundled game, the hosted-file mirror, /api to the site
+    GameServer.swift        turbotrack://app: the bundled game, the hosted-file mirror, /api to the site
     DebugBridge.swift       debug builds only: page console in the system log, timed snapshots
   Config/                   Info.plist keys, the Mac sandbox entitlements, the xcconfig, ExportOptions.plist
   build-web.mjs             npm run apple:web: the App Store build into apple/build/web (gitignored)
@@ -21,7 +21,7 @@ apple/
 
 ## How the app serves the game
 
-`GameServer` answers every request from the web view at `librecorsa://app/`. WebKit treats a scheme the app handles as
+`GameServer` answers every request from the web view at `turbotrack://app/`. WebKit treats a scheme the app handles as
 a secure context, so WebGL, the Gamepad API, storage and WebSockets all work there. GameServer serves three things:
 
 - **The bundled build** (`web/` in the app), as Cloudflare serves the export: the file itself, else `<path>.html`, else
@@ -37,7 +37,7 @@ a secure context, so WebGL, the Gamepad API, storage and WebSockets all work the
   live count and laps work without it.
 
 Links leave the app: an `http(s)` link opens in the browser. A page of the game's own that opens in a new tab (the
-privacy policy) opens on librecorsa.org.
+privacy policy) opens on turbotrack.org.
 
 ## What the App Store build changes in the game
 
@@ -60,7 +60,7 @@ and payment links come out of them in every store build.
 The app lists the repository's own content, the LC25 prototype, and the project's own hosted content named in
 `store-content.json`: the LC26 prototype and both RISE Motordrome layouts, fetched from the site like any listed hosted
 content (the LC26's files sit in `cars/f12026/`, which `build-web.mjs` lets through with it). Everything else on
-librecorsa.org is used with its authors' permission for the website, or carries non-commercial terms, or has
+turbotrack.org is used with its authors' permission for the website, or carries non-commercial terms, or has
 third-party trademarks and liveries, or has no redistribution licence at all (see `CREDITS.md`). Naming hosted content
 lists only those cars and circuits: the hosted sounds and tyre art beyond their own files (another modder's engine
 sound, the Pirelli sidewalls) stay off (`HOSTED_CONTENT` in `src/lib/hosted-content.ts`). A hosted car or circuit goes in `store-content.json` ("hosted": `["lc-lmdh", "okayama"]`) only when
@@ -77,21 +77,21 @@ else). `deny` lists paths the app never fetches, even when a page asks for one.
 ```sh
 npm run apple:web                               # the App Store build into apple/build/web (a full next build)
 echo 'DEVELOPMENT_TEAM = ABCDE12345' > apple/Config/Local.xcconfig   # your team ID, for signing (gitignored)
-open apple/LibreCorsa.xcodeproj                 # Run on an iPad or iPhone simulator, or on "My Mac"
+open apple/Turbotrack.xcodeproj                 # Run on an iPad or iPhone simulator, or on "My Mac"
 ```
 
 From the command line, without signing:
 
 ```sh
-xcodebuild -project apple/LibreCorsa.xcodeproj -scheme LibreCorsa -destination 'generic/platform=iOS Simulator' build
-xcodebuild -project apple/LibreCorsa.xcodeproj -scheme LibreCorsa -destination 'platform=macOS' \
+xcodebuild -project apple/Turbotrack.xcodeproj -scheme Turbotrack -destination 'generic/platform=iOS Simulator' build
+xcodebuild -project apple/Turbotrack.xcodeproj -scheme Turbotrack -destination 'platform=macOS' \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
 ```
 
-Debug builds write the page's console errors and warnings to the system log (`[LibreCorsa page] …`; Xcode's console,
-or `log stream --predicate 'process == "LibreCorsa"'`). `LIBRECORSA_SNAPSHOT=<file.png>` writes a snapshot of the web
-view after `LIBRECORSA_SNAPSHOT_AFTER` seconds (default 20). The Mac app is sandboxed, so the file must be in its
-container (`~/Library/Containers/org.librecorsa.app/Data/tmp/`). `LIBRECORSA_START_PATH=/` opens another page.
+Debug builds write the page's console errors and warnings to the system log (`[Turbotrack page] …`; Xcode's console,
+or `log stream --predicate 'process == "Turbotrack"'`). `TURBOTRACK_SNAPSHOT=<file.png>` writes a snapshot of the web
+view after `TURBOTRACK_SNAPSHOT_AFTER` seconds (default 20). The Mac app is sandboxed, so the file must be in its
+container (`~/Library/Containers/org.turbotrack.app/Data/tmp/`). `TURBOTRACK_START_PATH=/` opens another page.
 
 `swift scripts/make-icons.swift` (from `apple/`) renders the icons from `scripts/icon-ios.svg` and
 `scripts/icon-macos.svg`.
@@ -103,9 +103,9 @@ container (`~/Library/Containers/org.librecorsa.app/Data/tmp/`). `LIBRECORSA_STA
 1. **Apple Developer Program**: the paid membership ($99 a year). The Account Holder accepts the latest agreements in
    App Store Connect > Business. A free app needs no paid-apps agreement or banking.
 2. **The App ID**: developer.apple.com > Certificates, Identifiers & Profiles > Identifiers > +, App IDs, App, Bundle ID
-   **`org.librecorsa.app`** (explicit), description "LibreCorsa". It needs no capabilities.
+   **`org.turbotrack.app`** (explicit), description "Turbotrack". It needs no capabilities.
 3. **The app record**: App Store Connect > Apps > + > New App. Select **iOS and macOS** (one record, Universal Purchase),
-   name LibreCorsa, primary language, bundle ID `org.librecorsa.app`, SKU `librecorsa`.
+   name Turbotrack, primary language, bundle ID `org.turbotrack.app`, SKU `turbotrack`.
 4. **The API key**: CI uses the App Store Connect team key the notarisation already uses (`APPLE_TEAM_ID`,
    `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID`; `launcher/README.md`). Give it the **App Manager**
    role (Users and Access > Integrations > Team Keys; or make a new key with it and replace the three key secrets).
@@ -125,15 +125,15 @@ minutes). The build number is the workflow's run number, so every upload has a n
 - **TestFlight**: install the build on a real iPhone, iPad and Mac before submitting. Test a pad, touch and tilt, and
   sound with the silent switch on.
 - **The version page** (iOS and macOS each): screenshots (6.9" iPhone, 13" iPad, Mac 2880×1800 or 1440×900), a
-  description, keywords, a support URL (https://librecorsa.org/docs) and a privacy policy URL
-  (https://librecorsa.org/privacy). Category: Games > Racing (secondary: Simulation).
+  description, keywords, a support URL (https://turbotrack.org/docs) and a privacy policy URL
+  (https://turbotrack.org/privacy). Category: Games > Racing (secondary: Simulation).
 - **App Privacy**: no tracking. Data not linked to the player: the driver name and lap times posted to the public boards
   ("Gameplay Content"), the anonymous usage counter ("Product Interaction"), crash and report details sent with a
   driver report ("Other Diagnostic Data"). Check these against what the API actually stores before answering.
 - **Age rating**: no violence, no gambling. Unrestricted web access "No" (links open in Safari). User-generated content
   "Yes": driver names are seen by other players.
 - **Review notes**: say it's a free, open-source driving simulator (AGPL-3.0, the source on GitHub), built in web
-  technologies and bundled in the app so it plays offline. Online boards and rooms use librecorsa.org. Controllers,
+  technologies and bundled in the app so it plays offline. Online boards and rooms use turbotrack.org. Controllers,
   touch and tilt are supported, and no account is needed.
 - **Export compliance**: answered in the build (`ITSAppUsesNonExemptEncryption` = NO: HTTPS and WebRTC through the
   system only).

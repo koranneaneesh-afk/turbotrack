@@ -177,7 +177,7 @@ export class AiSectionLearner {
 const clampTo = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 
 /** localStorage key of what a class has learnt on a circuit */
-const storageKey = (trackId: string, classId: string, code: string) => `librecorsa.ai-learn.v1.${trackId}.${classId}.${code}`;
+const storageKey = (trackId: string, classId: string, code: string) => `turbotrack.ai-learn.v1.${trackId}.${classId}.${code}`;
 
 /** Learnt offsets saved for a driver (empty when none, or storage is unavailable) */
 export function loadLearnedCorners(trackId: string, classId: string, code: string, count: number): { brakeMargin: number; apex: number }[] | undefined {

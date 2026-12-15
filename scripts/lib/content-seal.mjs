@@ -12,8 +12,8 @@
  * The file is compressed before it is sealed: sealed bytes don't compress, so the brotli Cloudflare applies on the way
  * would gain nothing. A file without the magic is not sealed and is used as it is.
  *
- * The key is never in the repository. It comes from LIBRECORSA_CONTENT_KEY (base64; several, comma-separated, the first
- * seals and every one opens, for a key change), else from the file LIBRECORSA_CONTENT_KEY_FILE names, else from
+ * The key is never in the repository. It comes from TURBOTRACK_CONTENT_KEY (base64; several, comma-separated, the first
+ * seals and every one opens, for a key change), else from the file TURBOTRACK_CONTENT_KEY_FILE names, else from
  * `.content-key` at the repository's root (gitignored).
  */
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
@@ -80,12 +80,12 @@ export function parseKeys(text) {
 }
 
 /**
- * The content keys this machine has: LIBRECORSA_CONTENT_KEY, else the file LIBRECORSA_CONTENT_KEY_FILE names, else
+ * The content keys this machine has: TURBOTRACK_CONTENT_KEY, else the file TURBOTRACK_CONTENT_KEY_FILE names, else
  * `.content-key` at the repository's root. `{ keys: [], from: null }` when there are none.
  */
 export function loadContentKeys(env = process.env) {
-  if (env.LIBRECORSA_CONTENT_KEY?.trim()) return { keys: parseKeys(env.LIBRECORSA_CONTENT_KEY), from: "LIBRECORSA_CONTENT_KEY" };
-  const file = env.LIBRECORSA_CONTENT_KEY_FILE?.trim() || (existsSync(DEFAULT_KEY_FILE) ? DEFAULT_KEY_FILE : "");
+  if (env.TURBOTRACK_CONTENT_KEY?.trim()) return { keys: parseKeys(env.TURBOTRACK_CONTENT_KEY), from: "TURBOTRACK_CONTENT_KEY" };
+  const file = env.TURBOTRACK_CONTENT_KEY_FILE?.trim() || (existsSync(DEFAULT_KEY_FILE) ? DEFAULT_KEY_FILE : "");
   if (!file) return { keys: [], from: null };
   return { keys: parseKeys(readFileSync(file, "utf8")), from: file };
 }

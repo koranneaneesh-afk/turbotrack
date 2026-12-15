@@ -1,4 +1,4 @@
-"""Port an Assetto Corsa car (.kn5 + one skin) into LibreCorsa's ported-car GLB layout.
+"""Port an Assetto Corsa car (.kn5 + one skin) into Turbotrack's ported-car GLB layout.
 
 usage: python -P scripts/cars/port_ac_car.py <ac car folder> <out.glb> [--car liana] [--skin light_blue] [--kn5 x.kn5]
 

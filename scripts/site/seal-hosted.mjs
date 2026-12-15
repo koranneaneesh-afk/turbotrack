@@ -11,7 +11,7 @@
  * The folders only name the models: every *.glb under them is looked up at the same path on the site. One the site
  * doesn't have is skipped, and one that is sealed already is left as it is, so a cut-off run can simply be run again.
  * Models made from Creative Commons models are never sealed (PLAIN_MODELS in scripts/lib/content-seal.mjs).
- * The key comes from LIBRECORSA_CONTENT_KEY, the file LIBRECORSA_CONTENT_KEY_FILE names, or `.content-key` at the
+ * The key comes from TURBOTRACK_CONTENT_KEY, the file TURBOTRACK_CONTENT_KEY_FILE names, or `.content-key` at the
  * repository's root (scripts/lib/content-seal.mjs). Needs `wrangler login` (or CLOUDFLARE_API_TOKEN).
  *
  * Cloudflare keeps the plain files at the edge until the next deploy: re-run the deploy afterwards.
@@ -25,8 +25,8 @@ import { isSealed, loadContentKeys, open, seal, staysPlain } from "../lib/conten
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PUBLIC = path.join(ROOT, "public");
-const BUCKET = "librecorsa-assets";
-const ORIGIN = (process.env.LIBRECORSA_SITE || "https://librecorsa.org").replace(/\/+$/, "");
+const BUCKET = "turbotrack-assets";
+const ORIGIN = (process.env.TURBOTRACK_SITE || "https://turbotrack.org").replace(/\/+$/, "");
 const TRIES = 3;
 
 const args = process.argv.slice(2);
@@ -39,7 +39,7 @@ if (!targets.length) {
 
 const keys = loadContentKeys().keys;
 if (!dryRun && !keys.length) {
-  console.error("No content key here (LIBRECORSA_CONTENT_KEY, LIBRECORSA_CONTENT_KEY_FILE or .content-key): nothing was sealed");
+  console.error("No content key here (TURBOTRACK_CONTENT_KEY, TURBOTRACK_CONTENT_KEY_FILE or .content-key): nothing was sealed");
   process.exit(1);
 }
 

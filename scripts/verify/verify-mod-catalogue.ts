@@ -38,7 +38,7 @@ function check(name: string, ok: boolean, detail = ""): void {
   if (!ok) failed++;
 }
 
-const SITE = "https://librecorsa.test";
+const SITE = "https://turbotrack.test";
 const LAUNCHER = "http://127.0.0.1:47600";
 const CDN = "https://packs.example.org";
 const HEX = (c: string) => c.repeat(64);
@@ -138,7 +138,7 @@ async function main(): Promise<void> {
   check("A setting naming this copy's own catalogue reads it once, as named", sources.length === 1 && sources[0].named);
   check("The dev server on localhost reads its own", catalogueSources("", "http://localhost:3000/play").length === 1);
   // A copy on the web takes no mods: nothing is asked for there, not even a catalogue the build names
-  for (const live of ["https://librecorsa.org/play", "https://www.librecorsa.org/play", `${SITE}/play`, "https://notlibrecorsa.org/play"]) {
+  for (const live of ["https://turbotrack.org/play", "https://www.turbotrack.org/play", `${SITE}/play`, "https://notturbotrack.org/play"]) {
     check(`On ${new URL(live).host}, no catalogue is read, named or not`, catalogueSources("", live).length === 0 && catalogueSources(`${CDN}/catalogue.json`, live).length === 0);
   }
   const before = warnings.length;
@@ -261,14 +261,14 @@ async function main(): Promise<void> {
     }),
   });
   check("This copy's own out of reach, none named: nothing to say", noneHere.packages.length === 0 && !noneHere.unreachable);
-  // The panel opening on librecorsa.org (a fake location: the page's address), with no catalogue named: no request
+  // The panel opening on turbotrack.org (a fake location: the page's address), with no catalogue named: no request
   let asked: string[] = [];
   const counting = fetchOf((url) => {
     asked.push(url);
     return new Response("", { status: 404 });
   });
-  const live = await loadCatalogues("", { pageUrl: "https://librecorsa.org/play", fetch: counting });
-  check("On librecorsa.org with no catalogue named, nothing is fetched", asked.length === 0 && live.packages.length === 0 && !live.unreachable, asked.join(", "));
+  const live = await loadCatalogues("", { pageUrl: "https://turbotrack.org/play", fetch: counting });
+  check("On turbotrack.org with no catalogue named, nothing is fetched", asked.length === 0 && live.packages.length === 0 && !live.unreachable, asked.join(", "));
   asked = [];
   await loadCatalogues("", { pageUrl: `${LAUNCHER}/play`, fetch: counting });
   check("…while the launcher's page asks for its own", asked.length === 1 && asked[0] === `${LAUNCHER}/mods/_catalogue/catalogue.json`, asked.join(", "));
@@ -545,11 +545,11 @@ function memoryCaches() {
   return {
     open: async (name: string) => open(name),
     async read(url: string) {
-      const res = await open("librecorsa-mods-v1").match(url);
+      const res = await open("turbotrack-mods-v1").match(url);
       return res ? res.text() : null;
     },
     async keys() {
-      return [...(caches.get("librecorsa-mods-v1")?.keys() ?? [])];
+      return [...(caches.get("turbotrack-mods-v1")?.keys() ?? [])];
     },
   };
 }

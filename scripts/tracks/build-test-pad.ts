@@ -734,14 +734,14 @@ function buildTrackJson() {
       name: "Test Pad",
       shortName: "Test Pad",
       description: `Flat ${(TARGET_LENGTH_M / 1000).toFixed(2)} km synthetic circuit generated from code (scripts/tracks/build-test-pad.ts): ${Math.round(scaledMainLen)} m main straight, medium sweeper, hairpin, S-chicane and fast kink.`,
-      country: "LibreCorsa",
+      country: "Turbotrack",
       city: "Proving Ground",
       lengthMeters: TARGET_LENGTH_M,
       widthMeters: `${ROAD_WIDTH_M}m`,
       pitboxes: 0,
       direction: "clockwise",
       geotags: [],
-      author: "LibreCorsa (scripts/tracks/build-test-pad.ts)",
+      author: "Turbotrack (scripts/tracks/build-test-pad.ts)",
       originOffset: [0, 0, 0],
       latProfileOffsets: LAT_PROFILE_OFFSETS,
       sampleSpacingM: SAMPLE_SPACING_M,
@@ -783,12 +783,12 @@ function buildTrackJson() {
 
 const LICENSE_TEXT = `# Test Pad licence
 
-The Test Pad circuit (\`test-content/tracks/test_pad/track_data.json\`) was created for LibreCorsa and generated from code by \`scripts/tracks/build-test-pad.ts\`.
+The Test Pad circuit (\`test-content/tracks/test_pad/track_data.json\`) was created for Turbotrack and generated from code by \`scripts/tracks/build-test-pad.ts\`.
 
 It is dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0) Public Domain Dedication**:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-To the extent possible under law, the LibreCorsa contributors have waived all copyright and related or neighboring rights to this circuit data. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
+To the extent possible under law, the Turbotrack contributors have waived all copyright and related or neighboring rights to this circuit data. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
 `;
 
 function main(): void {

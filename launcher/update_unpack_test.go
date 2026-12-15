@@ -91,28 +91,28 @@ func unpackBytes(t *testing.T, data []byte, format string) (string, error) {
 		t.Fatal(err)
 	}
 	dest := filepath.Join(base, "out")
-	return dest, unpackUpdate(archive, format, "LibreCorsa", dest)
+	return dest, unpackUpdate(archive, format, "Turbotrack", dest)
 }
 
 func TestUnpackUpdate(t *testing.T) {
 	entries := []archiveEntry{
-		{name: "LibreCorsa/", dir: true},
-		{name: "LibreCorsa/librecorsa", content: "program", mode: 0o755},
-		{name: "LibreCorsa/game/index.html", content: "<h1>game</h1>"},
-		{name: "LibreCorsa/game/_next/static/a.js", content: "js"},
+		{name: "Turbotrack/", dir: true},
+		{name: "Turbotrack/turbotrack", content: "program", mode: 0o755},
+		{name: "Turbotrack/game/index.html", content: "<h1>game</h1>"},
+		{name: "Turbotrack/game/_next/static/a.js", content: "js"},
 	}
 	for format, data := range map[string][]byte{"tar.gz": tarOf(t, entries), "zip": zipEntries(t, entries)} {
 		dest, err := unpackBytes(t, data, format)
 		if err != nil {
 			t.Fatalf("%s: %v", format, err)
 		}
-		b, err := os.ReadFile(filepath.Join(dest, "LibreCorsa", "game", "_next", "static", "a.js"))
+		b, err := os.ReadFile(filepath.Join(dest, "Turbotrack", "game", "_next", "static", "a.js"))
 		if err != nil || string(b) != "js" {
 			t.Errorf("%s: %q %v", format, b, err)
 		}
 		if runtime.GOOS != "windows" {
-			info, _ := os.Stat(filepath.Join(dest, "LibreCorsa", "librecorsa"))
-			page, _ := os.Stat(filepath.Join(dest, "LibreCorsa", "game", "index.html"))
+			info, _ := os.Stat(filepath.Join(dest, "Turbotrack", "turbotrack"))
+			page, _ := os.Stat(filepath.Join(dest, "Turbotrack", "game", "index.html"))
 			if info.Mode().Perm()&0o111 == 0 || page.Mode().Perm()&0o111 != 0 {
 				t.Errorf("%s: the program is %v, a page %v", format, info.Mode(), page.Mode())
 			}
@@ -121,22 +121,22 @@ func TestUnpackUpdate(t *testing.T) {
 }
 
 func TestUnpackUpdateRefusesUnsafeEntries(t *testing.T) {
-	good := archiveEntry{name: "LibreCorsa/game/index.html", content: "x"}
+	good := archiveEntry{name: "Turbotrack/game/index.html", content: "x"}
 	cases := map[string][]archiveEntry{
 		"a parent folder":        {good, {name: "../evil", content: "x"}},
-		"a parent inside":        {good, {name: "LibreCorsa/../../evil", content: "x"}},
+		"a parent inside":        {good, {name: "Turbotrack/../../evil", content: "x"}},
 		"an absolute name":       {good, {name: "/tmp/evil", content: "x"}},
-		"a backslash":            {good, {name: `LibreCorsa\..\..\evil`, content: "x"}},
+		"a backslash":            {good, {name: `Turbotrack\..\..\evil`, content: "x"}},
 		"a drive letter":         {good, {name: "C:/evil", content: "x"}},
 		"outside the folder":     {good, {name: "Other/evil", content: "x"}},
-		"beside the folder":      {good, {name: "LibreCorsaX/evil", content: "x"}},
-		"a dot segment":          {good, {name: "LibreCorsa/./game/x", content: "x"}},
-		"an empty segment":       {good, {name: "LibreCorsa//x", content: "x"}},
-		"a control character":    {good, {name: "LibreCorsa/a\x01b", content: "x"}},
-		"a symbolic link":        {good, {name: "LibreCorsa/game/link", link: "/etc/passwd"}},
-		"a relative link":        {good, {name: "LibreCorsa/game/link", link: "../../../../etc/passwd"}},
+		"beside the folder":      {good, {name: "TurbotrackX/evil", content: "x"}},
+		"a dot segment":          {good, {name: "Turbotrack/./game/x", content: "x"}},
+		"an empty segment":       {good, {name: "Turbotrack//x", content: "x"}},
+		"a control character":    {good, {name: "Turbotrack/a\x01b", content: "x"}},
+		"a symbolic link":        {good, {name: "Turbotrack/game/link", link: "/etc/passwd"}},
+		"a relative link":        {good, {name: "Turbotrack/game/link", link: "../../../../etc/passwd"}},
 		"a name twice":           {good, good},
-		"a file then its folder": {good, {name: "LibreCorsa/game/index.html/x", content: "x"}},
+		"a file then its folder": {good, {name: "Turbotrack/game/index.html/x", content: "x"}},
 		"nothing in the folder":  {{name: "Other/", dir: true}},
 	}
 	for name, entries := range cases {
@@ -154,7 +154,7 @@ func TestUnpackUpdateRefusesUnsafeEntries(t *testing.T) {
 		}
 	}
 	// A hard link (tar only)
-	data := tarOf(t, []archiveEntry{good, {name: "LibreCorsa/game/hard", link: "LibreCorsa/game/index.html", hard: true}})
+	data := tarOf(t, []archiveEntry{good, {name: "Turbotrack/game/hard", link: "Turbotrack/game/index.html", hard: true}})
 	if _, err := unpackBytes(t, data, "tar.gz"); !errors.Is(err, errUnsafeArchive) {
 		t.Errorf("a hard link: %v", err)
 	}
@@ -172,10 +172,10 @@ func TestUnpackUpdateDoesNotFollowALinkAlreadyThere(t *testing.T) {
 	base := t.TempDir()
 	dest := filepath.Join(base, "out")
 	os.MkdirAll(dest, 0o755)
-	os.Symlink(base, filepath.Join(dest, "LibreCorsa"))
+	os.Symlink(base, filepath.Join(dest, "Turbotrack"))
 	archive := filepath.Join(base, "a.tar.gz")
-	os.WriteFile(archive, tarOf(t, []archiveEntry{{name: "LibreCorsa/evil", content: "x"}}), 0o600)
-	if err := unpackUpdate(archive, "tar.gz", "LibreCorsa", dest); err == nil {
+	os.WriteFile(archive, tarOf(t, []archiveEntry{{name: "Turbotrack/evil", content: "x"}}), 0o600)
+	if err := unpackUpdate(archive, "tar.gz", "Turbotrack", dest); err == nil {
 		t.Error("unpacked into a folder that was there")
 	}
 	if _, err := os.Lstat(filepath.Join(base, "evil")); err == nil {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
   <!-- The Mac icon: the badge on macOS's icon grid (an 824 px rounded square in 1024), drawn from
-       public/branding/librecorsa-mark.svg. Rendered by scripts/make-icons.swift. -->
+       public/branding/turbotrack-mark.svg. Rendered by scripts/make-icons.swift. -->
   <defs>
     <linearGradient id="badge" x1="12" y1="10" x2="116" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1A1E2B"/><stop offset="1" stop-color="#07080C"/></linearGradient>
     <linearGradient id="volt" x1="30" y1="24" x2="96" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2FF4D"/><stop offset="1" stop-color="#A6E000"/></linearGradient>

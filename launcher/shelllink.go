@@ -50,7 +50,7 @@ var shellLinkCLSID = [16]byte{0x01, 0x14, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x
 
 // shellLink is a shortcut to a program on a local drive
 type shellLink struct {
-	// Target is the program, an absolute path on a drive letter (C:\…\LibreCorsa.exe)
+	// Target is the program, an absolute path on a drive letter (C:\…\Turbotrack.exe)
 	Target string
 	// WorkingDir is the folder it starts in
 	WorkingDir string

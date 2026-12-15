@@ -3,7 +3,7 @@
  * revision with laps, the top drivers of each assist class, dry and wet. The ghosts carry driver names, so they stay
  * in the local reference folder ($REALISM_REF/ghosts), never in the repository; only lines derived from them are.
  *
- *   npx tsx scripts/ai/fetch-ghosts.ts [--top 10] [--track spielberg] [--base https://librecorsa.org]
+ *   npx tsx scripts/ai/fetch-ghosts.ts [--top 10] [--track spielberg] [--base https://turbotrack.org]
  *
  * Writes $REALISM_REF/ghosts/<track>/<id>.json (the LapRecording as served) and $REALISM_REF/ghosts/index.json (one
  * row per lap: circuit, car, physics, conditions, lap time; no names). A ghost already on disk is not fetched again.
@@ -20,7 +20,7 @@ const opt = (name: string, fallback: string) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : fallback;
 };
-const BASE = opt("base", "https://librecorsa.org").replace(/\/$/, "");
+const BASE = opt("base", "https://turbotrack.org").replace(/\/$/, "");
 const TOP = Math.max(1, Math.min(100, Number(opt("top", "10"))));
 const only = opt("track", "");
 const tracks = (
@@ -46,7 +46,7 @@ interface BoardLap {
 async function getJson(url: string): Promise<unknown> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(url, {
-      headers: { "User-Agent": "librecorsa-ai-tools" },
+      headers: { "User-Agent": "turbotrack-ai-tools" },
       signal: AbortSignal.timeout(15000),
     }).catch(() => null);
     if (r?.ok) return r.json();

@@ -4,7 +4,7 @@
  * entered, an AI race, its qualifying or a career drive is never pulled out of, and the "Grid in 30 s" notice comes half
  * a minute before the grid forms.
  *
- * What this cannot see: the dialog and the handlers in LibreCorsaSimulator (useRaceQueue), which the headless browser
+ * What this cannot see: the dialog and the handlers in TurbotrackSimulator (useRaceQueue), which the headless browser
  * run checks.
  *
  *   npx tsx scripts/verify/verify-race-queue.ts

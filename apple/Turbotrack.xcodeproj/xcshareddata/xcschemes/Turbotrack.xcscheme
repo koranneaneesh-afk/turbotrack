@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "4C1C00000000000000000006"
-               BuildableName = "LibreCorsa.app"
-               BlueprintName = "LibreCorsa"
-               ReferencedContainer = "container:LibreCorsa.xcodeproj">
+               BuildableName = "Turbotrack.app"
+               BlueprintName = "Turbotrack"
+               ReferencedContainer = "container:Turbotrack.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -43,9 +43,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "4C1C00000000000000000006"
-            BuildableName = "LibreCorsa.app"
-            BlueprintName = "LibreCorsa"
-            ReferencedContainer = "container:LibreCorsa.xcodeproj">
+            BuildableName = "Turbotrack.app"
+            BlueprintName = "Turbotrack"
+            ReferencedContainer = "container:Turbotrack.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -60,9 +60,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "4C1C00000000000000000006"
-            BuildableName = "LibreCorsa.app"
-            BlueprintName = "LibreCorsa"
-            ReferencedContainer = "container:LibreCorsa.xcodeproj">
+            BuildableName = "Turbotrack.app"
+            BlueprintName = "Turbotrack"
+            ReferencedContainer = "container:Turbotrack.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

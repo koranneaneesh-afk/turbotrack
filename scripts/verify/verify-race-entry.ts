@@ -5,7 +5,7 @@
  * the weather (drive-session.ts clears them when `TrackEnvironment.weatherRestarts` moves). The week's rules are the ones
  * the Races card and the banner say.
  *
- * What this cannot see: the React side's order in a real start (LibreCorsaSimulator's `startMpRace`), which the headless
+ * What this cannot see: the React side's order in a real start (TurbotrackSimulator's `startMpRace`), which the headless
  * browser run checks.
  *
  *   npx tsx scripts/verify/verify-race-entry.ts

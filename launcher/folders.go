@@ -16,12 +16,12 @@ import (
 )
 
 // Where a release keeps things. The player's own folders (mods, and circuits and cars to convert) are in
-// Documents/LibreCorsa on every system, where people look for them; the program's own files (the game, the converter)
+// Documents/Turbotrack on every system, where people look for them; the program's own files (the game, the converter)
 // sit beside the launcher, or in Contents/Resources inside the macOS app; the browser profile, the converter's
 // toolchain, the update and the log go in the per-user config folder (profileRoot).
 
 // appFolderName is the folder in Documents and in the config folder
-const appFolderName = "LibreCorsa"
+const appFolderName = "Turbotrack"
 
 // programDir is the folder holding the program's own files: the launcher's own folder, or the app bundle's
 // Contents/Resources when it runs from Contents/MacOS ("" if unknown)
@@ -37,7 +37,7 @@ func resourcesFor(exeDir string) string {
 	return exeDir
 }
 
-// appBundleOf is the macOS app bundle (…/LibreCorsa.app) whose Contents/MacOS is exeDir, or ""
+// appBundleOf is the macOS app bundle (…/Turbotrack.app) whose Contents/MacOS is exeDir, or ""
 func appBundleOf(exeDir string) string {
 	if exeDir == "" || filepath.Base(exeDir) != "MacOS" {
 		return ""
@@ -63,7 +63,7 @@ func dropFinderArgs(args []string) []string {
 	return out
 }
 
-// configDir is <config>/LibreCorsa: the log, the update, beside the browser profile and the toolchain
+// configDir is <config>/Turbotrack: the log, the update, beside the browser profile and the toolchain
 func configDir() string {
 	home, _ := os.UserHomeDir()
 	return filepath.Join(profileRoot(runtime.GOOS, home), appFolderName)
@@ -152,7 +152,7 @@ func linuxDocumentsDir() (string, error) {
 }
 
 // playerFolder is one of the player's folders: the flag's, else in a clone the one beside the source (inClone,
-// relative to the working directory), else <Documents>/LibreCorsa/<name>
+// relative to the working directory), else <Documents>/Turbotrack/<name>
 func playerFolder(flagValue, name, inClone string, clone bool) (string, error) {
 	switch {
 	case flagValue != "":
@@ -186,7 +186,7 @@ func makeModsDir(dir string) error {
 
 // writableConverter is the converter folder to run from. The converter writes its working copies inside its own
 // folder (converter.json "work"), which in the macOS app is inside the signed, maybe read-only, bundle: there it is
-// copied once per release into <config>/LibreCorsa/converter, and run from the copy. Elsewhere it runs where it is.
+// copied once per release into <config>/Turbotrack/converter, and run from the copy. Elsewhere it runs where it is.
 func writableConverter(dir string) string {
 	exeBundle := appBundleOf(executableDir())
 	if exeBundle == "" || !isWithin(dir, exeBundle) {
@@ -215,7 +215,7 @@ func mirrorConverter(src, dst string) error {
 	}
 	sum := sha256.Sum256(append(append([]byte(version), 0), manifest...))
 	stamp := hex.EncodeToString(sum[:])
-	stampFile := filepath.Join(dst, ".librecorsa-stamp")
+	stampFile := filepath.Join(dst, ".turbotrack-stamp")
 	if b, err := os.ReadFile(stampFile); err == nil && strings.TrimSpace(string(b)) == stamp {
 		return nil
 	}

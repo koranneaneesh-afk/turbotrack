@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/media/banner.png" alt="LibreCorsa: open-source 500 Hz motorsport sim" width="100%" />
+<img src="docs/media/banner.png" alt="Turbotrack: open-source 500 Hz motorsport sim" width="100%" />
 
 <p>
-  <a href="https://librecorsa.org/"><b>▶&nbsp; Play in your browser</b></a>
+  <a href="https://turbotrack.org/"><b>▶&nbsp; Play in your browser</b></a>
   &nbsp;·&nbsp;
-  <a href="https://librecorsa.org/download">Download</a>
+  <a href="https://turbotrack.org/download">Download</a>
   &nbsp;·&nbsp;
-  <a href="https://librecorsa.org/cars">Cars</a>
+  <a href="https://turbotrack.org/cars">Cars</a>
   &nbsp;·&nbsp;
-  <a href="https://librecorsa.org/circuits">Circuits</a>
+  <a href="https://turbotrack.org/circuits">Circuits</a>
   &nbsp;·&nbsp;
-  <a href="https://librecorsa.org/stats">Stats</a>
+  <a href="https://turbotrack.org/stats">Stats</a>
   &nbsp;·&nbsp;
-  <a href="https://docs.librecorsa.org/">Docs</a>
+  <a href="https://docs.turbotrack.org/">Docs</a>
   &nbsp;·&nbsp;
-  <a href="https://docs.librecorsa.org/faq/">FAQ</a>
+  <a href="https://docs.turbotrack.org/faq/">FAQ</a>
   &nbsp;·&nbsp;
-  <a href="https://www.reddit.com/r/librecorsa/">r/librecorsa</a>
+  <a href="https://www.reddit.com/r/turbotrack/">r/turbotrack</a>
   &nbsp;·&nbsp;
   <a href="#features">Features</a>
   &nbsp;·&nbsp;
@@ -29,7 +29,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/librecorsa/librecorsa/actions/workflows/deploy-pages.yml"><img alt="Build and deploy" src="https://github.com/librecorsa/librecorsa/actions/workflows/deploy-pages.yml/badge.svg" /></a>
+  <a href="https://github.com/turbotrack/turbotrack/actions/workflows/deploy-pages.yml"><img alt="Build and deploy" src="https://github.com/turbotrack/turbotrack/actions/workflows/deploy-pages.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/badge/code-AGPL--3.0-CCFF00?labelColor=08090D" /></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-F5F7FA?labelColor=08090D&logo=nextdotjs&logoColor=white" />
   <img alt="Three.js" src="https://img.shields.io/badge/Three.js-WebGL2-00E5FF?labelColor=08090D&logo=threedotjs&logoColor=white" />
@@ -40,10 +40,10 @@
 </div>
 
 <p align="center">
-  <a href="https://librecorsa.org/media/librecorsa-trailer.mp4"><img src="docs/media/trailer-poster.jpg" alt="Watch the 40-second LibreCorsa trailer" width="100%" /></a>
+  <a href="https://turbotrack.org/media/turbotrack-trailer.mp4"><img src="docs/media/trailer-poster.jpg" alt="Watch the 40-second Turbotrack trailer" width="100%" /></a>
 </p>
 
-**LibreCorsa** is an open-source racing simulator that runs entirely in the browser. It has 500 Hz vehicle dynamics, a thermal tyre model, 2026-, 2025- and 2007-regulation open-wheelers, two GT3 cars, two prototypes, six classic racing cars and two road cars. There are twenty-four circuits (40 layouts) and two hill climbs, career mode, time trials, AI races with pit stops, ghosts, lap telemetry and replays, peer-to-peer multiplayer, an open online race every 20 minutes, and 12 languages. It works with a keyboard, gamepad, touch screen or a force-feedback wheel, with optional triple-monitor and WebXR VR support. Nothing to install: the game is a static site, and an optional Cloudflare Worker runs the online side.
+**Turbotrack** is an open-source racing simulator that runs entirely in the browser. It has 500 Hz vehicle dynamics, a thermal tyre model, 2026-, 2025- and 2007-regulation open-wheelers, two GT3 cars, two prototypes, six classic racing cars and two road cars. There are twenty-four circuits (40 layouts) and two hill climbs, career mode, time trials, AI races with pit stops, ghosts, lap telemetry and replays, peer-to-peer multiplayer, an open online race every 20 minutes, and 12 languages. It works with a keyboard, gamepad, touch screen or a force-feedback wheel, with optional triple-monitor and WebXR VR support. Nothing to install: the game is a static site, and an optional Cloudflare Worker runs the online side.
 
 <p align="center">
   <img src="docs/media/race-grid-rise.jpg" alt="Lined up on the grid at RISE Motordrome against five AI cars" width="100%" />
@@ -62,28 +62,28 @@
   </tr>
 </table>
 
-> LibreCorsa is an independent fan project. It is not affiliated with Formula 1, the FIA, any team or any circuit.
+> Turbotrack is an independent fan project. It is not affiliated with Formula 1, the FIA, any team or any circuit.
 >
-> The only official site is [librecorsa.org](https://librecorsa.org/). librecorsa.com and other sites using the name are not mine.
+> The only official site is [turbotrack.org](https://turbotrack.org/). turbotrack.com and other sites using the name are not mine.
 
 ---
 
 ## Download apps
 
-You can play straight in any modern browser at **[librecorsa.org](https://librecorsa.org/)**, or install an app from **[librecorsa.org/download](https://librecorsa.org/download)** / **[GitHub Releases](https://github.com/librecorsa/librecorsa/releases)**. The desktop app plays the live game when online and what it kept when offline, and updates itself. The Android app opens the live site, so game updates arrive without reinstalling. [Desktop and Android apps](docs/DOWNLOADS.md) covers installing, updating and checking a download.
+You can play straight in any modern browser at **[turbotrack.org](https://turbotrack.org/)**, or install an app from **[turbotrack.org/download](https://turbotrack.org/download)** / **[GitHub Releases](https://github.com/turbotrack/turbotrack/releases)**. The desktop app plays the live game when online and what it kept when offline, and updates itself. The Android app opens the live site, so game updates arrive without reinstalling. [Desktop and Android apps](docs/DOWNLOADS.md) covers installing, updating and checking a download.
 
 | Platform | Package | Notes |
 | :-- | :-- | :-- |
-| **Windows (x64)** | `LibreCorsa-*-win-x64.zip` | Unzip anywhere you can write to and run `LibreCorsa.exe`. Unsigned while SignPath setup finishes (*More info → Run anyway*) |
-| **macOS** | `LibreCorsa-*-mac-arm64.dmg` / `mac-x64.dmg` | Apple Silicon and Intel. Drag `LibreCorsa.app` to Applications. Signed and notarised from 0.4.0, so it opens without a Gatekeeper warning |
-| **Linux (x64)** | `LibreCorsa-*-linux-x64.tar.gz` | Unpack and run `librecorsa` in its folder, which adds LibreCorsa to the app menu |
-| **Android (7+)** | `LibreCorsa-*-android.apk` | Signed fullscreen TWA (no browser bar, sticky-immersive, Game Mode, launcher shortcuts; Chrome required) |
+| **Windows (x64)** | `Turbotrack-*-win-x64.zip` | Unzip anywhere you can write to and run `Turbotrack.exe`. Unsigned while SignPath setup finishes (*More info → Run anyway*) |
+| **macOS** | `Turbotrack-*-mac-arm64.dmg` / `mac-x64.dmg` | Apple Silicon and Intel. Drag `Turbotrack.app` to Applications. Signed and notarised from 0.4.0, so it opens without a Gatekeeper warning |
+| **Linux (x64)** | `Turbotrack-*-linux-x64.tar.gz` | Unpack and run `turbotrack` in its folder, which adds Turbotrack to the app menu |
+| **Android (7+)** | `Turbotrack-*-android.apk` | Signed fullscreen TWA (no browser bar, sticky-immersive, Game Mode, launcher shortcuts; Chrome required) |
 
 ---
 
 ## Features
 
-The short version. The [full feature list](docs/FEATURES.md) has every detail, and [docs.librecorsa.org](https://docs.librecorsa.org/) has the guides.
+The short version. The [full feature list](docs/FEATURES.md) has every detail, and [docs.turbotrack.org](https://docs.turbotrack.org/) has the guides.
 
 ### Physics
 - **500 Hz fixed-step physics** (four 2 kHz sub-steps) on a 6-DOF rigid body, with each wheel riding the real track surface across its whole contact patch.
@@ -113,7 +113,7 @@ The short version. The [full feature list](docs/FEATURES.md) has every detail, a
 Each car has its own cockpit, steering wheel, shift lights and multi-layer sound bank.
 
 ### Circuits
-Twenty-four circuits (40 layouts) and two hill climbs. **RISE Motordrome**, the default, is the project's own: my reading of the circuit planned beside Lake Kidogo at Bugesera, Rwanda, with a short lap and a Grand Prix lap. The others are their authors' circuits, converted for LibreCorsa and [credited below](#license--credits).
+Twenty-four circuits (40 layouts) and two hill climbs. **RISE Motordrome**, the default, is the project's own: my reading of the circuit planned beside Lake Kidogo at Bugesera, Rwanda, with a short lap and a Grand Prix lap. The others are their authors' circuits, converted for Turbotrack and [credited below](#license--credits).
 
 <details>
 <summary><b>All circuits and hill climbs</b></summary>
@@ -160,7 +160,7 @@ Twenty-four circuits (40 layouts) and two hill climbs. **RISE Motordrome**, the 
 - **Multiplayer**: private peer-to-peer rooms with full race rules and collisions, and an open race every 20 minutes on the week's circuit and car.
 - **Practice tools**: a live delta, lap telemetry analysis, ghosts, flashback rewind, an instant replay of up to 20 minutes, and shareable setups.
 - **HUD, cameras and languages**: 15 HUD layouts with a live editor and colour-blind palettes, cockpit, chase and trackside TV cameras, and 12 languages.
-- **Optional accounts** (Discord, Google, Steam or a passkey) sync your names, settings, setups and best laps. The game counts anonymous daily totals for the public [stats page](https://librecorsa.org/stats); the [privacy page](https://librecorsa.org/privacy) says what is kept.
+- **Optional accounts** (Discord, Google, Steam or a passkey) sync your names, settings, setups and best laps. The game counts anonymous daily totals for the public [stats page](https://turbotrack.org/stats); the [privacy page](https://turbotrack.org/privacy) says what is kept.
 
 ### Hardware
 - **Wheels**: any wheel your computer sees as a game controller can drive. Force feedback runs straight from Chrome or Edge over WebHID on the bases it supports, or through a local bridge on Windows that the desktop app starts by itself. [Supported wheels](docs/CONTROLS.md#supported-wheels) lists what has been tested.
@@ -236,7 +236,7 @@ npm run build            # static export into ./out
 | `npm run compress-tracks` | Meshopt-compress the circuit GLBs and check the physics meshes are unchanged |
 | `npm run ffb` | Local force-feedback (Windows) and telemetry bridge, for the game in a browser (the desktop app runs its own). Without a wheel, or with `-- --telemetry-only`, it relays telemetry only |
 | `npm run upload-hosted -- <paths>` | Upload hosted-only cars or circuits to R2 ([Hosted content](docs/HOSTED-CONTENT.md)) |
-| `npm run fetch-dev-content` | Fetch RISE Motordrome and the LC26 from librecorsa.org into `public/`, for the verify suites and headless races |
+| `npm run fetch-dev-content` | Fetch RISE Motordrome and the LC26 from turbotrack.org into `public/`, for the verify suites and headless races |
 | `npm run car-thumbs [-- <car id> ...]` | Render the car browser's picture of each car beside its files (`public/cars/<id>/thumb.webp`; upload a hosted car's with `upload-hosted`) |
 | `npm run home-outlines` | Redraw the home page's circuit maps (`src/lib/home/circuit-outlines.json`) after adding a circuit or changing its line |
 | `npm run mod -- check\|pack\|index` | Check a mod package as the game will, zip it for the game's importer, or list `public/mods/` for the dev server ([Making mods](docs/modding.md)) |
@@ -245,14 +245,14 @@ npm run build            # static export into ./out
 The tech is **Next.js 16** (static export), **React 19**, **Three.js** (WebGL2, AgX tone mapping, PBR), the **Web Audio API**, **WebRTC**, **WebHID** and **Tailwind CSS 4**.
 
 ### What's in the repository
-A clone carries no car and no circuit. Every circuit and car, **RISE Motordrome** and the **LC26** and **LC25 Prototypes** among them, is hosted on librecorsa.org only and gitignored: the files sit in the `librecorsa-assets` R2 bucket, and `cloudflare/worker.js` serves them. The cars' physics are code, and stay in the repository (`src/lib/sim/`).
+A clone carries no car and no circuit. Every circuit and car, **RISE Motordrome** and the **LC26** and **LC25 Prototypes** among them, is hosted on turbotrack.org only and gitignored: the files sit in the `turbotrack-assets` R2 bucket, and `cloudflare/worker.js` serves them. The cars' physics are code, and stay in the repository (`src/lib/sim/`).
 
-`npm run dev` fetches RISE Motordrome, the LC26 and the LC25 from librecorsa.org as it needs them, so it gives you a working game with those. A static export of a clone (`npm run build`) has no circuit and no car to drive, and says so. `npm run fetch-dev-content` puts those three into `public/` for the verify suites and headless races; without them, the suites that need them skip. [How the code fits together](docs/ARCHITECTURE.md) has the rest.
+`npm run dev` fetches RISE Motordrome, the LC26 and the LC25 from turbotrack.org as it needs them, so it gives you a working game with those. A static export of a clone (`npm run build`) has no circuit and no car to drive, and says so. `npm run fetch-dev-content` puts those three into `public/` for the verify suites and headless races; without them, the suites that need them skip. [How the code fits together](docs/ARCHITECTURE.md) has the rest.
 
-To add a car or a circuit, see [Porting a car](docs/PORTING-CARS.md) and [Porting a circuit](docs/PORTING-TRACKS.md). To share one with players without changing the game, make it a [mod package](docs/modding.md) (and see [Painting liveries](docs/LIVERIES.md)): players add mods in the desktop app, and the game on librecorsa.org takes none. To publish a hosted car or circuit, upload its folder with `npm run upload-hosted -- public/cars/<id>` ([Hosted content](docs/HOSTED-CONTENT.md)), then push to `main` so the edge cache picks it up.
+To add a car or a circuit, see [Porting a car](docs/PORTING-CARS.md) and [Porting a circuit](docs/PORTING-TRACKS.md). To share one with players without changing the game, make it a [mod package](docs/modding.md) (and see [Painting liveries](docs/LIVERIES.md)): players add mods in the desktop app, and the game on turbotrack.org takes none. To publish a hosted car or circuit, upload its folder with `npm run upload-hosted -- public/cars/<id>` ([Hosted content](docs/HOSTED-CONTENT.md)), then push to `main` so the edge cache picks it up.
 
 ### Offline play and deployment
-After its first visit the game runs with no network: the service worker (`public/sw.js`) keeps the current build and everything already downloaded. Every push to `main` runs the typecheck and the verify suites, then builds `./out` and deploys it to Cloudflare at [librecorsa.org](https://librecorsa.org/) (`.github/workflows/deploy-pages.yml`). The docs site at [docs.librecorsa.org](https://docs.librecorsa.org/) is built from `docs/` by `docs-site/`. [Tools and checks](docs/ARCHITECTURE.md#tools-and-checks) lists the workflows.
+After its first visit the game runs with no network: the service worker (`public/sw.js`) keeps the current build and everything already downloaded. Every push to `main` runs the typecheck and the verify suites, then builds `./out` and deploys it to Cloudflare at [turbotrack.org](https://turbotrack.org/) (`.github/workflows/deploy-pages.yml`). The docs site at [docs.turbotrack.org](https://docs.turbotrack.org/) is built from `docs/` by `docs-site/`. [Tools and checks](docs/ARCHITECTURE.md#tools-and-checks) lists the workflows.
 
 ---
 
@@ -260,25 +260,25 @@ After its first visit the game runs with no network: the service worker (`public
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-The desktop app's Windows program, `LibreCorsa.exe`, is built by GitHub Actions from this repository's source (`.github/workflows/release-launcher.yml`) when I push a `launcher-v*` tag, and it's published on the [Releases](https://github.com/librecorsa/librecorsa/releases) page. Signing through SignPath Foundation is being set up; until it's in place, `LibreCorsa.exe` is unsigned.
+The desktop app's Windows program, `Turbotrack.exe`, is built by GitHub Actions from this repository's source (`.github/workflows/release-launcher.yml`) when I push a `launcher-v*` tag, and it's published on the [Releases](https://github.com/turbotrack/turbotrack/releases) page. Signing through SignPath Foundation is being set up; until it's in place, `Turbotrack.exe` is unsigned.
 
 - **Committers and reviewers:** [KhazP](https://github.com/KhazP) (Alp Yalay). I review every pull request from anyone else before it's merged.
 - **Approvers:** [KhazP](https://github.com/KhazP). I approve every signing request by hand.
 
-**Privacy:** the desktop app plays the game from [librecorsa.org](https://librecorsa.org/play) and passes the game's online features on to it, so the site's [privacy policy](https://librecorsa.org/privacy) applies. Apart from that, the app only checks GitHub Releases for a newer version of itself and, the first time you convert a circuit or car and agree to it, downloads the converter's tools (uv, Node.js, Python and its packages) from their own sites.
+**Privacy:** the desktop app plays the game from [turbotrack.org](https://turbotrack.org/play) and passes the game's online features on to it, so the site's [privacy policy](https://turbotrack.org/privacy) applies. Apart from that, the app only checks GitHub Releases for a newer version of itself and, the first time you convert a circuit or car and agree to it, downloads the converter's tools (uv, Node.js, Python and its packages) from their own sites.
 
 ## License & credits
 
 - **Code** is under the [GNU Affero General Public License v3.0](LICENSE) or any later version (AGPL-3.0-or-later). You can use it, change it and host it, and if you run a changed version for other people, you share its source under the same licence. Code released before 15 November 2026 stays under the MIT License it came with.
 - **The name and logos** are not covered by those licences (an additional term under section 7(e) of the AGPL). How others may use them is in the [trademark policy](TRADEMARK.md).
-- **3D models and audio** are for non-commercial, personal and educational use. Each one keeps its own license. This repository carries none of the cars' and circuits' models and sounds: they, RISE Motordrome and the LC26 and LC25 Prototypes among them, are served on librecorsa.org for playing there.
-- **Code contributors**: thank you to [**adamikoo**](https://github.com/adamikoo) for the Grand Prix HUD layout, the live HUD layout editor and start reaction timer, frame-loop scratches and Windows ARM GPU detection, live multiplayer livery sync, the voice spotter, lap telemetry analysis, Driver Profile 2.0 career totals, and HUD radar/panel visibility toggles ([#162](https://github.com/librecorsa/librecorsa/pull/162), [#182](https://github.com/librecorsa/librecorsa/pull/182), [#192](https://github.com/librecorsa/librecorsa/pull/192), [#193](https://github.com/librecorsa/librecorsa/pull/193), [#198](https://github.com/librecorsa/librecorsa/pull/198), [#200](https://github.com/librecorsa/librecorsa/pull/200), [#201](https://github.com/librecorsa/librecorsa/pull/201), [#202](https://github.com/librecorsa/librecorsa/pull/202)), [**dardalo-si**](https://github.com/dardalo-si) for the tyre gas law fix ([#17](https://github.com/librecorsa/librecorsa/pull/17)), [**hskl18**](https://github.com/hskl18) for Controls guide screenshots ([#205](https://github.com/librecorsa/librecorsa/pull/205)), and [**Ravi Giri**](https://github.com/Ravigiri2022) for the parallel verify runner ([#130](https://github.com/librecorsa/librecorsa/pull/130)).
+- **3D models and audio** are for non-commercial, personal and educational use. Each one keeps its own license. This repository carries none of the cars' and circuits' models and sounds: they, RISE Motordrome and the LC26 and LC25 Prototypes among them, are served on turbotrack.org for playing there.
+- **Code contributors**: thank you to [**adamikoo**](https://github.com/adamikoo) for the Grand Prix HUD layout, the live HUD layout editor and start reaction timer, frame-loop scratches and Windows ARM GPU detection, live multiplayer livery sync, the voice spotter, lap telemetry analysis, Driver Profile 2.0 career totals, and HUD radar/panel visibility toggles ([#162](https://github.com/turbotrack/turbotrack/pull/162), [#182](https://github.com/turbotrack/turbotrack/pull/182), [#192](https://github.com/turbotrack/turbotrack/pull/192), [#193](https://github.com/turbotrack/turbotrack/pull/193), [#198](https://github.com/turbotrack/turbotrack/pull/198), [#200](https://github.com/turbotrack/turbotrack/pull/200), [#201](https://github.com/turbotrack/turbotrack/pull/201), [#202](https://github.com/turbotrack/turbotrack/pull/202)), [**dardalo-si**](https://github.com/dardalo-si) for the tyre gas law fix ([#17](https://github.com/turbotrack/turbotrack/pull/17)), [**hskl18**](https://github.com/hskl18) for Controls guide screenshots ([#205](https://github.com/turbotrack/turbotrack/pull/205)), and [**Ravi Giri**](https://github.com/Ravigiri2022) for the parallel verify runner ([#130](https://github.com/turbotrack/turbotrack/pull/130)).
 - **Cars**: the LC26 Prototype's body is by **[Qvist Designs](https://qvistdesigns.framer.website/)** (CC BY 4.0), with the steering wheel from **DeX**'s AM26 model ([CC BY 4.0](https://skfb.ly/pKNCK)) and 2025 Pirelli tyres by **Purple Sector**, and the LC25 Prototype's body is by **shunqi** ([CC BY 4.0](https://sketchfab.com/3d-models/f1-2025-mclaren-mcl39-c6194270002b401bb25be7e35ab56e34)). The Mercedes-AMG GT3 Evo is by **Vecarz** ([CC BY-NC-SA 4.0](https://sketchfab.com/3d-models/mercedes-amg-gt3-wwwvecarzcom-6a3f7e3455064721b74b7f0b66427a07)), the BMW M4 GT3 Evo by **Ddiaz Design** ([CC BY-NC-SA 4.0](https://sketchfab.com/3d-models/2025-bmw-m4-gt3-evo-g82-113f83dd87064697a5ec2511d280b9d5)), and the LC-LMDH's body by **kilianhoffmann13** ([CC BY 4.0](https://sketchfab.com/models/d786aa263a804254aa92543dda11dba0)). The F1 2007 grid's models, sounds and physics are by **Cimmerian Iter**, the MTRacing 496R by **[munyuturbo](https://www.patreon.com/cw/MTRacing651)**, the two Skyline GT-Rs by **[gregsediting](https://www.patreon.com/cw/gregsediting)**, the Suzuki Liana's physics by **alekabul**, the BMW M1 Procar, Volkswagen Scirocco and Porsche 934 by **Pfalzdriver**, the Chaparral 2Ds by **NPanic**, and the GT, prototype and classic racing tyre sidewalls by **sagatron918**, all used with permission.
 - **Circuits**: Chang International Circuit, Okayama International Circuit, Spielberg (Red Bull Ring), Automotodrom Grobnik, Oschersleben and Circuit de Monaco are by **Mitja Bonca**, Barbagallo and VIR by **dazzyb2k3**, Sachsenring, Norisring, Le Mans 1982, Goodwood and Borgloh by **gunnar333**, Watkins Glen, Bridgehampton and Riverside by **LilSki**, Road America by **LilSki** and **Johnr777**, SpeedVegas by **Gogol**, Willow Springs, the Las Vegas Strip Circuit and the Jeddah Corniche Circuit by **Nukedrop** (with UI and sections by **Fanapryde** and helicopters by **Mascot**), Istanbul Park by **Enver Bozkaya** (SRTR), Qiddiya Speed Park by **Maxim555** (circuit) and **Zhenix** (scenery), the Valencia Street Circuit by **gonzaluigi**, and Sebring International Raceway by **MadBrain**, all used with permission. Dunsfold Aerodrome is by **ACU**.
-- **RISE Motordrome**: the circuit, its buildings, stands and props are the project's own and [all rights reserved](docs/licenses/rise-motordrome.md). Play it in LibreCorsa, on librecorsa.org, or in Assetto Corsa from its [OverTake release](https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/); anything else needs my permission. Its trees are the acacia by **evolveduk** and the shrub by **Natural_Disbuster (lemedesign)**, both CC BY 4.0.
-- **Rights holders**: if you made a model, texture, sound or other asset used here and want it credited, corrected or removed, open a [**rights / takedown request**](https://github.com/librecorsa/librecorsa/issues/new?template=takedown-request.yml). It will be fixed or removed from the live site, usually within 7 days.
+- **RISE Motordrome**: the circuit, its buildings, stands and props are the project's own and [all rights reserved](docs/licenses/rise-motordrome.md). Play it in Turbotrack, on turbotrack.org, or in Assetto Corsa from its [OverTake release](https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/); anything else needs my permission. Its trees are the acacia by **evolveduk** and the shrub by **Natural_Disbuster (lemedesign)**, both CC BY 4.0.
+- **Rights holders**: if you made a model, texture, sound or other asset used here and want it credited, corrected or removed, open a [**rights / takedown request**](https://github.com/turbotrack/turbotrack/issues/new?template=takedown-request.yml). It will be fixed or removed from the live site, usually within 7 days.
 
 > [!CAUTION]
-> **No Official Cryptocurrency:** LibreCorsa has no official token or cryptocurrency, and is not related to any third-party actors trying to profit off of this repo. Any coin on crypto sites using the LibreCorsa name, logo, or repository link is unauthorized and unaffiliated with the developer.
+> **No Official Cryptocurrency:** Turbotrack has no official token or cryptocurrency, and is not related to any third-party actors trying to profit off of this repo. Any coin on crypto sites using the Turbotrack name, logo, or repository link is unauthorized and unaffiliated with the developer.
 
 Full attribution and links are in [CREDITS.md](CREDITS.md).

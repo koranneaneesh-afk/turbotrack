@@ -10,7 +10,7 @@ body:
     attributes:
       value: |
         Thanks for reporting! The more exact the steps, the faster it gets fixed.
-        - **Ideas & feature requests** belong in [Discussions → Ideas](https://github.com/librecorsa/librecorsa/discussions/new?category=ideas), not bug reports.
+        - **Ideas & feature requests** belong in [Discussions → Ideas](https://github.com/turbotrack/turbotrack/discussions/new?category=ideas), not bug reports.
         - **Check open issues first** so we don't end up with duplicates. Reports without clear reproduction steps will be flagged for more info and auto-closed if unanswered.
   - type: textarea
     id: what

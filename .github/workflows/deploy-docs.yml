@@ -1,4 +1,4 @@
-name: Deploy docs.librecorsa.org
+name: Deploy docs.turbotrack.org
 
 # The docs site (docs-site/, built from the Markdown in docs/) is its own Worker, deployed apart from the game so a
 # docs build can't hold a game deploy back, or the other way round. Only a push that changes a published page, the
@@ -10,7 +10,7 @@ on:
     paths:
       - "docs/**"
       - "docs-site/**"
-      - "public/branding/librecorsa-*.svg"
+      - "public/branding/turbotrack-*.svg"
       - ".github/workflows/deploy-docs.yml"
   workflow_dispatch:
 

@@ -1,5 +1,5 @@
 """
-Assetto Corsa circuit mod (KN5 + AI + INI data) → LibreCorsa track
+Assetto Corsa circuit mod (KN5 + AI + INI data) → Turbotrack track
 (public/tracks/<id>/track_data.json + public/tracks/<id>/<id>.glb).
 
     python -P scripts/tracks/port_ac_track.py <id|id,id|all> [--src DIR] [--no-glb] [--no-line-opt | --light-lines] [--no-compress]
@@ -14,7 +14,7 @@ lap-time racing-line optimiser for both F1 (`ro`) and GT3 (`roGt3`), and meshopt
 
 Each circuit's settings are in AC_TRACKS below. `folder` is the mod's track folder (the one holding models*.ini,
 data/ and the layouts), found by the first of: --src DIR (porting a single folder), scripts/tracks/sources.local.json
-({"<folder or id>": "<path>"}, git-ignored), or $LIBRECORSA_AC_TRACKS/<folder> (e.g. Assetto Corsa's content/tracks).
+({"<folder or id>": "<path>"}, git-ignored), or $TURBOTRACK_AC_TRACKS/<folder> (e.g. Assetto Corsa's content/tracks).
 A mod with no entry here is converted under an id of its own from its folder (--src): its settings are read from the
 mod itself (ac_mod_entry.py), with --settings merged over them. See docs/PORTING-TRACKS.md.
 """
@@ -2243,7 +2243,7 @@ def read_ai_lane(path):
 
 
 def parse_surface_overrides(data_dir):
-    """Map AC data/surfaces.ini onto LibreCorsa's metadata.surfaceTable overrides."""
+    """Map AC data/surfaces.ini onto Turbotrack's metadata.surfaceTable overrides."""
     cp = parse_ac_ini(os.path.join(data_dir, 'surfaces.ini'))
     out = {}
     for sec in cp.sections():
@@ -2313,7 +2313,7 @@ def parse_drs_zones(data_dir, s, k, L):
 
 
 def parse_cameras(data_dir, P, rgt2, width, wall, off, L, frac_map=None):
-    """Parse AC cameras.ini (choosing the main TV camera file) and convert into LibreCorsa world frame. `frac_map`: an AC
+    """Parse AC cameras.ini (choosing the main TV camera file) and convert into Turbotrack world frame. `frac_map`: an AC
     lap fraction to one of the built loop (a point-to-point course's loop is not the AI lane)"""
     cams = []
     cam_file = os.path.join(data_dir, 'cameras.ini')
@@ -5740,7 +5740,7 @@ def graft_extras(tid, cfg):
 def resolve_sources(ids, src_arg):
     """Each circuit's `base_dir`: the mod's track folder on this machine (see the module docstring)"""
     local = json.load(open(LOCAL_SOURCES, encoding='utf-8')) if os.path.exists(LOCAL_SOURCES) else {}
-    root = os.environ.get('LIBRECORSA_AC_TRACKS')
+    root = os.environ.get('TURBOTRACK_AC_TRACKS')
     folders = {AC_TRACKS[tid]['folder'] for tid in ids}
     if src_arg and len(folders) > 1:
         raise SystemExit('--src is one track folder: port the layouts of one folder at a time with it')
@@ -5752,7 +5752,7 @@ def resolve_sources(ids, src_arg):
         if not path:
             raise SystemExit(
                 f"{tid}: where is the '{cfg['folder']}' track folder? Pass --src DIR, add it to {LOCAL_SOURCES} "
-                'or set LIBRECORSA_AC_TRACKS to the folder holding it'
+                'or set TURBOTRACK_AC_TRACKS to the folder holding it'
             )
         path = os.path.expanduser(path)
         if not os.path.isdir(path):

@@ -22,7 +22,7 @@ const check = (name: string, ok: boolean, detail = '') => {
 };
 
 // The game reads its API's address when online-config.ts loads: set before anything imports it
-process.env.NEXT_PUBLIC_ONLINE_API = 'https://librecorsa.test/api';
+process.env.NEXT_PUBLIC_ONLINE_API = 'https://turbotrack.test/api';
 
 /** Lets the promises the fakes resolved run on */
 const settle = async () => {
@@ -189,7 +189,7 @@ async function main(): Promise<void> {
     // An answer that is no config (an error page, the site's HTML) is no answer, not "off"
     for (const [label, answer] of [
       ['a 500', (): Answer => ({ status: 500, body: '{"ok":false}' })],
-      ['an HTML page', (): Answer => ({ status: 200, body: '<!doctype html><title>LibreCorsa</title>' })],
+      ['an HTML page', (): Answer => ({ status: 200, body: '<!doctype html><title>Turbotrack</title>' })],
       ['JSON without the switches', ok({ hello: 'world' })],
     ] as const) {
       const w = world(answer);
@@ -292,7 +292,7 @@ async function main(): Promise<void> {
     // The board narrowed to the lap's kind: a driver's entry on the open board is their fastest of any kind
     const c = lap.conditions!;
     const q = new URLSearchParams({ track: lap.trackId, vehicle: lap.vehicle, physics: String(c.physicsVersion), limit: '50', assists: c.assists, realism: c.realism, surface: c.surface });
-    const url = new URL(`https://librecorsa.test/api/laps?${q.toString()}`);
+    const url = new URL(`https://turbotrack.test/api/laps?${q.toString()}`);
     const res = await handleApi(new Request(url), workerEnv, url);
     const body = (await res.json()) as { laps?: { lapTimeMs: number }[] };
     return (body.laps ?? []).filter((l) => l.lapTimeMs === lap.lapTimeMs).length;

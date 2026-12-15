@@ -1,6 +1,6 @@
-# LibreCorsa design: "Racing Line"
+# Turbotrack design: "Racing Line"
 
-The visual language of every LibreCorsa screen: the site pages, title menu, Settings, pause menu, first-run setup,
+The visual language of every Turbotrack screen: the site pages, title menu, Settings, pause menu, first-run setup,
 Garage, results and the in-race HUD. The code that carries it: tokens and role classes in `src/app/globals.css`,
 semantic colours in `src/app/palette.css`, and one set of parts in `src/components/ui/` (shown, every part, size and
 state, on the development-only page `/kit`). `node scripts/site/check-ui.mjs` counts what a typecheck cannot see: a hex in
@@ -159,7 +159,7 @@ One part per job; a screen does not draw its own button, chip, toggle, tab, slid
   destructive or session-restarting action asks; the safe choice has the focus. Its `info` tone explains instead,
   as the Install app steps do: an info icon, the acknowledgement as the primary button with the focus, the other
   choice ghost, and `onDismiss` for Esc, B and the backdrop when the other choice does more than close).
-- **Logo** (`LibreCorsaLogo`, `public/branding/`): built from one geometry by `npm run brand`; on a light
+- **Logo** (`TurbotrackLogo`, `public/branding/`): built from one geometry by `npm run brand`; on a light
   background the wordmark is one colour and the emblem carries the colour.
 
 ## 7. Focus and navigation

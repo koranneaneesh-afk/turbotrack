@@ -1,7 +1,7 @@
 /*
  * Grand Prix: Halo HUD (when driving an open-wheel car in tv_pod camera) and a standard HUD
  * (for all other cameras or car classes). Surfaces are dark translucent technical plates; semantic colours come from
- * LibreCorsa's HUD tokens so colour-blind palettes remain supported.
+ * Turbotrack's HUD tokens so colour-blind palettes remain supported.
  */
 .palette {
   --gp-panel: rgb(11 14 20 / 0.84);

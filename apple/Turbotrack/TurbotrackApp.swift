@@ -4,10 +4,10 @@ import SwiftUI
 import AVFoundation
 #endif
 
-/// LibreCorsa for iPhone, iPad and Mac: the game's store build (apple/build-web.mjs) bundled in the app and run in a web
-/// view (GameWebView), served at librecorsa://app by GameServer.
+/// Turbotrack for iPhone, iPad and Mac: the game's store build (apple/build-web.mjs) bundled in the app and run in a web
+/// view (GameWebView), served at turbotrack://app by GameServer.
 @main
-struct LibreCorsaApp: App {
+struct TurbotrackApp: App {
   #if os(macOS)
   @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
   #endif
@@ -32,7 +32,7 @@ struct LibreCorsaApp: App {
     }
     #else
     // One window: a second would run a second simulation
-    Window("LibreCorsa", id: "game") {
+    Window("Turbotrack", id: "game") {
       GameScreen(game: game)
         .frame(minWidth: 960, minHeight: 540)
     }

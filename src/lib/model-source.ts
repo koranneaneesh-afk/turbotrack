@@ -34,7 +34,7 @@ const RISE_SOURCE: ModelSource = {
   url: "https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/",
   license: "All rights reserved",
   licenseUrl: `${REPO_URL}/blob/main/docs/licenses/rise-motordrome.md`,
-  note: "Built for LibreCorsa and released for Assetto Corsa on OverTake, the only two games it may be played in. Its trees are the acacia by evolveduk and the shrub by Natural_Disbuster, both CC BY 4.0.",
+  note: "Built for Turbotrack and released for Assetto Corsa on OverTake, the only two games it may be played in. Its trees are the acacia by evolveduk and the shrub by Natural_Disbuster, both CC BY 4.0.",
   support: { url: SUPPORT_URL, via: "Buy Me a Coffee" },
 };
 

@@ -18,7 +18,7 @@ import (
 )
 
 // App is the manifest's "app": a manifest for anything else is refused, whatever signed it
-const App = "librecorsa-launcher"
+const App = "turbotrack-launcher"
 
 // Format is the manifest format this package reads and writes
 const Format = 1
@@ -68,26 +68,26 @@ func (t Target) Platform() string { return t.GOOS + "/" + t.GOARCH }
 
 // ArchiveName is the file a release publishes for the target
 func (t Target) ArchiveName(version string) string {
-	return "LibreCorsa-" + version + "-" + t.Label + "." + t.Format
+	return "Turbotrack-" + version + "-" + t.Label + "." + t.Format
 }
 
 // ArchiveRoot is the one folder an archive holds: the app bundle on macOS, a folder elsewhere
 func ArchiveRoot(goos string) string {
 	if goos == "darwin" {
-		return "LibreCorsa.app"
+		return "Turbotrack.app"
 	}
-	return "LibreCorsa"
+	return "Turbotrack"
 }
 
 // Program is where the launcher is inside the archive's root
 func Program(goos string) string {
 	switch goos {
 	case "darwin":
-		return "Contents/MacOS/librecorsa"
+		return "Contents/MacOS/turbotrack"
 	case "windows":
-		return "LibreCorsa.exe"
+		return "Turbotrack.exe"
 	default:
-		return "librecorsa"
+		return "turbotrack"
 	}
 }
 

@@ -21,7 +21,7 @@ export const UPDATE_MIN_GAP_MS = 30_000;
 /** A page open this long that a newer build has passed is reloaded at the next safe moment, without asking */
 export const STALE_PAGE_MS = 24 * 3_600_000;
 /** The build an automatic reload was last made for: one try per build, so a server still sending the old page can't loop it */
-const AUTO_RELOAD_KEY = "librecorsa.update-reload";
+const AUTO_RELOAD_KEY = "turbotrack.update-reload";
 
 /** What /build.json says */
 export interface BuildInfo {

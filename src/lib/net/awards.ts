@@ -9,12 +9,12 @@
  *                                                 version (a week driven on V1 and V2 has a podium on each)
  *   track_record (Fastest Lap, FL)                holds the fastest lap on an open board laps go on now (a circuit in
  *                                                 the game, a car on its current physics)
- *   og                                            has a lap on a Physics V1 board: drove LibreCorsa before Physics V2
+ *   og                                            has a lap on a Physics V1 board: drove Turbotrack before Physics V2
  *   bulb                                          given by hand, for an idea or a contribution, with a note
  *   creator                                       the game's maker: a name held by the maker's driver key
  *   goat                                          (issue #181) at the top of the Hall of Fame's Most decorated list,
  *                                                 a tie at the top shared (goat.ts holds the rule)
- *   supporter                                     supports LibreCorsa on Buy Me a Coffee (a code in the message linked
+ *   supporter                                     supports Turbotrack on Buy Me a Coffee (a code in the message linked
  *                                                 the name's driver key); `monthly` while a subscription runs
  *   stig                                          holds P1 on the permanent Middle Gear Lap Board (Suzuki Liana 1.6 at
  *                                                 Dunsfold Aerodrome, current shipping physics); moves when beaten

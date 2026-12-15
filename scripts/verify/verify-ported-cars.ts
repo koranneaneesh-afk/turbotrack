@@ -29,7 +29,7 @@ console.log("Registry checks");
 for (const native of ["lc26", "lc25", "amg-gt3", "bmw-m4-gt3", "mtr-496r", "zonda-c12r", "lc-lmdh", "nissan-r33-jgtc", "nissan-r32-jtcc", "bmw-m1-procar", "vw-scirocco-gtx", "chaparral-2d", "chaparral-2d-67", "porsche-934-rsr", "f1-2007", "bmw-m6-gt3", "ka100"] as const) {
   // A hosted car is only listed where hosted content is on; elsewhere carById falls back to another car
   if (!carListed(native)) {
-    console.log(`  SKIP  ${native}: hosted on librecorsa.org only, not listed in this copy`);
+    console.log(`  SKIP  ${native}: hosted on turbotrack.org only, not listed in this copy`);
     continue;
   }
   check(
@@ -45,14 +45,14 @@ if (carListed("ka100")) {
     !CARS.some((c) => c.id === "ka100") && CAR_CLASSES.every((k) => !carsInClass(k.id).some((c) => c.id === "ka100") && !carsByYear(k.id).some((g) => g.cars.some((c) => c.id === "ka100")))
   );
   check("Its laps stay off the boards and the weekly challenge", !lapGoesOnBoards({ trackId: "rwanda_official", vehicle: "ka100" }) && lapGoesOnBoards({ trackId: "rwanda_official", vehicle: "liana" }));
-} else console.log("  SKIP  ka100: hosted on librecorsa.org only, not listed in this copy");
+} else console.log("  SKIP  ka100: hosted on turbotrack.org only, not listed in this copy");
 const switched = CARS.filter((c) => carTakesPhysicsSwitch(c.id)).map((c) => c.id);
 check("No car takes the F1 physics switch (no ported F1 car is listed)", switched.length === 0, switched.join(", "));
 
 // The Mercedes-AMG GT3 took the GT3 Evo's body: the Evo's old id opens it, and its picture is the Evo's
 check("A saved or linked amg-gt3-evo opens the amg-gt3", resolveCarId("amg-gt3-evo") === "amg-gt3" && resolveCarId("amg-gt3") === "amg-gt3" && resolveCarId("nope") === null);
 if (carListed("lc26")) check("A saved or linked vf26 opens the lc26", resolveCarId("vf26") === "lc26" && resolveCarId("lc26") === "lc26"); // keep-old-id
-else console.log("  SKIP  lc26: hosted on librecorsa.org only, not listed in this copy");
+else console.log("  SKIP  lc26: hosted on turbotrack.org only, not listed in this copy");
 check("The amg-gt3's picture is beside its model", carThumbUrl("amg-gt3") === "/cars/amg-gt3-evo/thumb.webp", carThumbUrl("amg-gt3"));
 
 const f1Cars = carsInClass("f1").map((c) => c.id);

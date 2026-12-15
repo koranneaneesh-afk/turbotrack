@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from "react";
 import { tripleRects } from "./screen-layout";
 
-/** The element the page's layers sit in (LibreCorsaSimulator.tsx): the centre screen's frame while there are three */
+/** The element the page's layers sit in (TurbotrackSimulator.tsx): the centre screen's frame while there are three */
 export const UI_FRAME_ID = "lc-ui-frame";
 
 /**
  * Where the menus and the HUD go: the whole window, or on three screens the centre one (as sims keep them, so the
  * driver never turns their head to read a lap time and no button sits across a seam). The game sets it
- * (LibreCorsaSimulator.tsx); code that lays the UI out by the window's width reads it here instead.
+ * (TurbotrackSimulator.tsx); code that lays the UI out by the window's width reads it here instead.
  */
 export interface UiFrame {
   /** CSS px from the window's left */

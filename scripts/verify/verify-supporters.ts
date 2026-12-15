@@ -57,7 +57,7 @@ const KEY_C = "c".repeat(40);
 const NOW_S = Math.floor(Date.now() / 1000);
 
 function call(env: Env, path: string, opts: { method?: string; body?: string; headers?: Record<string, string> } = {}) {
-  const url = new URL(`https://librecorsa.org${path}`);
+  const url = new URL(`https://turbotrack.org${path}`);
   return handleApi(new Request(url, { method: opts.method ?? "GET", headers: opts.headers, body: opts.body }), env, url);
 }
 

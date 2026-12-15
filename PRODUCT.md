@@ -17,7 +17,7 @@ Settings serve both through a Simple / Advanced switch: Simple shows the short l
 
 ## Product Purpose
 
-LibreCorsa is an open-source racing simulator that runs entirely in the browser, with nothing to install (plus optional native desktop and Android apps). It has 500 Hz vehicle dynamics, a thermal tyre model, 15 cars across five classes (2026, 2025 and 2007 open-wheelers, GT3 cars, prototypes, classic racing cars and road cars), 20 circuits (35 layouts) and two hill climbs, career mode, time trials, AI races with pit stops, ghosts, lap telemetry and replays, peer-to-peer multiplayer, and 12 languages.
+Turbotrack is an open-source racing simulator that runs entirely in the browser, with nothing to install (plus optional native desktop and Android apps). It has 500 Hz vehicle dynamics, a thermal tyre model, 15 cars across five classes (2026, 2025 and 2007 open-wheelers, GT3 cars, prototypes, classic racing cars and road cars), 20 circuits (35 layouts) and two hill climbs, career mode, time trials, AI races with pit stops, ghosts, lap telemetry and replays, peer-to-peer multiplayer, and 12 languages.
 
 ## Positioning
 
@@ -28,7 +28,7 @@ A real simulator (500 Hz physics, force feedback, car setup) that starts from a 
 - Played with a keyboard, gamepad, touch screen or force-feedback wheel. Every screen works with all of them and shows the prompts of the input last used.
 - The UI sits over a live 3D scene: title menu, pause menu and HUD float on it.
 - Window sizes run from a landscape phone to a 32:9 monitor, triple-monitor setups and WebXR headsets.
-- Surfaces: home page, the game (`/play`: loading, title menu, first-run setup, HUD, pause menu, results), `/about`, `/download`, `/stats` (public stats), `/account`, press page (`/press`), privacy page (`/privacy`), docs (`docs.librecorsa.org`), admin stats.
+- Surfaces: home page, the game (`/play`: loading, title menu, first-run setup, HUD, pause menu, results), `/about`, `/download`, `/stats` (public stats), `/account`, press page (`/press`), privacy page (`/privacy`), docs (`docs.turbotrack.org`), admin stats.
 
 ## Capabilities and Constraints
 
@@ -39,7 +39,7 @@ A real simulator (500 Hz physics, force feedback, car setup) that starts from a 
 
 ## Brand Commitments
 
-- The name is LibreCorsa. An independent fan project, not affiliated with any series, team, manufacturer or other game; it carries none of their marks or names as branding.
+- The name is Turbotrack. An independent fan project, not affiliated with any series, team, manufacturer or other game; it carries none of their marks or names as branding.
 - Kept (confirmed 13 Nov 2026): the logo design, the fonts (Chakra Petch, Geist, Geist Mono, Orbitron in the wordmark) and the colours of `docs/DESIGN.md`.
 - To be remade as one family: icons, badges and chips, racing symbols (flags, tyre compounds, car classes, penalties, track types) and controller prompts. The logo's renditions are brought into line with the one design.
 - Voice: first person singular, plain, no em dashes.

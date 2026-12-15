@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl/react";
 import { looksLikeTriple } from "@/lib/display/screen-layout";
 import { Button } from "@/components/ui";
 
-const DISMISSED_KEY = "librecorsa.triple-prompt";
+const DISMISSED_KEY = "turbotrack.triple-prompt";
 
 /**
  * On a window the shape of three screens side by side (NVIDIA Surround, AMD Eyefinity, or a window stretched across

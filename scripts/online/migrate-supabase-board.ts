@@ -21,8 +21,8 @@ import { join } from 'node:path';
 import { driverNameKey } from '../../cloudflare/api/board';
 import { checkLap, type CheckedLap } from '../../cloudflare/api/lap-check';
 
-const DATABASE = 'librecorsa-board';
-const BUCKET = 'librecorsa-ghosts';
+const DATABASE = 'turbotrack-board';
+const BUCKET = 'turbotrack-ghosts';
 const PAGE = 40;
 
 export interface SupabaseLap {
@@ -184,7 +184,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const dir = join(tmpdir(), `librecorsa-board-import-${Date.now()}`);
+  const dir = join(tmpdir(), `turbotrack-board-import-${Date.now()}`);
   mkdirSync(dir, { recursive: true });
   // Ghosts first: a row never points at a ghost that isn't there
   let n = 0;

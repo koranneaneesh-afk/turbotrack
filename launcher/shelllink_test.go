@@ -10,7 +10,7 @@ import (
 	"unicode/utf16"
 )
 
-const testExe = `C:\Users\Player\Games\LibreCorsa\LibreCorsa.exe`
+const testExe = `C:\Users\Player\Games\Turbotrack\Turbotrack.exe`
 
 func TestShellLinkHeader(t *testing.T) {
 	b, err := startMenuLink(testExe, volumeInfo{DriveType: driveFixed, Serial: 0x1234ABCD, Label: "OS"}).marshal()
@@ -78,7 +78,7 @@ func TestShellLinkHeader(t *testing.T) {
 
 // A path that isn't ASCII is in the LinkInfo in Unicode too, after the code page's copy
 func TestShellLinkUnicodePath(t *testing.T) {
-	exe := `D:\Oyunlar\Çağla\LibreCorsa\LibreCorsa.exe`
+	exe := `D:\Oyunlar\Çağla\Turbotrack\Turbotrack.exe`
 	b, err := startMenuLink(exe, volumeInfo{}).marshal()
 	if err != nil {
 		t.Fatal(err)
@@ -92,7 +92,7 @@ func TestShellLinkUnicodePath(t *testing.T) {
 		t.Errorf("VolumeIDOffset %#x", vo)
 	}
 	base := binary.LittleEndian.Uint32(info[16:])
-	if got := cString(info, int(base)); got != `D:\Oyunlar\?a?la\LibreCorsa\LibreCorsa.exe` {
+	if got := cString(info, int(base)); got != `D:\Oyunlar\?a?la\Turbotrack\Turbotrack.exe` {
 		t.Errorf("LocalBasePath %q", got)
 	}
 	baseW := binary.LittleEndian.Uint32(info[28:])
@@ -112,8 +112,8 @@ func TestShellLinkRoundTrip(t *testing.T) {
 	for _, exe := range []string{
 		testExe,
 		// Not ASCII: the Unicode copy is exact, the ANSI one '?' for what isn't ASCII
-		`D:\Oyunlar\Çağla's games\LibreCorsa\LibreCorsa.exe`,
-		`E:\レース\LibreCorsa\LibreCorsa.exe`,
+		`D:\Oyunlar\Çağla's games\Turbotrack\Turbotrack.exe`,
+		`E:\レース\Turbotrack\Turbotrack.exe`,
 	} {
 		vol := volumeInfo{DriveType: driveFixed, Serial: 0xCAFEF00D, Label: "Games"}
 		b, err := startMenuLink(exe, vol).marshal()
@@ -145,7 +145,7 @@ func TestShellLinkRoundTrip(t *testing.T) {
 }
 
 func TestWindowsDir(t *testing.T) {
-	for in, want := range map[string]string{testExe: `C:\Users\Player\Games\LibreCorsa`, `C:\LibreCorsa.exe`: `C:\`, `D:\a\b`: `D:\a`} {
+	for in, want := range map[string]string{testExe: `C:\Users\Player\Games\Turbotrack`, `C:\Turbotrack.exe`: `C:\`, `D:\a\b`: `D:\a`} {
 		if got := windowsDir(in); got != want {
 			t.Errorf("windowsDir(%q) = %q, want %q", in, got, want)
 		}
@@ -153,12 +153,12 @@ func TestWindowsDir(t *testing.T) {
 }
 
 func TestShellLinkRefusesOtherTargets(t *testing.T) {
-	for _, exe := range []string{`\\server\share\LibreCorsa.exe`, `LibreCorsa.exe`, `/home/p/librecorsa`, "C:\\a\x00b.exe", ""} {
+	for _, exe := range []string{`\\server\share\Turbotrack.exe`, `Turbotrack.exe`, `/home/p/turbotrack`, "C:\\a\x00b.exe", ""} {
 		if _, err := (shellLink{Target: exe}).marshal(); err == nil {
 			t.Errorf("%q: a shortcut to a target it can't name by a drive path", exe)
 		}
 	}
-	long := `C:\` + strings.Repeat("a", maxLinkString) + `\LibreCorsa.exe`
+	long := `C:\` + strings.Repeat("a", maxLinkString) + `\Turbotrack.exe`
 	if _, err := startMenuLink(long, volumeInfo{}).marshal(); err == nil {
 		t.Error("a working folder longer than a StringData holds")
 	}
@@ -204,7 +204,7 @@ func TestOpensLauncher(t *testing.T) {
 	if !opensLauncher(shellRewritten(t, b), testExe) {
 		t.Error("a shortcut the shell saved again no longer opens the launcher")
 	}
-	if opensLauncher(b, `C:\Elsewhere\LibreCorsa\LibreCorsa.exe`) {
+	if opensLauncher(b, `C:\Elsewhere\Turbotrack\Turbotrack.exe`) {
 		t.Error("a shortcut to another folder's launcher opens this one")
 	}
 	if opensLauncher([]byte("not a shortcut"), testExe) {
@@ -247,7 +247,7 @@ func TestPlaceStartMenuEntry(t *testing.T) {
 	}
 
 	// The folder moved: the shortcut follows it
-	moved := `D:\LibreCorsa\LibreCorsa.exe`
+	moved := `D:\Turbotrack\Turbotrack.exe`
 	if wrote, err := placeStartMenuEntry(dir, moved, volumeInfo{}); !wrote || err != nil {
 		t.Fatalf("moved: wrote %v, %v", wrote, err)
 	}
@@ -260,7 +260,7 @@ func TestPlaceStartMenuEntry(t *testing.T) {
 		t.Errorf("the folder holds %d entries", len(entries))
 	}
 	// A target it can't name leaves the folder as it was
-	if _, err := placeStartMenuEntry(dir, `\\server\LibreCorsa.exe`, volumeInfo{}); err == nil {
+	if _, err := placeStartMenuEntry(dir, `\\server\Turbotrack.exe`, volumeInfo{}); err == nil {
 		t.Error("wrote a shortcut to a network path")
 	}
 	if after, _ := os.ReadFile(file); !bytes.Equal(after, b) {
@@ -271,7 +271,7 @@ func TestPlaceStartMenuEntry(t *testing.T) {
 // The Description is stored as UTF-16 code units: a character outside the BMP counts twice
 func TestShellLinkCountsUTF16Units(t *testing.T) {
 	l := startMenuLink(testExe, volumeInfo{})
-	l.Description = "LibreCorsa 🏁"
+	l.Description = "Turbotrack 🏁"
 	b, err := l.marshal()
 	if err != nil {
 		t.Fatal(err)

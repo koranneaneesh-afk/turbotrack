@@ -137,14 +137,14 @@ func browserProfileDir(browser, home, root string) string {
 		}
 		for _, p := range paths {
 			if i := strings.Index(p, "/snap/bin/"); i >= 0 && (i == 0 || strings.HasPrefix(p, "/var/lib/snapd/")) {
-				return filepath.Join(home, "snap", p[i+len("/snap/bin/"):], "common", "LibreCorsa")
+				return filepath.Join(home, "snap", p[i+len("/snap/bin/"):], "common", "Turbotrack")
 			}
 			if i := strings.Index(p, "/flatpak/exports/bin/"); i >= 0 {
-				return filepath.Join(home, ".var", "app", p[i+len("/flatpak/exports/bin/"):], "config", "LibreCorsa")
+				return filepath.Join(home, ".var", "app", p[i+len("/flatpak/exports/bin/"):], "config", "Turbotrack")
 			}
 		}
 	}
-	return filepath.Join(root, "LibreCorsa", "browser")
+	return filepath.Join(root, "Turbotrack", "browser")
 }
 
 // chromiumArgs opens url as an app window (no tabs or address bar) on the game's own profile, at full rate on goos

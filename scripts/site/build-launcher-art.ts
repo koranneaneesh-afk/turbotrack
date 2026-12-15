@@ -2,22 +2,22 @@
  * Makes the art game launchers ask for (Playnite, Steam's non-Steam shortcuts, Heroic, Lutris and anything that reads
  * SteamGridDB's sizes): `npm run launcher-art`.
  *
- * Renders the LC26 prototype in the LibreCorsa #26 livery on RISE Motordrome in headless Chrome with the game's own
+ * Renders the LC26 prototype in the Turbotrack #26 livery on RISE Motordrome in headless Chrome with the game's own
  * renderer (scripts/site/launcher-art/render.ts, one render per format at that format's aspect), then lays the logo
  * over the frames that carry it and writes public/press/launcher/:
  *
- *   librecorsa-cover-600x900.jpg    portrait cover: Playnite, Steam library capsule, SteamGridDB grid, Heroic, Lutris.
+ *   turbotrack-cover-600x900.jpg    portrait cover: Playnite, Steam library capsule, SteamGridDB grid, Heroic, Lutris.
  *                                   The logo and car sit in the middle 600 x 800, which Playnite's default 3:4 grid
  *                                   (fill, cropped) keeps
- *   librecorsa-header-920x430.jpg   wide capsule: Steam's library header, SteamGridDB's horizontal grid. The logo stays
+ *   turbotrack-header-920x430.jpg   wide capsule: Steam's library header, SteamGridDB's horizontal grid. The logo stays
  *                                   inside the middle 920 x 345 too, the 184 x 69 banner shape
- *   librecorsa-hero-3840x1240.jpg   background with no text: Steam's library hero, SteamGridDB hero, Playnite's
+ *   turbotrack-hero-3840x1240.jpg   background with no text: Steam's library hero, SteamGridDB hero, Playnite's
  *                                   background. The car sits in the middle 1720 x 760 (Steam's 860 x 380 safe area read
  *                                   at the half-size hero) and inside the 16:9 middle a full-screen background keeps
- *   librecorsa-logo-1280.png        the emblem and wordmark in a row on transparency, 1280 px wide (Steam's library
+ *   turbotrack-logo-1280.png        the emblem and wordmark in a row on transparency, 1280 px wide (Steam's library
  *                                   logo, SteamGridDB logo)
- *   librecorsa-logo.svg             the same logo as a vector
- *   librecorsa-icon-256.png, -512.png and librecorsa-icon.ico (16 to 256 px): the emblem, with the small drawing
+ *   turbotrack-logo.svg             the same logo as a vector
+ *   turbotrack-icon-256.png, -512.png and turbotrack-icon.ico (16 to 256 px): the emblem, with the small drawing
  *                                   below 32 px like the favicon and the desktop app's icon
  *   thumbs/*.webp                   smaller copies of the three pictures for the press page
  *
@@ -61,7 +61,7 @@ const TYPES: Record<string, string> = {
 
 const BASE = {
   trackId: "rwanda_official",
-  liveryId: "librecorsa",
+  liveryId: "turbotrack",
   cloud: 0.3,
   cloudSeed: 211,
 } as const;
@@ -221,7 +221,7 @@ async function wordmarkInk(): Promise<Box> {
 
 /** The wordmark alone as an SVG cropped to its ink, `px` wide */
 const wordmarkSvg = (ink: Box, px: number) =>
-  svgDoc(wordmarkPaths(), { viewBox: `${ink.x} ${ink.y} ${ink.w} ${ink.h}`, width: px, title: "LibreCorsa" });
+  svgDoc(wordmarkPaths(), { viewBox: `${ink.x} ${ink.y} ${ink.w} ${ink.h}`, width: px, title: "Turbotrack" });
 
 /**
  * The launcher logo: the emblem and the wordmark in one row, with no tagline (it would be unreadable at launcher sizes).
@@ -331,24 +331,24 @@ async function compose(plates: string): Promise<void> {
 
   // Logo: the SVG and a 1280 px wide PNG (Steam's library logo is 1280 wide and/or 720 tall)
   const logo = titleLogo(ink);
-  const logoSpec = fileOf("librecorsa-logo-1280");
+  const logoSpec = fileOf("turbotrack-logo-1280");
   const logoH = Math.round((logoSpec.width * logo.height) / logo.width);
   if (logoH !== logoSpec.height) throw new Error(`the logo is ${logoSpec.width} x ${logoH}: update LAUNCHER_ART in src/lib/press.ts`);
-  const logoSvg = svgDoc(logo.inner, { viewBox: logo.viewBox, width: logoSpec.width, title: "LibreCorsa" });
-  put("librecorsa-logo.svg", logoSvg);
+  const logoSvg = svgDoc(logo.inner, { viewBox: logo.viewBox, width: logoSpec.width, title: "Turbotrack" });
+  put("turbotrack-logo.svg", logoSvg);
   put(logoSpec.file, await sharp(Buffer.from(logoSvg)).png({ compressionLevel: 9 }).toBuffer());
 
   // Icons: the emblem on transparency, the small drawing below 32 px as in favicon.ico and the desktop app's icon.ico
-  put("librecorsa-icon-512.png", await emblemPng("full", 512));
-  put("librecorsa-icon-256.png", await emblemPng("full", 256));
+  put("turbotrack-icon-512.png", await emblemPng("full", 512));
+  put("turbotrack-icon-256.png", await emblemPng("full", 256));
   const frames = await Promise.all(
     [16, 24, 32, 48, 64, 128, 256].map(async (size) => ({ size, data: await emblemPng(size <= 32 ? "small" : "full", size) })),
   );
-  put("librecorsa-icon.ico", ico(frames));
+  put("turbotrack-icon.ico", ico(frames));
 
   // Cover, 600 x 900: Playnite crops it to 3:4 by default (600 x 800 from the middle), so the logo starts below y 50
   {
-    const { width: w, height: h, file } = fileOf("librecorsa-cover");
+    const { width: w, height: h, file } = fileOf("turbotrack-cover");
     const base = await sharp(plate("cover")).resize(w, h, { kernel: "lanczos3" }).toBuffer();
     const logoLayers = await stackedLogo(ink, w / 2, 104, 104, 500, 22);
     const img = sharp(base).composite([
@@ -360,7 +360,7 @@ async function compose(plates: string): Promise<void> {
 
   // Wide cover, 920 x 430: the logo in the left half, inside the middle 920 x 345 (the 184 x 69 banner shape)
   {
-    const { width: w, height: h, file } = fileOf("librecorsa-header");
+    const { width: w, height: h, file } = fileOf("turbotrack-header");
     const base = await sharp(plate("header")).resize(w, h, { kernel: "lanczos3" }).toBuffer();
     const emblemPx = 92;
     const wordPx = 344;
@@ -376,14 +376,14 @@ async function compose(plates: string): Promise<void> {
 
   // Background, 3840 x 1240: no text (Steam lays the logo over it)
   {
-    const { width: w, height: h, file } = fileOf("librecorsa-hero");
+    const { width: w, height: h, file } = fileOf("turbotrack-hero");
     const img = sharp(plate("hero")).resize(w, h, { kernel: "lanczos3" });
     put(file, await img.jpeg({ quality: 86, mozjpeg: true }).toBuffer());
   }
 
   // WebP thumbnails of the three pictures for the press page (the downloads stay full size)
   mkdirSync(join(OUT, "thumbs"), { recursive: true });
-  for (const [prefix, width] of [["librecorsa-cover", 400], ["librecorsa-header", 690], ["librecorsa-hero", 1280]] as const) {
+  for (const [prefix, width] of [["turbotrack-cover", 400], ["turbotrack-header", 690], ["turbotrack-hero", 1280]] as const) {
     const { file } = fileOf(prefix);
     const thumb = await sharp(join(OUT, file)).resize(width, null, { kernel: "lanczos3" }).webp({ quality: 80 }).toBuffer();
     put(`thumbs/${file.replace(/\.jpg$/, ".webp")}`, thumb);

@@ -87,8 +87,8 @@ export function typedLinkCode(raw: string): string {
 /**
  * The desktop app, which a sign-in page of Discord, Google or Steam never comes back to:
  * - the launcher (launcher/), which serves the game on this computer and opens it at http://127.0.0.1 (a clone's dev
- *   server is at localhost): the provider's page returns to librecorsa.org, not to it
- * - the Electron app, retired, whose installed copies still open librecorsa.org: it stays on librecorsa.org and sends
+ *   server is at localhost): the provider's page returns to turbotrack.org, not to it
+ * - the Electron app, retired, whose installed copies still open turbotrack.org: it stays on turbotrack.org and sends
  *   every other site to the system browser; Electron names itself in the user agent
  */
 export function inDesktopApp(): boolean {
@@ -103,7 +103,7 @@ export function inElectronApp(): boolean {
   return typeof navigator !== "undefined" && /\bElectron\//.test(navigator.userAgent);
 }
 
-/** The launcher's window, where passkeys can't work either: a passkey belongs to librecorsa.org, not 127.0.0.1 */
+/** The launcher's window, where passkeys can't work either: a passkey belongs to turbotrack.org, not 127.0.0.1 */
 export function inLauncher(): boolean {
   return typeof window !== "undefined" && window.location.hostname === "127.0.0.1";
 }

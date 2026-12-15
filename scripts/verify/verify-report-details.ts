@@ -81,7 +81,7 @@ check("The Android app before an installed web app", appChannel({ userAgent: "Ch
 check("A browser tab", appChannel({ userAgent: "Chrome/140", storeBuild: false, installed: false }) === "Browser tab");
 check(
   "The App Store app by its user agent, before the store build",
-  appChannel({ userAgent: "Mozilla/5.0 (iPad; CPU OS 27_0 like Mac OS X) AppleWebKit/605.1.15 LibreCorsaApp/1.0.0", storeBuild: true, installed: true }) === "App Store app 1.0.0",
+  appChannel({ userAgent: "Mozilla/5.0 (iPad; CPU OS 27_0 like Mac OS X) AppleWebKit/605.1.15 TurbotrackApp/1.0.0", storeBuild: true, installed: true }) === "App Store app 1.0.0",
 );
 check("Board with laps waiting", boardLine("unreachable", 2) === "couldn't be reached, 2 laps waiting to post");
 check("Board on, nothing waiting", boardLine("on", 0) === "reachable");
@@ -199,8 +199,8 @@ logLine("warn", "[load] long frame: 212 ms");
 const copy = errorLogCopy();
 const frame = copy.find((e) => e.text.startsWith("[load] long frame"));
 check("The same message with other numbers is one line, counted", frame?.count === 2 && frame.text.endsWith("212 ms"), frame ? `${frame.count}× ${frame.text}` : "missing");
-logLine("error", "fetch failed https://librecorsa.org/api/room?code=ABCD&key=secret");
-check("An address loses its query (a room code)", errorLog().some((e) => e.text === "fetch failed https://librecorsa.org/api/room"));
+logLine("error", "fetch failed https://turbotrack.org/api/room?code=ABCD&key=secret");
+check("An address loses its query (a room code)", errorLog().some((e) => e.text === "fetch failed https://turbotrack.org/api/room"));
 check("A copy keeps the count it had", errorLogCopy().find((e) => e.text.startsWith("[load]"))?.count === 2);
 for (let i = 0; i < 60; i++) logLine("error", `distinct failure ${String.fromCharCode(65 + (i % 26))}${String.fromCharCode(65 + Math.floor(i / 26))}`);
 check("At most 40 lines kept", errorLog().length === 40, `${errorLog().length}`);

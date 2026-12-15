@@ -1,6 +1,6 @@
 # Driving, setups, weather, and 2026 rules
 
-LibreCorsa models tyre thermodynamics, standing water and aquaplaning, evolving track rubber, FIA 2026 active aerodynamics and hybrid deployment, and class-specific garage setups on top of its 500 Hz rigid-body simulation.
+Turbotrack models tyre thermodynamics, standing water and aquaplaning, evolving track rubber, FIA 2026 active aerodynamics and hybrid deployment, and class-specific garage setups on top of its 500 Hz rigid-body simulation.
 
 ## Realism levels
 
@@ -183,7 +183,7 @@ Before starting a season (on round 1's circuit) or before any upcoming round, yo
 
 ### Saving and resuming
 
-You can maintain multiple active careers at once (across both Road and Historic ladders). Progress saves automatically in your browser (`librecorsa.career`) after every setting change, test day, round start, and race finish, and syncs across devices when signed in to an optional [account](ONLINE.md#accounts). Completed seasons are stored in your career's **History** tab with full round results, standings, objectives, and score breakdowns.
+You can maintain multiple active careers at once (across both Road and Historic ladders). Progress saves automatically in your browser (`turbotrack.career`) after every setting change, test day, round start, and race finish, and syncs across devices when signed in to an optional [account](ONLINE.md#accounts). Completed seasons are stored in your career's **History** tab with full round results, standings, objectives, and score breakdowns.
 
 ## Cameras, HUD, replay, and voice spotter
 

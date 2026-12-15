@@ -3,7 +3,7 @@ import type { SupporterCode } from "@/lib/support-goal";
 import { readPromptState, writePromptState, type PromptStore } from "@/lib/support-prompt";
 
 /**
- * The support card, "Keep LibreCorsa free and support modders": after a good moment off the track, a plate with the
+ * The support card, "Keep Turbotrack free and support modders": after a good moment off the track, a plate with the
  * game's own monthly support and tip links, and the support pages of the modders who made the car and circuit just
  * driven. A gentle ask, never a nag:
  *  - only where the car isn't being driven: the results of a race the player finished at the flag (an online race

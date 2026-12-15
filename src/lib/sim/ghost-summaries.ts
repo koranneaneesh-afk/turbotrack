@@ -12,9 +12,9 @@ const DB_NAME = "bugesera-laps";
 const DB_VERSION = 2;
 export const STORE_NAME = "bestLaps";
 export const LATEST_STORE_NAME = "latestLaps";
-const BROADCAST_CHANNEL = "librecorsa-best-laps";
-const STORAGE_PING_KEY = "librecorsa.bestLapsUpdatedAt";
-const SUMMARY_INDEX_KEY = "librecorsa.bestLapSummaries.v1";
+const BROADCAST_CHANNEL = "turbotrack-best-laps";
+const STORAGE_PING_KEY = "turbotrack.bestLapsUpdatedAt";
+const SUMMARY_INDEX_KEY = "turbotrack.bestLapSummaries.v1";
 
 function readSummaryIndex(): Record<string, BestLapSummary> | null {
   if (typeof window === "undefined") return null;

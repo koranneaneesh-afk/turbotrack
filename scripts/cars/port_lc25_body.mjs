@@ -8,7 +8,7 @@
  * Output (default `public/cars/lc25/model/lc25.glb`), metres, +X left, +Y up, +Z forward, tyres on y = 0,
  * front axle at z = 1.5045 (matching `f12026.glb` so AM26 steering wheel and onboard cameras align):
  *   LC26 (extras: wheelCentres, tyreRadius, tyreHalfWidth, steerBase, cameras, helmet, liveryMask: false, source)
- *     BODY           painted bodywork in LibreCorsa livery zones (no team/sponsor textures), carbon aero/floor/suspension,
+ *     BODY           painted bodywork in Turbotrack livery zones (no team/sponsor textures), carbon aero/floor/suspension,
  *                    mirrors (`mirror_1`/`mirror_2`), exhaust, FIA rain light (`EXT_clearled_security`), baked `_OCCLUSION`
  *       WING_REAR_DRS  rear-wing upper DRS flap hinged at trailing edge (`aeroClosed` / `aeroOpen` extras, rear-only DRS)
  *       STEER_BASE     AM26 steering wheel with live OLED display and RPM LEDs (CC BY 4.0 by DeX)
@@ -745,7 +745,7 @@ async function main() {
 
   const rwStaticWorld = merge(rwComps.filter((_, i) => i !== drsIdx).map((c) => c.geo));
 
-  // --- 4. Partition bodywork materials into LibreCorsa paint zones + carbon + mirrors + exhaust ---
+  // --- 4. Partition bodywork materials into Turbotrack paint zones + carbon + mirrors + exhaust ---
   const zoneBuckets = new Map([
     [ZONE.primary, []],
     [ZONE.secondary, []],
@@ -955,7 +955,7 @@ async function main() {
       url: "https://sketchfab.com/3d-models/f1-2025-mclaren-mcl39-c6194270002b401bb25be7e35ab56e34",
       license: "CC BY 4.0",
       changes:
-        "Re-oriented to metres on y = 0; simplified with meshoptimizer; team textures replaced by LibreCorsa livery zones and carbon weave; wheels split into rim and tyre; front wheel deflectors attached to steering hubs; rear DRS flap hinged; AM26 steering wheel (CC BY 4.0) added",
+        "Re-oriented to metres on y = 0; simplified with meshoptimizer; team textures replaced by Turbotrack livery zones and carbon weave; wheels split into rim and tyre; front wheel deflectors attached to steering hubs; rear DRS flap hinged; AM26 steering wheel (CC BY 4.0) added",
     },
   });
 

@@ -36,7 +36,7 @@ const check = (name: string, ok: boolean, detail = '') => {
   if (!ok) failures.push(name);
 };
 
-const SITE = 'https://librecorsa.org';
+const SITE = 'https://turbotrack.org';
 const boardSchema = readdirSync(join(__dirname, '../../cloudflare/migrations'))
   .filter((f) => f.endsWith('.sql'))
   .sort()
@@ -570,7 +570,7 @@ async function main() {
   }
 
   // The lap the uploads send: the LC26 on autopilot round RISE Motordrome, as the game records it. The circuit is hosted
-  // on librecorsa.org (npm run fetch-dev-content fetches it): without it, the uploads and the checks after them skip
+  // on turbotrack.org (npm run fetch-dev-content fetches it): without it, the uploads and the checks after them skip
   if (!existsSync(DEFAULT_TRACK_FILE)) {
     noteSkip('the lap uploads and the checks after them', DEFAULT_TRACK_FILE);
     console.log(failures.length === 0 ? '\nAll account checks passed.' : `\n${failures.length} check(s) failed:\n  ${failures.join('\n  ')}`);
@@ -1001,12 +1001,12 @@ async function main() {
     const regOpts = seen.find((s) => s.kind === 'regOptions')!.opts;
     check(
       'passkey: create asks for a discoverable credential on this host',
-      opts.ok && regOpts.rpID === 'librecorsa.org' && regOpts.authenticatorSelection.residentKey === 'required' && regOpts.authenticatorSelection.userVerification === 'preferred' && regOpts.attestationType === 'none',
+      opts.ok && regOpts.rpID === 'turbotrack.org' && regOpts.authenticatorSelection.residentKey === 'required' && regOpts.authenticatorSelection.userVerification === 'preferred' && regOpts.attestationType === 'none',
     );
     const created = (await (await maker.post('/api/auth/passkey/verify', { challengeId: opts.challengeId, response: { id: 'cred-one', response: {} } })).json()) as { ok: boolean; result: string };
     const verifyReg = seen.find((s) => s.kind === 'verifyReg')!.opts;
     check('passkey: create makes an account and signs in', created.ok && created.result === 'created' && (await maker.account()).body.account.passkeys.length === 1);
-    check('passkey: verified against the stored challenge, the site\'s origin and host', verifyReg.expectedChallenge === opts.options.challenge && verifyReg.expectedOrigin.includes(SITE) && verifyReg.expectedRPID === 'librecorsa.org');
+    check('passkey: verified against the stored challenge, the site\'s origin and host', verifyReg.expectedChallenge === opts.options.challenge && verifyReg.expectedOrigin.includes(SITE) && verifyReg.expectedRPID === 'turbotrack.org');
     const dump = JSON.stringify([...(await rows(p.accounts, 'SELECT * FROM accounts')), ...(await rows(p.accounts, 'SELECT * FROM passkeys')), ...(await rows(p.accounts, 'SELECT * FROM auth_states'))]);
     check('passkey: the display name is never stored', !dump.includes('Secret Display Name'));
     const day = new Date(clock);
@@ -1021,7 +1021,7 @@ async function main() {
     const elsewhere = new Browser(p);
     const signOpts = (await (await elsewhere.post('/api/auth/passkey/options', { mode: 'signin' })).json()) as { challengeId: string };
     const authOpts = seen.find((s) => s.kind === 'authOptions')!.opts;
-    check('passkey: sign-in asks for any discoverable passkey of this host', authOpts.rpID === 'librecorsa.org' && authOpts.allowCredentials.length === 0 && authOpts.userVerification === 'preferred');
+    check('passkey: sign-in asks for any discoverable passkey of this host', authOpts.rpID === 'turbotrack.org' && authOpts.allowCredentials.length === 0 && authOpts.userVerification === 'preferred');
     const signedIn = (await (await elsewhere.post('/api/auth/passkey/verify', { challengeId: signOpts.challengeId, response: { id: 'cred-one', response: {} } })).json()) as { result: string };
     check('passkey: sign-in with it reaches the same account', signedIn.result === 'signed-in' && (await elsewhere.account()).body.account.id === (await maker.account()).body.account.id);
     check('passkey: its counter and last use are written', (await one<{ counter: number; last_used_at: number }>(p.accounts, "SELECT counter, last_used_at FROM passkeys WHERE id = 'cred-one'"))?.counter === 1);
@@ -1084,7 +1084,7 @@ async function main() {
     const replay = await new Browser(real).post('/api/auth/passkey/verify', { challengeId: replayOpts.challengeId, response: assertion });
     check('real passkey: an old assertion on a new challenge is refused', replay.status === 400);
     const wrongOrigin = (await (await new Browser(real).post('/api/auth/passkey/options', { mode: 'signin' })).json()) as { challengeId: string; options: AuthOptions };
-    const phished = await device.authenticate(wrongOrigin.options, 'https://librecorsa.org.evil.example', handle);
+    const phished = await device.authenticate(wrongOrigin.options, 'https://turbotrack.org.evil.example', handle);
     check('real passkey: an assertion made for another origin is refused', (await new Browser(real).post('/api/auth/passkey/verify', { challengeId: wrongOrigin.challengeId, response: phished })).status === 400);
   }
 

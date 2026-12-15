@@ -26,11 +26,11 @@
  */
 
 /** The kept files, one per URL */
-const FILES = "librecorsa-files-v1";
+const FILES = "turbotrack-files-v1";
 /** When each kept file was last used and its size, as one small record per URL, so a file is never rewritten to note a use */
-const USED = "librecorsa-files-v1-used";
-/** The earlier worker's caches, one per build (`librecorsa-assets-<build>`): deleted */
-const LEGACY_PREFIX = "librecorsa-assets-";
+const USED = "turbotrack-files-v1-used";
+/** The earlier worker's caches, one per build (`turbotrack-assets-<build>`): deleted */
+const LEGACY_PREFIX = "turbotrack-assets-";
 /** Folders (under the site's base path) of hosted files: models, textures, sounds, track data */
 const ASSET_PATH = /\/(tracks|cars|lc26|gt3|audio)\/[^?#]+\.(glb|gltf|bin|webp|png|jpg|jpeg|ktx2|ogg|wav|mp3|json)$/i;
 /** The KTX2 texture transcoder (src/lib/render/ktx2.ts), which a phone fetches with every circuit: kept and checked the same way */
@@ -38,18 +38,18 @@ const TRANSCODER_PATH = /\/basis\/basis_transcoder\.(js|wasm)$/;
 /** The site's base path, where this file is served (`/` or `/<base>/`) */
 const BASE = self.location.pathname.replace(/[^/]*$/, "");
 /** Imported mod packages (src/lib/mods/mod-store.ts `MODS_CACHE`), by URL */
-const MODS = "librecorsa-mods-v1";
+const MODS = "turbotrack-mods-v1";
 /**
  * Mods are taken only by a copy of the game on this computer, the offline launcher or a clone's dev server
  * (src/lib/mods/mod-manifest.ts `modsAvailableOn`): on the web this worker leaves /mods/ alone
  */
 const MODS_HERE = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(self.location.hostname);
-/** The shell: one cache per build (`librecorsa-shell-<build>`), the previous build's deleted once the next is whole */
-const SHELL_PREFIX = "librecorsa-shell-";
+/** The shell: one cache per build (`turbotrack-shell-<build>`), the previous build's deleted once the next is whole */
+const SHELL_PREFIX = "turbotrack-shell-";
 /** What the build lists for the shell (scripts/site/build-offline-manifest.mjs) */
 const SHELL_MANIFEST = `${self.location.origin}${BASE}offline-manifest.json`;
 /** The record in a shell cache that says every file of its build is in it */
-const SHELL_COMPLETE = "__librecorsa-shell-complete";
+const SHELL_COMPLETE = "__turbotrack-shell-complete";
 /** How long a page waits for the server before the shell's copy is served */
 const PAGE_TIMEOUT_MS = 8000;
 
@@ -66,7 +66,7 @@ const SWEEP_EVERY_MS = 3600 * 1000;
 /** A use is noted when the last one is older than this */
 const TOUCH_EVERY_MS = 10 * 60 * 1000;
 /** The record that holds when the clean-up last ran */
-const SWEPT = `${self.location.origin}/__librecorsa-files-swept`;
+const SWEPT = `${self.location.origin}/__turbotrack-files-swept`;
 
 /** `<page> <url>` for each file a page has had checked (lost when the browser stops this worker, which only means one more check) */
 const checked = new Set();
@@ -84,7 +84,7 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 
 // A page asks for the shell to be brought up to its build (src/lib/service-worker.ts), once per load
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "librecorsa:sync-shell") event.waitUntil(syncShell());
+  if (event.data && event.data.type === "turbotrack:sync-shell") event.waitUntil(syncShell());
 });
 
 self.addEventListener("fetch", (event) => {

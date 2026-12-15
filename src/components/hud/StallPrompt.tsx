@@ -10,7 +10,7 @@ import { useTranslations } from "use-intl/react";
 import { Button } from "@/components/ui";
 import type { TelemetrySource } from "@/components/F1TelemetryHud";
 
-export const STALL_PROMPT_KEY = "librecorsa.stall-prompt";
+export const STALL_PROMPT_KEY = "turbotrack.stall-prompt";
 /** How long the note stays on screen (ms) */
 export const STALL_PROMPT_MS = 15_000;
 /** The stall that brings the note up: the second of a drive */

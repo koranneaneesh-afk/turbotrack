@@ -5,10 +5,10 @@ import { LEAD, READ, SiteIntro, SitePage, SiteSection, TEXT_LINK } from "@/compo
 import enHome from "@/i18n/messages/en/home.json";
 import { CONTACT_EMAIL, DOCS_URL, REPO_URL, SITE_NAME } from "@/lib/site";
 
-// What LibreCorsa is and what signing in is for, as a page that reads the same without running any script: the home
+// What Turbotrack is and what signing in is for, as a page that reads the same without running any script: the home
 // page's About tab says the same only once the page runs. It is also the home page link on Google's sign-in consent
 // screen, which Google's review reads this way.
-const DESCRIPTION = "What LibreCorsa is, what is in it, and what signing in is for.";
+const DESCRIPTION = "What Turbotrack is, what is in it, and what signing in is for.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -87,7 +87,7 @@ export default function AboutPage() {
           .
         </p>
         <p className={READ}>
-          This site, librecorsa.org, is the only official one. librecorsa.com and other guide sites using the name are run
+          This site, turbotrack.org, is the only official one. turbotrack.com and other guide sites using the name are run
           by other people.
         </p>
         <p className={READ}>

@@ -157,7 +157,7 @@ export function carTextureBudget(budget: number = PHONE_CAR_TEXTURE_BUDGET): (pa
       return def && !def.extensions && typeof def.source === "number" ? def.source : undefined;
     };
     return {
-      name: "librecorsa_car_texture_budget",
+      name: "turbotrack_car_texture_budget",
       beforeRoot: async () => {
         if (typeof createImageBitmap !== "function") return;
         const images: { bufferView?: number }[] = parser.json.images ?? [];

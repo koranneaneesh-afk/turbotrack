@@ -1,6 +1,6 @@
 # Porting circuits
 
-A local clone of LibreCorsa includes one circuit, RISE Motordrome; all other hosted circuits live in R2 and are gitignored. This guide explains how to convert an Assetto Corsa track mod for a local build, as well as how to model and build an original circuit from scratch in Blender.
+A local clone of Turbotrack includes one circuit, RISE Motordrome; all other hosted circuits live in R2 and are gitignored. This guide explains how to convert an Assetto Corsa track mod for a local build, as well as how to model and build an original circuit from scratch in Blender.
 
 To extract a track mod from an F1 25 `.erp` archive instead, see [Porting a circuit from an F1 25 mod](PORTING-F1-MODS.md).
 
@@ -63,7 +63,7 @@ The converter resolves the source folder in this priority order:
 
 1. `--src <folder>` passed directly on the CLI (applies to one folder at a time, across any of its layouts).
 2. `scripts/tracks/sources.local.json` (gitignored), mapping folder names or circuit IDs to local paths, e.g., `{ "oschersleben": "/path/to/oschersleben" }`.
-3. `$LIBRECORSA_AC_TRACKS/<folder>` (for example, pointing directly at Assetto Corsa's `content/tracks` directory).
+3. `$TURBOTRACK_AC_TRACKS/<folder>` (for example, pointing directly at Assetto Corsa's `content/tracks` directory).
 
 ### 3. Run the converter
 
@@ -121,30 +121,30 @@ It lists each layout, every value it reads or guesses, the models it leaves out,
 
 ## Building a circuit in Blender
 
-`scripts/tracks/build_blender_track.py` turns a Blender-authored circuit into LibreCorsa's runtime format using the exact same road, kerb, barrier, and racing-line pipeline, with no Assetto Corsa files needed.
+`scripts/tracks/build_blender_track.py` turns a Blender-authored circuit into Turbotrack's runtime format using the exact same road, kerb, barrier, and racing-line pipeline, with no Assetto Corsa files needed.
 
 ### Try the worked example
 
 `scripts/tracks/example_circuit.py` procedurally generates a 1.86 km test circuit (complete with pit lane, hairpin, esses, and a banked turn) as both a `.blend` and a `.glb`:
 
 ```bash
-blender -b --factory-startup -P scripts/tracks/example_circuit.py -- ~/librecorsa-example
+blender -b --factory-startup -P scripts/tracks/example_circuit.py -- ~/turbotrack-example
 ```
 
 ```bash
 uv run --python 3.14 --no-project --with-requirements scripts/tracks/requirements.txt \
-  python -P scripts/tracks/build_blender_track.py example_circuit --glb ~/librecorsa-example/example_circuit.glb
+  python -P scripts/tracks/build_blender_track.py example_circuit --glb ~/turbotrack-example/example_circuit.glb
 ```
 
 On macOS, invoke Blender via `/Applications/Blender.app/Contents/MacOS/Blender`. Open the generated `example_circuit.blend` to inspect exact mesh naming and layout conventions.
 
 ### Modelling conventions
 
-Model in metres using Blender's standard `Z`-up orientation (glTF export automatically converts to LibreCorsa's `Y`-up space):
+Model in metres using Blender's standard `Z`-up orientation (glTF export automatically converts to Turbotrack's `Y`-up space):
 
 - **Drivable surfaces and walls:** Name every physical mesh starting with `Road`, `Kerb`, `Runoff`, `Gravel`, `Grass`, `Wall`, or `PitLane`, either alone or followed by `.`, `_`, `-`, a space, or a digit (e.g., `Road.001`, `Kerb_T1`, `Wall 3`). Cars drive directly on these triangles and collide with walls. Any other mesh name is treated as visual-only scenery.
-- **Road mesh and UVs:** Keep the road surface smooth with enough lateral subdivisions to represent camber cleanly, and unwrap its UVs so LibreCorsa's custom asphalt shader renders properly. Raise kerbs roughly `1 cm` above the road edge.
-- **Materials:** Use Principled BSDF materials. Unless driven by a texture map, LibreCorsa only retains metalness (clamped up to `0.6`) on material names containing metal keywords (`metal`, `steel`, `armco`, `rail`, `guard`, `post`, `pole`, etc.), and enforces minimum roughness of `0.65` (`0.8` for ground surfaces such as asphalt, grass, kerbs, and gravel).
+- **Road mesh and UVs:** Keep the road surface smooth with enough lateral subdivisions to represent camber cleanly, and unwrap its UVs so Turbotrack's custom asphalt shader renders properly. Raise kerbs roughly `1 cm` above the road edge.
+- **Materials:** Use Principled BSDF materials. Unless driven by a texture map, Turbotrack only retains metalness (clamped up to `0.6`) on material names containing metal keywords (`metal`, `steel`, `armco`, `rail`, `guard`, `post`, `pole`, etc.), and enforces minimum roughness of `0.65` (`0.8` for ground surfaces such as asphalt, grass, kerbs, and gravel).
 - **`Track_Centreline`:** A closed loop tracing the middle of the road, converted to a mesh (**Object > Convert > Mesh**). Vertical height is projected onto the `Road` mesh below, so the loop may float above the surface.
 - **`Track_Start`:** A **Single Arrow** Empty placed on the start/finish line, rotated flat so the arrow points in the direction of travel. Leave roughly `180 m` of clear road behind it for the starting grid.
 - **`Track_PitLane` (optional):** A loose-edge mesh line running down the middle of the pit lane from pit entry to pit exit.
@@ -224,7 +224,7 @@ npx tsx scripts/tracks/verify-tracks.ts <id>
 npm run dev
 ```
 
-`verify-tracks.ts` parses the circuit through LibreCorsa's runtime loader, verifies grid placement and GLB collider nodes, and simulates test laps in both F1 cars and the GT3. Launch the dev server, select the circuit, and append `?colliders=1` to visualize the physics surfaces overlaid on the 3D scene.
+`verify-tracks.ts` parses the circuit through Turbotrack's runtime loader, verifies grid placement and GLB collider nodes, and simulates test laps in both F1 cars and the GT3. Launch the dev server, select the circuit, and append `?colliders=1` to visualize the physics surfaces overlaid on the 3D scene.
 
 If you built with `--no-compress`, run `npm run compress-tracks` to meshopt-compress all uncompressed circuits and verify that hidden physics colliders remain bit-exact.
 

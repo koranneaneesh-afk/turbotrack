@@ -2,7 +2,7 @@
  * Remakes the press kits from the pictures listed in src/lib/press.ts: `npm run press-kit`.
  *
  * Writes a 1024 × 576 WebP thumbnail of each screenshot for the press page (public/press/screenshots/thumbs/), and
- * public/press/librecorsa-press-kit.zip with the full-size screenshots, the logos and the launcher art (from
+ * public/press/turbotrack-press-kit.zip with the full-size screenshots, the logos and the launcher art (from
  * `npm run launcher-art`); the same for RISE Motordrome's renders in public/press/rise/ (thumbs/ and
  * rise-motordrome-press-kit.zip).
  */
@@ -25,11 +25,11 @@ const SHOTS = join(PUBLIC, "press/screenshots");
 const THUMBS = join(SHOTS, "thumbs");
 // The logo files come from `npm run brand` (scripts/site/build-brand.ts); run it first when the logo changes
 const LOGOS = [
-  "branding/librecorsa-logo.svg",
-  "branding/librecorsa-logo-on-light.svg",
-  "branding/librecorsa-logo-mono.svg",
-  "branding/librecorsa-mark.svg",
-  "branding/librecorsa-mark-mono.svg",
+  "branding/turbotrack-logo.svg",
+  "branding/turbotrack-logo-on-light.svg",
+  "branding/turbotrack-logo-mono.svg",
+  "branding/turbotrack-mark.svg",
+  "branding/turbotrack-mark-mono.svg",
   "branding/icon-512.png",
   "press/banner.png",
 ];
@@ -51,7 +51,7 @@ async function main(): Promise<void> {
   }
 
   const stage = mkdtempSync(join(tmpdir(), "press-kit-"));
-  const kit = join(stage, "librecorsa-press-kit");
+  const kit = join(stage, "turbotrack-press-kit");
   mkdirSync(join(kit, "screenshots"), { recursive: true });
   mkdirSync(join(kit, "logos"), { recursive: true });
   mkdirSync(join(kit, "launcher"), { recursive: true });
@@ -61,7 +61,7 @@ async function main(): Promise<void> {
 
   const zip = join(PUBLIC, PRESS_KIT_ZIP);
   rmSync(zip, { force: true });
-  execFileSync("zip", ["-r", "-X", "-q", zip, "librecorsa-press-kit"], { cwd: stage });
+  execFileSync("zip", ["-r", "-X", "-q", zip, "turbotrack-press-kit"], { cwd: stage });
   rmSync(stage, { recursive: true, force: true });
   console.log(`${PRESS_SCREENSHOTS.length} thumbnails and ${PRESS_KIT_ZIP}`);
   await buildRiseKit();

@@ -1,6 +1,6 @@
 {
   "hostedOnly.lead": "Home page and car list of a copy of the repository built without the hosted circuits and cars (developers see it, players don't). The title above it is the game's own (game.trackGate). Keep the circuit and car names.",
-  "hostedOnly.read": "Second line of that page. <site> links to librecorsa.org; <code> wraps the command npm run dev, which stays as written. README is the repository's readme file.",
+  "hostedOnly.read": "Second line of that page. <site> links to turbotrack.org; <code> wraps the command npm run dev, which stays as written. README is the repository's readme file.",
   "notice.back": "Button on the page-not-found and error pages: back to the home page.",
   "hub.tabs.home": "Home page section: the overview with Drive and the current picks.",
   "hub.tabs.laps": "Home page section: online lap time boards.",
@@ -32,7 +32,7 @@
   "hub.press.label": "Screen-reader name of the press tile. {count} picks the plural form; {n}: the same number.",
   "hub.press.count": "{count} picks the plural form; {n}: the same number.",
   "hub.press.onPlatform": "Link to one article or video. {outlet}: who published it; {platform}: where (YouTube, Instagram). Not translated.",
-  "hub.donateTile.title": "Home page tile that opens Buy Me a Coffee's tip form over the page (one-off donations to LibreCorsa). One short verb, like the title menu's Donate.",
+  "hub.donateTile.title": "Home page tile that opens Buy Me a Coffee's tip form over the page (one-off donations to Turbotrack). One short verb, like the title menu's Donate.",
   "hub.donateTile.hint": "Line under Donate on that tile: what a donation does. Short, it sits in a small tile.",
   "hub.donateTile.label": "Screen-reader name of that tile. The form is Buy Me a Coffee's (a brand name, not translated) and opens over the home page, not in a new tab.",
   "hub.whatsNew.commits": "Code changes on that day, linking to them on GitHub. A commit is one saved change to the code.",

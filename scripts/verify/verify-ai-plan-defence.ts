@@ -7,7 +7,7 @@
  * 3. On its plan with the shipped rules it still goes on the defence, but within `planDefendReachM` of its line all
  *    the way to the corner, and the attacker never touches it.
  *
- * Grobnik is hosted on librecorsa.org only: skipped where this copy has no track file or mesh.
+ * Grobnik is hosted on turbotrack.org only: skipped where this copy has no track file or mesh.
  *
  * Usage: NEXT_PUBLIC_HOSTED_CONTENT=1 npx tsx scripts/verify/verify-ai-plan-defence.ts
  */

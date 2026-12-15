@@ -238,7 +238,7 @@ const SHUNQI_F1_2025: CarCredit = {
   title: "F1 2025 McLaren MCL39",
   author: "shunqi",
   url: "https://sketchfab.com/3d-models/f1-2025-mclaren-mcl39-c6194270002b401bb25be7e35ab56e34",
-  note: "Steering wheel from DeX's AM26 (CC BY 4.0); repainted in LibreCorsa livery zones",
+  note: "Steering wheel from DeX's AM26 (CC BY 4.0); repainted in Turbotrack livery zones",
   ...CC_BY,
 };
 
@@ -393,7 +393,7 @@ export interface CarDefinition {
 }
 
 export const CAR_CLASSES: readonly CarClass[] = [
-  { id: "f1", get title() { return t("game.carClass.f1"); }, get sub() { return t("game.carClass.f1Detail"); }, color: "#CCFF00" },
+  { id: "f1", get title() { return t("game.carClass.f1"); }, get sub() { return t("game.carClass.f1Detail"); }, color: "#FF5A1F" },
   { id: "gt3", title: "GT3", get sub() { return t("game.carClass.gt3Detail"); }, color: "#00E5FF" },
   { id: "proto", get title() { return t("game.carClass.proto"); }, get sub() { return t("game.carClass.protoDetail"); }, color: "#B388FF" },
   { id: "classic", get title() { return t("game.carClass.classic"); }, get sub() { return t("game.carClass.classicDetail"); }, color: "#FFD23F" },
@@ -408,9 +408,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "lc26",
     classId: "f1",
-    title: "LC26 Prototype",
-    sub: "2026 model · active aero",
-    badge: "PROTO 26",
+    title: "TR-X Apex",
+    sub: "Open-wheel concept · active aero · hybrid boost",
+    badge: "TR-X",
     quality: "own",
     credit: QVIST_F1_2026,
     tyreCredit: { author: "Purple Sector", url: "https://www.patreon.com/cw/PurpleSector" },
@@ -473,9 +473,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "amg-gt3",
     classId: "gt3",
-    title: "Mercedes-AMG GT3 Evo",
-    sub: "GT3 Evo · 6.2L V8 · Multi-stage ABS / TC",
-    badge: "GT3 EVO",
+    title: "Vantage GT-R",
+    sub: "GT class · 6.2L V8 · race ABS / TC",
+    badge: "GT-R",
     quality: "own",
     credit: {
       title: "Mercedes-AMG GT3",
@@ -497,9 +497,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "bmw-m4-gt3",
     classId: "gt3",
-    title: "BMW M4 GT3 Evo",
-    sub: "G82 GT3 Evo · AMG GT3 physics · ABS / TC",
-    badge: "M4 GT3",
+    title: "Falcon GT",
+    sub: "GT class · turbo straight-six · race ABS / TC",
+    badge: "FALCON",
     quality: "shared",
     credit: {
       title: "2025 BMW M4 GT3 EVO G82",
@@ -519,9 +519,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "bmw-m6-gt3",
     classId: "gt3",
-    title: "BMW M6 GT3",
-    sub: "2016 · 4.4 L twin-turbo V8 · ABS / TC",
-    badge: "M6 GT3",
+    title: "Brawler GT",
+    sub: "GT class · twin-turbo V8 · race ABS / TC",
+    badge: "BRAWLER",
     quality: "own",
     // vityaz's Assetto Corsa car (GTPlanet, "BMW M6 GT3 2016"), model, liveries, sound and physics, used with the
     // author's permission; the credit links vityaz's Boosty, as asked (CREDITS.md)
@@ -587,9 +587,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "lc-lmdh",
     classId: "proto",
-    title: "LC-LMDH",
-    sub: "LMDh prototype · twin-turbo V8 hybrid · rear-wheel drive",
-    badge: "LC-LMDH",
+    title: "TR-LM Hybrid",
+    sub: "Endurance prototype · twin-turbo V8 hybrid · RWD",
+    badge: "TR-LM",
     quality: "own",
     credit: {
       title: "LMDh prototype (3D model)",
@@ -599,7 +599,7 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
       ...CC_BY,
     },
     tyreCredit: SAGATRON_GT_TYRES,
-    // Its engine sound (on librecorsa.org only) was given to LibreCorsa by its author, credited as they asked (CREDITS.md)
+    // Its engine sound (on turbotrack.org only) was given to Turbotrack by its author, credited as they asked (CREDITS.md)
     ...(HOSTED_CONTENT
       ? { soundCredit: { author: "bimbalanch", url: "https://ko-fi.com/bimbalanch", engineSound: "Engine Lab" } }
       : {}),
@@ -726,9 +726,9 @@ const BUILT_IN_CARS: readonly CarDefinition[] = [
   {
     id: "porsche-934-rsr",
     classId: "classic",
-    title: "Porsche 934 Turbo RSR",
-    sub: "1976 Group 4 · 3.0 L turbo flat six · rear-wheel drive",
-    badge: "934 RSR",
+    title: "Heritage Turbo 76",
+    sub: "Classic racer · 3.0L turbo flat-six · RWD",
+    badge: "HT-76",
     quality: "own",
     // The car's GTPlanet page is gone; the mod links its author's channel
     credit: pfalzdriver("Porsche 934 Turbo RSR", "https://www.youtube.com/@Pfalzdriver"),
@@ -785,11 +785,23 @@ export const BUILT_IN_CAR_IDS: ReadonlySet<string> = new Set(BUILT_IN_CARS.map((
 /** Every car the game knows: its own, then those of the installed mod packages (refilled by `registerModCars`) */
 const ALL_CARS: CarDefinition[] = [...BUILT_IN_CARS];
 
-/** The cars this copy can drive: all of them on librecorsa.org, the LC26 and LC25 in `npm run dev`, and mod cars */
+/** The cars this copy can drive: all of them on turbotrack.org, the LC26 and LC25 in `npm run dev`, and mod cars */
 const KNOWN_CARS: CarDefinition[] = ALL_CARS.filter((c) => c.mod || carListed(c.id));
+// GT/endurance first for Turbotrack's roster
+const CLASS_RANK: Record<string, number> = { gt3: 0, proto: 1, classic: 2, road: 3, f1: 4 };
+const CLASS_ORDER = new Map<CarClassId, number>(CAR_CLASSES.map((k) => [k.id, CLASS_RANK[k.id] ?? 9]));
+const REGISTRY_ORDER = new Map<CarId, number>(KNOWN_CARS.map((c, i) => [c.id, i]));
+
+
+/** The menus' order: by class, then newest first, then as listed here */
+export const compareCarsByClassAndYear = (a: CarDefinition, b: CarDefinition): number =>
+  (CLASS_ORDER.get(a.classId) ?? 0) - (CLASS_ORDER.get(b.classId) ?? 0) ||
+  b.year - a.year ||
+  (REGISTRY_ORDER.get(a.id) ?? 0) - (REGISTRY_ORDER.get(b.id) ?? 0);
+
 
 /** The cars this copy lists: the ones it can drive, less the previews (`CarDefinition.preview`) */
-export const CARS: readonly CarDefinition[] = KNOWN_CARS.filter((c) => !c.preview);
+export const CARS: readonly CarDefinition[] = [...KNOWN_CARS.filter((c) => !c.preview)].sort(compareCarsByClassAndYear);
 
 const BY_ID = new Map<string, CarDefinition>(KNOWN_CARS.map((c) => [c.id, c]));
 
@@ -843,7 +855,7 @@ export const carById = (id: CarId): CarDefinition => {
   if (car) return car;
   // Typed ids make this a stale save or a removed car; say so rather than quietly driving another one. A copy that lists
   // no car (a clone without the hosted content) has none to offer: the registry's own entry, data only
-  const fallback = CARS[0] ?? ALL_CARS.find((c) => c.id === id) ?? ALL_CARS[0];
+  const fallback = CARS.find((c) => c.id === "bmw-m4-gt3") ?? CARS[0] ?? ALL_CARS.find((c) => c.id === id) ?? ALL_CARS[0];
   console.warn(`Unknown car "${id}", using ${fallback.id}`);
   return fallback;
 };
@@ -862,16 +874,6 @@ export const carClassYear = (car: Pick<CarDefinition, "classId" | "year">): stri
  */
 export const carOvertakingRules = (car: Pick<CarDefinition, "classId" | "year">): OvertakingRules | undefined =>
   car.classId === "f1" ? overtakingRulesForSeason(car.year) : undefined;
-
-const CLASS_ORDER = new Map<CarClassId, number>(CAR_CLASSES.map((k, i) => [k.id, i]));
-const REGISTRY_ORDER = new Map<CarId, number>(KNOWN_CARS.map((c, i) => [c.id, i]));
-
-
-/** The menus' order: by class, then newest first, then as listed here */
-export const compareCarsByClassAndYear = (a: CarDefinition, b: CarDefinition): number =>
-  (CLASS_ORDER.get(a.classId) ?? 0) - (CLASS_ORDER.get(b.classId) ?? 0) ||
-  b.year - a.year ||
-  (REGISTRY_ORDER.get(a.id) ?? 0) - (REGISTRY_ORDER.get(b.id) ?? 0);
 
 /**
  * Whether the livery picker repaints this car. Ported cars (`modelUrl`) keep the paint their GLB was authored

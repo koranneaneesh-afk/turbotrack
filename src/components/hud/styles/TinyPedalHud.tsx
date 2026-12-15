@@ -4,11 +4,11 @@
  * TinyPedal: a HUD layout derived from TinyPedal by s-victor and contributors
  * (https://github.com/TinyPedal/TinyPedal), Copyright (C) 2022-2026 TinyPedal developers.
  * This file is derived from GPL-3.0-or-later work and stays under the GNU General Public License v3
- * (GPL-3.0-or-later); section 13 of the GPL v3 lets it be combined with LibreCorsa's AGPL-3.0 code,
+ * (GPL-3.0-or-later); section 13 of the GPL v3 lets it be combined with Turbotrack's AGPL-3.0 code,
  * and the combined game is under the AGPL-3.0. The full notice and licence text are in THIRD_PARTY_NOTICES.md.
  *
- * Modified 6 December 2026 for LibreCorsa: rewritten from Python/PySide to React/TypeScript reading
- * LibreCorsa's own telemetry, keeping TinyPedal's signature flat #222222/#2A2A2A/#333333 monospace bar
+ * Modified 6 December 2026 for Turbotrack: rewritten from Python/PySide to React/TypeScript reading
+ * Turbotrack's own telemetry, keeping TinyPedal's signature flat #222222/#2A2A2A/#333333 monospace bar
  * aesthetic, #777777 caption strips, inverted light-grey player row, and modular widgets:
  * - kept: session bar (mode, clock, laps, position, track-limit strikes), relative timing table (position,
  *   class bar, driver code, lap-diff colours, nearest-gap highlight, last lap, pit status), practice timing
@@ -19,7 +19,7 @@
  *   fuel calculator + fuel level bar, 4-corner I/M/O thermal tyre grid + wear + brake temps, track map,
  *   weather strip, and concentric proximity radar with vertical side-overlap warning bands;
  * - mapped: vehicle classes to team colours, car names to 3-letter codes / online names, fuel in kg,
- *   virtual energy to ERS battery where available, and LibreCorsa's Geist Mono font in place of Consolas;
+ *   virtual energy to ERS battery where available, and Turbotrack's Geist Mono font in place of Consolas;
  * - dropped: TinyPedal's icon files (CC BY-SA 4.0), brand logos, separate desktop tray / config window,
  *   pace notes, elevation/suspension graphs, and shared-memory API adapters.
  */

@@ -1,7 +1,7 @@
 /**
- * Circuits the simulator offers, as listed in public/tracks/index.json: RISE Motordrome (built for LibreCorsa),
+ * Circuits the simulator offers, as listed in public/tracks/index.json: RISE Motordrome (built for Turbotrack),
  * hand-built sim circuits (scripts/tracks/port_ac_track.py) and community scans (scripts/tracks/build_track.py), each
- * written to public/tracks/<id>/ and hosted on librecorsa.org (hosted-content.ts). A circuit's track data is fetched
+ * written to public/tracks/<id>/ and hosted on turbotrack.org (hosted-content.ts). A circuit's track data is fetched
  * when it opens, the default one's too.
  */
 import trackIndex from "../../public/tracks/index.json";
@@ -29,7 +29,7 @@ export interface TrackCredit {
 
 /**
  * Where a circuit's model comes from, which sets how far its surfaces can be trusted:
- * - "original": built for LibreCorsa (RISE Motordrome)
+ * - "original": built for Turbotrack (RISE Motordrome)
  * - "sim": a hand-built sim circuit (an Assetto Corsa track) with its own road, kerb and barrier meshes
  * - "sketchfab": a community 3D model converted automatically, its road, kerbs and barriers traced from the mesh
  * - "mod": a circuit from a mod package the player installed (src/lib/mods), nothing the game itself has checked
@@ -199,9 +199,9 @@ export const circuitRegionLabel = (region: CircuitRegion): string => tx(`game.ci
 export const circuitType = (t: TrackInfo): CircuitType =>
   t.type ?? (/\boval\b/i.test(t.layout) ? "oval" : /\bstreet\b/i.test(`${t.name} ${t.layout}`) ? "street" : "permanent");
 
-/** Who made a circuit's model, for the circuit browser's Modder filter: its credited author, else LibreCorsa itself */
-export const LIBRECORSA_MODDER = "LibreCorsa";
-export const circuitModder = (t: Pick<TrackInfo, "credit">): string => t.credit?.author ?? LIBRECORSA_MODDER;
+/** Who made a circuit's model, for the circuit browser's Modder filter: its credited author, else Turbotrack itself */
+export const TURBOTRACK_MODDER = "Turbotrack";
+export const circuitModder = (t: Pick<TrackInfo, "credit">): string => t.credit?.author ?? TURBOTRACK_MODDER;
 
 /** One venue in the circuit browser: its layouts (Daytona's oval and road course) share a card */
 export interface CircuitVenue {
@@ -227,7 +227,7 @@ const DEV_TRACKS: readonly TrackInfo[] =
           id: "test_pad",
           name: "Test Pad",
           layout: "Full loop",
-          country: "LibreCorsa",
+          country: "Turbotrack",
           city: "Proving Ground",
           lengthM: 1800,
           turns: 7,
@@ -235,8 +235,8 @@ const DEV_TRACKS: readonly TrackInfo[] =
           dataUrl: "/tracks/test_pad/track_data.json",
           credit: {
             title: "Test Pad",
-            author: "LibreCorsa",
-            url: "https://github.com/librecorsa/librecorsa",
+            author: "Turbotrack",
+            url: "https://github.com/turbotrack/turbotrack",
             license: "CC0 1.0",
             licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
           },
@@ -246,7 +246,7 @@ const DEV_TRACKS: readonly TrackInfo[] =
     : [];
 
 /**
- * On librecorsa.org every circuit; in a clone of the repository only the ones it carries (`hosted-content.ts`).
+ * On turbotrack.org every circuit; in a clone of the repository only the ones it carries (`hosted-content.ts`).
  * Unlisted ones included: an id resolves wherever it comes from, and only the lists leave them out (`LISTED_TRACKS`).
  */
 export const TRACKS: TrackInfo[] = [...(trackIndex as TrackInfo[]).filter((t) => trackListed(t.id)), ...DEV_TRACKS];

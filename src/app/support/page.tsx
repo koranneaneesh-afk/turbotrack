@@ -8,7 +8,7 @@ import { supportModders, worksLine, type ModderRole, type SupportModder } from "
 
 // Where the title menu's and the home page's Donate lead: a note from me with my tip link, then the modders
 // whose circuits and cars the game is built on, each with their own donation link
-const DESCRIPTION = "Support LibreCorsa and the modders who made its circuits and cars.";
+const DESCRIPTION = "Support Turbotrack and the modders who made its circuits and cars.";
 
 export const metadata: Metadata = {
   title: "Support",
@@ -45,7 +45,7 @@ export default function SupportPage() {
       <article className="flex max-w-[68ch] flex-col gap-5">
         <h1 className="lc-h1 text-balance">Thanks for driving</h1>
         <p className={READ}>
-          I’m Alp. I make LibreCorsa on my own, as a side project, and it’s free for everyone, with no ads.
+          I’m Alp. I make Turbotrack on my own, as a side project, and it’s free for everyone, with no ads.
         </p>
         <OutsideStore>
           <p className={READ}>

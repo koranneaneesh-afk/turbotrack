@@ -2,14 +2,14 @@
 # query parameters src/components/menu/RequestPanel.tsx fills in. GitHub only pre-fills text fields from the URL,
 # so the choices the panel offers as dropdowns are plain inputs here.
 name: Car or track request
-description: Ask for a car or circuit to be added to LibreCorsa (requires an eligible model + license or modder permission)
+description: Ask for a car or circuit to be added to Turbotrack (requires an eligible model + license or modder permission)
 title: "[Request] "
 labels: ["content-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea! LibreCorsa can only ship models it is legally allowed to redistribute:
+        Thanks for the idea! Turbotrack can only ship models it is legally allowed to redistribute:
         an open license (**CC BY**, **CC BY-SA**, **CC0**, **CC BY-NC**, **CC BY-NC-SA**) or **explicit written permission from the original creator**.
 
         **Requests will be automatically closed if:**
@@ -19,7 +19,7 @@ body:
         - **Sketchfab:** models tagged "Ripped" or "Assetto Corsa" aren't accepted.
         - **OverTake mods:** ask the modder for permission first, and only open a request once they've said yes.
 
-        *(Tip: if you just want to drive an unencrypted Assetto Corsa mod privately, the LibreCorsa desktop app lets you import it locally for offline hotlapping.)*
+        *(Tip: if you just want to drive an unencrypted Assetto Corsa mod privately, the Turbotrack desktop app lets you import it locally for offline hotlapping.)*
   - type: input
     id: kind
     attributes:

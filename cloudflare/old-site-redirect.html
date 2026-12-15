@@ -1,17 +1,17 @@
 <!doctype html>
 <!--
-  Served at the old address, https://khazp.github.io/librecorsa/ (as index.html and 404.html), so every old link,
-  bookmark and article keeps working: /librecorsa/<path>?<query>#<hash> goes to https://librecorsa.org/<path>?<query>#<hash>.
-  The first time a player who has saved data comes through, it posts that data to librecorsa.org/__migrate
+  Served at the old address, https://khazp.github.io/turbotrack/ (as index.html and 404.html), so every old link,
+  bookmark and article keeps working: /turbotrack/<path>?<query>#<hash> goes to https://turbotrack.org/<path>?<query>#<hash>.
+  The first time a player who has saved data comes through, it posts that data to turbotrack.org/__migrate
   (cloudflare/worker.js), which imports it there. Deployed by .github/workflows/deploy.yml.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LibreCorsa has moved to librecorsa.org</title>
-<link rel="canonical" href="https://librecorsa.org/">
-<noscript><meta http-equiv="refresh" content="0; url=https://librecorsa.org/"></noscript>
+<title>Turbotrack has moved to turbotrack.org</title>
+<link rel="canonical" href="https://turbotrack.org/">
+<noscript><meta http-equiv="refresh" content="0; url=https://turbotrack.org/"></noscript>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #07070c; color: #c9c9d4; font: 15px/1.5 system-ui, sans-serif; }
@@ -20,10 +20,10 @@
 </style>
 <script>
 (function () {
-  var NEW_ORIGIN = "https://librecorsa.org";
-  var OLD_BASE = "/librecorsa";
-  var KEY_PREFIXES = ["bugesera.", "lc.", "librecorsa."];
-  var SENT_FLAG = "librecorsa-moved-to-org"; // not under a migrated prefix
+  var NEW_ORIGIN = "https://turbotrack.org";
+  var OLD_BASE = "/turbotrack";
+  var KEY_PREFIXES = ["bugesera.", "lc.", "turbotrack."];
+  var SENT_FLAG = "turbotrack-moved-to-org"; // not under a migrated prefix
 
   var path = location.pathname;
   if (path === OLD_BASE || path.indexOf(OLD_BASE + "/") === 0) path = path.slice(OLD_BASE.length);
@@ -108,6 +108,6 @@
 </script>
 </head>
 <body>
-  <p>LibreCorsa has moved to <a href="https://librecorsa.org/">librecorsa.org</a>. Taking you there…</p>
+  <p>Turbotrack has moved to <a href="https://turbotrack.org/">turbotrack.org</a>. Taking you there…</p>
 </body>
 </html>

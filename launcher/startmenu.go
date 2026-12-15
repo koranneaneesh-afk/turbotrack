@@ -8,15 +8,15 @@ import (
 )
 
 // On Windows a release is a folder unpacked anywhere, as on Linux (desktopentry.go). So each start of a release puts
-// LibreCorsa in the player's Start menu: a shortcut, LibreCorsa.lnk, in their own Programs folder
-// (FOLDERID_Programs, %AppData%\Microsoft\Windows\Start Menu\Programs), to the running LibreCorsa.exe, starting in its
+// Turbotrack in the player's Start menu: a shortcut, Turbotrack.lnk, in their own Programs folder
+// (FOLDERID_Programs, %AppData%\Microsoft\Windows\Start Menu\Programs), to the running Turbotrack.exe, starting in its
 // folder, with its icon. Windows search finds the game by it, and Playnite's "scan for installed programs" lists it.
-// The shortcut is written again only when it doesn't open this LibreCorsa.exe, so it follows the folder when it moves.
+// The shortcut is written again only when it doesn't open this Turbotrack.exe, so it follows the folder when it moves.
 
 // startMenuLinkName is the shortcut's file name, which is also the name the Start menu shows
-const startMenuLinkName = "LibreCorsa.lnk"
+const startMenuLinkName = "Turbotrack.lnk"
 
-// startMenuDescription is the shortcut's comment (the tooltip), as librecorsa.desktop's
+// startMenuDescription is the shortcut's comment (the tooltip), as turbotrack.desktop's
 const startMenuDescription = "Open-source racing simulator"
 
 // windowsDir is the folder of a Windows path, whichever system reads it (filepath.Dir splits at `\` on Windows only):
@@ -70,7 +70,7 @@ func placeStartMenuEntry(dir, exe string, vol volumeInfo) (bool, error) {
 		return false, err
 	}
 	// Written whole under another name first, so the Start menu never lists half a shortcut
-	tmp, err := os.CreateTemp(dir, ".LibreCorsa-*.lnk.tmp")
+	tmp, err := os.CreateTemp(dir, ".Turbotrack-*.lnk.tmp")
 	if err != nil {
 		return false, err
 	}
@@ -98,10 +98,10 @@ func installStartMenuEntry(exe string) {
 	}
 	wrote, err := placeStartMenuEntry(dir, exe, volumeOf(exe))
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Couldn't add LibreCorsa to the Start menu: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Couldn't add Turbotrack to the Start menu: %v\n", err)
 		return
 	}
 	if wrote {
-		fmt.Printf("Added LibreCorsa to the Start menu (%s)\n", filepath.Join(dir, startMenuLinkName))
+		fmt.Printf("Added Turbotrack to the Start menu (%s)\n", filepath.Join(dir, startMenuLinkName))
 	}
 }

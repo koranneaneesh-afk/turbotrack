@@ -3,9 +3,9 @@ import Link from "next/link";
 import { LEAD, READ, SiteIntro, SitePage, SiteSection, TEXT_LINK } from "@/components/home/SitePage";
 import { CONTACT_EMAIL, REPO_URL, SITE_NAME, TAKEDOWN_URL } from "@/lib/site";
 
-// Plain-language terms for librecorsa.org, its online features and the apps.
+// Plain-language terms for turbotrack.org, its online features and the apps.
 // Keep this page in sync with what the site and online API actually do.
-const DESCRIPTION = "Terms for using LibreCorsa, its online boards, open races, accounts and apps.";
+const DESCRIPTION = "Terms for using Turbotrack, its online boards, open races, accounts and apps.";
 const UPDATED = "1 December 2026";
 
 export const metadata: Metadata = {
@@ -24,15 +24,15 @@ export default function TermsPage() {
     <SitePage>
       <SiteIntro title="Terms of service">
         <p className={LEAD}>
-          These are the terms for using librecorsa.org, its online features (lap boards, open races, multiplayer rooms
-          and optional accounts) and the LibreCorsa apps. By playing online or creating an account, you agree to them.
+          These are the terms for using turbotrack.org, its online features (lap boards, open races, multiplayer rooms
+          and optional accounts) and the Turbotrack apps. By playing online or creating an account, you agree to them.
         </p>
         <p className="lc-hint m-0">Last changed {UPDATED}</p>
       </SiteIntro>
 
       <SiteSection id="game" title="The game and its licences">
         <p className={READ}>
-          LibreCorsa is free and made as an independent, non-commercial project by Alp Yalay. Its source code is
+          Turbotrack is free and made as an independent, non-commercial project by Alp Yalay. Its source code is
           licensed under the{" "}
           <a href={`${REPO_URL}/blob/main/LICENSE`} className={TEXT_LINK}>
             GNU AGPL v3.0 or later
@@ -42,14 +42,14 @@ export default function TermsPage() {
           <a href={`${REPO_URL}/blob/main/CREDITS.md`} className={TEXT_LINK}>
             CREDITS.md
           </a>
-          ), and the LibreCorsa name and logos are covered by the{" "}
+          ), and the Turbotrack name and logos are covered by the{" "}
           <a href={`${REPO_URL}/blob/main/TRADEMARK.md`} className={TEXT_LINK}>
             trademark policy
           </a>
           .
         </p>
         <p className={READ}>
-          LibreCorsa is unofficial and is not affiliated with Formula 1, the FIA, any automaker, racing team or circuit.
+          Turbotrack is unofficial and is not affiliated with Formula 1, the FIA, any automaker, racing team or circuit.
         </p>
       </SiteSection>
 
@@ -100,7 +100,7 @@ export default function TermsPage() {
 
       <SiteSection id="warranty" title="No warranty and limits on liability">
         <p className={READ}>
-          LibreCorsa is provided “as is”, with no guarantee that the site, online boards, cloud saves or multiplayer
+          Turbotrack is provided “as is”, with no guarantee that the site, online boards, cloud saves or multiplayer
           servers will always be available, error-free or kept forever.
         </p>
         <p className={READ}>

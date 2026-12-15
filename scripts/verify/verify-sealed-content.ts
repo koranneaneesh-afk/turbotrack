@@ -37,7 +37,7 @@ function check(name: string, ok: boolean, detail = ""): void {
 const ROOT = path.join(__dirname, "..", "..");
 /**
  * The model the checks seal and load: the LC25's, a meshopt-compressed car as the site serves it, where this copy has it
- * (it is hosted on librecorsa.org, with the car), else the AM26 steering wheel's source model, in the repository
+ * (it is hosted on turbotrack.org, with the car), else the AM26 steering wheel's source model, in the repository
  */
 const LC25 = path.join(ROOT, "public/cars/lc25/model/lc25.glb");
 const MODEL = existsSync(LC25) ? { file: LC25, what: "the LC25's GLB" } : { file: path.join(ROOT, "scripts/cars/sources/am26-steering-wheel.glb"), what: "the AM26 wheel's GLB" };

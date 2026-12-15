@@ -35,7 +35,7 @@ const qualifyingOption = (m: QualifyingMinutes): QualifyingOption => `${m}`;
 import { DISTANCE_LABEL, distanceIn } from "@/lib/settings/units";
 
 /** Above this many AI cars, slower machines lose frame rate: every car runs the full vehicle model */
-const HEAVY_FIELD = 7;
+const HEAVY_FIELD = 18;
 
 /** The field sizes on offer, the same list on the title's Race panel and in pause */
 const OPPONENT_COUNTS = Array.from({ length: MAX_RACE_OPPONENTS }, (_, i) => i + 1);

@@ -21,7 +21,7 @@ export function useDesktopApp(): boolean {
 }
 
 /**
- * The desktop app's first setup step: its storage is its own (the game is served from 127.0.0.1, not librecorsa.org),
+ * The desktop app's first setup step: its storage is its own (the game is served from 127.0.0.1, not turbotrack.org),
  * so a player who drove on the website starts with nothing. Loading the website's Save all file brings their settings,
  * progress and driver key over, and the page starts again on them with setup done. Signing in to the account is the
  * other way, under Profile and data.

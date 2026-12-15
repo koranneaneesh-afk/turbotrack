@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, REPO_URL, SITE_NAME } from "@/lib/site";
 // storage, cloudflare/api (boards, races, rooms, usage, accounts), the connection servers in multiplayer-sync.ts and
 // the desktop app's own requests (launcher/update.go, launcher/toolchain.go).
 // Change this page in the same commit as anything that changes what is stored or sent.
-const DESCRIPTION = "What LibreCorsa keeps in your browser, what it sends online and when, and how to have it removed.";
+const DESCRIPTION = "What Turbotrack keeps in your browser, what it sends online and when, and how to have it removed.";
 const UPDATED = "5 December 2026";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <SitePage>
       <SiteIntro title="Privacy">
         <p className={LEAD}>
-          LibreCorsa has no ads and no third-party trackers. Accounts are optional, and the only cookies are the ones
+          Turbotrack has no ads and no third-party trackers. Accounts are optional, and the only cookies are the ones
           that sign you in to one. You can play without an account and without giving a name. This page says what the
           game keeps, what it sends online and when.
         </p>
@@ -163,7 +163,7 @@ export default function PrivacyPage() {
           services. Signing in with Discord or Steam works the same way: the site keeps only the account id they give it.
         </p>
         <p className={READ}>
-          LibreCorsa’s use and transfer of information received from Google APIs adheres to the{" "}
+          Turbotrack’s use and transfer of information received from Google APIs adheres to the{" "}
           <a href="https://developers.google.com/terms/api-services-user-data-policy" className={TEXT_LINK}>
             Google API Services User Data Policy
           </a>
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
         <p className={READ}>
           To delete an account, open Settings, then Profile and data, then Account, or sign in at{" "}
           <Link href="/account" className={TEXT_LINK}>
-            librecorsa.org/account
+            turbotrack.org/account
           </Link>
           , and choose Delete. The account, its sign-ins, passkeys, devices, synced save and account safety-rating
           history are deleted at once. Its driver names and laps stay on the boards, unless you tick “Also remove my
@@ -208,7 +208,7 @@ export default function PrivacyPage() {
       <SiteSection id="desktop-app" title="The desktop and mobile apps">
         <p className={READ}>
           The desktop, Android and Apple apps play the same game. While online they load the game or its cars and
-          circuits from librecorsa.org, talk to librecorsa.org’s online API, and keep cached copies on your device so
+          circuits from turbotrack.org, talk to turbotrack.org’s online API, and keep cached copies on your device so
           you can play offline, so everything on this page applies to them too. The desktop app also sends:
         </p>
         <ul className={LIST}>
@@ -266,7 +266,7 @@ export default function PrivacyPage() {
 
       <SiteSection id="choices" title="Legal basis and your rights">
         <p className={READ}>
-          LibreCorsa is made and run by Alp Yalay (data controller), reachable at{" "}
+          Turbotrack is made and run by Alp Yalay (data controller), reachable at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className={TEXT_LINK}>
             {CONTACT_EMAIL}
           </a>

@@ -16,7 +16,7 @@ import (
 // fakeLauncherEnv makes the test binary act as a launcher just installed by an update (TestMain): "<addr> <version>
 // ok|fail". "ok" answers /__launcher at addr with the version and the handoff it was given, for a few seconds;
 // "fail" ends at once with an error.
-const fakeLauncherEnv = "LIBRECORSA_TEST_FAKE_LAUNCHER"
+const fakeLauncherEnv = "TURBOTRACK_TEST_FAKE_LAUNCHER"
 
 func fakeLauncher(spec string) int {
 	parts := strings.Fields(spec)
@@ -38,7 +38,7 @@ func fakeLauncher(spec string) int {
 // installed is a release in base/<name>, with a launcher and a game saying what they are
 func installed(t *testing.T, root, what string) {
 	t.Helper()
-	writeFiles(t, root, map[string]string{"librecorsa": what, "game/index.html": what, "converter/converter.json": what})
+	writeFiles(t, root, map[string]string{"turbotrack": what, "game/index.html": what, "converter/converter.json": what})
 }
 
 func readString(t *testing.T, p string) string {
@@ -53,12 +53,12 @@ func readString(t *testing.T, p string) string {
 func TestSwapAndUndo(t *testing.T) {
 	for _, goos := range []string{"linux", "darwin", "windows"} {
 		base := t.TempDir()
-		root := filepath.Join(base, "LibreCorsa")
+		root := filepath.Join(base, "Turbotrack")
 		installed(t, root, "old")
 		writeFiles(t, root, map[string]string{"user-notes.txt": "mine"})
-		in := &installation{goos: goos, root: root, program: filepath.Join(root, "librecorsa")}
+		in := &installation{goos: goos, root: root, program: filepath.Join(root, "turbotrack")}
 
-		staged := filepath.Join(base, "staged", "LibreCorsa")
+		staged := filepath.Join(base, "staged", "Turbotrack")
 		installed(t, staged, "new")
 		applied, err := in.swap(staged)
 		if err != nil {
@@ -73,7 +73,7 @@ func TestSwapAndUndo(t *testing.T) {
 		if err := applied.undo(); err != nil {
 			t.Fatalf("%s: undo: %v", goos, err)
 		}
-		for _, f := range []string{"librecorsa", "game/index.html", "converter/converter.json"} {
+		for _, f := range []string{"turbotrack", "game/index.html", "converter/converter.json"} {
 			if got := readString(t, filepath.Join(root, f)); got != "old" {
 				t.Errorf("%s: %s after the undo is %q", goos, f, got)
 			}
@@ -113,18 +113,18 @@ func TestSwapAndUndo(t *testing.T) {
 func TestSwapBringsANewFolder(t *testing.T) {
 	for _, goos := range []string{"linux", "darwin", "windows"} {
 		base := t.TempDir()
-		root := filepath.Join(base, "LibreCorsa")
+		root := filepath.Join(base, "Turbotrack")
 		installed(t, root, "old")
-		in := &installation{goos: goos, root: root, program: filepath.Join(root, "librecorsa")}
+		in := &installation{goos: goos, root: root, program: filepath.Join(root, "turbotrack")}
 
-		staged := filepath.Join(base, "staged", "LibreCorsa")
+		staged := filepath.Join(base, "staged", "Turbotrack")
 		installed(t, staged, "new")
-		writeFiles(t, staged, map[string]string{"art/librecorsa-cover-600x900.jpg": "cover", "art/librecorsa-icon.ico": "icon"})
+		writeFiles(t, staged, map[string]string{"art/turbotrack-cover-600x900.jpg": "cover", "art/turbotrack-icon.ico": "icon"})
 		applied, err := in.swap(staged)
 		if err != nil {
 			t.Fatalf("%s: %v", goos, err)
 		}
-		if got := readString(t, filepath.Join(root, "art", "librecorsa-cover-600x900.jpg")); got != "cover" {
+		if got := readString(t, filepath.Join(root, "art", "turbotrack-cover-600x900.jpg")); got != "cover" {
 			t.Errorf("%s: the new art after the swap is %q", goos, got)
 		}
 		if err := applied.undo(); err != nil {
@@ -139,20 +139,20 @@ func TestSwapBringsANewFolder(t *testing.T) {
 
 		// Kept, and the next release replaces it like the rest
 		installed(t, staged, "new")
-		writeFiles(t, staged, map[string]string{"art/librecorsa-cover-600x900.jpg": "cover"})
+		writeFiles(t, staged, map[string]string{"art/turbotrack-cover-600x900.jpg": "cover"})
 		applied, err = in.swap(staged)
 		if err != nil {
 			t.Fatalf("%s: %v", goos, err)
 		}
 		applied.finish()
 		installed(t, staged, "newer")
-		writeFiles(t, staged, map[string]string{"art/librecorsa-cover-600x900.jpg": "cover 2"})
+		writeFiles(t, staged, map[string]string{"art/turbotrack-cover-600x900.jpg": "cover 2"})
 		applied, err = in.swap(staged)
 		if err != nil {
 			t.Fatalf("%s: %v", goos, err)
 		}
 		applied.finish()
-		if got := readString(t, filepath.Join(root, "art", "librecorsa-cover-600x900.jpg")); got != "cover 2" {
+		if got := readString(t, filepath.Join(root, "art", "turbotrack-cover-600x900.jpg")); got != "cover 2" {
 			t.Errorf("%s: the art after a second update is %q", goos, got)
 		}
 	}
@@ -167,10 +167,10 @@ func TestSwapFailureKeepsTheOldRelease(t *testing.T) {
 	}
 	base := t.TempDir()
 	parent := filepath.Join(base, "apps")
-	root := filepath.Join(parent, "LibreCorsa")
+	root := filepath.Join(parent, "Turbotrack")
 	installed(t, root, "old")
-	in := &installation{goos: "linux", root: root, program: filepath.Join(root, "librecorsa")}
-	staged := filepath.Join(base, "staged", "LibreCorsa")
+	in := &installation{goos: "linux", root: root, program: filepath.Join(root, "turbotrack")}
+	staged := filepath.Join(base, "staged", "Turbotrack")
 	installed(t, staged, "new")
 	// The folder the release is in can't be written to
 	os.Chmod(parent, 0o555)
@@ -191,9 +191,9 @@ func TestFindInstallation(t *testing.T) {
 		t.Skip("paths")
 	}
 	base := t.TempDir()
-	app := filepath.Join(base, "Applications", "LibreCorsa.app")
-	writeFiles(t, app, map[string]string{"Contents/MacOS/librecorsa": "x", "Contents/Resources/game/index.html": "x"})
-	in, reason := findInstallation("darwin", filepath.Join(app, "Contents", "MacOS", "librecorsa"))
+	app := filepath.Join(base, "Applications", "Turbotrack.app")
+	writeFiles(t, app, map[string]string{"Contents/MacOS/turbotrack": "x", "Contents/Resources/game/index.html": "x"})
+	in, reason := findInstallation("darwin", filepath.Join(app, "Contents", "MacOS", "turbotrack"))
 	if in == nil || in.root != app || reason != "" {
 		t.Errorf("an app: %+v %q", in, reason)
 	}
@@ -201,26 +201,26 @@ func TestFindInstallation(t *testing.T) {
 		t.Errorf("resourcesFor: %s", got)
 	}
 
-	moved := filepath.Join(base, "AppTranslocation", "X", "d", "LibreCorsa.app")
-	writeFiles(t, moved, map[string]string{"Contents/MacOS/librecorsa": "x", "Contents/Resources/game/index.html": "x"})
-	if _, reason := findInstallation("darwin", filepath.Join(moved, "Contents", "MacOS", "librecorsa")); reason != reasonTranslocated {
+	moved := filepath.Join(base, "AppTranslocation", "X", "d", "Turbotrack.app")
+	writeFiles(t, moved, map[string]string{"Contents/MacOS/turbotrack": "x", "Contents/Resources/game/index.html": "x"})
+	if _, reason := findInstallation("darwin", filepath.Join(moved, "Contents", "MacOS", "turbotrack")); reason != reasonTranslocated {
 		t.Errorf("translocated: %q", reason)
 	}
 
-	folder := filepath.Join(base, "LibreCorsa")
-	writeFiles(t, folder, map[string]string{"librecorsa": "x", "game/index.html": "x", "renamed": "x"})
-	if in, reason := findInstallation("linux", filepath.Join(folder, "librecorsa")); in == nil || in.root != folder {
+	folder := filepath.Join(base, "Turbotrack")
+	writeFiles(t, folder, map[string]string{"turbotrack": "x", "game/index.html": "x", "renamed": "x"})
+	if in, reason := findInstallation("linux", filepath.Join(folder, "turbotrack")); in == nil || in.root != folder {
 		t.Errorf("a folder: %+v %q", in, reason)
 	}
-	if _, reason := findInstallation("darwin", filepath.Join(folder, "librecorsa")); reason != reasonNotApp {
+	if _, reason := findInstallation("darwin", filepath.Join(folder, "turbotrack")); reason != reasonNotApp {
 		t.Errorf("macOS outside an app: %q", reason)
 	}
 	if _, reason := findInstallation("linux", filepath.Join(folder, "renamed")); reason != reasonLayout {
 		t.Errorf("a renamed launcher: %q", reason)
 	}
 	bare := filepath.Join(base, "bare")
-	writeFiles(t, bare, map[string]string{"librecorsa": "x"})
-	if _, reason := findInstallation("linux", filepath.Join(bare, "librecorsa")); reason != reasonLayout {
+	writeFiles(t, bare, map[string]string{"turbotrack": "x"})
+	if _, reason := findInstallation("linux", filepath.Join(bare, "turbotrack")); reason != reasonLayout {
 		t.Errorf("no game: %q", reason)
 	}
 }
@@ -242,7 +242,7 @@ func TestTakeHandoff(t *testing.T) {
 	}
 }
 
-// installFixture is a release installed in base/LibreCorsa and an update staged, whose launcher is the test binary
+// installFixture is a release installed in base/Turbotrack and an update staged, whose launcher is the test binary
 // acting as one
 func installFixture(t *testing.T) (*updater, *stagedUpdate, string) {
 	t.Helper()
@@ -253,7 +253,7 @@ func installFixture(t *testing.T) (*updater, *stagedUpdate, string) {
 	u := f.u
 	root := u.inst.root
 	installed(t, root, "old")
-	st := &stagedUpdate{Version: "0.3.0", Platform: "linux/amd64", root: filepath.Join(u.stagedDir(), "LibreCorsa")}
+	st := &stagedUpdate{Version: "0.3.0", Platform: "linux/amd64", root: filepath.Join(u.stagedDir(), "Turbotrack")}
 	installed(t, st.root, "new")
 	self, err := os.Executable()
 	if err != nil {
@@ -264,13 +264,13 @@ func installFixture(t *testing.T) (*updater, *stagedUpdate, string) {
 		t.Fatal(err)
 	}
 	defer in.Close()
-	out, err := os.OpenFile(filepath.Join(st.root, "librecorsa"), os.O_WRONLY|os.O_TRUNC, 0o755)
+	out, err := os.OpenFile(filepath.Join(st.root, "turbotrack"), os.O_WRONLY|os.O_TRUNC, 0o755)
 	if err != nil {
 		t.Fatal(err)
 	}
 	io.Copy(out, in)
 	out.Close()
-	os.Chmod(filepath.Join(st.root, "librecorsa"), 0o755)
+	os.Chmod(filepath.Join(st.root, "turbotrack"), 0o755)
 	b, _ := json.Marshal(st)
 	os.WriteFile(u.stagedRecord(), b, 0o600)
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -306,7 +306,7 @@ func TestInstallHandsOverToTheNewLauncher(t *testing.T) {
 	if u.pending() != nil || u.failedVersion() != "" {
 		t.Error("the update is still pending, or marked failed")
 	}
-	if leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(u.inst.root), ".LibreCorsa*")); len(leftovers) != 0 {
+	if leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(u.inst.root), ".Turbotrack*")); len(leftovers) != 0 {
 		t.Errorf("left %v", leftovers)
 	}
 }
@@ -319,7 +319,7 @@ func TestInstallThatFailsKeepsTheOldVersion(t *testing.T) {
 	if err == nil {
 		t.Fatal("installed")
 	}
-	for _, f := range []string{"librecorsa", "game/index.html", "converter/converter.json"} {
+	for _, f := range []string{"turbotrack", "game/index.html", "converter/converter.json"} {
 		if got := readString(t, filepath.Join(u.inst.root, f)); got != "old" {
 			t.Errorf("%s is %q", f, got)
 		}
@@ -330,7 +330,7 @@ func TestInstallThatFailsKeepsTheOldVersion(t *testing.T) {
 	if info := u.info(); info.State != updateFailed || info.Latest != "0.3.0" {
 		t.Errorf("info %+v", info)
 	}
-	if leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(u.inst.root), ".LibreCorsa*")); len(leftovers) != 0 {
+	if leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(u.inst.root), ".Turbotrack*")); len(leftovers) != 0 {
 		t.Errorf("left %v", leftovers)
 	}
 }

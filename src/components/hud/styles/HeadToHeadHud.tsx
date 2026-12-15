@@ -3,7 +3,7 @@
 /*
  * Head to Head: a recreation of the look and layout of emilioSp's h2h dashboards
  * (https://github.com/emilioSp/h2h-iracing, MIT licence, Copyright (c) 2026 Emilio Spatola; the licence text is in
- * THIRD_PARTY_NOTICES.md), drawn from LibreCorsa's own telemetry. No source code, fonts or images are copied: the
+ * THIRD_PARTY_NOTICES.md), drawn from Turbotrack's own telemetry. No source code, fonts or images are copied: the
  * cards, colours, type and grids follow the source's dashboards.
  *
  * Kept: the head-to-head stack (the car ahead, the player's band with the gap and last-lap delta to each neighbour,

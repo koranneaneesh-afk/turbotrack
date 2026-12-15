@@ -53,10 +53,10 @@ const sliceFrom = (src: string, start: string, len: number) => {
   check("settling clears the circuit's warming flag (the menus may be offered again)", /setMenuReady\(true\);\s*setCircuitWarming\(false\);/.test(settle));
 }
 
-// ---- LibreCorsaSimulator.tsx: a drive asked for first brings the loading screen back ------------------------------
+// ---- TurbotrackSimulator.tsx: a drive asked for first brings the loading screen back ------------------------------
 
 {
-  const sim = read("src/components/LibreCorsaSimulator.tsx");
+  const sim = read("src/components/TurbotrackSimulator.tsx");
   const when = sliceFrom(sim, "const whenCircuitReady = useCallback(", 500);
   check(
     "whenCircuitReady: not ready, the drive waits and the loading screen comes back with the phase \"loading\"",

@@ -1,4 +1,4 @@
-"""Port Sketchfab GT3 GLBs (BMW M4 GT3 Evo & Mercedes-AMG GT3 Evo) into LibreCorsa's generic car rig layout.
+"""Port Sketchfab GT3 GLBs (BMW M4 GT3 Evo & Mercedes-AMG GT3 Evo) into Turbotrack's generic car rig layout.
 
 usage: python -P scripts/cars/port_sketchfab_gt3.py <source.glb> <out.glb>
 

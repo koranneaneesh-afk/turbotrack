@@ -48,7 +48,7 @@ func randomToken() string {
 }
 
 // sessionCookiePrefix starts the session cookie's name, which never goes on to the site (apiproxy.go)
-const sessionCookiePrefix = "librecorsa_launcher_"
+const sessionCookiePrefix = "turbotrack_launcher_"
 
 // adopt keeps the session of the launcher this one took over from after an update, so the game's window, still open,
 // keeps converting
@@ -115,7 +115,7 @@ func (s *session) serveOpen(w http.ResponseWriter, r *http.Request) {
 	case s.spent[code]:
 		// Its first use may not have been the game's window: nobody's cookie works from now on
 		s.secret = randomToken()
-		fmt.Fprintln(os.Stderr, "The address that opens the game was used twice, so converting is switched off until LibreCorsa starts again.")
+		fmt.Fprintln(os.Stderr, "The address that opens the game was used twice, so converting is switched off until Turbotrack starts again.")
 	}
 	s.mu.Unlock()
 	w.Header().Set("Cache-Control", "no-store")

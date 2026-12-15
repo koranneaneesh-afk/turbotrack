@@ -1,6 +1,6 @@
 # 1958 Pontiac Bonneville Test Car Fixture
 
-Development and verification fixture for LibreCorsa. This folder sits outside `public/` so it is never copied into production static exports (`out/`), the deployed site, the desktop launcher seed or App Store builds.
+Development and verification fixture for Turbotrack. This folder sits outside `public/` so it is never copied into production static exports (`out/`), the deployed site, the desktop launcher seed or App Store builds.
 
 ## Loading in development
 

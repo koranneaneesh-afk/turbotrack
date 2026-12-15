@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { cx } from "@/components/ui/styles";
 import { withBasePath } from "@/lib/base-path";
 
@@ -70,8 +70,8 @@ export function SitePage({
         )}
       >
         <header className="flex min-h-13 flex-wrap items-center justify-between gap-4">
-          <Link href="/" aria-label="LibreCorsa home" className="inline-flex items-center rounded-lc-nub no-underline pointer-coarse:min-h-11">
-            <LibreCorsaLogo variant="compact" size="sm" />
+          <Link href="/" aria-label="Turbotrack home" className="inline-flex items-center rounded-lc-nub no-underline pointer-coarse:min-h-11">
+            <TurbotrackLogo variant="compact" size="sm" />
           </Link>
           {action}
         </header>

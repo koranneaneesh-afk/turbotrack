@@ -12,7 +12,7 @@ import (
 )
 
 // The launcher's log. Started from the Finder, the Start menu or a file manager it has no terminal, so what it says
-// (fmt.Print* and os.Stderr throughout) also goes, line by line with the time, to <config>/LibreCorsa/launcher.log.
+// (fmt.Print* and os.Stderr throughout) also goes, line by line with the time, to <config>/Turbotrack/launcher.log.
 // The log is kept small: past maxLogBytes it moves to launcher.log.1 (one older log kept) and starts again. A crash's
 // report goes there too.
 

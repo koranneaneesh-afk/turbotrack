@@ -305,7 +305,7 @@ func TestAPIRefusesOtherPages(t *testing.T) {
 		{"convert without the session", http.MethodPost, convertPath, convert, []string{"-Cookie"}, http.StatusForbidden},
 		{"toolchain without the session", http.MethodPost, toolchainPath, "", []string{"-Cookie"}, http.StatusForbidden},
 		{"cancel without the session", http.MethodPost, cancelPath, "", []string{"-Cookie"}, http.StatusForbidden},
-		{"convert with another session", http.MethodPost, convertPath, convert, []string{"Cookie", fmt.Sprintf("librecorsa_launcher_%d=%s", testPort, strings.Repeat("0", 64))}, http.StatusForbidden},
+		{"convert with another session", http.MethodPost, convertPath, convert, []string{"Cookie", fmt.Sprintf("turbotrack_launcher_%d=%s", testPort, strings.Repeat("0", 64))}, http.StatusForbidden},
 		{"list without the header", http.MethodGet, importsPath, "", []string{"-" + apiHeader}, http.StatusForbidden},
 		{"status without the header", http.MethodGet, convertPath, "", []string{"-" + apiHeader}, http.StatusForbidden},
 		{"header with another value", http.MethodGet, importsPath, "", []string{apiHeader, "yes"}, http.StatusForbidden},

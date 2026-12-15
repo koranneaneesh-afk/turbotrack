@@ -236,7 +236,7 @@ export function takeSafeStart(store: KeyValueStore | null, nowMs: number): SafeS
 }
 
 /** Set once a weak GPU's first start has been looked at (#278), so the switch below happens once per device */
-export const WEAK_GPU_START_KEY = "librecorsa.weakGpuStart";
+export const WEAK_GPU_START_KEY = "turbotrack.weakGpuStart";
 
 /** The graphics fields a weak GPU's first start looks at (Ultra is never the default, so it is left as it is) */
 export interface StartGraphics {

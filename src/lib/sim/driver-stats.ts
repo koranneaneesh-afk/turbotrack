@@ -11,7 +11,7 @@
  */
 import { loadRaceHistory, RACE_HISTORY_MAX, type HistoryStorage, type RaceRecord } from "./race-history";
 
-export const DRIVER_STATS_KEY = "librecorsa.driverStats";
+export const DRIVER_STATS_KEY = "turbotrack.driverStats";
 
 /** What one race added to the totals, kept for the last races so a result saved again replaces it */
 interface CountedRace {

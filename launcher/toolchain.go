@@ -163,7 +163,7 @@ func httpsClient(timeout time.Duration) *http.Client {
 // defaultToolchainDir is the per-user folder the toolchain is downloaded into, beside the browser profile
 func defaultToolchainDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(profileRoot(runtime.GOOS, home), "LibreCorsa", "toolchain")
+	return filepath.Join(profileRoot(runtime.GOOS, home), "Turbotrack", "toolchain")
 }
 
 func (t *toolchain) componentDir(p pinnedFile) string {
@@ -334,7 +334,7 @@ func fetchVerified(ctx context.Context, client *http.Client, p pinnedFile, dir s
 	if err != nil {
 		return "", err
 	}
-	req.Header.Set("User-Agent", "librecorsa-launcher/"+version)
+	req.Header.Set("User-Agent", "turbotrack-launcher/"+version)
 	res, err := client.Do(req)
 	if err != nil {
 		return "", fmt.Errorf("%s: %w", p.Name, err)

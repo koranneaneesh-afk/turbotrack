@@ -3,10 +3,10 @@
 /*
  * Blocks: a HUD layout derived from C1XTZ's HUD app, https://github.com/C1XTZ/ac-rennsporthud
  * Copyright (C) C1XTZ. This file is derived from GPL-3.0 work and stays under the GNU General Public License v3
- * (GPL-3.0); section 13 of the GPL v3 lets it be combined with LibreCorsa's AGPL-3.0 code, and the combined game is
+ * (GPL-3.0); section 13 of the GPL v3 lets it be combined with Turbotrack's AGPL-3.0 code, and the combined game is
  * under the AGPL-3.0. The licence text and notice are in THIRD_PARTY_NOTICES.md.
  *
- * Modified 16 November 2026 for LibreCorsa: rewritten from Lua to React/TypeScript, reading LibreCorsa's telemetry,
+ * Modified 16 November 2026 for Turbotrack: rewritten from Lua to React/TypeScript, reading Turbotrack's telemetry,
  * with the source's look kept (flat black blocks at its opacities, square corners, bold white type, its sizes) and:
  * - kept: the leaderboard (position, driver, lap, last, best, interval), the sector bar with its flag row, the delta
  *   block (delta to best, predicted lap, the centre bar), the position / laps / session-clock blocks, the current lap

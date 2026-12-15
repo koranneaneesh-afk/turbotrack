@@ -54,7 +54,7 @@ import { KeyCap } from "@/components/ui/prompts/KeyCap";
 import { PadGlyph } from "@/components/ui/prompts/PadGlyph";
 import type { Prompt } from "@/components/ui/prompts/PromptBar";
 import { CURSOR_PILL, cx, HOVER_PILL, MOTION, PRESSED_PILL } from "@/components/ui/styles";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { UpdateReady } from "@/components/menu/UpdateReady";
 import { feedbackContextOf, RequestPanel } from "@/components/menu/RequestPanel";
 import type { ReportFacts } from "@/lib/diagnostics/report-details";
@@ -621,7 +621,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = (props) => {
             />
             {/* The phone's height goes to the menu: the logo is on the title screen */}
             <span className="contents pointer-coarse:short:hidden">
-              <LibreCorsaLogo variant="compact" size="sm" />
+              <TurbotrackLogo variant="compact" size="sm" />
             </span>
           </div>
         </header>

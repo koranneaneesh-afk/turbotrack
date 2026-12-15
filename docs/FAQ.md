@@ -2,9 +2,9 @@
 
 Short answers to what people ask most, with links to the full pages.
 
-## About LibreCorsa
+## About Turbotrack
 
-### Is LibreCorsa free? Will it stay free?
+### Is Turbotrack free? Will it stay free?
 
 Yes, for good. There are no ads, no paid content and no paid tiers. Donations pay for the servers and help me keep working on it, and they don't unlock anything in the game.
 
@@ -12,29 +12,29 @@ Yes, for good. There are no ads, no paid content and no paid tiers. Donations pa
 
 I do, Alp Yalay, as a side project next to my job. I write it with the help of AI coding tools. Most cars and circuits were made by modders who let me use their work, and every one of them is credited in the game and in [CREDITS.md](../CREDITS.md).
 
-### Why is it called LibreCorsa?
+### Why is it called Turbotrack?
 
 "Libre" as in free and open, and "corsa" is Italian for race.
 
 ### How often is it updated?
 
-When I have time. LibreCorsa is a hobby next to my job, so updates come in bursts. What's new on the home page at [librecorsa.org](https://librecorsa.org/) lists every one. The game tells you when a new version is ready, and a reload gets it.
+When I have time. Turbotrack is a hobby next to my job, so updates come in bursts. What's new on the home page at [turbotrack.org](https://turbotrack.org/) lists every one. The game tells you when a new version is ready, and a reload gets it.
 
-### Is librecorsa.com, or another site with the name, official?
+### Is turbotrack.com, or another site with the name, official?
 
-No. **[librecorsa.org](https://librecorsa.org/) is the only official LibreCorsa website**, and the code lives at [github.com/librecorsa/librecorsa](https://github.com/librecorsa/librecorsa). Every other site with LibreCorsa in its address or title is unofficial, whatever it claims. I don't run or approve any of them. That includes librecorsa.com, librecorsa.games, librecorsaplay.com and the "guide", "play" and "unblocked" sites. Many use the game's name without permission to sell ads, and those ads can bring pop-ups and fake virus warnings. LibreCorsa has no ads, and I earn nothing from those sites.
+No. **[turbotrack.org](https://turbotrack.org/) is the only official Turbotrack website**, and the code lives at [github.com/turbotrack/turbotrack](https://github.com/turbotrack/turbotrack). Every other site with Turbotrack in its address or title is unofficial, whatever it claims. I don't run or approve any of them. That includes turbotrack.com, turbotrack.games, turbotrackplay.com and the "guide", "play" and "unblocked" sites. Many use the game's name without permission to sell ads, and those ads can bring pop-ups and fake virus warnings. Turbotrack has no ads, and I earn nothing from those sites.
 
-**Sites that copy LibreCorsa's cars and circuits without permission, or run ads around the ones licensed for non-commercial use, are breaking the law.** LibreCorsa's code is open source, but most of its cars and circuits are not. Most modders allowed theirs in LibreCorsa only, many models are licensed for non-commercial use only, and RISE Motordrome is all rights reserved. Hosting those files elsewhere without permission, or making money from them with ads, breaks their licences and infringes their makers' copyright. I report sites that do this to their hosts and ad networks. In December 2026, librecorsaplay.com ran ads around a copy of RISE Motordrome (that copy is now offline), and librecorsa.games began running ads on the page where it plays its own copy of RISE Motordrome.
+**Sites that copy Turbotrack's cars and circuits without permission, or run ads around the ones licensed for non-commercial use, are breaking the law.** Turbotrack's code is open source, but most of its cars and circuits are not. Most modders allowed theirs in Turbotrack only, many models are licensed for non-commercial use only, and RISE Motordrome is all rights reserved. Hosting those files elsewhere without permission, or making money from them with ads, breaks their licences and infringes their makers' copyright. I report sites that do this to their hosts and ad networks. In December 2026, turbotrackplay.com ran ads around a copy of RISE Motordrome (that copy is now offline), and turbotrack.games began running ads on the page where it plays its own copy of RISE Motordrome.
 
-Play on librecorsa.org so your laps, settings and garage save, and your wheel and full screen work. How others may use the name and logo is in the [trademark policy](../TRADEMARK.md).
+Play on turbotrack.org so your laps, settings and garage save, and your wheel and full screen work. How others may use the name and logo is in the [trademark policy](../TRADEMARK.md).
 
 ### Is it safe? A site showed me pop-ups or said my phone was hacked
 
-librecorsa.org has no ads and no pop-ups, and in a browser there's nothing to install. Pop-ups and "your phone is hacked" warnings come from ads on other sites that use the name. Close them, don't install anything they offer, and play on [librecorsa.org](https://librecorsa.org/). The desktop and Android apps are only on [librecorsa.org/download](https://librecorsa.org/download) and the project's GitHub releases.
+turbotrack.org has no ads and no pop-ups, and in a browser there's nothing to install. Pop-ups and "your phone is hacked" warnings come from ads on other sites that use the name. Close them, don't install anything they offer, and play on [turbotrack.org](https://turbotrack.org/). The desktop and Android apps are only on [turbotrack.org/download](https://turbotrack.org/download) and the project's GitHub releases.
 
 ### Is it affiliated with Formula 1, the FIA or any team?
 
-No. LibreCorsa is an independent fan project, not affiliated with Formula 1, the FIA, any team or any circuit.
+No. Turbotrack is an independent fan project, not affiliated with Formula 1, the FIA, any team or any circuit.
 
 ## Playing
 
@@ -47,7 +47,7 @@ No. LibreCorsa is an independent fan project, not affiliated with Formula 1, the
 
 ### Can I play offline?
 
-In the desktop app, yes. It has the game built in and keeps every car and circuit it loads, so without a connection it plays what it kept. Most circuits and cars are only served from librecorsa.org, because their makers allowed LibreCorsa to host them, not for the files to be passed around, so each needs loading once while you're online. Racing online needs a connection, of course.
+In the desktop app, yes. It has the game built in and keeps every car and circuit it loads, so without a connection it plays what it kept. Most circuits and cars are only served from turbotrack.org, because their makers allowed Turbotrack to host them, not for the files to be passed around, so each needs loading once while you're online. Racing online needs a connection, of course.
 
 In a browser, not yet. If you clone the repository, you can run RISE Motordrome with the LC26 and LC25 Prototypes on your own machine without a connection.
 
@@ -73,7 +73,7 @@ The board checks every lap for plausibility, but it can't prove a lap was driven
 
 ### Do I need an account? What do you collect?
 
-No account is needed, and you don't have to give a name to play. When you stop driving, the game sends what you drove and for how long, and the site only adds it to daily totals. No player id, cookie or address is kept. The [privacy page](https://librecorsa.org/privacy) has the details.
+No account is needed, and you don't have to give a name to play. When you stop driving, the game sends what you drove and for how long, and the site only adds it to daily totals. No player id, cookie or address is kept. The [privacy page](https://turbotrack.org/privacy) has the details.
 
 Accounts are optional, and you sign in with Discord, Google, Steam or a passkey. An account keeps your driver names, settings, setups, liveries, race history and personal bests the same on every device you sign in on. If you only play on one device, you don't need one. Without one, your name is held by a driver key saved in your browser, so save the key to a file (Settings > Profile and data > Data) before clearing site data.
 
@@ -81,7 +81,7 @@ Accounts are optional, and you sign in with Discord, Google, Steam or a passkey.
 
 ### Are the cars and circuits taken from other games?
 
-Some cars and circuits started as community mods that modders made for other sims. They're in LibreCorsa because their makers said yes, and each one names its maker in its Source panel in the game and in [CREDITS.md](../CREDITS.md). The rest are freely licensed models or made for LibreCorsa. If you think something is in the game without permission, open an [issue](https://github.com/librecorsa/librecorsa/issues/new/choose) and I'll check it and take it out if it is.
+Some cars and circuits started as community mods that modders made for other sims. They're in Turbotrack because their makers said yes, and each one names its maker in its Source panel in the game and in [CREDITS.md](../CREDITS.md). The rest are freely licensed models or made for Turbotrack. If you think something is in the game without permission, open an [issue](https://github.com/turbotrack/turbotrack/issues/new/choose) and I'll check it and take it out if it is.
 
 ### Why isn't Monza, Spa or Silverstone in the game?
 
@@ -91,9 +91,9 @@ I add circuits that are freely licensed or whose maker said yes. Famous circuits
 
 Yes, but a request alone rarely gets one in, since I can only add what I have permission for. The ways that work:
 
-- **Ask the modder.** If you know a mod you'd like, ask its author to let LibreCorsa use it, and post their answer in a [request](https://github.com/librecorsa/librecorsa/issues/new?template=content-request.yml).
+- **Ask the modder.** If you know a mod you'd like, ask its author to let Turbotrack use it, and post their answer in a [request](https://github.com/turbotrack/turbotrack/issues/new?template=content-request.yml).
 - **Port it yourself.** With the author's permission, convert it with the [circuit](PORTING-TRACKS.md) or [car](PORTING-CARS.md) guide and open a pull request. [Get involved](GET-INVOLVED.md) explains how.
-- **Make your own.** Your own circuit or car, under a licence that lets LibreCorsa host it, goes in the same way.
+- **Make your own.** Your own circuit or car, under a licence that lets Turbotrack host it, goes in the same way.
 
 ### Will you add real F1 teams, drivers or liveries?
 
@@ -101,12 +101,12 @@ No. What I add myself needs the rights to it. Some cars ported from mods carry r
 
 ### Can I paint my own liveries or install mods?
 
-Yes, in the [desktop app](DOWNLOADS.md) (the hosted web version on `librecorsa.org` does not load local mods):
+Yes, in the [desktop app](DOWNLOADS.md) (the hosted web version on `turbotrack.org` does not load local mods):
 
-- **Custom liveries:** LibreCorsa ships painting templates for five cars (LC26 Prototype, LC25 Prototype, Mercedes-AMG GT3 Evo, BMW M4 GT3 Evo, and LC-LMDH). See [Painting liveries](LIVERIES.md) for templates and packaging instructions.
-- **Mods and conversions:** Drop mod packages into `Documents/LibreCorsa/mods/` (see [Making mods](modding.md)), or drop Assetto Corsa, Speed Dreams, or Blender circuits and cars into `Documents/LibreCorsa/import/` and convert them directly from the desktop app's **Mods** panel (see [Importing mods from other games](importing-mods.md)).
+- **Custom liveries:** Turbotrack ships painting templates for five cars (LC26 Prototype, LC25 Prototype, Mercedes-AMG GT3 Evo, BMW M4 GT3 Evo, and LC-LMDH). See [Painting liveries](LIVERIES.md) for templates and packaging instructions.
+- **Mods and conversions:** Drop mod packages into `Documents/Turbotrack/mods/` (see [Making mods](modding.md)), or drop Assetto Corsa, Speed Dreams, or Blender circuits and cars into `Documents/Turbotrack/import/` and convert them directly from the desktop app's **Mods** panel (see [Importing mods from other games](importing-mods.md)).
 
-### Will LibreCorsa come to Steam or consoles?
+### Will Turbotrack come to Steam or consoles?
 
 No plans right now.
 
@@ -114,17 +114,17 @@ No plans right now.
 
 ### Can I use the code or host my own copy?
 
-Yes. The code is under the [GNU Affero General Public License v3.0](../LICENSE), so you can run it, change it and host it. If you run a changed version for other people, you share its source under the same licence. A clone carries no car and no circuit. Every circuit and every car, RISE Motordrome and the LC26 and LC25 Prototypes among them, stays on librecorsa.org.
+Yes. The code is under the [GNU Affero General Public License v3.0](../LICENSE), so you can run it, change it and host it. If you run a changed version for other people, you share its source under the same licence. A clone carries no car and no circuit. Every circuit and every car, RISE Motordrome and the LC26 and LC25 Prototypes among them, stays on turbotrack.org.
 
 ### Can I use the cars and circuits in my own game or mod?
 
 It depends on each one, and [CREDITS.md](../CREDITS.md) lists every maker and licence.
 
 - **Under a Creative Commons licence**, you can use it on that licence's terms. That includes the LC26 Prototype's, the LC25 Prototype's and the LC-LMDH's bodies (CC BY 4.0).
-- **RISE Motordrome** is mine and [all rights reserved](licenses/rise-motordrome.md): play it in LibreCorsa, or in Assetto Corsa from its [OverTake release](https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/). Anything else needs my permission.
-- **Used with permission**, as most modders' cars and circuits are, means the permission is for LibreCorsa only. Ask the maker yourself.
+- **RISE Motordrome** is mine and [all rights reserved](licenses/rise-motordrome.md): play it in Turbotrack, or in Assetto Corsa from its [OverTake release](https://www.overtake.gg/downloads/rise-motordrome-bugesera-rwanda.88890/). Anything else needs my permission.
+- **Used with permission**, as most modders' cars and circuits are, means the permission is for Turbotrack only. Ask the maker yourself.
 
-### How can I support LibreCorsa?
+### How can I support Turbotrack?
 
 - **Donate** at [Buy Me a Coffee](https://buymeacoffee.com/alpyalayg). It pays for the servers and helps development.
 - **Support the modders.** Each car and circuit's Source panel in the game links its maker's Patreon or PayPal where they have one.
@@ -132,4 +132,4 @@ It depends on each one, and [CREDITS.md](../CREDITS.md) lists every maker and li
 
 ### Is there a Discord or a subreddit?
 
-There's a subreddit, [r/librecorsa](https://www.reddit.com/r/librecorsa/), which I run: post clips, setups, lap times and questions there. There's no official Discord, so any Discord server using the name is run by players, not me. Bugs go in [issues](https://github.com/librecorsa/librecorsa/issues/new/choose) (or Feedback in the game), and ideas in [GitHub Discussions](https://github.com/librecorsa/librecorsa/discussions).
+There's a subreddit, [r/turbotrack](https://www.reddit.com/r/turbotrack/), which I run: post clips, setups, lap times and questions there. There's no official Discord, so any Discord server using the name is run by players, not me. Bugs go in [issues](https://github.com/turbotrack/turbotrack/issues/new/choose) (or Feedback in the game), and ideas in [GitHub Discussions](https://github.com/turbotrack/turbotrack/discussions).

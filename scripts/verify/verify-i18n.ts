@@ -126,7 +126,7 @@ for (const locale of ['ar'].filter((l) => translatedLocales().includes(l))) {
   check('right to left, a Latin unit one space after a value stays with it', iso('{km} km') === '[{km} km]');
   check('right to left, "{done} / {total}" is one isolate', iso('{done} / {total}') === '[{done} / {total}]');
   check('right to left, signs between two values bind them', iso('FL·{class}×{n}') === '[FL·{class}×{n}]');
-  check('right to left, a file type keeps its dot in front', iso('استيراد .zip أو LibreCorsa.exe') === 'استيراد [.zip] أو LibreCorsa.exe');
+  check('right to left, a file type keeps its dot in front', iso('استيراد .zip أو Turbotrack.exe') === 'استيراد [.zip] أو Turbotrack.exe');
   check('right to left, Arabic text glued to a value stays outside', iso('و{x}') === 'و[{x}]');
 }
 check('numbers are formatted with Latin digits in every language', new Intl.NumberFormat(formatLocale('ar')).format(1234) === '1,234');

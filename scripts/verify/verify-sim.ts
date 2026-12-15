@@ -72,7 +72,7 @@ function assert(condition: boolean, message: string): void {
 }
 
 async function runVerification() {
-  console.log('=== LIBRECORSA SIMULATOR VERIFICATION SUITE (LC26, RISE Motordrome) ===\n');
+  console.log('=== TURBOTRACK SIMULATOR VERIFICATION SUITE (LC26, RISE Motordrome) ===\n');
   const track = getActiveTrackData(1200);
   const flat = createFlatTestTrack(30_000);
 

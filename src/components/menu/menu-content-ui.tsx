@@ -168,7 +168,7 @@ const CustomColorSlot: React.FC<{
 };
 
 /**
- * Livery swatches grouped by collection (LibreCorsa, 2026 Grid, Retro) plus a Custom colour picker (primary,
+ * Livery swatches grouped by collection (Turbotrack, 2026 Grid, Retro) plus a Custom colour picker (primary,
  * secondary, accent). The chosen swatch has a white ring, the cursor a volt one, and the caption follows the cursor.
  */
 export const LiveryPicker: React.FC<{

@@ -25,7 +25,7 @@ import { DriverSilhouette, InfoBar, SceneBug, TyreArt, type InfoBarItem } from "
 
 /**
  * The career's pre-race show on screen (render/pre-race-show.ts runs it and films the scenes):
- * 1:1 F1 broadcast opener layout and motion grammar rendered in LibreCorsa's "Racing Line" colour language
+ * 1:1 F1 broadcast opener layout and motion grammar rendered in Turbotrack's "Racing Line" colour language
  * (`lc-volt`, `lc-void`/`lc-carbon`, `lc-chalk`, Chakra Petch italic display + Geist Mono tabular telemetry).
  */
 export const PreRaceShow: React.FC<{

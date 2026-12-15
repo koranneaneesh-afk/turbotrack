@@ -5,7 +5,7 @@ import { cx } from "@/components/ui/styles";
 import { withBasePath } from "@/lib/base-path";
 
 /*
- * The sites that featured LibreCorsa, as the badges they hand out (their dark versions, in their own colours). Plain
+ * The sites that featured Turbotrack, as the badges they hand out (their dark versions, in their own colours). Plain
  * links; the pictures are served from this site, so opening About asks nothing of either site.
  */
 
@@ -25,7 +25,7 @@ export const FeaturedBadges: React.FC<{ className?: string }> = ({ className }) 
   return (
     <div className={cx("flex flex-wrap gap-3", className)}>
       <a
-        href="https://threejsresources.com/tool/librecorsa?ref=badge"
+        href="https://threejsresources.com/tool/turbotrack?ref=badge"
         target="_blank"
         rel="noopener noreferrer"
         onPointerEnter={focusOnHover}
@@ -40,7 +40,7 @@ export const FeaturedBadges: React.FC<{ className?: string }> = ({ className }) 
         <span className="sr-only">{tc("newTab")}</span>
       </a>
       <a
-        href="https://www.producthunt.com/products/librecorsa?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-librecorsa"
+        href="https://www.producthunt.com/products/turbotrack?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-turbotrack"
         target="_blank"
         rel="noopener noreferrer"
         onPointerEnter={focusOnHover}
@@ -49,7 +49,7 @@ export const FeaturedBadges: React.FC<{ className?: string }> = ({ className }) 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={withBasePath("/press/featured/product-hunt-dark.svg")}
-          alt="LibreCorsa - Free, open-source 500 Hz racing sim in a browser tab | Product Hunt"
+          alt="Turbotrack - Free, open-source 500 Hz racing sim in a browser tab | Product Hunt"
           width={250}
           height={54}
           loading="lazy"

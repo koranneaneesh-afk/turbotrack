@@ -26,13 +26,13 @@ import { PlayerNumbers } from "./PlayerNumbers";
 import { CARD, CARD_ICON, CARD_LINK, day } from "./press-ui";
 
 const DESCRIPTION =
-  "Coverage of LibreCorsa, the free browser racing sim, the videos creators have made about it, and a press kit: facts, logos, screenshots and the trailer.";
+  "Coverage of Turbotrack, the free browser racing sim, the videos creators have made about it, and a press kit: facts, logos, screenshots and the trailer.";
 // The share card from src/app/opengraph-image.jpg: file-based images only cover the home page, so it's named here
 const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "A LibreCorsa open-wheeler on the start-finish straight of RISE Motordrome",
+  alt: "A Turbotrack open-wheeler on the start-finish straight of RISE Motordrome",
 };
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `Press & media | ${SITE_NAME}`, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
-const TRAILER_URL = "/media/librecorsa-trailer.mp4";
+const TRAILER_URL = "/media/turbotrack-trailer.mp4";
 
 const FACTS: [string, React.ReactNode][] = [
   ["Developer", "Alp Yalay, solo"],
@@ -64,19 +64,19 @@ const FACTS: [string, React.ReactNode][] = [
   [
     "Website",
     <Link key="site" href="/" translate="no" className={TEXT_LINK}>
-      librecorsa.org
+      turbotrack.org
     </Link>,
   ],
   [
     "Source",
     <a key="src" href={REPO_URL} translate="no" className={TEXT_LINK}>
-      github.com/librecorsa/librecorsa
+      github.com/turbotrack/turbotrack
     </a>,
   ],
   [
     "Docs",
     <a key="docs" href={DOCS_URL} translate="no" className={TEXT_LINK}>
-      docs.librecorsa.org
+      docs.turbotrack.org
     </a>,
   ],
   [
@@ -94,10 +94,10 @@ const RISE_KIT_MB = zipMb(RISE_PRESS_KIT_ZIP);
 const RISE_AERIAL = RISE_RENDERS.find((r) => r.file === "rise-aerial.jpg")!;
 
 const BRAND_FILES = [
-  { label: "Logo", detail: "SVG", href: "/branding/librecorsa-logo.svg" },
-  { label: "Logo on light", detail: "SVG", href: "/branding/librecorsa-logo-on-light.svg" },
-  { label: "Logo in one colour", detail: "SVG", href: "/branding/librecorsa-logo-mono.svg" },
-  { label: "Emblem", detail: "SVG", href: "/branding/librecorsa-mark.svg" },
+  { label: "Logo", detail: "SVG", href: "/branding/turbotrack-logo.svg" },
+  { label: "Logo on light", detail: "SVG", href: "/branding/turbotrack-logo-on-light.svg" },
+  { label: "Logo in one colour", detail: "SVG", href: "/branding/turbotrack-logo-mono.svg" },
+  { label: "Emblem", detail: "SVG", href: "/branding/turbotrack-mark.svg" },
   { label: "App icon", detail: "PNG, 512 × 512", href: "/branding/icon-512.png" },
   { label: "Banner", detail: "PNG, 2560 × 720", href: "/press/banner.png" },
 ];
@@ -174,7 +174,7 @@ const thumbOf = (dir: string, file: string) => `${dir}/thumbs/${file.replace(/\.
 
 const art = (prefix: string) => LAUNCHER_ART.find((a) => a.file.startsWith(prefix))!;
 /** The launcher art's three pictures, shown with their thumbnails */
-const ART_PICTURES = [art("librecorsa-cover"), art("librecorsa-header"), art("librecorsa-hero")];
+const ART_PICTURES = [art("turbotrack-cover"), art("turbotrack-header"), art("turbotrack-hero")];
 /** The logo and icon files, shown as file cards */
 const ART_FILES = LAUNCHER_ART.filter((a) => !ART_PICTURES.includes(a));
 const formatOf = (file: string) => (file.endsWith(".jpg") ? "JPEG" : file.split(".").pop()!.toUpperCase());
@@ -199,9 +199,9 @@ export default function PressPage() {
 
   return (
     <SitePage wide className="motion-safe:scroll-smooth">
-      <SiteIntro title="LibreCorsa in the press">
+      <SiteIntro title="Turbotrack in the press">
         <p className={LEAD}>
-          LibreCorsa is a free racing simulator that runs in your browser. I make it on my own. Here is what other people have
+          Turbotrack is a free racing simulator that runs in your browser. I make it on my own. Here is what other people have
           written and made about it, and everything you need to cover it yourself.
         </p>
         <div className="flex flex-wrap items-center gap-3">
@@ -232,18 +232,18 @@ export default function PressPage() {
         {articles.length ? (
           <CoverageList items={articles} />
         ) : (
-          <p className={READ}>Nothing yet. If you write about LibreCorsa or film it, tell me and I’ll add it here.</p>
+          <p className={READ}>Nothing yet. If you write about Turbotrack or film it, tell me and I’ll add it here.</p>
         )}
       </SiteSection>
 
       {videos.length ? (
         <SiteSection id="creators" title="Creators">
           <p className={READ}>
-            Videos other people have made about LibreCorsa. Making one yourself? Use anything in the{" "}
+            Videos other people have made about Turbotrack. Making one yourself? Use anything in the{" "}
             <a href="#kit" className={TEXT_LINK}>
               press kit
             </a>
-            , put librecorsa.org in your caption or description so viewers find the real site, and send me the link at{" "}
+            , put turbotrack.org in your caption or description so viewers find the real site, and send me the link at{" "}
             <a href={`mailto:${PRESS_EMAIL}`} translate="no" className={TEXT_LINK}>
               {PRESS_EMAIL}
             </a>
@@ -327,7 +327,7 @@ export default function PressPage() {
                   </li>
                 ))}
               </ul>
-              <p className="lc-hint m-0 text-[13px]">Use these freely when writing about LibreCorsa. Please keep the logo’s colours as they are.</p>
+              <p className="lc-hint m-0 text-[13px]">Use these freely when writing about Turbotrack. Please keep the logo’s colours as they are.</p>
             </section>
           </div>
         </div>
@@ -335,7 +335,7 @@ export default function PressPage() {
         <div className="grid gap-3 lg:grid-cols-2">
           <div className={`${CARD} flex flex-col gap-4 p-4.5 sm:p-6`}>
             <p className="lc-body m-0 text-[16px] leading-[1.6]">
-              LibreCorsa is a free racing simulator that runs in a web browser, with nothing to install. You drive 15 cars across
+              Turbotrack is a free racing simulator that runs in a web browser, with nothing to install. You drive 15 cars across
               five classes (2026, 2025 and 2007 open-wheelers, GT3 cars, prototypes, classics and road cars) on 20 circuits and two hill
               climbs, in the dry or the rain, by day or at night. Work through a career ladder, take on weekly and permanent time
               trials, race AI drivers, set lap times against players around the world, or race friends online. It plays with a
@@ -343,7 +343,7 @@ export default function PressPage() {
               source.
             </p>
             <p className="lc-hint m-0 text-[13px]">
-              LibreCorsa is an independent fan project. It is not affiliated with Formula 1, the FIA, any team or any circuit.
+              Turbotrack is an independent fan project. It is not affiliated with Formula 1, the FIA, any team or any circuit.
             </p>
           </div>
 
@@ -376,10 +376,10 @@ export default function PressPage() {
 
       <SiteSection id="launcher-art" title="Launcher art" gap="gap-6">
         <p className={READ}>
-          Adding LibreCorsa to Playnite, Steam, Heroic or Lutris? Here are a cover, a wide cover, a background, a logo and an
+          Adding Turbotrack to Playnite, Steam, Heroic or Lutris? Here are a cover, a wide cover, a background, a logo and an
           icon in the sizes those launchers ask for. They’re in the press kit too, and in the desktop app’s art folder,
           and its Add to Steam button (Settings, Profile and data) puts them in Steam for you. The pictures are rendered in
-          the game: the LC26 prototype in its LibreCorsa livery at RISE Motordrome. The car’s body is the F1 2026
+          the game: the LC26 prototype in its Turbotrack livery at RISE Motordrome. The car’s body is the F1 2026
           concept by{" "}
           <a href="https://qvistdesigns.framer.website/" target="_blank" rel="noopener" className={TEXT_LINK}>
             Qvist Designs
@@ -452,7 +452,7 @@ export default function PressPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={withBasePath(`/press/rise/${RISE_AERIAL.file}`)}
-              alt={`${RISE_AERIAL.alt}, from the same angle in LibreCorsa’s model`}
+              alt={`${RISE_AERIAL.alt}, from the same angle in Turbotrack’s model`}
               width={3072}
               height={2048}
               loading="lazy"
@@ -478,7 +478,7 @@ export default function PressPage() {
           <a href={`mailto:${PRESS_EMAIL}`} translate="no" className={TEXT_LINK}>
             {PRESS_EMAIL}
           </a>
-          . Wrote something about LibreCorsa or made a video? Send me the link and I’ll add it to this page.
+          . Wrote something about Turbotrack or made a video? Send me the link and I’ll add it to this page.
         </p>
       </SiteSection>
     </SitePage>

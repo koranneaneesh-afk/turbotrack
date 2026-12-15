@@ -39,16 +39,16 @@ func errorDialogCommand(goos, message string, lookPath func(string) (string, err
 	if goos == "darwin" {
 		return "/usr/bin/osascript", []string{
 			"-e", "on run argv",
-			"-e", `display dialog (item 1 of argv) with title "LibreCorsa" buttons {"OK"} default button "OK" with icon stop`,
+			"-e", `display dialog (item 1 of argv) with title "Turbotrack" buttons {"OK"} default button "OK" with icon stop`,
 			"-e", "end run",
 			"--", message,
 		}
 	}
 	if p, err := lookPath("zenity"); err == nil {
-		return p, []string{"--error", "--no-markup", "--title=LibreCorsa", "--text=" + message}
+		return p, []string{"--error", "--no-markup", "--title=Turbotrack", "--text=" + message}
 	}
 	if p, err := lookPath("kdialog"); err == nil {
-		return p, []string{"--title", "LibreCorsa", "--error", message}
+		return p, []string{"--title", "Turbotrack", "--error", message}
 	}
 	return "", nil
 }

@@ -19,7 +19,7 @@ function check(name: string, ok: boolean, detail = ""): void {
   if (!ok) failed++;
 }
 
-const ORIGIN = "https://librecorsa.test";
+const ORIGIN = "https://turbotrack.test";
 const SOURCE = readFileSync(path.join(__dirname, "..", "..", "public", "sw.js"), "utf8");
 const DAY = 24 * 3600 * 1000;
 const KB = 1024;
@@ -175,10 +175,10 @@ class FakeStorage {
   }
   /** The kept files' URLs (paths) */
   kept(): string[] {
-    return [...(this.caches.get("librecorsa-files-v1")?.entries.keys() ?? [])].map((u) => new URL(u).pathname).sort();
+    return [...(this.caches.get("turbotrack-files-v1")?.entries.keys() ?? [])].map((u) => new URL(u).pathname).sort();
   }
   record(p: string): { used: number; size: number } | null {
-    const s = this.caches.get("librecorsa-files-v1-used")?.entries.get(ORIGIN + p);
+    const s = this.caches.get("turbotrack-files-v1-used")?.entries.get(ORIGIN + p);
     return s ? JSON.parse(new TextDecoder().decode(s.body)) : null;
   }
 }
@@ -247,7 +247,7 @@ async function main() {
   site.put(GLB, 300 * KB, 1);
   site.put(DATA, 40 * KB, 2, { headers: { "Content-Encoding": "gzip" } });
   // The earlier worker's cache for one build
-  await (await storage.open("librecorsa-assets-0123456789ab")).put(`${ORIGIN}${GLB}`, new Response(new Uint8Array(10)));
+  await (await storage.open("turbotrack-assets-0123456789ab")).put(`${ORIGIN}${GLB}`, new Response(new Uint8Array(10)));
 
   let sw = startWorker(site, storage);
   sw.fire("activate", { waitUntil: () => {} });
@@ -266,7 +266,7 @@ async function main() {
   let s = site.since(mark);
   check("First visit: downloaded once, in full", same(r.body, site.files.get(GLB)!.body) && s.requests === 1 && s.bytes === 300 * KB, JSON.stringify(s));
   check("It is kept, with its size on record", storage.kept().includes(GLB) && storage.record(GLB)?.size === 300 * KB, JSON.stringify(storage.record(GLB)));
-  check("The earlier worker's per-build cache is deleted", !storage.caches.has("librecorsa-assets-0123456789ab"));
+  check("The earlier worker's per-build cache is deleted", !storage.caches.has("turbotrack-assets-0123456789ab"));
   r = await sw.get(DATA, { client: "page1" });
   check("A gzip-sent file with no stated size is counted as it is kept", storage.record(DATA)?.size === 40 * KB, JSON.stringify(storage.record(DATA)));
 
@@ -296,14 +296,14 @@ async function main() {
   check("And served whole", same(r.body, site.files.get(GLB)!.body) && same(d.body, site.files.get(DATA)!.body));
 
   // --- The clean-up runs at most hourly, across workers too ---
-  await (await storage.open("librecorsa-assets-fedcba987654")).put(`${ORIGIN}${GLB}`, new Response(new Uint8Array(10)));
+  await (await storage.open("turbotrack-assets-fedcba987654")).put(`${ORIGIN}${GLB}`, new Response(new Uint8Array(10)));
   sw = startWorker(site, storage);
   await sw.get(GLB, { client: "page3b" });
-  check("Within the hour a new worker doesn't run the clean-up again", storage.caches.has("librecorsa-assets-fedcba987654"));
+  check("Within the hour a new worker doesn't run the clean-up again", storage.caches.has("turbotrack-assets-fedcba987654"));
   clock.now += 2 * 3600_000;
   sw = startWorker(site, storage);
   await sw.get(GLB, { client: "page3c" });
-  check("An hour on, the next worker does", !storage.caches.has("librecorsa-assets-fedcba987654"));
+  check("An hour on, the next worker does", !storage.caches.has("turbotrack-assets-fedcba987654"));
 
   // --- A file replaced under the same name ---
   site.put(DATA, 44 * KB, 3, { headers: { "Content-Encoding": "gzip" } });
@@ -394,7 +394,7 @@ async function main() {
   sw = startWorker(busySite, busy);
   for (const n of names.slice(0, 20)) await sw.get(n, { client: "warm" });
   sw = startWorker(busySite, busy); // within the hour: its first look finds the clean-up not due
-  const used = await busy.open("librecorsa-files-v1-used");
+  const used = await busy.open("turbotrack-files-v1-used");
   const before = used.matches;
   await Promise.all(names.slice(20).map((n) => sw.get(n, { client: "burst" })));
   const lookups = used.matches - before;
@@ -426,7 +426,7 @@ async function main() {
   check("So the next visit keeps it", tight.kept().join() === "/tracks/g/g.glb,/tracks/h/h.glb", tight.kept().join());
 
   // --- A record lost: the clean-up gives the file one ---
-  await (await tight.open("librecorsa-files-v1-used")).delete(`${ORIGIN}/tracks/g/g.glb`);
+  await (await tight.open("turbotrack-files-v1-used")).delete(`${ORIGIN}/tracks/g/g.glb`);
   clock.now += 2 * 3600_000;
   sw = startWorker(tightSite, tight);
   await sw.get("/tracks/h/h.glb", { client: "q3" });
@@ -451,7 +451,7 @@ async function modChecks(): Promise<void> {
   // On the web the worker leaves /mods/ to the network, imported or not
   const web = new Site();
   const webBox = new FakeStorage();
-  await (await webBox.open("librecorsa-mods-v1")).put(`${ORIGIN}/mods/jdoe.pack/mod.json`, new Response("{}"));
+  await (await webBox.open("turbotrack-mods-v1")).put(`${ORIGIN}/mods/jdoe.pack/mod.json`, new Response("{}"));
   const onWeb = startWorker(web, webBox);
   check("On the web, /mods/ is left to the network (no mods there)", !(await onWeb.get("/mods/jdoe.pack/mod.json")).intercepted && !(await onWeb.get("/mods/_index.json")).intercepted);
 
@@ -461,7 +461,7 @@ async function modChecks(): Promise<void> {
   box.quota = 2 * 1024 * KB; // a 1 MB budget for kept files
   const sw = startWorker(site, box, LAUNCHER);
   const MOD_GLB = "/mods/jdoe.pack/ring/ring.glb";
-  await (await box.open("librecorsa-mods-v1")).put(LAUNCHER + MOD_GLB, new Response(new Uint8Array(900 * KB).fill(7), { headers: { "X-File-Size": String(900 * KB) } }));
+  await (await box.open("turbotrack-mods-v1")).put(LAUNCHER + MOD_GLB, new Response(new Uint8Array(900 * KB).fill(7), { headers: { "X-File-Size": String(900 * KB) } }));
   let mark = site.log.length;
   let r = await sw.get(MOD_GLB);
   check("An imported mod's file comes from its own cache, the server never asked", r.intercepted && r.body?.length === 900 * KB && site.since(mark).requests === 0);
@@ -487,7 +487,7 @@ async function modChecks(): Promise<void> {
   clock.now += 46 * DAY;
   site.put("/tracks/e/e.glb", 10 * KB, 50);
   await startWorker(site, box, LAUNCHER).get("/tracks/e/e.glb", { client: "m-e" });
-  check("But the sweep (budget or 45 idle days) never touches an imported mod", !!(await (await box.open("librecorsa-mods-v1")).match(LAUNCHER + MOD_GLB)));
+  check("But the sweep (budget or 45 idle days) never touches an imported mod", !!(await (await box.open("turbotrack-mods-v1")).match(LAUNCHER + MOD_GLB)));
 }
 
 /** The shell: the game's pages and scripts, per build, for offline play */
@@ -510,8 +510,8 @@ async function shellChecks(): Promise<void> {
   let r = await sw.get("/play", { navigate: true });
   check("Online, a page always comes from the server", textOf(r) === "<html>play v1</html>" && site.since(mark).requests === 1);
 
-  await sw.message({ type: "librecorsa:sync-shell" });
-  const shell = box.caches.get("librecorsa-shell-b1");
+  await sw.message({ type: "turbotrack:sync-shell" });
+  const shell = box.caches.get("turbotrack-shell-b1");
   check("A sync keeps every file the build lists, and marks the shell whole", !!shell && shell.entries.size === 4, `${shell?.entries.size} entries`);
 
   site.mode = "offline";
@@ -543,38 +543,38 @@ async function shellChecks(): Promise<void> {
   host(site, "/_next/static/chunks/b.js", "console.log('b')", '"b"');
   manifest("b2", ["/", "/play", "/_next/static/chunks/a.js", "/_next/static/chunks/b.js"]);
   mark = site.log.length;
-  await sw.message({ type: "librecorsa:sync-shell" });
+  await sw.message({ type: "turbotrack:sync-shell" });
   const fetched = site.log.slice(mark).map((e) => e.path);
   check("The next build's shell copies the scripts it shares, downloading only what's new", !fetched.includes("/_next/static/chunks/a.js") && fetched.includes("/_next/static/chunks/b.js") && fetched.includes("/play"), fetched.join(", "));
-  check("And the older shell goes once the new one is whole", box.caches.has("librecorsa-shell-b2") && !box.caches.has("librecorsa-shell-b1"));
+  check("And the older shell goes once the new one is whole", box.caches.has("turbotrack-shell-b2") && !box.caches.has("turbotrack-shell-b1"));
   mark = site.log.length;
-  await sw.message({ type: "librecorsa:sync-shell" });
+  await sw.message({ type: "turbotrack:sync-shell" });
   check("A sync with the shell current downloads nothing but the list", site.since(mark).requests === 1);
 
   // A download cut short: the last whole shell stays
   manifest("b3", ["/", "/play", "/_next/static/chunks/missing.js"]);
-  await sw.message({ type: "librecorsa:sync-shell" });
+  await sw.message({ type: "turbotrack:sync-shell" });
   sw = startWorker(site, box);
   site.mode = "offline";
   r = await sw.get("/play", { navigate: true });
-  check("A sync cut short leaves the last whole shell serving", textOf(r) === "<html>play v2</html>" && box.caches.has("librecorsa-shell-b2"));
+  check("A sync cut short leaves the last whole shell serving", textOf(r) === "<html>play v2</html>" && box.caches.has("turbotrack-shell-b2"));
   site.mode = "up";
 
   // The next build: the one that never finished goes before its files pile up
   manifest("b4", ["/", "/play", "/_next/static/chunks/a.js"]);
-  await sw.message({ type: "librecorsa:sync-shell" });
-  check("A build's shell that never finished is deleted by the next sync", !box.caches.has("librecorsa-shell-b3") && box.caches.has("librecorsa-shell-b4"), [...box.caches.keys()].join(", "));
+  await sw.message({ type: "turbotrack:sync-shell" });
+  check("A build's shell that never finished is deleted by the next sync", !box.caches.has("turbotrack-shell-b3") && box.caches.has("turbotrack-shell-b4"), [...box.caches.keys()].join(", "));
 
   // A deploy while the shell downloads: the pages may be the new build's, the scripts the old one's, so it isn't whole
   manifest("b5", ["/", "/play", "/_next/static/chunks/a.js"]);
   site.onServe = (p) => {
     if (p === "/play") manifest("b6", ["/", "/play", "/_next/static/chunks/a.js"]);
   };
-  await sw.message({ type: "librecorsa:sync-shell" });
+  await sw.message({ type: "turbotrack:sync-shell" });
   site.onServe = undefined;
   check(
     "A shell whose build changed while it downloaded is dropped, never marked whole",
-    !box.caches.has("librecorsa-shell-b5") && box.caches.has("librecorsa-shell-b4"),
+    !box.caches.has("turbotrack-shell-b5") && box.caches.has("turbotrack-shell-b4"),
     [...box.caches.keys()].join(", "),
   );
 

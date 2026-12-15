@@ -13,7 +13,7 @@ import (
 )
 
 // identityApp is what /__launcher answers as "app", so a second launcher can tell the port is held by one of its own
-const identityApp = "librecorsa-launcher"
+const identityApp = "turbotrack-launcher"
 
 // identityPath is the launcher's own endpoint (outside anything the game's export could hold)
 const identityPath = "/__launcher"

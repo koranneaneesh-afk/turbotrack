@@ -30,7 +30,7 @@ import {
 } from "@/lib/mods/launcher-imports";
 
 /** Where the racing-line mode the player chose is kept, for the next visit */
-const LINES_KEY = "librecorsa.convert-lines";
+const LINES_KEY = "turbotrack.convert-lines";
 
 const savedLineMode = (): LineMode => {
   try {

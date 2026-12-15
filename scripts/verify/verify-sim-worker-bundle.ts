@@ -108,7 +108,7 @@ await import(workerData.bundle);
 /** The bundled worker behind the transport the page has (`worker-sim-host.ts`), on the real clock */
 function threadTransport(boot: string, bundle: string): SimTransport & { errors: string[]; terminate(): Promise<number> } {
   const worker = new Worker(boot, {
-    workerData: { bundle: pathToFileURL(bundle).href, address: 'https://librecorsa.org/_next/static/chunks/sim-worker.js#params=x' },
+    workerData: { bundle: pathToFileURL(bundle).href, address: 'https://turbotrack.org/_next/static/chunks/sim-worker.js#params=x' },
     stdout: true,
     stderr: true,
   });

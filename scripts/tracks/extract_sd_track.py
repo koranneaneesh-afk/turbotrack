@@ -1280,7 +1280,7 @@ class Glb:
         while len(self.bin) % 4:
             self.bin.append(0)
         j = {
-            'asset': {'version': '2.0', 'generator': 'LibreCorsa extract_sd_track.py'},
+            'asset': {'version': '2.0', 'generator': 'Turbotrack extract_sd_track.py'},
             'scene': 0, 'scenes': [{'nodes': self.roots}], 'nodes': self.nodes, 'meshes': self.meshes,
             'materials': self.materials, 'accessors': self.accessors, 'bufferViews': self.views,
             'buffers': [{'byteLength': len(self.bin)}],

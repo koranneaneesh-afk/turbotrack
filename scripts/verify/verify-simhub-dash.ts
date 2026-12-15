@@ -115,7 +115,7 @@ const TABLE: { name: string; src: string; js?: boolean; props?: Record<string, D
   { name: "replace(format()) of no lap time", src: "replace(format([BestLapTime], 'ss\\.ff'), '00.00', '--.--')", props: { [P.best]: new DashTime(0) }, want: "--.--" },
   { name: "format() of a minute lap", src: "format([LastLapTime], 'm\\:ss\\.fff')", props: { [P.last]: new DashTime(72.5) }, want: "1:12.500" },
   { name: "abs(), round(), min(), max()", src: "abs(-2) + round(2.567, 1) + min(1, [TCLevel]) + max(1, [TCLevel])", want: 2 + 2.6 + 1 + 5 },
-  { name: "the game's name folds away at bake time", src: "if([DataCorePlugin.CurrentGame] = 'LibreCorsa', 1, 2)", want: 1 },
+  { name: "the game's name folds away at bake time", src: "if([DataCorePlugin.CurrentGame] = 'Turbotrack', 1, 2)", want: 1 },
   { name: "the ERS level's raw name", src: "[GameRawData.Physics.ErsPowerLevel] * 10 + [GameRawData.Physics.KersCharge] * 100", want: 130 },
   {
     name: "JavaScript: if / else-if / return chain",
@@ -419,7 +419,7 @@ function woff2Names(buf: Buffer): { families: string[]; license: string } {
 
 const present = DASHES.filter((d) => existsSync(path.join(d.dir, "dash.json")));
 if (!present.length) {
-  console.log("SKIP: the baked dashes are hosted on librecorsa.org and not in this copy (scripts/dash/bake-simhub-dash.ts bakes them)");
+  console.log("SKIP: the baked dashes are hosted on turbotrack.org and not in this copy (scripts/dash/bake-simhub-dash.ts bakes them)");
 } else {
   const allowed = new Map(Object.values(FREE_FAMILIES).flatMap((fam) => fam.files.map((f) => [f.file, { fam, f }] as const)));
   for (const d of present) {

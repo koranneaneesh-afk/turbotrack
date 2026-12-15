@@ -1,6 +1,6 @@
 # Controls, controllers, and wheels
 
-LibreCorsa supports keyboards, gamepads, touch screens, and racing wheels with pedals directly in the browser. All control settings are saved locally in the browser you play in.
+Turbotrack supports keyboards, gamepads, touch screens, and racing wheels with pedals directly in the browser. All control settings are saved locally in the browser you play in.
 
 ## Navigating Settings
 
@@ -90,7 +90,7 @@ Pressing gear up and gear down simultaneously shifts into neutral. All controlle
 
 ## DualSense and DualShock 4
 
-In Chrome and Edge, LibreCorsa can communicate directly with PlayStation controllers over WebHID for hardware-native features. Other browsers still support standard rumble.
+In Chrome and Edge, Turbotrack can communicate directly with PlayStation controllers over WebHID for hardware-native features. Other browsers still support standard rumble.
 
 - **Pairing:** Plug in a DualSense and open **Controls > Controller** to reveal the DualSense card. Click **Connect DualSense** and select it in the browser prompt; future sessions reconnect automatically.
 - **Adaptive triggers:** `L2` builds progressive resistance like a hydraulic brake pedal, while ABS pulses, lock-ups, and wheelspin vibrate through `L2` and `R2`. Choose **Soft**, **Medium**, or **Hard** trigger stiffness. Requires pedals to be mapped to the triggers.
@@ -112,7 +112,7 @@ In Chrome and Edge, LibreCorsa can communicate directly with PlayStation control
 
 ## Wheels and pedals
 
-Steering axes, pedals, and wheel buttons are read via the browser's Gamepad API, meaning virtually any wheel recognized as a game controller by your OS can drive. When LibreCorsa detects a known wheel base by name, it automatically binds steering, selects the wheel type, and enables force feedback, though you should still run calibration.
+Steering axes, pedals, and wheel buttons are read via the browser's Gamepad API, meaning virtually any wheel recognized as a game controller by your OS can drive. When Turbotrack detects a known wheel base by name, it automatically binds steering, selects the wheel type, and enables force feedback, though you should still run calibration.
 
 All wheel settings live under **Controls > Wheel**:
 
@@ -143,12 +143,12 @@ All wheel settings live under **Controls > Wheel**:
 
 Force feedback can be driven directly by the browser (experimental), in the desktop app, or via a local DirectInput bridge on Windows.
 
-- **Browser (WebHID):** Requires Chrome or Edge over HTTPS (which `librecorsa.org` uses). Nothing to install.
+- **Browser (WebHID):** Requires Chrome or Edge over HTTPS (which `turbotrack.org` uses). Nothing to install.
 - **Desktop app:** Opens the game in Chrome, Edge, Brave or Chromium, so it uses the same WebHID engine as the browser, device picker included. On Windows it also runs the DirectInput bridge below by itself, so a wheel WebHID can't drive gets force feedback with nothing to start. See [Verifying downloads](DOWNLOADS.md).
-- **Local Windows bridge:** A lightweight helper that talks DirectInput to any FFB wheel on Windows, for the game in a browser. With the LibreCorsa desktop app running, `librecorsa.org` in your usual browser uses the app's bridge with no setup. Without the app, get the repository (`git clone`, or the ZIP from GitHub) and [Node.js](https://nodejs.org/en/download), run `npm install` once in its folder, and keep `npm run ffb` running in the background. When playing on `librecorsa.org`, start it with `FFB_ALLOW_ORIGIN=https://librecorsa.org`. **Settings → Force feedback** shows the lines to copy for your shell (see [UDP telemetry and the local bridge](TELEMETRY.md) for all CLI flags):
-  - PowerShell: `$env:FFB_ALLOW_ORIGIN="https://librecorsa.org"; npm run ffb`
-  - cmd: `set "FFB_ALLOW_ORIGIN=https://librecorsa.org"`, then `npm run ffb`
-  - macOS / Linux (telemetry only): `FFB_ALLOW_ORIGIN=https://librecorsa.org npm run ffb`
+- **Local Windows bridge:** A lightweight helper that talks DirectInput to any FFB wheel on Windows, for the game in a browser. With the Turbotrack desktop app running, `turbotrack.org` in your usual browser uses the app's bridge with no setup. Without the app, get the repository (`git clone`, or the ZIP from GitHub) and [Node.js](https://nodejs.org/en/download), run `npm install` once in its folder, and keep `npm run ffb` running in the background. When playing on `turbotrack.org`, start it with `FFB_ALLOW_ORIGIN=https://turbotrack.org`. **Settings → Force feedback** shows the lines to copy for your shell (see [UDP telemetry and the local bridge](TELEMETRY.md) for all CLI flags):
+  - PowerShell: `$env:FFB_ALLOW_ORIGIN="https://turbotrack.org"; npm run ffb`
+  - cmd: `set "FFB_ALLOW_ORIGIN=https://turbotrack.org"`, then `npm run ffb`
+  - macOS / Linux (telemetry only): `FFB_ALLOW_ORIGIN=https://turbotrack.org npm run ffb`
 
   The bridge reads the origin the way a browser sends it, so a trailing slash, a path or upper case are fine, and it logs the origins it allows.
 
@@ -210,4 +210,4 @@ Switch **Settings** to **Advanced** mode first: once a wheel is connected, the *
 - **Wheel connects, but produces no force:** Verify that the centring spring is disabled in your wheel software, then click **Test**. Next, set **Damping** to `100%` and turn the rim by hand. If the wheel feels heavier, it is accepting condition effects and the issue is isolated to constant force, please file a report.
 - **The bridge says the wheel is busy:** Another program holds the wheel's force feedback: another sim, the wheel's own software, or a browser tab driving it under **Force feedback → Connection → Browser connection**. Close it and the bridge tries again by itself.
 - **"Taken over" status on the bridge:** Another browser tab claimed the wheel. Close the other tab, or toggle **Force feedback** off and back on.
-- **Submitting a wheel report:** Click **Copy diagnostics** in the **Connection** card and paste the output into a [wheel report issue](https://github.com/librecorsa/librecorsa/issues/new?template=wheel-report.yml). Confirmed reports help move wheels into the tested table.
+- **Submitting a wheel report:** Click **Copy diagnostics** in the **Connection** card and paste the output into a [wheel report issue](https://github.com/turbotrack/turbotrack/issues/new?template=wheel-report.yml). Confirmed reports help move wheels into the tested table.

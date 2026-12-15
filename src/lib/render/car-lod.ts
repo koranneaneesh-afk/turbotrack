@@ -69,7 +69,7 @@ function getLodWorker(): Worker | null {
   try {
     const worker = new Worker(new URL("./car-lod-worker.ts", import.meta.url), {
       type: "module",
-      name: "librecorsa-car-lod",
+      name: "turbotrack-car-lod",
     });
     worker.onmessage = (ev: MessageEvent<CarLodResult>) => {
       const job = pendingJobs.get(ev.data.id);

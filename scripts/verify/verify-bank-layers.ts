@@ -187,7 +187,7 @@ function mixingMaths(): void {
 }
 
 async function bankWithoutSections(): Promise<void> {
-  console.log("\n2. A bank without the sections ignores the new inputs (the 2026 prototype's, hosted on librecorsa.org)");
+  console.log("\n2. A bank without the sections ignores the new inputs (the 2026 prototype's, hosted on turbotrack.org)");
   const dir = "/cars/f12026/audio/";
   if (!existsSync(join("public", dir, "manifest.json"))) {
     noteSkip("the 2026 prototype's bank", join("public", dir, "manifest.json"));

@@ -9,7 +9,7 @@ import { Button, EmptyState, MediaTile, Select, Tabs } from "@/components/ui";
 import { CarLiveryPicker } from "./CarLiveryPicker";
 import { VenueLayoutPicker } from "./VenueLayoutPicker";
 import { Icon } from "@/components/ui/icons";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { KeyCap, PadGlyph, PromptBar, type Prompt } from "@/components/ui/prompts";
 import { keyLabel } from "@/lib/input/bindings";
 import { useKeyLayout } from "@/lib/input/use-key-layout";
@@ -372,7 +372,7 @@ export const HomeHub: React.FC<{ data: HomeData }> = ({ data: built }) => {
         <p className="sr-only">{SITE_DESCRIPTION}</p>
 
         <header className={`flex shrink-0 flex-wrap items-center gap-x-3 gap-y-3 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:gap-x-6 ${GUTTER}`}>
-          <LibreCorsaLogo variant="compact" size="sm" />
+          <TurbotrackLogo variant="compact" size="sm" />
           {/* A pointer click picks a tab without leaving the cursor's volt on it (Drive keeps the one volt fill); keys
               and a pad keep the cursor where they put it. `contents` keeps the strip a child of the header's row. */}
           <div

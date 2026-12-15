@@ -5,10 +5,10 @@ A map of the repository for anyone who wants to change the code: where each part
 ## In short
 
 - **The game is a static site.** Next.js 16 exports it to `out/` (`output: "export"` in `next.config.ts`). There's no server-side rendering at run time.
-- **`/play` is the game.** `TrackGate` loads the circuit, `LibreCorsaSimulator` is the React shell (menus, settings, HUD), and `DriveSession` owns the renderer, the scene, the player's car and the frame loop.
+- **`/play` is the game.** `TrackGate` loads the circuit, `TurbotrackSimulator` is the React shell (menus, settings, HUD), and `DriveSession` owns the renderer, the scene, the player's car and the frame loop.
 - **The physics runs in a Web Worker by default**, at 500 Hz in fixed 2 ms steps. The page draws with Three.js and sends the inputs.
 - **The online side is optional.** A Cloudflare Worker (`cloudflare/`) serves rooms, races, lap boards, accounts and the usage counter. Without it the game still has peer-to-peer rooms and local lap times.
-- **No car and no circuit is in git.** Every one, RISE Motordrome and the LC26 and LC25 Prototypes among them, is served from R2 on librecorsa.org; `npm run dev` fetches RISE, the LC26 and the LC25 from there, and `npm run fetch-dev-content` puts them in `public/` for the scripts. The cars' physics are code, in `src/lib/sim/`.
+- **No car and no circuit is in git.** Every one, RISE Motordrome and the LC26 and LC25 Prototypes among them, is served from R2 on turbotrack.org; `npm run dev` fetches RISE, the LC26 and the LC25 from there, and `npm run fetch-dev-content` puts them in `public/` for the scripts. The cars' physics are code, in `src/lib/sim/`.
 
 ## Where things are
 
@@ -28,13 +28,13 @@ A map of the repository for anyone who wants to change the code: where each part
 | `cloudflare/` | The Worker: `worker.js` serves the site, `api/` the online side; `migrations/` for D1 |
 | `scripts/` | The `verify-*.ts` suites, circuit and car converters, reports, the force-feedback bridge |
 | `docs/`, `docs-site/` | These pages, and the Astro site that publishes them |
-| `launcher/`, `android/` | The desktop app (a Go program that serves the game on the player's computer, online and offline, with their mods) and the Android app (opening librecorsa.org/play) |
+| `launcher/`, `android/` | The desktop app (a Go program that serves the game on the player's computer, online and offline, with their mods) and the Android app (opening turbotrack.org/play) |
 
 ## From /play to the first frame
 
 1. **`src/app/play/page.tsx`** renders `TrackGate`. Nothing of the simulator loads before that.
 2. **`src/components/TrackGate.tsx`** activates the circuit (`activateTrack` fetches its `track_data.json`) and mounts the simulator, again for each new circuit. It also registers the service worker and watches for a newer build (`/build.json`).
-3. **`src/components/LibreCorsaSimulator.tsx`** is the React shell: title menu, settings, HUD, boards and multiplayer. It creates one `DriveSession` per mounted circuit.
+3. **`src/components/TurbotrackSimulator.tsx`** is the React shell: title menu, settings, HUD, boards and multiplayer. It creates one `DriveSession` per mounted circuit.
 4. **`src/lib/drive-session.ts`** runs everything per frame: input, the car, cameras, replay, race control, the weather's look, audio cues and the HUD. It goes loading → title → wizard → driving, and the physics only runs while driving. The loop is `renderer.setAnimationLoop`, so a VR headset drives it in VR.
 
 The active circuit is a module-level global (`src/lib/track-data.ts`). That's why `TrackGate` remounts the simulator when the circuit changes, instead of swapping it under a running session.
@@ -121,12 +121,12 @@ The active circuit is a module-level global (`src/lib/track-data.ts`). That's wh
 
 ## The online side
 
-- **`cloudflare/worker.js`** serves the static export first. The Worker runs for `/api/*` and for big files, which it serves from the `librecorsa-assets` R2 bucket. `wrangler.jsonc` is at the repository root.
+- **`cloudflare/worker.js`** serves the static export first. The Worker runs for `/api/*` and for big files, which it serves from the `turbotrack-assets` R2 bucket. `wrangler.jsonc` is at the repository root.
 - **`cloudflare/api/index.ts`** is the route table. Each feature has a switch in `wrangler.jsonc` (rooms, boards, races, usage, live count, accounts), which the game reads at `/api/config`.
 - **Durable Objects**: `RoomServer` (`room.ts`), `RaceServer` (`race.ts`) and `PresenceCounter` (`presence.ts`).
 - **D1**: the lap boards and results (`cloudflare/migrations/`) and accounts (`cloudflare/migrations-accounts/`).
 - **Accounts**: the server is `cloudflare/api/accounts/`, the shared types `src/lib/account/api-types.ts`, the client `src/lib/account/` and the screens `src/components/account/`.
-- **The usage counter** is `api/usage.ts`, with the client in `src/lib/net/usage.ts`. The [privacy page](https://librecorsa.org/privacy) says what it keeps.
+- **The usage counter** is `api/usage.ts`, with the client in `src/lib/net/usage.ts`. The [privacy page](https://turbotrack.org/privacy) says what it keeps.
 
 [cloudflare/README.md](../cloudflare/README.md) covers setting up your own copy and running it locally.
 
@@ -144,7 +144,7 @@ The active circuit is a module-level global (`src/lib/track-data.ts`). That's wh
 - **`npm run physics:report`** regenerates the physics validation page. `npm run race:headless` runs AI races.
 - **Assets**: `npm run compress-tracks` compresses circuits and checks the physics meshes stay bit-exact. `npm run upload-hosted` sends hosted files to R2.
 - **CI**: `checks.yml` runs the typecheck, the suites and the build on every pull request. `deploy-pages.yml` runs them again on `main`, then builds with the hosted content and deploys. `deploy-docs.yml` publishes these pages. `release-launcher.yml` builds the desktop app from a `launcher-v*` tag, and `release-android.yml` the Android app from an `android-v*` tag.
-- **Hosting**: the site and its online side run on Cloudflare, on startup credits until March 2027. Cloudflare's asset store takes files up to 25 MiB, so CI moves anything bigger into the `librecorsa-assets` R2 bucket beside the hosted cars and circuits, and the Worker serves both at the same URL. The old GitHub Pages address, `khazp.github.io/librecorsa/`, serves a redirect page that keeps old links working and carries a returning player's saved settings, setups and ghost laps over (`cloudflare/old-site-redirect.html`, `cloudflare/worker.js`).
+- **Hosting**: the site and its online side run on Cloudflare, on startup credits until March 2027. Cloudflare's asset store takes files up to 25 MiB, so CI moves anything bigger into the `turbotrack-assets` R2 bucket beside the hosted cars and circuits, and the Worker serves both at the same URL. The old GitHub Pages address, `khazp.github.io/turbotrack/`, serves a redirect page that keeps old links working and carries a returning player's saved settings, setups and ghost laps over (`cloudflare/old-site-redirect.html`, `cloudflare/worker.js`).
 
 ## Rules that keep players' data and races working
 

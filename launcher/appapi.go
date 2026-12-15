@@ -17,8 +17,8 @@ import (
 //	POST /__launcher/alive            { "page": "<id>", "closing": false }: a page of the game is open (lifetime.go)
 //	GET  /__launcher/update           the update's state (update.go)
 //	POST /__launcher/update/restart   put the downloaded update in place and start it, keeping the game's window
-//	GET  /__launcher/steam            whether Steam is there, and LibreCorsa in its library (steam.go)
-//	POST /__launcher/steam            add LibreCorsa to Steam, or bring its entry and art up to date
+//	GET  /__launcher/steam            whether Steam is there, and Turbotrack in its library (steam.go)
+//	POST /__launcher/steam            add Turbotrack to Steam, or bring its entry and art up to date
 //
 // The alive call alone doesn't need the session: any window of the game keeps the launcher running, even one opened
 // by typing the address (it still needs the header, the Origin and a same-origin fetch, so no other site can).
@@ -129,7 +129,7 @@ func (a *appAPI) serve(w http.ResponseWriter, r *http.Request, p string) {
 	}
 }
 
-// serveSteam answers whether LibreCorsa is in Steam (GET) and adds it (POST), each refusal with a code the game
+// serveSteam answers whether Turbotrack is in Steam (GET) and adds it (POST), each refusal with a code the game
 // says in its own words: "steam-running" (quit Steam first), "no-steam", "unavailable" (a clone, or a macOS app run
 // from where it was downloaded), "busy", "steam-failed" (with what went wrong)
 func (a *appAPI) serveSteam(w http.ResponseWriter, r *http.Request) {
@@ -145,7 +145,7 @@ func (a *appAPI) serveSteam(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !a.addingToSteam.TryLock() {
-		writeAPIError(w, http.StatusConflict, "busy", "LibreCorsa is already being added to Steam")
+		writeAPIError(w, http.StatusConflict, "busy", "Turbotrack is already being added to Steam")
 		return
 	}
 	defer a.addingToSteam.Unlock()
@@ -160,7 +160,7 @@ func (a *appAPI) serveSteam(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, errSteamUnavailable):
 		writeAPIError(w, http.StatusConflict, "unavailable", err.Error())
 	default:
-		fmt.Fprintf(os.Stderr, "Couldn't add LibreCorsa to Steam: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Couldn't add Turbotrack to Steam: %v\n", err)
 		writeAPIError(w, http.StatusInternalServerError, "steam-failed", err.Error())
 	}
 }

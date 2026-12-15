@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Port a Codemasters EGO Engine `.bdl` (`bndl` / `egoe` v118–v119) powertrain sound bundle into a LibreCorsa sound bank.
+Port a Codemasters EGO Engine `.bdl` (`bndl` / `egoe` v118–v119) powertrain sound bundle into a Turbotrack sound bank.
 
 An EGO `.bdl` bundle stores four `egoe` tracks, 48 kHz mono 16-bit rev sweeps, each with the sample position of every
 engine cycle (two crank turns) in it:
@@ -386,7 +386,7 @@ def copy_auxiliary_layers(aux_dir: Path, out_dir: Path, mgu_ogg: Path | None, mg
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Port a Codemasters EGO .bdl engine sound bundle into a LibreCorsa sound bank.")
+    ap = argparse.ArgumentParser(description="Port a Codemasters EGO .bdl engine sound bundle into a Turbotrack sound bank.")
     ap.add_argument("bdl", type=Path, help="Input .bdl bundle file (e.g. ford_2026.bdl)")
     ap.add_argument("out", type=Path, help="Output bank directory (e.g. public/cars/f12026-ford/audio)")
     ap.add_argument("--aux-dir", type=Path, default=None, help="Existing bank directory to copy turbo/trans/oneshots/skid/tc from")

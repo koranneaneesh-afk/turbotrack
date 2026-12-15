@@ -4,7 +4,7 @@
  *    templates (lc26-car-model.ts, ported-car-model.ts) drop what they loaded before it, so the session after the
  *    switch makes its cars' materials again with the patches (the LC26 carbon's sheen, unpatched, has no tangent frame
  *    and filled the scene with blown-out white for seconds after the switch).
- *  - LibreCorsaSimulator.tsx: a renderer swap (in the menus, or Switch now from the car) raises the loading screen
+ *  - TurbotrackSimulator.tsx: a renderer swap (in the menus, or Switch now from the car) raises the loading screen
  *    before the session goes, and the screen is ready only once the new session is (the old one's `assetsReady` is
  *    still true when it is raised: Switch now's screen went at once and the drive never restarted).
  *  - drive-session.ts: on WebGPU, ready once the first frame after the warm-up is drawn and the GPU has finished it
@@ -56,7 +56,7 @@ for (const [file, cache] of [
 // ---- the loading screen over a swap -----------------------------------------------------------------------------
 
 {
-  const sim = read("src/components/LibreCorsaSimulator.tsx");
+  const sim = read("src/components/TurbotrackSimulator.tsx");
   const effect = sim.slice(sim.indexOf("console.info(`[gpu] renderer swap:"), sim.indexOf("console.info(`[gpu] renderer swap:") + 800);
   check("the menus' renderer swap raises the loading screen before the session is built again", /coverRendererSwap\(\);\s*(\/\/.*\s*)*setRendererChoice\(want\);/.test(effect));
   check("...which remembers the outgoing session and shows the screen", /setSwapCover\(\{ from: sessionRef\.current \}\);\s*setLoadingVisible\(true\);/.test(sim));

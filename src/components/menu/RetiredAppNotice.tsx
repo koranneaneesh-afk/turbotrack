@@ -9,10 +9,10 @@ import { cx } from "@/components/ui/styles";
 import { SITE_URL } from "@/lib/site";
 
 /** When each place's notice was last dismissed on this device: { "title": <ms since 1970>, "ffb": … } */
-const DISMISSED_KEY = "librecorsa.retired-app-notice";
+const DISMISSED_KEY = "turbotrack.retired-app-notice";
 /** A dismissed notice comes back after a week: the app stays retired and its force feedback stays broken */
 export const RETIRED_APP_NOTICE_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
-/** The launcher's downloads, on librecorsa.org, which the Electron app opens in its own window */
+/** The launcher's downloads, on turbotrack.org, which the Electron app opens in its own window */
 const DOWNLOAD_URL = `${SITE_URL}/download`;
 
 /** The title screen, or Settings > Force feedback (and the wheel step of first-run setup, which shows the same cards) */
@@ -96,7 +96,7 @@ export function RetiredAppNotice({ spot, className }: { spot: RetiredAppNoticeSp
     <>
       <p className="lc-body m-0">{tx("body")}</p>
       <div className="flex flex-wrap gap-2">
-        {/* Same window: the Electron app keeps librecorsa.org pages in it and sends the downloads to the system browser */}
+        {/* Same window: the Electron app keeps turbotrack.org pages in it and sends the downloads to the system browser */}
         <Button size="sm" variant="secondary" icon={<Icon name="download" />} href={DOWNLOAD_URL}>
           {tx("getApp")}
         </Button>

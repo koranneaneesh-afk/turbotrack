@@ -34,7 +34,7 @@ const FPS = 60;
 const DT = 1 / FPS;
 
 function packetOf(sim: F1Physics2026, id: string, t: number): NetworkVehiclePacket {
-  // As LibreCorsaSimulator sends it: body velocity (vy + left = model +X) to the world, yaw rate + turning right
+  // As TurbotrackSimulator sends it: body velocity (vy + left = model +X) to the world, yaw rate + turning right
   const v = new THREE.Vector3(sim.vyMs, 0, sim.vxMs).applyQuaternion(sim.worldQuaternion);
   return {
     peerId: id,

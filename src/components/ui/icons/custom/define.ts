@@ -4,7 +4,7 @@ import { createLucideIcon, type LucideIcon, type LucideIconNode } from "lucide-r
 export type SymbolPart = [tag: string, attrs: LucideIconNode[1]];
 
 /**
- * A LibreCorsa symbol drawn on lucide's grid (24 x 24, 2 px stroke, round caps and joins, `currentColor`) and built
+ * A Turbotrack symbol drawn on lucide's grid (24 x 24, 2 px stroke, round caps and joins, `currentColor`) and built
  * with lucide's own factory, so it takes the same props, sizes and `aria-hidden` default as a lucide icon.
  */
 export function defineSymbol(name: string, parts: readonly SymbolPart[]): LucideIcon {

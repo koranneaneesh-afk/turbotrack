@@ -347,7 +347,7 @@ function PortRow() {
 }
 
 /**
- * Settings > Profile and data > Data: the driver key, telemetry out, LibreCorsa in Steam (under the desktop app only),
+ * Settings > Profile and data > Data: the driver key, telemetry out, Turbotrack in Steam (under the desktop app only),
  * and putting everything back
  */
 export function DataTab() {

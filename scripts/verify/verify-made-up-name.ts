@@ -114,7 +114,7 @@ async function main(): Promise<void> {
     const keyB = "b".repeat(40);
     const hashA = await sha256Hex(keyA);
     const rename = (body: unknown) =>
-      renameDriver(deps, new Request("https://librecorsa.org/api/drivers/rename", { method: "POST", headers: { "CF-Connecting-IP": "203.0.113.7" }, body: JSON.stringify(body) }));
+      renameDriver(deps, new Request("https://turbotrack.org/api/drivers/rename", { method: "POST", headers: { "CF-Connecting-IP": "203.0.113.7" }, body: JSON.stringify(body) }));
     // Driver A was given "Lucky Wasp 40" first, and has a lap under it
     const claimedA = await rename({ from: "", to: "Lucky Wasp 40", code: "WAS", driverKey: keyA });
     check("Driver A holds the made-up name first", claimedA.status === 200, JSON.stringify(claimedA.body));

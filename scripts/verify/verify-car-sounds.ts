@@ -398,7 +398,7 @@ for (const dirId of ["f12026", "lc25", "bmw-m4-gt3"]) {
 }
 check("CREDITS.md credits corsamode for BMW M4 GT3 sound mod", credits.includes("corsamode"));
 
-// The LC-LMDH's engine sound is free for LibreCorsa on the terms of its README: this credit, in these words, with its
+// The LC-LMDH's engine sound is free for Turbotrack on the terms of its README: this credit, in these words, with its
 // link, in CREDITS.md and in the game (the car card)
 const ENGINE_LAB_CREDIT = "Engine sound: Engine Lab by bimbalanch, https://ko-fi.com/bimbalanch";
 check(

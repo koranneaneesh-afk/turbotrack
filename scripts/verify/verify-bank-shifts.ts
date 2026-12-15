@@ -14,7 +14,7 @@ import { SUZUKI_LIANA_SOUND, createSuzukiLianaSim } from "../../src/lib/sim/road
 import { createFlatTestTrack } from "../lib/flat-track";
 import { skipSuiteWithout } from "../lib/hosted-files";
 
-// The Liana's sound bank is hosted on librecorsa.org only: a clone and CI have no bank to hear
+// The Liana's sound bank is hosted on turbotrack.org only: a clone and CI have no bank to hear
 skipSuiteWithout("public/cars/liana/audio/manifest.json");
 
 let passed = 0;

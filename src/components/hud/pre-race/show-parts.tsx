@@ -4,7 +4,7 @@ import React, { useId } from "react";
 import { COMPOUNDS, type Compound } from "@/components/ui/badges/compounds";
 
 /**
- * Drawn parts of the pre-race show (1:1 F1 broadcast visual grammar in LibreCorsa's colours):
+ * Drawn parts of the pre-race show (1:1 F1 broadcast visual grammar in Turbotrack's colours):
  * - A heroic BLACK racing-driver silhouette (helmet, recessed visor, HANS collar, race-suit shoulders — never a face)
  * - Side-on motorsport tyre with segmented compound arcs, grooved wet/inter treads, forged spokes and center-lock hub
  * - Segmented F1 broadcast telemetry lower-third bar (`InfoBar`) with crisp dividers and volt accent blade

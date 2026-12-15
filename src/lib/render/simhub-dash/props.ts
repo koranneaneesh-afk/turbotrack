@@ -49,7 +49,7 @@ export const ENGINE_OIL_C = 104;
 /** The engine-brake setting (AC's 0-based index) the game's cars have no dial for: the middle of seven */
 export const ENGINE_BRAKE_INDEX = 2;
 /** The game SimHub would name: dashes pick properties by it, and bake folds it away (bake-simhub-dash.ts) */
-export const CURRENT_GAME = "LibreCorsa";
+export const CURRENT_GAME = "Turbotrack";
 
 type Getter = (f: DashFrame) => DashValue;
 

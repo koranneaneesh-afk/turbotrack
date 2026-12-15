@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/librecorsa/librecorsa/launcher/internal/release"
+	"github.com/turbotrack/turbotrack/launcher/internal/release"
 )
 
 // The update is tested against a release served over TLS by the test: its manifest signed with a throwaway key, and a
@@ -61,9 +61,9 @@ func (rs *releaseServer) times(path string) int {
 // releaseArchive is a Linux release of version v: its launcher a script saying v, the game beside it
 func releaseArchive(t *testing.T, v string) []byte {
 	return tarGz(t, [][2]string{
-		{"LibreCorsa/librecorsa", "#!/bin/sh\necho \"LibreCorsa launcher " + v + "\"\n"},
-		{"LibreCorsa/game/index.html", "<h1>" + v + "</h1>"},
-		{"LibreCorsa/converter/converter.json", "{}"},
+		{"Turbotrack/turbotrack", "#!/bin/sh\necho \"Turbotrack launcher " + v + "\"\n"},
+		{"Turbotrack/game/index.html", "<h1>" + v + "</h1>"},
+		{"Turbotrack/converter/converter.json", "{}"},
 	})
 }
 
@@ -74,18 +74,18 @@ type updateFixture struct {
 	base string
 }
 
-// newUpdateFixture is a launcher of version current, installed in base/LibreCorsa, that updates from a test server
+// newUpdateFixture is a launcher of version current, installed in base/Turbotrack, that updates from a test server
 func newUpdateFixture(t *testing.T, current string) *updateFixture {
 	t.Helper()
 	pub, key, _ := ed25519.GenerateKey(rand.Reader)
 	rs := newReleaseServer(t)
 	base := t.TempDir()
-	root := filepath.Join(base, "LibreCorsa")
-	writeFiles(t, root, map[string]string{"librecorsa": "old launcher", "game/index.html": "old game"})
+	root := filepath.Join(base, "Turbotrack")
+	writeFiles(t, root, map[string]string{"turbotrack": "old launcher", "game/index.html": "old game"})
 	target, _ := release.FindTarget("linux", "amd64")
 	u := &updater{
 		current: current, run: "run1", target: target, keys: []ed25519.PublicKey{pub}, enabled: true,
-		inst:   &installation{goos: "linux", root: root, program: filepath.Join(root, "librecorsa")},
+		inst:   &installation{goos: "linux", root: root, program: filepath.Join(root, "turbotrack")},
 		dir:    filepath.Join(base, "config", "update"),
 		client: rs.Client(), restart: make(chan struct{}, 1),
 		manifestURL:    rs.URL + "/latest/download/" + release.ManifestName,
@@ -103,7 +103,7 @@ func (f *updateFixture) publish(t *testing.T, v string, archive []byte, edit fun
 	if archive == nil {
 		archive = releaseArchive(t, v)
 	}
-	name := "LibreCorsa-" + v + "-linux-x64.tar.gz"
+	name := "Turbotrack-" + v + "-linux-x64.tar.gz"
 	f.rs.put("/download/launcher-v"+v+"/"+name, archive)
 	m := &release.Manifest{App: release.App, Format: release.Format, Version: v, Platforms: map[string]release.Asset{
 		"linux/amd64": {URL: f.rs.URL + "/download/launcher-v" + v + "/" + name, Size: int64(len(archive)), SHA256: sha(archive)},
@@ -123,7 +123,7 @@ func (f *updateFixture) publish(t *testing.T, v string, archive []byte, edit fun
 }
 
 func (f *updateFixture) archiveAsked(v string) int {
-	return f.rs.times("/download/launcher-v" + v + "/LibreCorsa-" + v + "-linux-x64.tar.gz")
+	return f.rs.times("/download/launcher-v" + v + "/Turbotrack-" + v + "-linux-x64.tar.gz")
 }
 
 func skipWithoutSh(t *testing.T) {
@@ -224,7 +224,7 @@ func TestUpdateRefusesSizeOrHashMismatch(t *testing.T) {
 	// Bytes other than the manifest's, at its size
 	evil := []byte(strings.Repeat("x", len(good)))
 	f.publish(t, "0.3.0", good, nil, nil)
-	f.rs.put("/download/launcher-v0.3.0/LibreCorsa-0.3.0-linux-x64.tar.gz", evil)
+	f.rs.put("/download/launcher-v0.3.0/Turbotrack-0.3.0-linux-x64.tar.gz", evil)
 	if err := f.u.check(context.Background()); !errors.Is(err, errHashMismatch) {
 		t.Errorf("other bytes: %v", err)
 	}
@@ -245,8 +245,8 @@ func TestUpdateRefusesADowngrade(t *testing.T) {
 		}
 	}
 	// A release staged earlier that isn't newer any more (installed since) is cleared, not installed
-	os.MkdirAll(filepath.Join(f.u.stagedDir(), "LibreCorsa"), 0o755)
-	os.WriteFile(filepath.Join(f.u.stagedDir(), "LibreCorsa", "librecorsa"), []byte("x"), 0o755)
+	os.MkdirAll(filepath.Join(f.u.stagedDir(), "Turbotrack"), 0o755)
+	os.WriteFile(filepath.Join(f.u.stagedDir(), "Turbotrack", "turbotrack"), []byte("x"), 0o755)
 	b, _ := json.Marshal(stagedUpdate{Version: "0.1.0", Platform: "linux/amd64"})
 	os.WriteFile(f.u.stagedRecord(), b, 0o600)
 	if f.u.pending() != nil {
@@ -261,7 +261,7 @@ func TestUpdateRefusesAnArchiveFromElsewhere(t *testing.T) {
 	f := newUpdateFixture(t, "0.2.0")
 	f.publish(t, "0.3.0", nil, func(m *release.Manifest) {
 		a := m.Platforms["linux/amd64"]
-		a.URL = f.rs.URL + "/elsewhere/LibreCorsa-0.3.0-linux-x64.tar.gz"
+		a.URL = f.rs.URL + "/elsewhere/Turbotrack-0.3.0-linux-x64.tar.gz"
 		m.Platforms["linux/amd64"] = a
 	}, nil)
 	if err := f.u.check(context.Background()); err == nil || f.u.pending() != nil {
@@ -273,9 +273,9 @@ func TestUpdateRefusesAnUnsafeArchive(t *testing.T) {
 	skipWithoutSh(t)
 	f := newUpdateFixture(t, "0.2.0")
 	evil := tarGz(t, [][2]string{
-		{"LibreCorsa/librecorsa", "#!/bin/sh\necho \"LibreCorsa launcher 0.3.0\"\n"},
-		{"LibreCorsa/game/index.html", "x"},
-		{"LibreCorsa/game/escape", "->/etc/passwd"},
+		{"Turbotrack/turbotrack", "#!/bin/sh\necho \"Turbotrack launcher 0.3.0\"\n"},
+		{"Turbotrack/game/index.html", "x"},
+		{"Turbotrack/game/escape", "->/etc/passwd"},
 	})
 	f.publish(t, "0.3.0", evil, nil, nil)
 	if err := f.u.check(context.Background()); !errors.Is(err, errUnsafeArchive) {
@@ -365,7 +365,7 @@ func TestNewUpdaterOnlyWhereItCan(t *testing.T) {
 		{"--no-update", updaterConfig{version: "0.2.0", goos: "linux", goarch: "amd64", keys: key, off: true}, false, "off"},
 		{"another system", updaterConfig{version: "0.2.0", goos: "plan9", goarch: "386", keys: key}, false, reasonUnsupported},
 		{"no key", updaterConfig{version: "0.2.0", goos: "linux", goarch: "amd64"}, true, reasonNoKey},
-		{"not a release", updaterConfig{version: "0.2.0", goos: "linux", goarch: "amd64", keys: key, exe: "/nowhere/librecorsa"}, true, reasonLayout},
+		{"not a release", updaterConfig{version: "0.2.0", goos: "linux", goarch: "amd64", keys: key, exe: "/nowhere/turbotrack"}, true, reasonLayout},
 	}
 	for _, c := range cases {
 		u := newUpdater(c.c)

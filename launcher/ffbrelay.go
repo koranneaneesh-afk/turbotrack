@@ -91,7 +91,7 @@ func (h *helperRun) send(line string) {
 func newFfbRelay(allowRaw, telHostRaw string, helperCmd func() (*exec.Cmd, error), noHelper *helperStatus, logf func(string, ...any)) *ffbRelay {
 	allowed, rejected := parseAllowedOrigins(allowRaw)
 	for _, bad := range rejected {
-		logf("FFB_ALLOW_ORIGIN: %q is not a web address (such as https://librecorsa.org); left out.", bad)
+		logf("FFB_ALLOW_ORIGIN: %q is not a web address (such as https://turbotrack.org); left out.", bad)
 	}
 	r := &ffbRelay{
 		allowed: allowed, helperCmd: helperCmd, noHelper: noHelper, now: time.Now, logf: logf,
@@ -199,7 +199,7 @@ func (r *ffbRelay) close() {
 func (r *ffbRelay) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	if !strings.EqualFold(req.Header.Get("Upgrade"), "websocket") {
 		r.mu.Lock()
-		body := map[string]any{"bridge": "librecorsa-ffb", "host": "launcher", "status": statusForPage(r.status)}
+		body := map[string]any{"bridge": "turbotrack-ffb", "host": "launcher", "status": statusForPage(r.status)}
 		r.mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(body)
@@ -670,8 +670,8 @@ func (c *wsConn) writeFrame(op byte, payload []byte) error {
 // ---- In the app
 
 // appAllowedOrigins are the pages the app's relay takes on top of this PC's own: the website, so someone playing on
-// librecorsa.org in their usual browser gets force feedback from the app running beside it, with no setting
-const appAllowedOrigins = "https://librecorsa.org,https://www.librecorsa.org"
+// turbotrack.org in their usual browser gets force feedback from the app running beside it, with no setting
+const appAllowedOrigins = "https://turbotrack.org,https://www.turbotrack.org"
 
 // startFfbRelay runs the relay for the app: force feedback on Windows (helper from ffbhelper.go), telemetry
 // elsewhere. FFB_ALLOW_ORIGIN and FFB_TELEMETRY_HOST work as they do for `npm run ffb`; FFB_ALLOW_ORIGIN adds to

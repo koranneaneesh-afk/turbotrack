@@ -165,7 +165,7 @@ for (const id of ids) {
   check(`${id}: strips laid, facing up, finite`, laid > 0 && facesUp(strips) && finite, `${laid} pieces, ${vertices} vertices, ${ms.toFixed(0)} ms`);
 }
 
-if (!tested) console.log('SKIP: no circuit with fitted surfaces in this copy (they are hosted on librecorsa.org only)');
+if (!tested) console.log('SKIP: no circuit with fitted surfaces in this copy (they are hosted on turbotrack.org only)');
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed`);
   process.exit(1);

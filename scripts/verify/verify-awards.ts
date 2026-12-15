@@ -134,7 +134,7 @@ async function addDriver(db: D1Database, name: string, keyHash = "hash") {
 }
 
 function apiCall(env: Env, path: string, opts: { method?: string; key?: string; body?: unknown; ip?: string } = {}) {
-  const url = new URL(`https://librecorsa.org${path}`);
+  const url = new URL(`https://turbotrack.org${path}`);
   const headers: Record<string, string> = {};
   if (opts.key !== undefined) headers.Authorization = `Bearer ${opts.key}`;
   if (opts.ip) headers["CF-Connecting-IP"] = opts.ip;
@@ -343,7 +343,7 @@ async function main(): Promise<void> {
     const boardDeps: BoardDeps = { db, ghosts: fakeR2(), eventRule: () => null, now: () => NOW };
     const ren = await renameDriver(
       boardDeps,
-      new Request("https://librecorsa.org/api/drivers/rename", {
+      new Request("https://turbotrack.org/api/drivers/rename", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ from: "Dave", to: "David", driverKey }),
@@ -880,7 +880,7 @@ async function main(): Promise<void> {
     // A rename takes the claim, and with it the badge
     const ren = await renameDriver(
       { db, ghosts: fakeR2(), eventRule: () => null, now: () => NOW },
-      new Request("https://librecorsa.org/api/drivers/rename", {
+      new Request("https://turbotrack.org/api/drivers/rename", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ from: "KhazP", to: "Alp", driverKey: makerKey }),
@@ -900,7 +900,7 @@ async function main(): Promise<void> {
       "creator: parsed, named and sorted first by the game",
       parsed?.alp.map((b) => b.type).join(",") === "creator,og" &&
         badgeLabel({ type: "creator", count: 1 }) === "Creator" &&
-        badgeDetail({ type: "creator", count: 1 }) === "Made LibreCorsa" &&
+        badgeDetail({ type: "creator", count: 1 }) === "Made Turbotrack" &&
         sortBadges(mixed).map((b) => b.type).join(",") === "creator,weekly_gold,og",
     );
     check("creator: roomNameBadges drops it and keeps the rest", roomNameBadges(mixed).map((b) => b.type).join(",") === "og,weekly_gold");

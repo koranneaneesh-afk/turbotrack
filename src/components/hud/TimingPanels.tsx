@@ -23,7 +23,7 @@ import {
   sectorDone,
   type LapMark,
 } from "./hud-format";
-import { LibreCorsaMark } from "../ui/LibreCorsaLogo";
+import { TurbotrackMark } from "../ui/TurbotrackLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/icons/Icon";
 import { CompoundGlyph } from "@/components/ui/badges/CompoundBadge";
@@ -208,7 +208,7 @@ export const TowerRows: React.FC<{
   );
 };
 
-/** Race order (LibreCorsa telemetry timing tower): position, class/livery bar, driver code, gaps and last laps */
+/** Race order (Turbotrack telemetry timing tower): position, class/livery bar, driver code, gaps and last laps */
 export const TimingTower: React.FC<{ race: RaceStatus; trackCode?: string; gaps?: "interval" | "leader" }> = ({ race, trackCode, gaps }) => {
   const tx = useTranslations("hud.timingPanels.tower");
   const region = useMemo(() => tx("region"), [tx]);
@@ -228,7 +228,7 @@ export const TimingTower: React.FC<{ race: RaceStatus; trackCode?: string; gaps?
     <section aria-label={region} className={`w-[264px] overflow-hidden rounded-lc-tile ${HUD_GLASS}`}>
       {/* Pitboard header: mark, lap of laps, position and track code */}
       <div className="flex h-11 items-center gap-2.5 rounded-t-lc-tile rounded-b-lc-row bg-lc-chalk pe-3 ps-2 text-lc-void">
-        <LibreCorsaMark className="h-7 w-7 shrink-0" />
+        <TurbotrackMark className="h-7 w-7 shrink-0" />
         {final ? (
           <span className="lc-disp flex flex-1 items-center gap-1.5 text-[18px] leading-none">
             <FlagIcon flag="chequered" size={18} className="shrink-0" />

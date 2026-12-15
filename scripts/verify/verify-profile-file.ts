@@ -59,21 +59,21 @@ const WEBSITE: Record<string, string> = {
   "bugesera.track": "rbr",
   "bugesera.tyreSetup.amg-gt3": "{\"p\":1}",
   "lc.garage.presets.amg-gt3": "[]",
-  "librecorsa.career": "{\"round\":3}",
-  "librecorsa.raceHistory": "[]",
+  "turbotrack.career": "{\"round\":3}",
+  "turbotrack.raceHistory": "[]",
   [FFB_POLARITY_V2_KEY]: "1",
   [SPOTTER_DEFAULT_OFF_V2_KEY]: "1",
   "bugesera.onboarded": "1",
-  "librecorsa.ownRules": "{}",
+  "turbotrack.ownRules": "{}",
   // Stay behind
   "bugesera.driverKey": KEY,
   "bugesera.turn": "turn:secret",
   "lc.roomHostToken": "host-token",
-  "librecorsa.adminKey": "admin",
-  "librecorsa.syncState": "{}",
+  "turbotrack.adminKey": "admin",
+  "turbotrack.syncState": "{}",
   "bugesera.gpu": "x",
-  "librecorsa.mods.disabled": "[]",
-  "librecorsa.ai-learn.v1.rbr.gt3.ai1": "{}",
+  "turbotrack.mods.disabled": "[]",
+  "turbotrack.ai-learn.v1.rbr.gt3.ai1": "{}",
   "someone.else": "y",
 };
 
@@ -86,15 +86,15 @@ function collecting(): void {
     "bugesera.track",
     "bugesera.tyreSetup.amg-gt3",
     "lc.garage.presets.amg-gt3",
-    "librecorsa.career",
-    "librecorsa.raceHistory",
+    "turbotrack.career",
+    "turbotrack.raceHistory",
     FFB_POLARITY_V2_KEY,
     SPOTTER_DEFAULT_OFF_V2_KEY,
     "bugesera.onboarded",
-    "librecorsa.ownRules",
+    "turbotrack.ownRules",
   ].sort();
   check("collect: the settings, progress and their marks", JSON.stringify(carried) === JSON.stringify(want), carried.join(", "));
-  for (const k of ["bugesera.driverKey", "bugesera.turn", "lc.roomHostToken", "librecorsa.adminKey", "librecorsa.syncState", "bugesera.gpu", "librecorsa.mods.disabled", "librecorsa.ai-learn.v1.rbr.gt3.ai1", "someone.else"]) {
+  for (const k of ["bugesera.driverKey", "bugesera.turn", "lc.roomHostToken", "turbotrack.adminKey", "turbotrack.syncState", "bugesera.gpu", "turbotrack.mods.disabled", "turbotrack.ai-learn.v1.rbr.gt3.ai1", "someone.else"]) {
     check(`collect: ${k} stays on the device`, !(k in entries));
   }
 }
@@ -107,9 +107,9 @@ function reading(): void {
       "bugesera.driverKey": OTHER_KEY,
       "bugesera.turn": "turn:evil",
       "lc.roomHostToken": "t",
-      "librecorsa.adminKey": "a",
-      "librecorsa.syncState": "{}",
-      "librecorsa.career": 5,
+      "turbotrack.adminKey": "a",
+      "turbotrack.syncState": "{}",
+      "turbotrack.career": 5,
       "bugesera.track": null,
       "unknown.key": "z",
     }),
@@ -121,9 +121,9 @@ function reading(): void {
 
   const old = readProfileEntries({ [SETTINGS_KEY]: "{}", [SPOTTER_DEFAULT_OFF_V2_KEY]: "1" }) ?? {};
   check("read: settings saved before the force migration take its mark off", FFB_POLARITY_V2_KEY in old && old[FFB_POLARITY_V2_KEY] === null && old[SPOTTER_DEFAULT_OFF_V2_KEY] === "1");
-  check("read: settings without own rules take this device's off", "librecorsa.ownRules" in old && old["librecorsa.ownRules"] === null);
+  check("read: settings without own rules take this device's off", "turbotrack.ownRules" in old && old["turbotrack.ownRules"] === null);
   const noSettings = readProfileEntries({ "bugesera.vehicle": "lc25" }) ?? {};
-  check("read: no settings, no marks touched", !(FFB_POLARITY_V2_KEY in noSettings) && !("librecorsa.ownRules" in noSettings));
+  check("read: no settings, no marks touched", !(FFB_POLARITY_V2_KEY in noSettings) && !("turbotrack.ownRules" in noSettings));
 }
 
 function applying(): void {
@@ -134,7 +134,7 @@ function applying(): void {
   const before = { "bugesera.vehicle": "lc25", "bugesera.track": "monaco" };
   // Room for the car's longer name, not for the career after it
   const full = memoryStorage(before, 50);
-  const refused = applyProfileEntries(full, { "bugesera.vehicle": "amg-gt3", "bugesera.track": "rbr", "librecorsa.career": "{\"round\":3}" });
+  const refused = applyProfileEntries(full, { "bugesera.vehicle": "amg-gt3", "bugesera.track": "rbr", "turbotrack.career": "{\"round\":3}" });
   check(
     "apply: a refused write puts everything back",
     !refused && JSON.stringify(Object.fromEntries(full.data)) === JSON.stringify(before),
@@ -160,8 +160,8 @@ async function importing(): Promise<void> {
   (globalThis as { localStorage?: unknown }).localStorage = storage;
   const { importDriverKeyFile } = await import("../../src/lib/net/driver-key");
   const fileOf = (body: unknown, pad = 0) => new File([JSON.stringify(body) + " ".repeat(pad)], "f.json", { type: "application/json" });
-  const keyFile = { type: "librecorsa-driver-key", version: 1, name: "Alice", code: "ALI", key: KEY };
-  const save = profileFileBody({ "bugesera.vehicle": "amg-gt3", "librecorsa.career": "{\"round\":3}" }, "Alice", "ALI", OTHER_KEY);
+  const keyFile = { type: "turbotrack-driver-key", version: 1, name: "Alice", code: "ALI", key: KEY };
+  const save = profileFileBody({ "bugesera.vehicle": "amg-gt3", "turbotrack.career": "{\"round\":3}" }, "Alice", "ALI", OTHER_KEY);
 
   let res = await importDriverKeyFile(fileOf(keyFile));
   check("import: a key file", res.ok && !("restored" in res && res.restored) && storage.data.get("bugesera.driverKey") === KEY);
@@ -172,14 +172,14 @@ async function importing(): Promise<void> {
   res = await importDriverKeyFile(fileOf(save), true);
   check(
     "import: key only takes the Save all file's key and nothing else",
-    res.ok && !res.restored && storage.data.get("bugesera.driverKey") === OTHER_KEY && !storage.data.has("librecorsa.career"),
+    res.ok && !res.restored && storage.data.get("bugesera.driverKey") === OTHER_KEY && !storage.data.has("turbotrack.career"),
   );
 
   storage.data.set("bugesera.driverKey", KEY);
   res = await importDriverKeyFile(fileOf(save));
   check(
     "import: a Save all file writes its entries and key",
-    res.ok && res.restored === true && res.name === "Alice" && storage.data.get("librecorsa.career") === "{\"round\":3}" && storage.data.get("bugesera.driverKey") === OTHER_KEY,
+    res.ok && res.restored === true && res.name === "Alice" && storage.data.get("turbotrack.career") === "{\"round\":3}" && storage.data.get("bugesera.driverKey") === OTHER_KEY,
   );
 
   storage.data.set("bugesera.driverKey", KEY);
@@ -216,7 +216,7 @@ async function appWording(): Promise<void> {
   const g = globalThis as { window?: unknown; fetch: typeof fetch };
   g.window = { location: { hostname: "127.0.0.1" } };
   const realFetch = g.fetch;
-  g.fetch = (async () => new Response(JSON.stringify({ app: "librecorsa-launcher", imports: true, session: true }), { status: 200 })) as typeof fetch;
+  g.fetch = (async () => new Response(JSON.stringify({ app: "turbotrack-launcher", imports: true, session: true }), { status: 200 })) as typeof fetch;
   try {
     check("words: name taken before the launcher answered", boardWords(taken) === en.board.errors.nameTaken, boardWords(taken));
     check("words: the launcher answers", await desktopApp());

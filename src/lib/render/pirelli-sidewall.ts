@@ -40,7 +40,7 @@ let loadStarted = false;
 
 /** Fetches the sidewall texture (once); every tyre with the sidewall shows it as it arrives */
 export function loadSidewallTexture(): void {
-  // The artwork is hosted on librecorsa.org only (`hosted-content.ts`); a clone keeps the tyres' own sidewall
+  // The artwork is hosted on turbotrack.org only (`hosted-content.ts`); a clone keeps the tyres' own sidewall
   if (loadStarted || typeof window === "undefined" || !HOSTED_CONTENT) return;
   loadStarted = true;
   new THREE.TextureLoader().load(

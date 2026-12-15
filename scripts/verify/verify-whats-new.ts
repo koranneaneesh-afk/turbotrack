@@ -133,7 +133,7 @@ const hub = readFileSync(HOME_HUB_PATH, "utf8");
 const tabOrderMatch = /id:\s*"cars"[\s\S]*?id:\s*"whats-new"[\s\S]*?id:\s*"about"/.test(hub);
 check("HomeHub places What's new between Cars and About", tabOrderMatch);
 check("HomeHub uses cyan (lc-cyan, #00E5FF) for unread dot", (hub.includes("bg-lc-cyan") || hub.includes("#00E5FF")) && hub.includes("UNREAD_DOT"));
-check("seen state is stored under librecorsa.whatsNewSeen", WHATS_NEW_SEEN_KEY === "librecorsa.whatsNewSeen");
+check("seen state is stored under turbotrack.whatsNewSeen", WHATS_NEW_SEEN_KEY === "turbotrack.whatsNewSeen");
 check("HomeHub reads and writes the shared seen state", hub.includes('from "@/lib/whats-new-seen"') && !hub.includes("localStorage.setItem(WHATS_NEW"));
 
 // The fingerprint: empty for no notes, the same for the same notes, new when a day is added or updated

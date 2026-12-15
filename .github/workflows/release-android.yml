@@ -1,6 +1,6 @@
 name: Release Android
 
-# The Android app (android/, a Trusted Web Activity that opens librecorsa.org/play), built as a signed APK and
+# The Android app (android/, a Trusted Web Activity that opens turbotrack.org/play), built as a signed APK and
 # published on its own release. Its releases are never marked latest: the desktop app updates itself from the
 # repository's latest release (launcher/update.go), so the latest is always the desktop app's.
 
@@ -35,10 +35,10 @@ jobs:
         shell: bash
         env:
           INPUT_VERSION: ${{ inputs.version }}
-          KEYSTORE_B64: ${{ secrets.LIBRECORSA_ANDROID_KEYSTORE_BASE64 }}
-          LIBRECORSA_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.LIBRECORSA_ANDROID_KEYSTORE_PASSWORD }}
-          LIBRECORSA_ANDROID_KEY_ALIAS: ${{ secrets.LIBRECORSA_ANDROID_KEY_ALIAS }}
-          LIBRECORSA_ANDROID_KEY_PASSWORD: ${{ secrets.LIBRECORSA_ANDROID_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.TURBOTRACK_ANDROID_KEYSTORE_BASE64 }}
+          TURBOTRACK_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.TURBOTRACK_ANDROID_KEYSTORE_PASSWORD }}
+          TURBOTRACK_ANDROID_KEY_ALIAS: ${{ secrets.TURBOTRACK_ANDROID_KEY_ALIAS }}
+          TURBOTRACK_ANDROID_KEY_PASSWORD: ${{ secrets.TURBOTRACK_ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           if [ -n "${JAVA_HOME_21_X64:-}" ]; then
@@ -57,9 +57,9 @@ jobs:
           if [ -z "$VERSION" ]; then
             echo "No version given: android/app/build.gradle's default"
           elif [[ "$VERSION" =~ ^([0-9]{1,3})\.([0-9]{1,2})\.([0-9]{1,2})(-[0-9A-Za-z.-]+)?$ ]]; then
-            export LIBRECORSA_ANDROID_VERSION_NAME="$VERSION"
-            export LIBRECORSA_ANDROID_VERSION_CODE="$((10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} * 100 + 10#${BASH_REMATCH[3]}))"
-            echo "Android version $LIBRECORSA_ANDROID_VERSION_NAME (versionCode $LIBRECORSA_ANDROID_VERSION_CODE)"
+            export TURBOTRACK_ANDROID_VERSION_NAME="$VERSION"
+            export TURBOTRACK_ANDROID_VERSION_CODE="$((10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} * 100 + 10#${BASH_REMATCH[3]}))"
+            echo "Android version $TURBOTRACK_ANDROID_VERSION_NAME (versionCode $TURBOTRACK_ANDROID_VERSION_CODE)"
           else
             echo "::error::$VERSION is not a version (MAJOR.MINOR.PATCH, minor and patch below 100)"
             exit 1
@@ -69,12 +69,12 @@ jobs:
           SIGNED=0
           trap 'rm -f "${KEYSTORE_FILE:-}"' EXIT
 
-          if [ -n "${KEYSTORE_B64:-}" ] && [ -n "${LIBRECORSA_ANDROID_KEYSTORE_PASSWORD:-}" ] \
-            && [ -n "${LIBRECORSA_ANDROID_KEY_ALIAS:-}" ] && [ -n "${LIBRECORSA_ANDROID_KEY_PASSWORD:-}" ]; then
-            KEYSTORE_FILE="$RUNNER_TEMP/librecorsa-upload.jks"
+          if [ -n "${KEYSTORE_B64:-}" ] && [ -n "${TURBOTRACK_ANDROID_KEYSTORE_PASSWORD:-}" ] \
+            && [ -n "${TURBOTRACK_ANDROID_KEY_ALIAS:-}" ] && [ -n "${TURBOTRACK_ANDROID_KEY_PASSWORD:-}" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/turbotrack-upload.jks"
             printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
             chmod 600 "$KEYSTORE_FILE"
-            export LIBRECORSA_ANDROID_KEYSTORE="$KEYSTORE_FILE"
+            export TURBOTRACK_ANDROID_KEYSTORE="$KEYSTORE_FILE"
             SIGNED=1
           fi
 
@@ -87,10 +87,10 @@ jobs:
             SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
             APKSIGNER="$(ls -1 "$SDK_ROOT"/build-tools/*/apksigner | sort -V | tail -n 1)"
             "$APKSIGNER" verify --verbose "$APK"
-            cp "$APK" "dist/LibreCorsa-${VERSION:-dev}-android.apk"
+            cp "$APK" "dist/Turbotrack-${VERSION:-dev}-android.apk"
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Android signing secrets (LIBRECORSA_ANDROID_KEYSTORE_BASE64, LIBRECORSA_ANDROID_KEYSTORE_PASSWORD, LIBRECORSA_ANDROID_KEY_ALIAS, LIBRECORSA_ANDROID_KEY_PASSWORD) are unset; skipping unsigned APK upload because Android cannot install unsigned APKs."
+            echo "::warning::Android signing secrets (TURBOTRACK_ANDROID_KEYSTORE_BASE64, TURBOTRACK_ANDROID_KEYSTORE_PASSWORD, TURBOTRACK_ANDROID_KEY_ALIAS, TURBOTRACK_ANDROID_KEY_PASSWORD) are unset; skipping unsigned APK upload because Android cannot install unsigned APKs."
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -133,7 +133,7 @@ jobs:
           name: android-apk
 
       # A signed SLSA build provenance attestation for the APK, so anyone can check it came from this workflow at this
-      # tag: gh attestation verify <file> -R librecorsa/librecorsa
+      # tag: gh attestation verify <file> -R turbotrack/turbotrack
       # A failure here leaves the release to go out without it rather than stopping the release.
       - name: Attest build provenance
         continue-on-error: true
@@ -152,6 +152,6 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --latest=false \
-            --title "LibreCorsa for Android ($GITHUB_REF_NAME)" \
+            --title "Turbotrack for Android ($GITHUB_REF_NAME)" \
             --notes-file android/release-notes.md \
             --generate-notes

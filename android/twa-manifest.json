@@ -1,8 +1,8 @@
 {
-  "packageId": "org.librecorsa.app",
-  "host": "librecorsa.org",
-  "name": "LibreCorsa",
-  "launcherName": "LibreCorsa",
+  "packageId": "org.turbotrack.app",
+  "host": "turbotrack.org",
+  "name": "Turbotrack",
+  "launcherName": "Turbotrack",
   "display": "fullscreen-sticky",
   "themeColor": "#08090D",
   "themeColorDark": "#08090D",
@@ -13,12 +13,12 @@
   "backgroundColor": "#08090D",
   "enableNotifications": false,
   "startUrl": "/play",
-  "iconUrl": "https://librecorsa.org/branding/icon-512.png",
-  "maskableIconUrl": "https://librecorsa.org/branding/icon-maskable-512.png",
-  "monochromeIconUrl": "https://librecorsa.org/branding/icon-monochrome-512.png",
+  "iconUrl": "https://turbotrack.org/branding/icon-512.png",
+  "maskableIconUrl": "https://turbotrack.org/branding/icon-maskable-512.png",
+  "monochromeIconUrl": "https://turbotrack.org/branding/icon-monochrome-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "../../_android-signing/librecorsa-upload.jks",
+    "path": "../../_android-signing/turbotrack-upload.jks",
     "alias": "upload"
   },
   "appVersionName": "0.2.0",
@@ -27,18 +27,18 @@
     {
       "name": "Drive",
       "shortName": "Drive",
-      "url": "https://librecorsa.org/play",
-      "chosenIconUrl": "https://librecorsa.org/branding/icon-192.png"
+      "url": "https://turbotrack.org/play",
+      "chosenIconUrl": "https://turbotrack.org/branding/icon-192.png"
     },
     {
       "name": "Weekly & Boards",
       "shortName": "Boards",
-      "url": "https://librecorsa.org/",
-      "chosenIconUrl": "https://librecorsa.org/branding/icon-192.png"
+      "url": "https://turbotrack.org/",
+      "chosenIconUrl": "https://turbotrack.org/branding/icon-192.png"
     }
   ],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://librecorsa.org/manifest.webmanifest",
+  "webManifestUrl": "https://turbotrack.org/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -47,7 +47,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://librecorsa.org/",
+  "fullScopeUrl": "https://turbotrack.org/",
   "minSdkVersion": 24,
   "orientation": "landscape",
   "fingerprints": [

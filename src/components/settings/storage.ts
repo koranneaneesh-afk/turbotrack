@@ -5,18 +5,18 @@ import { defaultPlayerSettings, type PlayerSettings } from "@/lib/settings/playe
  * Everything the game keeps in this browser, for Settings > Profile and data. Keys are listed by what they hold; the
  * clear also sweeps any other key under the game's three prefixes, so a key added later is not left behind.
  */
-export const STORAGE_PREFIXES = ["bugesera.", "librecorsa.", "lc."] as const;
+export const STORAGE_PREFIXES = ["bugesera.", "turbotrack.", "lc."] as const;
 
 /**
  * Under a game prefix but not the player's game data: the key older builds of the admin page kept for their tab
  * (`src/app/admin` now keeps it in memory only; a tab opened before that may still hold it until it closes)
  */
-const NOT_GAME_DATA: readonly string[] = ["librecorsa.adminKey"];
+const NOT_GAME_DATA: readonly string[] = ["turbotrack.adminKey"];
 
 /** The IndexedDB database of lap history and ghosts (`src/lib/sim/ghost-store.ts`) */
 export const LAP_DATABASE = "bugesera-laps";
 /** The IndexedDB database an earlier build kept the last lap finished in (now in the lap database): cleared with the rest */
-export const LATEST_LAP_DATABASE = "librecorsa-latest-laps";
+export const LATEST_LAP_DATABASE = "turbotrack-latest-laps";
 
 export const STORAGE_KEYS: readonly { key: string; holds: string }[] = [
   { key: "bugesera.settings.v1", holds: "every setting" },
@@ -37,19 +37,19 @@ export const STORAGE_KEYS: readonly { key: string; holds: string }[] = [
   { key: "lc.streamerMode", holds: "streamer mode (room codes hidden)" },
   { key: "lc.boardBest", holds: "best online lap per board" },
   { key: "lc.challengeBest", holds: "best weekly challenge lap" },
-  { key: "librecorsa.carSkins", holds: "livery per car" },
-  { key: "librecorsa.boardFilters", holds: "online leaderboard filter toggles" },
-  { key: "librecorsa.f1ModPhysics", holds: "physics model of the ported cars" },
-  { key: "librecorsa.raceHistory", holds: "race history" },
-  { key: "librecorsa.driverStats", holds: "driver totals: time driven, distance and races" },
-  { key: "librecorsa.career", holds: "careers" },
-  { key: "librecorsa.supportPrompt", holds: "the note after a drive: when it last showed and what it named" },
-  { key: "librecorsa.signInHintShown", holds: "the lap card's sign-in note has shown" },
-  { key: "librecorsa.ai-learn.v1.<circuit>.<class>.<driver>", holds: "what the AI learnt per corner" },
-  { key: "librecorsa.simMode", holds: "simulation thread (URL flag)" },
-  { key: "librecorsa.lc26Engine", holds: "engine model (URL flag)" },
-  { key: "librecorsa.vf26Engine", holds: "older engine model key, read once" },
-  { key: "librecorsa.syncState", holds: "when each synced value last changed, and the last account sync" },
+  { key: "turbotrack.carSkins", holds: "livery per car" },
+  { key: "turbotrack.boardFilters", holds: "online leaderboard filter toggles" },
+  { key: "turbotrack.f1ModPhysics", holds: "physics model of the ported cars" },
+  { key: "turbotrack.raceHistory", holds: "race history" },
+  { key: "turbotrack.driverStats", holds: "driver totals: time driven, distance and races" },
+  { key: "turbotrack.career", holds: "careers" },
+  { key: "turbotrack.supportPrompt", holds: "the note after a drive: when it last showed and what it named" },
+  { key: "turbotrack.signInHintShown", holds: "the lap card's sign-in note has shown" },
+  { key: "turbotrack.ai-learn.v1.<circuit>.<class>.<driver>", holds: "what the AI learnt per corner" },
+  { key: "turbotrack.simMode", holds: "simulation thread (URL flag)" },
+  { key: "turbotrack.lc26Engine", holds: "engine model (URL flag)" },
+  { key: "turbotrack.vf26Engine", holds: "older engine model key, read once" },
+  { key: "turbotrack.syncState", holds: "when each synced value last changed, and the last account sync" },
 ];
 
 /**

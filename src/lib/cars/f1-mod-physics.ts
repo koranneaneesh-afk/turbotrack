@@ -14,7 +14,7 @@ export const F1_MOD_PHYSICS_OPTIONS: readonly { id: F1ModPhysics; title: string;
   { id: "lc26", title: "LC26 Prototype", sub: "The Prototype's car · active aero" },
 ];
 
-const STORAGE_KEY = "librecorsa.f1ModPhysics";
+const STORAGE_KEY = "turbotrack.f1ModPhysics";
 const DEFAULT: F1ModPhysics = "f12026-car";
 
 const isF1ModPhysics = (v: unknown): v is F1ModPhysics => v === "f12026-car" || v === "lc26";

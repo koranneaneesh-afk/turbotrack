@@ -277,7 +277,7 @@ check('every livery id across the whole list is unique, original and trademark-f
   const ids = new Set(LIVERIES.map((l) => l.id));
   assert.equal(ids.size, LIVERIES.length, 'duplicate livery id');
   assert.equal(LIVERIES.length, 20, `expected 20 original liveries (3 house + 11 grid2026 + 6 retro), got ${LIVERIES.length}`);
-  assert.equal(LIVERIES[0].id, 'librecorsa');
+  assert.equal(LIVERIES[0].id, 'turbotrack');
   assert.equal(LIVERIES[1].id, 'aurora');
   assert.equal(LIVERIES[2].id, 'verdant');
   assert.ok(!LIVERIES.some((l) => (l.id as string) === 'oracle_red_bull'), 'oracle_red_bull must be removed');
@@ -305,7 +305,7 @@ check('custom colour picker builds, resolves, sanitizes and persists cleanly', (
     { id: resolved.id, primary: resolved.primary, secondary: resolved.secondary, accent: resolved.accent },
     { id: 'custom', primary: '#12ab34', secondary: '#0a0b0c', accent: '#ff8800' },
   );
-  assert.equal(resolveLivery('nonexistent_livery', custom).id, 'librecorsa');
+  assert.equal(resolveLivery('nonexistent_livery', custom).id, 'turbotrack');
 
   const sanitized = sanitizeCustomLivery({ primary: 'red', secondary: '#112233', accent: 42 });
   assert.equal(sanitized.primary, DEFAULT_CUSTOM_LIVERY.primary);

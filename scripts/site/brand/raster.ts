@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { EMBLEM_TIGHT_VIEWBOX } from "../../../src/components/ui/logo/geometry";
 import { emblemMarkup, svgDoc, type EmblemDetail, type EmblemKind } from "./svg";
 
-const TITLE = "LibreCorsa";
+const TITLE = "Turbotrack";
 /** The emblem's drawn extent in the tight view box, 118 units */
 export const EMBLEM_TIGHT = Number(EMBLEM_TIGHT_VIEWBOX.split(" ")[2]);
 

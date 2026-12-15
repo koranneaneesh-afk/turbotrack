@@ -1,5 +1,5 @@
 """
-Outlines the LIBRECORSA wordmark and the tagline from the fonts the app ships, so no rendition of the logo needs a
+Outlines the TURBOTRACK wordmark and the tagline from the fonts the app ships, so no rendition of the logo needs a
 webfont. Run it with the system Python (fontTools 4.62) after changing the wordmark's face, tracking or slant:
 
     python3 -I scripts/site/brand/outline-text.py

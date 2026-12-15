@@ -1,7 +1,7 @@
 /**
  * The layout of a circuit's `track_data.json`, which every circuit shares. Written out as the default circuit's file
  * (RISE Motordrome's short lap) reads, from when that file was bundled with the game and its JSON was the schema; every
- * circuit is hosted on librecorsa.org now, so none is in the repository to read it from. The fields newer circuits add
+ * circuit is hosted on turbotrack.org now, so none is in the repository to read it from. The fields newer circuits add
  * are in `TrackMetaExtras` (track-data.ts).
  */
 

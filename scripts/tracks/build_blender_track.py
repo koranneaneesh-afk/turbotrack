@@ -1,5 +1,5 @@
 """
-A circuit modelled in Blender → LibreCorsa track (public/tracks/<id>/track_data.json + <id>.glb), without Assetto Corsa.
+A circuit modelled in Blender → Turbotrack track (public/tracks/<id>/track_data.json + <id>.glb), without Assetto Corsa.
 
     python -P scripts/tracks/build_blender_track.py <id> --glb path/to/circuit.glb [--settings circuit.json]
         [--no-glb] [--no-line-opt | --light-lines] [--no-compress] [--max-tex 2048]

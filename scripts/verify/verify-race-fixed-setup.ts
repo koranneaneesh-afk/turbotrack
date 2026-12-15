@@ -85,7 +85,7 @@ function racesOf(now: () => number) {
 }
 
 const socketRequest = (peer: string, tok: string) =>
-  new Request(`https://librecorsa.org/api/races/next?peer=${peer}&token=${tok}&v=${V}&sched=${RACE_SCHEDULE_VERSION}`, { headers: { Upgrade: 'websocket' } });
+  new Request(`https://turbotrack.org/api/races/next?peer=${peer}&token=${tok}&v=${V}&sched=${RACE_SCHEDULE_VERSION}`, { headers: { Upgrade: 'websocket' } });
 
 async function main() {
   // --- The rule ---
@@ -173,7 +173,7 @@ async function main() {
     const meta2 = r.objectOf(raceObjectName(SLOT_S, fixedRace.index, 2)).state.store.get('meta') as { pair?: ScheduledRace } | undefined;
     check(`Split 2 (car ${seats + 1} on) runs the car's own setup too`, inS2.length === 2 && meta2?.pair?.fixedSetup === true && parseScheduledRace(w2?.race)?.fixedSetup === true, `${inS2.length} cars`);
     // The look ahead: the races list says which races run a fixed setup
-    const ahead = await raceWaiting(r.ns, SLOT_S, new URL('https://librecorsa.org/api/races/waiting'), fixedRace.startsMs - 10 * 60_000);
+    const ahead = await raceWaiting(r.ns, SLOT_S, new URL('https://turbotrack.org/api/races/waiting'), fixedRace.startsMs - 10 * 60_000);
     const read = parseRaceWaiting({ ...ahead, now: Date.now() });
     const flags = (read?.races ?? []).map((x) => x.fixedSetup === true);
     check('the Races card\'s list says it of each race (the :00 race only)', flags.length >= 2 && flags[0] === true && flags.slice(1, 4).every((f) => !f), flags.join(','));

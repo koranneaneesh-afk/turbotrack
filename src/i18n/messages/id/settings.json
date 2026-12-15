@@ -613,7 +613,7 @@
         "blue": "Biru"
       },
       "offCar": "Hanya LC26 dan LC25",
-      "offCopy": "Hanya di librecorsa.org dan di aplikasi"
+      "offCopy": "Hanya di turbotrack.org dan di aplikasi"
     },
     "helmetCam": {
       "label": "Kamera helm",
@@ -1145,18 +1145,18 @@
       "clearBody": "Menghapus secara permanen semua pengaturan, kunci pembalap, lap, ghost, dan setup dari browser ini, lalu memuat ulang. Perangkat yang sudah masuk dikeluarkan dari akunnya lebih dulu; akun dan simpanan cloud-nya tetap ada.",
       "steam": "Steam",
       "steamLibrary": "Pustaka Steam",
-      "steamHint": "Menambahkan LibreCorsa ke pustaka Steam-mu sebagai permainan non-Steam, lengkap dengan sampul, latar, logo, dan ikonnya.",
+      "steamHint": "Menambahkan Turbotrack ke pustaka Steam-mu sebagai permainan non-Steam, lengkap dengan sampul, latar, logo, dan ikonnya.",
       "steamAdd": "Tambahkan ke Steam",
-      "steamInLibrary": "LibreCorsa sudah ada di pustaka Steam-mu. “Perbarui gambar” memasang kembali sampul, latar, logo, dan ikonnya.",
+      "steamInLibrary": "Turbotrack sudah ada di pustaka Steam-mu. “Perbarui gambar” memasang kembali sampul, latar, logo, dan ikonnya.",
       "steamUpdateArt": "Perbarui gambar",
-      "steamOtherCopy": "Pustaka Steam-mu berisi LibreCorsa dari folder lain. “Perbarui di Steam” mengarahkannya ke sini, lengkap dengan gambarnya.",
+      "steamOtherCopy": "Pustaka Steam-mu berisi Turbotrack dari folder lain. “Perbarui di Steam” mengarahkannya ke sini, lengkap dengan gambarnya.",
       "steamUpdateEntry": "Perbarui di Steam",
-      "steamAdded": "Ditambahkan. Buka Steam untuk menemukan LibreCorsa di pustakamu.",
+      "steamAdded": "Ditambahkan. Buka Steam untuk menemukan Turbotrack di pustakamu.",
       "steamUpdated": "Diperbarui di Steam, lengkap dengan gambarnya.",
       "steamRunning": "Keluar dari Steam sepenuhnya dulu, lalu tekan lagi: Steam menulis ulang pustakanya saat ditutup.",
-      "steamFailed": "LibreCorsa tidak dapat ditambahkan ke Steam: {error}",
-      "steamMoveApp": "Pindahkan LibreCorsa ke Aplikasi dulu: sampai saat itu, macOS menjalankannya dari salinan sementara yang nanti hilang.",
-      "identityKeyHintApp": "Menandatangani lap daring. Pernah mengemudi di librecorsa.org? Pilih Simpan semua di bagian Data di sana, lalu muat file-nya di sini dengan Muat",
+      "steamFailed": "Turbotrack tidak dapat ditambahkan ke Steam: {error}",
+      "steamMoveApp": "Pindahkan Turbotrack ke Aplikasi dulu: sampai saat itu, macOS menjalankannya dari salinan sementara yang nanti hilang.",
+      "identityKeyHintApp": "Menandatangani lap daring. Pernah mengemudi di turbotrack.org? Pilih Simpan semua di bagian Data di sana, lalu muat file-nya di sini dengan Muat",
       "saveAllLabel": "Pengaturan dan progres",
       "saveAllHint": "Pengaturan, setup, livery, karier, dan riwayat balapan, beserta kunci pembalapmu, dalam satu file. Muat membukanya di aplikasi desktop atau browser lain",
       "saveAll": "Simpan semua",
@@ -1198,7 +1198,7 @@
       "createLabel": "Buat akun dengan passkey",
       "createHint": "Tanpa cara masuk lain",
       "create": "Buat",
-      "needsBrowserCode": "Masuk dengan {providers} membutuhkan browser. Masuk di librecorsa.org/account, pilih Tampilkan kode, lalu ketik di sini.",
+      "needsBrowserCode": "Masuk dengan {providers} membutuhkan browser. Masuk di turbotrack.org/account, pilih Tampilkan kode, lalu ketik di sini.",
       "needsBrowser": "Masuk dengan {providers} membutuhkan browser."
     },
     "signedIn": {
@@ -1240,7 +1240,7 @@
       "combinePasskey": "Gabungkan dengan akun yang punya passkey",
       "combinePasskeyHint": "Nama, perangkat, dan simpanannya masuk ke akun ini",
       "usePasskey": "Pakai passkey",
-      "desktopOthers": "Cara masuk lain bisa ditambahkan di librecorsa.org/account lewat browser."
+      "desktopOthers": "Cara masuk lain bisa ditambahkan di turbotrack.org/account lewat browser."
     },
     "devices": {
       "title": "Perangkat",

@@ -1,18 +1,18 @@
 # Third-party notices
 
-LibreCorsa is licensed under the GNU Affero General Public License v3.0 (see `LICENSE`). Some of its code is derived
+Turbotrack is licensed under the GNU Affero General Public License v3.0 (see `LICENSE`). Some of its code is derived
 from other open-source projects. Each is listed here with its copyright notice and licence, as those licences ask.
 
 ## HUD layouts
 
 Six of the in-race HUD layouts (Settings > Display > HUD, under Third-party) recreate the look and layout of other
-open-source HUD projects. Each was rewritten for LibreCorsa in React and TypeScript and reads LibreCorsa's own
-telemetry; parts of the source projects that have no counterpart in LibreCorsa were left out. No images, icons, fonts
-or logos from these projects are included: the layouts use LibreCorsa's own fonts and icons.
+open-source HUD projects. Each was rewritten for Turbotrack in React and TypeScript and reads Turbotrack's own
+telemetry; parts of the source projects that have no counterpart in Turbotrack were left out. No images, icons, fonts
+or logos from these projects are included: the layouts use Turbotrack's own fonts and icons.
 
 One more layout under Third-party, Grand Prix by adamikoo (`src/components/hud/styles/GrandPrixHud.tsx`), is not a
-recreation of another project: adamikoo designed it for LibreCorsa and contributed it in pull request #162
-(https://github.com/librecorsa/librecorsa/pull/162).
+recreation of another project: adamikoo designed it for Turbotrack and contributed it in pull request #162
+(https://github.com/turbotrack/turbotrack/pull/162).
 
 ### TinyPedal
 
@@ -22,10 +22,10 @@ recreation of another project: adamikoo designed it for LibreCorsa and contribut
 - Source: https://github.com/TinyPedal/TinyPedal, Copyright (C) 2022-2026 TinyPedal developers
 - Licence: GNU General Public License v3.0 or later (GPL-3.0-or-later). Section 13 of the GPL v3 and of the GNU
   AGPL v3 lets the two be combined: this layout stays under the GPL v3's terms (full text in the Blocks section
-  below), and LibreCorsa as a whole is under the AGPL v3. None of TinyPedal's image or icon assets (licensed
+  below), and Turbotrack as a whole is under the AGPL v3. None of TinyPedal's image or icon assets (licensed
   CC BY-SA 4.0) are included.
-- Modified 6 December 2026 for LibreCorsa: rewritten from Python/PySide to React and TypeScript, reading
-  LibreCorsa's telemetry, with per-widget toggles in Settings > Display > HUD. It keeps the session strip,
+- Modified 6 December 2026 for Turbotrack: rewritten from Python/PySide to React and TypeScript, reading
+  Turbotrack's telemetry, with per-widget toggles in Settings > Display > HUD. It keeps the session strip,
   relative and standings tables, timing and sector bars, deltabest bar, flag bar, gear/speed/RPM/battery cluster,
   RPM shift LEDs, live trailing input graph, dual-column vertical pedals, steering wheel and angle meter, onboard
   electronics strip, electric motor readout, fuel calculator matrix, 4-corner I/M/O tyre thermal grid with wear,
@@ -163,8 +163,8 @@ SOFTWARE.
 - Layout: Blocks by C1XTZ, `src/components/hud/styles/BlocksHud.tsx`
 - Source: https://github.com/C1XTZ/ac-rennsporthud, Copyright (C) C1XTZ
 - Licence: GNU General Public License v3.0. Section 13 of the GPL v3 and of the GNU AGPL v3 lets the two be combined:
-  this layout stays under the GPL v3's terms, and LibreCorsa as a whole is under the AGPL v3.
-- Modified 15 November 2026 for LibreCorsa: rewritten from Lua to React and TypeScript, reading LibreCorsa's
+  this layout stays under the GPL v3's terms, and Turbotrack as a whole is under the AGPL v3.
+- Modified 15 November 2026 for Turbotrack: rewritten from Lua to React and TypeScript, reading Turbotrack's
   telemetry. It keeps the leaderboard, sectors, delta, session, timing, essentials, inputs, fuel and tyre blocks,
   and leaves out the app's settings window, updater, turn indicators, decorations, logo and icons.
 

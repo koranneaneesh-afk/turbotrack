@@ -9,7 +9,7 @@ import { cx } from "./styles";
 
 export interface ConfirmDialogProps {
   open: boolean;
-  /** The question ("Reset key bindings?"); for `info`, what it explains ("Add LibreCorsa to your Home Screen") */
+  /** The question ("Reset key bindings?"); for `info`, what it explains ("Add Turbotrack to your Home Screen") */
   title: string;
   /** One sentence on what happens; for `info`, the few it takes */
   children: React.ReactNode;

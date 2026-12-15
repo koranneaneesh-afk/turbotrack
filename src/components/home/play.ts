@@ -9,7 +9,7 @@ import type { CustomLiveryColors } from "@/types/f1";
  */
 const TRACK_KEY = "bugesera.track";
 const CAR_KEY = "bugesera.vehicle";
-const CAR_SKINS_KEY = "librecorsa.carSkins";
+const CAR_SKINS_KEY = "turbotrack.carSkins";
 
 export const PLAY_HREF = withBasePath("/play");
 /** Drive: out on track in the picks made here once the circuit has loaded, past the title menu */
@@ -89,7 +89,7 @@ export const rememberF1Livery = (liveryId: string): void => {
   }
 };
 
-/** Persists a ported car's chosen skin in `librecorsa.carSkins` so /play opens wearing it */
+/** Persists a ported car's chosen skin in `turbotrack.carSkins` so /play opens wearing it */
 export const rememberCarSkin = (carId: string, skinId: string): void => {
   try {
     const skins = readCarSkins();

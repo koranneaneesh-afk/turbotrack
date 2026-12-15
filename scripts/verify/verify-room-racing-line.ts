@@ -9,7 +9,7 @@
  *    player's own choice leaves them alone.
  *  - While the rule holds, the line's switch, what it shows and (off) the edge lines' colour can't be changed; the rest
  *    of the line's look can, and is saved.
- *  - Through a room session as LibreCorsaSimulator runs it, the saved settings never take the room's line, and the
+ *  - Through a room session as TurbotrackSimulator runs it, the saved settings never take the room's line, and the
  *    player's own is back as it was once out of the room.
  *  - The rule travels with the room's rules: kept by the sanitizers, filled in for older hosts, dropped from open races.
  */

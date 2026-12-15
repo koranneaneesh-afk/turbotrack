@@ -142,7 +142,7 @@ export function circuitLicence(folder: string, opts: { title: string; source: Ci
         url: page,
         license: terms.license,
         licenseUrl: terms.licenseUrl,
-        note: `${from} Converted to LibreCorsa; the circuit's licence statements and the licences' texts are in its folder.`,
+        note: `${from} Converted to Turbotrack; the circuit's licence statements and the licences' texts are in its folder.`,
       },
       files: [...statementCopies, ...licenceTextFiles(reading)],
       personal: false,

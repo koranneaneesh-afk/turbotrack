@@ -5,7 +5,7 @@ import { REVISION } from 'three'
 import { Fn, If, struct, Var, vec2, vec3, vec4 } from 'three/tsl'
 import type { Node } from 'three/webgpu'
 
-// LibreCorsa: the fork builds' markers, from the vendored copies (namespace imports of both packages before)
+// Turbotrack: the fork builds' markers, from the vendored copies (namespace imports of both packages before)
 import { forkBuild as atmosphereForkBuild } from '../takram/three-atmosphere/webgpu/forkBuild'
 import { forkBuild as geospatialForkBuild } from '../takram/three-geospatial/webgpu/forkBuild'
 import { raySpheresIntersections as geospatial_raySpheresIntersections } from '../takram/three-geospatial/webgpu/math'

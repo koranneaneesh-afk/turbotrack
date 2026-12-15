@@ -42,7 +42,7 @@ import type { AerialPerspectiveEffect } from "@takram/three-atmosphere";
 import type { CloudsEffect } from "@takram/three-clouds";
 
 /*
- * Golden-hour lighting, sky/environment and post-processing for LibreCorsa.
+ * Golden-hour lighting, sky/environment and post-processing for Turbotrack.
  *
  * Units: world metres. Track is ~1.5 km across at y~0.
  *
@@ -94,16 +94,16 @@ const SUN_ELEVATION_DEG = 14;
 const SUN_AZIMUTH_DEG = 127;
 const SUN_DISTANCE_M = 220;
 
-/** Per cascade: the two cascades share one 2 x 1 atlas (4096 x 2048) */
-const SHADOW_MAP_SIZE = 2048;
+/** Per cascade: the two cascades share one 2 x 1 atlas (8192 x 4096) at full quality for crisp car/track shadows */
+const SHADOW_MAP_SIZE = 4096;
 /**
  * How far from the camera the sun's two shadow cascades reach. They split the range between the camera's
  * near plane and this distance (half uniform, half logarithmic), so 250 m puts the split near 65 m: the near
  * cascade keeps ~6 cm texels around the car, the far one covers grandstands, trees and barriers at ~20 cm.
  */
-const SHADOW_DISTANCE_M = 250;
+const SHADOW_DISTANCE_M = 300;
 /** Shorter sun-shadow cascade reach when the auto-quality `shadows` ("lighter shadows") rung is active: cuts far-cascade draw calls */
-const SHADOW_HALF_DISTANCE_M = 125;
+const SHADOW_HALF_DISTANCE_M = 150;
 /**
  * Ultra's long shadows (WebGPU, the plan's `cascades`): four cascades reaching 700 m, the splits weighted towards the
  * logarithmic (0.75) so the nearest cascade is tighter than High's (about 0-44 m, 44-94 m, 94-190 m, 190-700 m).
@@ -1092,8 +1092,8 @@ export function createGoldenHourEnvironment(
   // layers on both, or the helmet and the trees' shadow stand-ins cast nothing there
   for (let i = 0; i < sunLight.shadow.getViewportCount(); i++) sunLight.shadow.getCamera(i).layers.mask = sunLight.shadow.camera.layers.mask;
 
-  sunLight.shadow.bias = -0.0004;
-  sunLight.shadow.normalBias = 0.04;
+  sunLight.shadow.bias = -0.00025;
+  sunLight.shadow.normalBias = 0.02;
   sunLight.shadow.radius = PCF_SHADOW_RADIUS;
 
   sunLight.position.copy(sunDirection).multiplyScalar(SUN_DISTANCE_M);

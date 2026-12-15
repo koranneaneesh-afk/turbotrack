@@ -57,7 +57,7 @@ async function main(): Promise<void> {
   }
 
   // The logo: transparent corners and a clear outer edge, so the emblem's rim and the last letter are whole
-  const logo = LAUNCHER_ART.find((a) => a.file.startsWith("librecorsa-logo") && a.file.endsWith(".png"))!;
+  const logo = LAUNCHER_ART.find((a) => a.file.startsWith("turbotrack-logo") && a.file.endsWith(".png"))!;
   const { data, info } = await sharp(join(DIR, logo.file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const alphaAt = (x: number, y: number) => data[(y * info.width + x) * 4 + 3];
   let edge = 0;
@@ -73,8 +73,8 @@ async function main(): Promise<void> {
   }
 
   // The ICO: every Windows size, each frame a PNG of its size, and the desktop app's icon frame for frame
-  const ico = icoFrames(readFileSync(join(DIR, "librecorsa-icon.ico")));
-  check("librecorsa-icon.ico holds 16, 24, 32, 48, 64, 128 and 256 px", ico.map((f) => f.size).join(",") === "16,24,32,48,64,128,256", ico.map((f) => f.size).join(","));
+  const ico = icoFrames(readFileSync(join(DIR, "turbotrack-icon.ico")));
+  check("turbotrack-icon.ico holds 16, 24, 32, 48, 64, 128 and 256 px", ico.map((f) => f.size).join(",") === "16,24,32,48,64,128,256", ico.map((f) => f.size).join(","));
   const framesOk = await Promise.all(ico.map(async (f) => {
     const m = await sharp(f.data).metadata();
     return m.format === "png" && m.width === f.size && m.height === f.size;
@@ -82,7 +82,7 @@ async function main(): Promise<void> {
   check("every ICO frame is a PNG of its listed size", framesOk.every(Boolean));
   const app = icoFrames(readFileSync(join(process.cwd(), "launcher/icons/icon.ico")));
   const same = ico.length === app.length && ico.every((f, i) => f.size === app[i].size && Buffer.compare(f.data, app[i].data) === 0);
-  check("librecorsa-icon.ico is the desktop app's launcher/icons/icon.ico", same);
+  check("turbotrack-icon.ico is the desktop app's launcher/icons/icon.ico", same);
 
   // The press page's thumbnails of the three pictures
   for (const a of LAUNCHER_ART.filter((x) => x.file.endsWith(".jpg"))) {
@@ -96,11 +96,11 @@ async function main(): Promise<void> {
   // The press kit carries the same bytes
   const zip = join(PUBLIC, PRESS_KIT_ZIP);
   const listing = execFileSync("unzip", ["-l", zip], { encoding: "utf8" });
-  const notInKit = LAUNCHER_ART.filter((a) => !listing.includes(`librecorsa-press-kit/launcher/${a.file}`)).map((a) => a.file);
+  const notInKit = LAUNCHER_ART.filter((a) => !listing.includes(`turbotrack-press-kit/launcher/${a.file}`)).map((a) => a.file);
   check("the press kit ZIP has every launcher file in launcher/", notInKit.length === 0, notInKit.join(", "));
   const stale = LAUNCHER_ART.filter((a) => {
     if (notInKit.includes(a.file)) return false;
-    const inKit = execFileSync("unzip", ["-p", zip, `librecorsa-press-kit/launcher/${a.file}`], { maxBuffer: 16 * 1024 * 1024 });
+    const inKit = execFileSync("unzip", ["-p", zip, `turbotrack-press-kit/launcher/${a.file}`], { maxBuffer: 16 * 1024 * 1024 });
     return Buffer.compare(inKit, readFileSync(join(DIR, a.file))) !== 0;
   }).map((a) => a.file);
   check("the press kit's launcher files match public/press/launcher (rerun npm run press-kit)", stale.length === 0, stale.join(", "));
@@ -115,7 +115,7 @@ async function main(): Promise<void> {
   const notCarried = LAUNCHER_ART.filter((a) => !artExts.includes(a.file.split(".").pop()!)).map((a) => a.file);
   check("launcher/build.mjs copies every listed file into the app's art/", artExts.length > 0 && notCarried.length === 0, artExts.length ? notCarried.join(", ") : "its file filter wasn't found");
   const steamGo = readFileSync(join(process.cwd(), "launcher/steam.go"), "utf8");
-  const named = [...new Set(steamGo.match(/librecorsa-[a-z0-9x-]+\.(?:jpg|png|ico|svg)/g) ?? [])];
+  const named = [...new Set(steamGo.match(/turbotrack-[a-z0-9x-]+\.(?:jpg|png|ico|svg)/g) ?? [])];
   const unknown = named.filter((f) => !LAUNCHER_ART.some((a) => a.file === f));
   check("every art file launcher/steam.go names is in the art", named.length >= 6 && unknown.length === 0, `${named.length} named${unknown.length ? `; missing ${unknown.join(", ")}` : ""}`);
 

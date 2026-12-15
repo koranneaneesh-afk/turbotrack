@@ -76,7 +76,7 @@ for (const t of unlisted) {
   check(`${t.id}: the converter's entry keeps it unlisted`, entry === null || /'unlisted': True/.test(entry), entry === null ? "no converter entry" : "");
 }
 
-// librecorsa.org/?track=<id> goes on to the game, like ?car=
+// turbotrack.org/?track=<id> goes on to the game, like ?car=
 check("the home page sends ?track= on to the game", /"track"/.test(FORWARD_TO_GAME));
 
 console.log(failed ? `\n${failed} unlisted circuit check(s) failed.` : `\nAll unlisted circuit checks passed (${unlisted.length} unlisted: ${unlisted.map((t) => t.id).join(", ") || "none"}).`);

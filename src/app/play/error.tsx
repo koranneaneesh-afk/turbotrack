@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "use-intl/react";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { Button, Well } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 
@@ -17,7 +17,7 @@ export default function ErrorBoundary({
   return (
     <div className="relative h-dvh w-screen overflow-hidden bg-lc-void text-lc-chalk">
       <main className="relative flex h-full max-w-[760px] flex-col justify-center gap-7 overflow-y-auto pt-[max(3rem,env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[max(3rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(6vw,env(safe-area-inset-right))] sm:pl-[max(6vw,env(safe-area-inset-left))] lg:pl-[max(6rem,env(safe-area-inset-left))] short:gap-4 short:pt-[max(1.5rem,env(safe-area-inset-top))] short:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <LibreCorsaLogo variant="compact" size="md" />
+        <TurbotrackLogo variant="compact" size="md" />
 
         <div className="flex flex-col gap-4">
           <h1 className="lc-h1">{t("title")}</h1>

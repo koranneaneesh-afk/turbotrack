@@ -532,7 +532,7 @@ func describeUnknown(t importTree) string {
 	case extension:
 		return "It is an add-on for an Assetto Corsa extension (extension/), which runs in Assetto Corsa only: there is no circuit or car in it."
 	case cmPresets:
-		return "It holds Content Manager presets, which LibreCorsa doesn't use: there is no circuit or car in it."
+		return "It holds Content Manager presets, which Turbotrack doesn't use: there is no circuit or car in it."
 	}
 	return ""
 }

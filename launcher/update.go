@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/librecorsa/librecorsa/launcher/internal/release"
+	"github.com/turbotrack/turbotrack/launcher/internal/release"
 )
 
 // The launcher's self-update. A release publishes launcher-latest.json (its version, and each platform's archive with
@@ -28,7 +28,7 @@ import (
 //  1. fetches the manifest and its signature at start and every few hours, from the repository's latest release;
 //  2. checks the signature against its key, then that the version is newer than its own (never a downgrade);
 //  3. downloads its platform's archive over HTTPS only, checking its size and SHA-256 against the manifest;
-//  4. unpacks it into <config>/LibreCorsa/update/staged with the archive rules of update_unpack.go, and checks the
+//  4. unpacks it into <config>/Turbotrack/update/staged with the archive rules of update_unpack.go, and checks the
 //     launcher in it runs and says the version the manifest does;
 //  5. puts it in place at the next start, or when the player presses "Restart to update" in the game
 //     (update_apply.go). An update that fails to go in place leaves the old version, and isn't tried again.
@@ -39,7 +39,7 @@ import (
 
 // The repository whose releases the launcher updates from
 const (
-	releasesPage = "https://github.com/librecorsa/librecorsa/releases"
+	releasesPage = "https://github.com/turbotrack/turbotrack/releases"
 	// latestManifestURL is the newest release's manifest: GitHub sends latest/download/<file> on to the release
 	// marked latest
 	latestManifestURL = releasesPage + "/latest/download/" + release.ManifestName
@@ -47,7 +47,7 @@ const (
 	releaseDownloads = releasesPage + "/download/"
 	// releasesAPI lists the releases, for when the latest isn't a launcher's (the Android app's releases, and the
 	// Electron app's before it, share the repository)
-	releasesAPI = "https://api.github.com/repos/librecorsa/librecorsa/releases?per_page=30"
+	releasesAPI = "https://api.github.com/repos/turbotrack/turbotrack/releases?per_page=30"
 	// launcherTagPrefix starts a launcher release's tag
 	launcherTagPrefix = "launcher-v"
 )
@@ -131,7 +131,7 @@ type updaterConfig struct {
 	off bool
 	// keys: updatePublicKeys
 	keys string
-	// dir: <config>/LibreCorsa/update
+	// dir: <config>/Turbotrack/update
 	dir  string
 	args []string
 }
@@ -182,7 +182,7 @@ type stagedUpdate struct {
 	Version  string `json:"version"`
 	Platform string `json:"platform"`
 	SHA256   string `json:"sha256"`
-	// root is the folder the archive held (LibreCorsa.app, LibreCorsa) in the staging folder
+	// root is the folder the archive held (Turbotrack.app, Turbotrack) in the staging folder
 	root string
 }
 
@@ -308,7 +308,7 @@ func (u *updater) check(ctx context.Context) error {
 		}
 		if newer, _ := release.Newer(m.Version, u.current); newer {
 			u.set(func(s *updateInfo) { s.State, s.Latest = updateAvailable, m.Version })
-			fmt.Printf("LibreCorsa %s is out: %s\n", m.Version, releasesPage)
+			fmt.Printf("Turbotrack %s is out: %s\n", m.Version, releasesPage)
 		}
 		return nil
 	}
@@ -333,7 +333,7 @@ func (u *updater) check(ctx context.Context) error {
 	}
 	if u.inst == nil {
 		u.set(func(s *updateInfo) { s.State, s.Latest = updateAvailable, m.Version })
-		fmt.Printf("LibreCorsa %s is out (%s): %s\n", m.Version, u.reason, releasesPage)
+		fmt.Printf("Turbotrack %s is out (%s): %s\n", m.Version, u.reason, releasesPage)
 		return nil
 	}
 	if st := u.pending(); st != nil && st.Version == m.Version {
@@ -350,16 +350,16 @@ func (u *updater) check(ctx context.Context) error {
 	if !strings.HasPrefix(asset.URL, u.downloadPrefix) {
 		return fmt.Errorf("the archive's address %s isn't among the repository's releases", asset.URL)
 	}
-	fmt.Printf("Downloading LibreCorsa %s (%d MB)\n", m.Version, asset.Size/mb)
+	fmt.Printf("Downloading Turbotrack %s (%d MB)\n", m.Version, asset.Size/mb)
 	u.set(func(s *updateInfo) {
 		s.State, s.Latest, s.Done, s.Total, s.Error = updateDownloading, m.Version, 0, asset.Size, ""
 	})
 	if err := u.stage(ctx, m.Version, asset); err != nil {
 		u.set(func(s *updateInfo) { s.State, s.Done, s.Total, s.Error = updateNone, 0, 0, err.Error() })
-		return fmt.Errorf("LibreCorsa %s: %w", m.Version, err)
+		return fmt.Errorf("Turbotrack %s: %w", m.Version, err)
 	}
 	u.set(func(s *updateInfo) { s.State, s.Done, s.Total = updateReady, 0, 0 })
-	fmt.Printf("LibreCorsa %s is ready: it is installed at the next start, or with Restart to update in the game\n", m.Version)
+	fmt.Printf("Turbotrack %s is ready: it is installed at the next start, or with Restart to update in the game\n", m.Version)
 	return nil
 }
 
@@ -431,7 +431,7 @@ func (u *updater) fetchSmall(ctx context.Context, url string, limit int64) ([]by
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "librecorsa-launcher/"+version)
+	req.Header.Set("User-Agent", "turbotrack-launcher/"+version)
 	res, err := u.client.Do(req)
 	if err != nil {
 		return nil, err
@@ -513,7 +513,7 @@ func checkStaged(ctx context.Context, root, goos, want string) error {
 	if err != nil {
 		return fmt.Errorf("the update's launcher doesn't run: %w", err)
 	}
-	if got := strings.TrimSpace(string(out)); got != "LibreCorsa launcher "+want {
+	if got := strings.TrimSpace(string(out)); got != "Turbotrack launcher "+want {
 		return fmt.Errorf("the update's launcher says %q, the manifest %s", got, want)
 	}
 	return nil
@@ -554,7 +554,7 @@ func (u *updater) restartRequested() <-chan struct{} { return u.restart }
 func (u *updater) install(st *stagedUpdate, h handoff, origin string) error {
 	u.installing.Store(true)
 	defer u.installing.Store(false)
-	fmt.Printf("Installing LibreCorsa %s\n", st.Version)
+	fmt.Printf("Installing Turbotrack %s\n", st.Version)
 	applied, err := u.inst.swap(st.root)
 	if err != nil {
 		u.markFailed(st.Version, err)
@@ -577,7 +577,7 @@ func (u *updater) install(st *stagedUpdate, h handoff, origin string) error {
 	applied.finish()
 	u.clearStaged()
 	os.Remove(u.failedRecord())
-	fmt.Printf("LibreCorsa %s is installed and running\n", st.Version)
+	fmt.Printf("Turbotrack %s is installed and running\n", st.Version)
 	return nil
 }
 
@@ -601,7 +601,7 @@ func (u *updater) restartForUpdate(h handoff, origin string) int {
 		}
 	}
 	if err != nil {
-		return failStart(true, fmt.Sprintf("LibreCorsa couldn't start again after the update (%v). Start it again.", err))
+		return failStart(true, fmt.Sprintf("Turbotrack couldn't start again after the update (%v). Start it again.", err))
 	}
 	return 0
 }

@@ -7,7 +7,7 @@ import { useGamepads } from "@/components/menu/useMenuNav";
 import { Button } from "@/components/ui";
 import { isWheelForNotice } from "@/lib/input/ffb-browser";
 
-const DISMISSED_KEY = "librecorsa.ffb-browser-notice";
+const DISMISSED_KEY = "turbotrack.ffb-browser-notice";
 
 /**
  * Once per device, when a wheel is plugged into a browser that can't give it force feedback (Firefox, Safari, any

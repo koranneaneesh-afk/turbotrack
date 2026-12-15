@@ -259,7 +259,7 @@ check("A 16:9 window with Three chosen draws one view", !tripleFits(1920, 1080))
     check(`${w}x${h}: the whole window`, ultrawideFrame(w, h) === null);
   }
   check("A 48:9 window left on one screen in Settings gets the centred frame too", tripleFits(5760, 1080) && ultrawideFrame(5760, 1080) !== null);
-  const sim = readFileSync(resolve(__dirname, "../../src/components/LibreCorsaSimulator.tsx"), "utf8");
+  const sim = readFileSync(resolve(__dirname, "../../src/components/TurbotrackSimulator.tsx"), "utf8");
   check("Three screens win over the 32:9 frame", /tripleFrameRect \?\? \(vrState !== "on" && windowSize \? ultrawideFrame\(/.test(sim));
   const session = readFileSync(resolve(__dirname, "../../src/lib/drive-session.ts"), "utf8");
   check("The drawn mirror keeps to the frame the HUD sizes its bezel by", /virtualMirror\.draw\(screensNow \? screensNow\.rects\[1\] : \(uiFrame\(\) \?\? undefined\)\)/.test(session));

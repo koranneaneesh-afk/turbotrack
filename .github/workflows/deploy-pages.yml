@@ -1,7 +1,7 @@
-name: Deploy to librecorsa.org
+name: Deploy to turbotrack.org
 
-# The game is served by Cloudflare at https://librecorsa.org (wrangler.jsonc). The old GitHub Pages address,
-# https://khazp.github.io/librecorsa/, keeps a redirect page (cloudflare/old-site-redirect.html) so old links,
+# The game is served by Cloudflare at https://turbotrack.org (wrangler.jsonc). The old GitHub Pages address,
+# https://khazp.github.io/turbotrack/, keeps a redirect page (cloudflare/old-site-redirect.html) so old links,
 # bookmarks and articles still land on the game, with the player's saved data carried over.
 
 on:
@@ -35,14 +35,14 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      # Hosted on librecorsa.org, not in the checkout: most suites drive on RISE Motordrome. If the site can't be
+      # Hosted on turbotrack.org, not in the checkout: most suites drive on RISE Motordrome. If the site can't be
       # reached (a deploy that would fix it must still go out), those suites skip and the step's warning says why
       - name: Fetch RISE Motordrome, the LC26 and the LC25
         run: npm run fetch-dev-content
         continue-on-error: true
         env:
           # Opens the sealed models (docs/HOSTED-CONTENT.md); without it (a fork's pull request) they're left out
-          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+          TURBOTRACK_CONTENT_KEY: ${{ secrets.TURBOTRACK_CONTENT_KEY }}
 
       - name: Verify suites
         run: npm run verify
@@ -62,7 +62,7 @@ jobs:
     needs: test
     environment:
       name: production
-      url: https://librecorsa.org
+      url: https://turbotrack.org
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -92,11 +92,11 @@ jobs:
           # The build's commit, in a meta tag the anonymous usage totals read (the first seven digits; src/app/layout.tsx)
           NEXT_PUBLIC_BUILD: ${{ github.sha }}
           # The key the hosted models on R2 are sealed with (docs/HOSTED-CONTENT.md): the game opens them with it
-          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+          TURBOTRACK_CONTENT_KEY: ${{ secrets.TURBOTRACK_CONTENT_KEY }}
         run: npm run build
 
       # Cloudflare's asset store takes files up to 25 MiB. Bigger ones (large circuit GLBs) go to the
-      # librecorsa-assets R2 bucket under the same path, and cloudflare/worker.js serves them from there.
+      # turbotrack-assets R2 bucket under the same path, and cloudflare/worker.js serves them from there.
       - name: Move files over 25 MiB to R2
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -105,7 +105,7 @@ jobs:
             key="${f#out/}"
             case "$f" in *.glb) type=model/gltf-binary ;; *) type=$(file -b --mime-type "$f") ;; esac
             echo "R2: $key ($(stat -c %s "$f") bytes, $type)"
-            npx wrangler r2 object put "librecorsa-assets/$key" --file "$f" --content-type "$type" --remote < /dev/null
+            npx wrangler r2 object put "turbotrack-assets/$key" --file "$f" --content-type "$type" --remote < /dev/null
             rm "$f"
           done
 
@@ -130,8 +130,8 @@ jobs:
             done
             return 1
           }
-          apply librecorsa-board
-          apply librecorsa-accounts
+          apply turbotrack-board
+          apply turbotrack-accounts
           npx wrangler deploy
           npx wrangler deploy -c cloudflare/www/wrangler.jsonc
 

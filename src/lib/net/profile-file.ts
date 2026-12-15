@@ -1,6 +1,6 @@
 /**
  * The "Save all" file: the player's settings and progress with their driver key, to take them to a browser or a
- * desktop app whose storage starts empty (the app serves the game from 127.0.0.1, another origin than librecorsa.org,
+ * desktop app whose storage starts empty (the app serves the game from 127.0.0.1, another origin than turbotrack.org,
  * so it can't read what the website kept). Settings > Profile and data > Data saves it; Load there, under Lap times,
  * or on the desktop app's first setup step reads it (driver-key.ts importDriverKeyFile).
  *
@@ -14,7 +14,7 @@
 import { classifyKey, SETTINGS_KEY, type StorageLike } from "@/lib/account/save-model";
 import { FFB_POLARITY_V2_KEY, ONBOARDED_STORAGE_KEY, SPOTTER_DEFAULT_OFF_V2_KEY } from "@/lib/settings/player-settings";
 
-export const PROFILE_FILE_TYPE = "librecorsa-profile";
+export const PROFILE_FILE_TYPE = "turbotrack-profile";
 export const PROFILE_FILE_VERSION = 1;
 /** Largest file read: race history and careers are the big ones, far below this */
 export const MAX_PROFILE_FILE_BYTES = 4 * 1024 * 1024;
@@ -26,7 +26,7 @@ export const MAX_PROFILE_FILE_BYTES = 4 * 1024 * 1024;
  * their settings has been through setup) and the controller's vibration. A file with the settings and without one of
  * the first three takes it off here too: the settings it brings stand on their own.
  */
-const PAIRED_WITH_SETTINGS: readonly string[] = [FFB_POLARITY_V2_KEY, SPOTTER_DEFAULT_OFF_V2_KEY, "librecorsa.ownRules"];
+const PAIRED_WITH_SETTINGS: readonly string[] = [FFB_POLARITY_V2_KEY, SPOTTER_DEFAULT_OFF_V2_KEY, "turbotrack.ownRules"];
 const PAIRED: readonly string[] = [...PAIRED_WITH_SETTINGS, ONBOARDED_STORAGE_KEY, "bugesera.rumble"];
 
 /** Whether a file may carry (and write) this key */

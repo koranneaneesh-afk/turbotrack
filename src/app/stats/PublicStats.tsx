@@ -157,7 +157,7 @@ export function PublicStats() {
     <SitePage wide className="motion-safe:scroll-smooth">
       <SiteIntro title="Stats">
         <p className={LEAD}>
-          Public driving, lap board and open race numbers from librecorsa.org. Counted from anonymous daily totals with no
+          Public driving, lap board and open race numbers from turbotrack.org. Counted from anonymous daily totals with no
           player tracking, updated hourly.{" "}
           <Link href="/privacy#online" className={TEXT_LINK}>
             How they’re counted
@@ -183,7 +183,7 @@ export function PublicStats() {
           <p className={NOTE}>
             {hasOnline
               ? "The stats can’t be read right now. Try again in a moment."
-              : "This copy of LibreCorsa has no online side, so there are no numbers to show."}
+              : "This copy of Turbotrack has no online side, so there are no numbers to show."}
           </p>
         </Card>
       ) : (

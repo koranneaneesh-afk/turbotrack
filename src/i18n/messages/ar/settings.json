@@ -613,7 +613,7 @@
         "blue": "أزرق"
       },
       "offCar": "LC26 وLC25 فقط",
-      "offCopy": "على librecorsa.org وفي التطبيق فقط"
+      "offCopy": "على turbotrack.org وفي التطبيق فقط"
     },
     "helmetCam": {
       "label": "كاميرا الخوذة",
@@ -1145,18 +1145,18 @@
       "clearBody": "يزيل نهائيًا جميع الإعدادات ومفتاح السائق واللفات والأشباح وإعدادات السيارات من هذا المتصفح، ثم يعيد التحميل. يُسجَّل خروج الجهاز المسجَّل الدخول من حسابه أولًا؛ ويبقى الحساب وحفظه السحابي.",
       "steam": "Steam",
       "steamLibrary": "مكتبة Steam",
-      "steamHint": "يضيف LibreCorsa إلى مكتبة Steam الخاصة بك كلعبة من خارج Steam، مع الغلاف والخلفية والشعار والأيقونة.",
+      "steamHint": "يضيف Turbotrack إلى مكتبة Steam الخاصة بك كلعبة من خارج Steam، مع الغلاف والخلفية والشعار والأيقونة.",
       "steamAdd": "إضافة إلى Steam",
-      "steamInLibrary": "LibreCorsa موجود في مكتبة Steam الخاصة بك. يعيد «تحديث الصور» الغلاف والخلفية والشعار والأيقونة.",
+      "steamInLibrary": "Turbotrack موجود في مكتبة Steam الخاصة بك. يعيد «تحديث الصور» الغلاف والخلفية والشعار والأيقونة.",
       "steamUpdateArt": "تحديث الصور",
-      "steamOtherCopy": "تحتوي مكتبة Steam الخاصة بك على LibreCorsa من مجلد آخر. يوجّهه «التحديث في Steam» إلى هنا، مع صورها.",
+      "steamOtherCopy": "تحتوي مكتبة Steam الخاصة بك على Turbotrack من مجلد آخر. يوجّهه «التحديث في Steam» إلى هنا، مع صورها.",
       "steamUpdateEntry": "التحديث في Steam",
-      "steamAdded": "تمت الإضافة. شغّل Steam لتجد LibreCorsa في مكتبتك.",
+      "steamAdded": "تمت الإضافة. شغّل Steam لتجد Turbotrack في مكتبتك.",
       "steamUpdated": "تم التحديث في Steam، مع الصور.",
       "steamRunning": "أغلق Steam تمامًا أولًا، ثم اضغط مرة أخرى: يعيد Steam كتابة مكتبته عند إغلاقه.",
-      "steamFailed": "تعذّرت إضافة LibreCorsa إلى Steam: {error}",
-      "steamMoveApp": "انقل LibreCorsa إلى «التطبيقات» أولًا: وحتى ذلك الحين يشغّله macOS من نسخة مؤقتة تختفي لاحقًا.",
-      "identityKeyHintApp": "يوقّع اللفات عبر الإنترنت. هل قُدت على librecorsa.org؟ اختر حفظ الكل ضمن البيانات هناك، ثم افتح الملف هنا بزر تحميل",
+      "steamFailed": "تعذّرت إضافة Turbotrack إلى Steam: {error}",
+      "steamMoveApp": "انقل Turbotrack إلى «التطبيقات» أولًا: وحتى ذلك الحين يشغّله macOS من نسخة مؤقتة تختفي لاحقًا.",
+      "identityKeyHintApp": "يوقّع اللفات عبر الإنترنت. هل قُدت على turbotrack.org؟ اختر حفظ الكل ضمن البيانات هناك، ثم افتح الملف هنا بزر تحميل",
       "saveAllLabel": "الإعدادات والتقدّم",
       "saveAllHint": "الإعدادات وإعدادات السيارات والطلاءات والمسيرات المهنية وسجل السباقات، مع مفتاح السائق، في ملف واحد. يفتحه زر تحميل في تطبيق سطح المكتب أو في متصفح آخر",
       "saveAll": "حفظ الكل",
@@ -1198,7 +1198,7 @@
       "createLabel": "إنشاء حساب بمفتاح مرور",
       "createHint": "دون حاجة إلى طريقة دخول أخرى",
       "create": "إنشاء",
-      "needsBrowserCode": "تسجيل الدخول عبر {providers} يحتاج إلى متصفح. سجّل الدخول في librecorsa.org/account، واختر «عرض رمز»، ثم اكتبه هنا.",
+      "needsBrowserCode": "تسجيل الدخول عبر {providers} يحتاج إلى متصفح. سجّل الدخول في turbotrack.org/account، واختر «عرض رمز»، ثم اكتبه هنا.",
       "needsBrowser": "تسجيل الدخول عبر {providers} يحتاج إلى متصفح."
     },
     "signedIn": {
@@ -1240,7 +1240,7 @@
       "combinePasskey": "الدمج مع حساب لديه مفتاح مرور",
       "combinePasskeyHint": "تنضم أسماؤه وأجهزته وحفظه إلى هذا الحساب",
       "usePasskey": "استخدام مفتاح المرور",
-      "desktopOthers": "يمكن إضافة طرق دخول أخرى في librecorsa.org/account عبر المتصفح."
+      "desktopOthers": "يمكن إضافة طرق دخول أخرى في turbotrack.org/account عبر المتصفح."
     },
     "devices": {
       "title": "الأجهزة",

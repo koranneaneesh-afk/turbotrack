@@ -992,7 +992,7 @@ function SiteSection({ cloudflare }: { cloudflare: CloudflareState }) {
               head={["Bucket", "Files", "Size", "Requests"]}
               rows={cf.r2.map((b) => ({
                 key: b.bucket,
-                cells: [b.bucket.replace(/^librecorsa-/, ""), b.objects === null ? "–" : count(b.objects), b.bytes === null ? "–" : bytes(b.bytes), b.requests === null ? "–" : count(b.requests)],
+                cells: [b.bucket.replace(/^turbotrack-/, ""), b.objects === null ? "–" : count(b.objects), b.bytes === null ? "–" : bytes(b.bytes), b.requests === null ? "–" : count(b.requests)],
               }))}
             />
           </Card>

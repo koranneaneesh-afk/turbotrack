@@ -7,7 +7,7 @@ import { parseModContentId } from "@/lib/mods/mod-manifest";
  * browser like the F1 physics switch: car id -> skin id. A car not in it wears its first skin, the paint its model was
  * made in.
  */
-const STORAGE_KEY = "librecorsa.carSkins";
+const STORAGE_KEY = "turbotrack.carSkins";
 
 const BUILT_IN_ID = /^[\w-]{1,60}$/;
 /** A car or livery id: the game's own, or a mod package's (`mod:<package>/<id>`) */

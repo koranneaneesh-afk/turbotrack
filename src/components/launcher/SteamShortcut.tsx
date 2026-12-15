@@ -12,7 +12,7 @@ import { addLauncherToSteam, LauncherError, launcherPresence, readLauncherSteam,
 type Outcome = { kind: "added" | "updated" } | { kind: "running" } | { kind: "failed"; message: string };
 
 /**
- * Settings > Profile and data > Data, under the desktop app only, with Steam installed: "Add to Steam" puts LibreCorsa
+ * Settings > Profile and data > Data, under the desktop app only, with Steam installed: "Add to Steam" puts Turbotrack
  * in the player's Steam library as a non-Steam game, with its cover, background, logo and icon (launcher/steam.go).
  * Pressed again it brings the entry and the art up to date. Steam must be closed while it is written, so the card
  * reads the state again when the window comes back to the front (after the player quit Steam).

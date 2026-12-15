@@ -16,7 +16,7 @@ const check = (name: string, ok: boolean, detail = '') => {
   if (!ok) failures.push(name);
 };
 
-const SITE = 'https://librecorsa.org';
+const SITE = 'https://turbotrack.org';
 const days = whatsNewJson as WhatsNewDay[];
 const xml = whatsNewFeed(days, SITE);
 const items = xml.split('<item>').slice(1);
@@ -25,7 +25,7 @@ check('starts with the XML declaration and an RSS 2.0 root', xml.startsWith('<?x
 check('ends with the closing tags and a newline', xml.endsWith('</channel>\n</rss>\n'));
 check('one item per day of notes', items.length === days.length, `${items.length} items, ${days.length} days`);
 
-const dates = items.map((item) => /<guid isPermaLink="false">librecorsa-whats-new-(\d{4}-\d{2}-\d{2})<\/guid>/.exec(item)?.[1] ?? '');
+const dates = items.map((item) => /<guid isPermaLink="false">turbotrack-whats-new-(\d{4}-\d{2}-\d{2})<\/guid>/.exec(item)?.[1] ?? '');
 check('every item has a guid named after its day', dates.every(Boolean));
 check('the guids are unique', new Set(dates).size === dates.length);
 check('newest day first', dates.every((d, i) => i === 0 || dates[i - 1] >= d), dates.slice(0, 3).join(', '));

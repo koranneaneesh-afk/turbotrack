@@ -1,9 +1,9 @@
 /**
- * librecorsa.org Worker. Static files from ./out are served before this runs; it only sees POST /__migrate and
+ * turbotrack.org Worker. Static files from ./out are served before this runs; it only sees POST /__migrate and
  * requests with no static file behind them.
  *
  * Cloudflare's asset store takes files up to 25 MiB. CI moves anything bigger (large circuit GLBs) into the
- * librecorsa-assets R2 bucket under the same path, and this serves it from there, so the game fetches it
+ * turbotrack-assets R2 bucket under the same path, and this serves it from there, so the game fetches it
  * from the usual same-origin URL. Anything not in the bucket either gets the site's 404 page.
  *
  * Workers caching is on (wrangler.jsonc): Cloudflare keeps those files at the edge, tiered, and answers repeat and
@@ -12,10 +12,10 @@
  * players at the next deploy. Browsers and the game's service worker (public/sw.js) check the ETag before reusing
  * their copy, so after a deploy a file that didn't change costs a 304, not a download.
  *
- * The game used to live at https://khazp.github.io/librecorsa/, and browsers keep saved data per origin, so
+ * The game used to live at https://khazp.github.io/turbotrack/, and browsers keep saved data per origin, so
  * settings, garage setups, ghost laps and the leaderboard driver key stayed behind there. The redirect page
  * that now sits at the old address (cloudflare/old-site-redirect.html) gathers that data and POSTs it here as a
- * top-level form submission. This answers with a page that writes it into librecorsa.org's storage, keeping
+ * top-level form submission. This answers with a page that writes it into turbotrack.org's storage, keeping
  * anything already saved here, then continues to the page the player asked for.
  *
  * Only POSTs from the old origin are accepted, and only the game's own keys are imported.
@@ -28,8 +28,8 @@ import { handleApi, handleScheduled } from "./api/index.ts";
 export { PresenceCounter, RaceServer, RoomServer } from "./api/index.ts";
 
 const OLD_ORIGIN = "https://khazp.github.io";
-// localStorage keys the game writes (bugesera.* settings/track/car/driver key, lc.* garage and MFD, librecorsa.* AI learning)
-const KEY_PREFIXES = ["bugesera.", "lc.", "librecorsa."];
+// localStorage keys the game writes (bugesera.* settings/track/car/driver key, lc.* garage and MFD, turbotrack.* AI learning)
+const KEY_PREFIXES = ["bugesera.", "lc.", "turbotrack."];
 const MAX_PAYLOAD_CHARS = 60 * 1024 * 1024;
 const MAX_LAPS = 2000;
 
@@ -170,7 +170,7 @@ async function migrate(request) {
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>LibreCorsa</title>
+<meta name="robots" content="noindex"><title>Turbotrack</title>
 <style>html,body{margin:0;height:100%;background:#07070c;color:#c9c9d4;font:14px system-ui,sans-serif;display:grid;place-items:center}</style>
 </head><body><p>Bringing your settings and laps over…</p>
 <script id="lc-data" type="application/json">${scriptJson({ ...payload, to })}</script>

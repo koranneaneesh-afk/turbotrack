@@ -155,8 +155,8 @@ export function turnLabel(t: { number: number; name: string }): string {
 export function appChannel(o: { userAgent: string; storeBuild: boolean; installed: boolean }): string {
   const electron = o.userAgent.match(/Electron\/(\d+)/)?.[1];
   if (electron) return `Desktop app (Electron ${electron})`;
-  // apple/LibreCorsa/GameWebView.swift names itself in the user agent
-  const apple = o.userAgent.match(/LibreCorsaApp\/([\w.]+)/)?.[1];
+  // apple/Turbotrack/GameWebView.swift names itself in the user agent
+  const apple = o.userAgent.match(/TurbotrackApp\/([\w.]+)/)?.[1];
   if (apple) return `App Store app ${apple}`;
   if (o.storeBuild) return "Android app";
   return o.installed ? "Installed web app" : "Browser tab";

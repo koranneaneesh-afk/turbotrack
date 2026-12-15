@@ -1,6 +1,6 @@
 /**
  * Seals or opens one file with the content key, to check what upload-hosted.mjs sends and what the site serves
- * (docs/HOSTED-CONTENT.md). The key comes from LIBRECORSA_CONTENT_KEY, the file LIBRECORSA_CONTENT_KEY_FILE names, or
+ * (docs/HOSTED-CONTENT.md). The key comes from TURBOTRACK_CONTENT_KEY, the file TURBOTRACK_CONTENT_KEY_FILE names, or
  * `.content-key` at the repository's root (scripts/lib/content-seal.mjs).
  *
  *   npm run content-seal -- keygen                     prints a new random key (base64), for the repository secret
@@ -22,7 +22,7 @@ const usage = () => {
 function keys() {
   const { keys: found } = loadContentKeys();
   if (!found.length) {
-    console.error("No content key: set LIBRECORSA_CONTENT_KEY, or LIBRECORSA_CONTENT_KEY_FILE, or .content-key at the repository's root");
+    console.error("No content key: set TURBOTRACK_CONTENT_KEY, or TURBOTRACK_CONTENT_KEY_FILE, or .content-key at the repository's root");
     process.exit(1);
   }
   return found;

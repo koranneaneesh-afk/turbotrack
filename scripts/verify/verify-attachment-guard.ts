@@ -38,14 +38,14 @@ check("Encoded file name is decoded", encoded[0]?.name === "Intel UHD fix.zip", 
 const modLink = findRiskyLinks("Model link: https://www.racedepartment.com/downloads/spa.123/download and https://example.com/mods/spa_2022.7z");
 check("Archive on another site (mod request) is left alone", modLink.length === 0, JSON.stringify(modLink));
 
-const ownRelease = findRiskyLinks("https://github.com/librecorsa/librecorsa/releases/download/desktop-v0.2.3/LibreCorsa-Setup.exe and https://librecorsa.org/download/LibreCorsa.apk");
+const ownRelease = findRiskyLinks("https://github.com/turbotrack/turbotrack/releases/download/desktop-v0.2.3/Turbotrack-Setup.exe and https://turbotrack.org/download/Turbotrack.apk");
 check("Own releases and own site are exempt", ownRelease.length === 0, JSON.stringify(ownRelease));
 
-const ownRepoAttachment = findRiskyLinks("https://github.com/librecorsa/librecorsa/files/555/fix.zip");
+const ownRepoAttachment = findRiskyLinks("https://github.com/turbotrack/turbotrack/files/555/fix.zip");
 check("An attachment uploaded under our own repo still counts", ownRepoAttachment.length === 1);
 
 const harmless = findRiskyLinks(
-  "![shot](https://github.com/user-attachments/assets/0b1c2d3e-aaaa-bbbb-cccc-1234567890ab) https://github.com/user-attachments/files/7/console.txt https://github.com/librecorsa/librecorsa/blob/main/src/app.js",
+  "![shot](https://github.com/user-attachments/assets/0b1c2d3e-aaaa-bbbb-cccc-1234567890ab) https://github.com/user-attachments/files/7/console.txt https://github.com/turbotrack/turbotrack/blob/main/src/app.js",
 );
 check("Screenshots, text logs and source links are fine", harmless.length === 0, JSON.stringify(harmless));
 
@@ -110,7 +110,7 @@ function fakeClient(opts: { deleteStatus?: number; existing?: { body: string; us
   const core = { info: () => {} };
   return { github, core, calls };
 }
-const repo = { owner: "librecorsa", repo: "librecorsa" };
+const repo = { owner: "turbotrack", repo: "turbotrack" };
 const spamComment = { id: 42, node_id: "DC_42", body: SPAM_BODY, author_association: "NONE", user: { login: "2branchsam9", type: "User" } };
 
 // tsx runs suites as CommonJS, so the event checks run inside an async function

@@ -59,7 +59,7 @@ function hasTyreDeformationHook(mat: THREE.Material): boolean {
 
 /**
  * Normalizes compound keys authored in car extension configs (e.g. `S`, `SS`, `M`, `H`, `INT`, `WET`)
- * onto LibreCorsa's `TireCompound` union.
+ * onto Turbotrack's `TireCompound` union.
  */
 function normalizeCompoundKey(raw: string): TireCompound | null {
   const k = raw.trim().toLowerCase().replace(/[\s-]+/g, "_");

@@ -308,7 +308,7 @@ export function SupporterThanks() {
   return (
     <SiteSection id="thanks" title="Thank you">
       <p className="lc-body m-0 max-w-[68ch] text-[17px] leading-relaxed text-lc-fog">
-        To everyone who supports LibreCorsa, and by name to those who asked:
+        To everyone who supports Turbotrack, and by name to those who asked:
       </p>
       <ul className="m-0 flex max-w-[68ch] list-none flex-wrap gap-x-5 gap-y-1.5 p-0">
         {names.map((n) => (

@@ -98,7 +98,7 @@ check('a non-tree mesh is refused', !prepareTreeGeometry(new THREE.PlaneGeometry
 console.log('Instanced foliage (public/tracks/rwanda_official/scenery/foliage.glb)');
 void (async () => {
   const FOLIAGE = 'public/tracks/rwanda_official/scenery/foliage.glb';
-  // RISE Motordrome is hosted on librecorsa.org (npm run fetch-dev-content fetches it): the rest needs its foliage
+  // RISE Motordrome is hosted on turbotrack.org (npm run fetch-dev-content fetches it): the rest needs its foliage
   if (!existsSync(FOLIAGE)) {
     noteSkip('the instanced foliage and the checks after it', FOLIAGE);
     console.log(`\nAll ${passed} scenery checks passed.`);

@@ -112,7 +112,7 @@ console.log('== The weekly race on the week\'s terms');
   }
   // The session's wiring: the setup goes with the race object, so only a restart of the same race keeps it
   const session = readFileSync(resolve(__dirname, '../../src/lib/drive-session.ts'), 'utf8');
-  const sim = readFileSync(resolve(__dirname, '../../src/components/LibreCorsaSimulator.tsx'), 'utf8');
+  const sim = readFileSync(resolve(__dirname, '../../src/components/TurbotrackSimulator.tsx'), 'utf8');
   check('Every race start in the session reads raceSetupNow (the race\'s own rows over the setup)', /const raceSetupNow = \(\): RaceSetup => raceSetupFor\(/.test(session));
   check('A car change leaves the weekly race (a new race, the player\'s own setup)', /\/\/ A running race restarts from the lights with the new car[\s\S]{0,200}this\.setRace\(\{ kind: "ai", field \}\)/.test(session));
   check('A field-size change keeps the weekly race on its terms', /this\.setRace\(\{ \.\.\.race, field \}\);\s*startAiRace\(field, raceSetupFor\(next\.race, race\)/.test(session));

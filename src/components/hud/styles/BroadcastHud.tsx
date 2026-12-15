@@ -14,7 +14,7 @@ import {
   sectorDone,
   sessionWord,
 } from "../hud-format";
-import { LibreCorsaMark } from "../../ui/LibreCorsaLogo";
+import { TurbotrackMark } from "../../ui/TurbotrackLogo";
 import {
   formatOnce,
   HUD_GLASS,
@@ -73,7 +73,7 @@ export const BroadcastTower: React.FC<{
   return (
     <section aria-label={race ? w.timingTower : w.session} className={`w-full overflow-hidden rounded-lc-tile ${HUD_GLASS} ${className}`}>
       <div className="flex h-11 items-center gap-2.5 rounded-[20px_20px_14px_14px] bg-lc-chalk pr-3 pl-2 text-lc-void">
-        <LibreCorsaMark className="h-7 w-7 shrink-0" />
+        <TurbotrackMark className="h-7 w-7 shrink-0" />
         <div className="lc-disp flex-1 truncate text-[18px]">
           {race ? (
             // The player's own last lap (a lap down, the one after the leader's) says so in place of the count

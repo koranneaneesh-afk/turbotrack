@@ -30,7 +30,7 @@ final class GameWebView: NSObject, ObservableObject, WKNavigationDelegate, WKUID
     config.preferences.isElementFullscreenEnabled = true
     config.preferences.javaScriptCanOpenWindowsAutomatically = false
     let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
-    config.applicationNameForUserAgent = "LibreCorsaApp/\(version)"
+    config.applicationNameForUserAgent = "TurbotrackApp/\(version)"
     #if os(iOS)
     config.allowsInlineMediaPlayback = true
     #endif
@@ -65,8 +65,8 @@ final class GameWebView: NSObject, ObservableObject, WKNavigationDelegate, WKUID
 
   private static func startURL() -> URL {
     #if DEBUG
-    // LIBRECORSA_START_PATH=/play?car=lc25 opens another page of the bundled game
-    if let path = ProcessInfo.processInfo.environment["LIBRECORSA_START_PATH"], path.hasPrefix("/"),
+    // TURBOTRACK_START_PATH=/play?car=lc25 opens another page of the bundled game
+    if let path = ProcessInfo.processInfo.environment["TURBOTRACK_START_PATH"], path.hasPrefix("/"),
       let url = URL(string: AppOrigin.origin + path) {
       return url
     }

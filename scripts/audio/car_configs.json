@@ -140,7 +140,7 @@
     "outDir": "public/cars/liana/audio",
     "limiterRpm": 7000,
     "sourceDescription": "Suzuki Liana (Top Gear) for Assetto Corsa, author unknown - content/cars/suzuki_liana/sfx/suzuki_liana.bank",
-    "intBank": "librecorsa-src/suzuki_liana/suzuki_liana/sfx/suzuki_liana.bank",
+    "intBank": "turbotrack-src/suzuki_liana/suzuki_liana/sfx/suzuki_liana.bank",
     "engine": {
       "int": {
         "on": [
@@ -188,7 +188,7 @@
     "limiterRpm": 10000,
     "idleRpm": 2100,
     "sourceDescription": "MTRacing 496R v0.9 for Assetto Corsa by munyuturbo - content/cars/mt_mtr_496r/sfx/mt_mtr_496r.bank",
-    "intBank": "librecorsa-src/mt_mtr_496r/mt_mtr_496r/sfx/mt_mtr_496r.bank",
+    "intBank": "turbotrack-src/mt_mtr_496r/mt_mtr_496r/sfx/mt_mtr_496r.bank",
     "engineFromBank": {
       "int": { "event": "engine_int", "auto": true, "fixed": { "Event Cone Angle": 0, "Distance": 1.5 } },
       "ext": { "event": "engine_ext", "auto": true, "fixed": { "Event Cone Angle": 0, "Distance": 3.25 }, "trackDb": { "5b24254c": 0.7 } },
@@ -227,7 +227,7 @@
     "outDir": "public/cars/nissan-r33-jgtc/audio",
     "limiterRpm": 7000,
     "sourceDescription": "Nissan Skyline GT-R BCNR33 JGTC for Assetto Corsa by Greg_ST - content/cars/nissan_skyline_bcnr33_jgtc/sfx/nissan_skyline_bcnr33_jgtc.bank",
-    "intBank": "librecorsa-src/nissan_skyline_bcnr33_jgtc_src/content/cars/nissan_skyline_bcnr33_jgtc/sfx/nissan_skyline_bcnr33_jgtc.bank",
+    "intBank": "turbotrack-src/nissan_skyline_bcnr33_jgtc_src/content/cars/nissan_skyline_bcnr33_jgtc/sfx/nissan_skyline_bcnr33_jgtc.bank",
     "rawPcm16": true,
     "resampleRange": [0.4, 1.65],
     "engine": {
@@ -279,7 +279,7 @@
     "outDir": "public/cars/nissan-r32-jtcc/audio",
     "limiterRpm": 8000,
     "sourceDescription": "Nissan Skyline GT-R R32 JTCC for Assetto Corsa by Greg_ST - content/cars/nissan_r32_jtcc/sfx/nissan_r32_jtcc.bank",
-    "intBank": "librecorsa-src/nissan_r32_jtcc_src/content/cars/nissan_r32_jtcc/sfx/nissan_r32_jtcc.bank",
+    "intBank": "turbotrack-src/nissan_r32_jtcc_src/content/cars/nissan_r32_jtcc/sfx/nissan_r32_jtcc.bank",
     "rawPcm16": true,
     "resampleRange": [0.58, 1.9],
     "engine": {
@@ -456,7 +456,7 @@
     "outDir": "public/cars/chaparral-2d/audio",
     "limiterRpm": 6800,
     "sourceDescription": "the Chaparral 2D (1966) mod by NPanic, sound by Felix789 - content/cars/wsc_legends_chaparral_2d_66/sfx/wsc_legends_chaparral_2d_66.bank",
-    "intBank": "librecorsa-src/wsc_legends_chaparral_2d_66/sfx/wsc_legends_chaparral_2d_66.bank",
+    "intBank": "turbotrack-src/wsc_legends_chaparral_2d_66/sfx/wsc_legends_chaparral_2d_66.bank",
     "rawPcm16": true,
     "engine": {
       "int": {
@@ -514,7 +514,7 @@
     "outDir": "public/cars/chaparral-2d-67/audio",
     "limiterRpm": 6800,
     "sourceDescription": "the Chaparral 2D (1967) mod by NPanic, sound by Felix789 - content/cars/wsc_legends_chaparral_2d_67/sfx/wsc_legends_chaparral_2d_67.bank",
-    "intBank": "librecorsa-src/wsc_legends_chaparral_2d_67/sfx/wsc_legends_chaparral_2d_67.bank",
+    "intBank": "turbotrack-src/wsc_legends_chaparral_2d_67/sfx/wsc_legends_chaparral_2d_67.bank",
     "rawPcm16": true,
     "engine": {
       "int": {
@@ -739,7 +739,7 @@
     "limiterRpm": 19000,
     "idleRpm": 4000,
     "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Ferrari F2007 sound (content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank), used with permission",
-    "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank",
+    "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank",
     "rawPcm16": true,
     "engineFromBank": {
       "int": { "event": "engine_int" },
@@ -786,47 +786,47 @@
     },
     "variants": {
       "ferrari": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Ferrari F2007 sound (content/cars/cim_2007_ferrari/sfx/cim_2007_ferrari.bank), used with permission"
       },
       "mclaren": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_mclaren/sfx/cim_2007_mclaren.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_mclaren/sfx/cim_2007_mclaren.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, McLaren MP4-22 sound (content/cars/cim_2007_mclaren/sfx/cim_2007_mclaren.bank), used with permission"
       },
       "renault": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_renault/sfx/cim_2007_renault.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_renault/sfx/cim_2007_renault.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Renault R27 sound (content/cars/cim_2007_renault/sfx/cim_2007_renault.bank), used with permission"
       },
       "bmw-sauber": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_bmw_sauber/sfx/cim_2007_bmw_sauber.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_bmw_sauber/sfx/cim_2007_bmw_sauber.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, BMW Sauber F1.07 sound (content/cars/cim_2007_bmw_sauber/sfx/cim_2007_bmw_sauber.bank), used with permission"
       },
       "red-bull": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_redbull/sfx/cim_2007_redbull.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_redbull/sfx/cim_2007_redbull.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Red Bull RB3 sound (content/cars/cim_2007_redbull/sfx/cim_2007_redbull.bank), used with permission"
       },
       "williams": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_williams/sfx/cim_2007_williams.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_williams/sfx/cim_2007_williams.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Williams FW29 sound (content/cars/cim_2007_williams/sfx/cim_2007_williams.bank), used with permission"
       },
       "toyota": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_toyota/sfx/cim_2007_toyota.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_toyota/sfx/cim_2007_toyota.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Toyota TF107 sound (content/cars/cim_2007_toyota/sfx/cim_2007_toyota.bank), used with permission"
       },
       "toro-rosso": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_tororosso/sfx/cim_2007_tororosso.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_tororosso/sfx/cim_2007_tororosso.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Toro Rosso STR2 sound (content/cars/cim_2007_tororosso/sfx/cim_2007_tororosso.bank), used with permission"
       },
       "honda": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_honda_V2/sfx/cim_2007_honda_V2.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_honda_V2/sfx/cim_2007_honda_V2.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Honda RA107 sound (content/cars/cim_2007_honda_V2/sfx/cim_2007_honda_V2.bank), used with permission"
       },
       "super-aguri": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_superaguri/sfx/cim_2007_superaguri.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_superaguri/sfx/cim_2007_superaguri.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Super Aguri SA07 sound (content/cars/cim_2007_superaguri/sfx/cim_2007_superaguri.bank), used with permission"
       },
       "spyker": {
-        "intBank": "librecorsa-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_spyker/sfx/cim_2007_spyker.bank",
+        "intBank": "turbotrack-src/f1_2007_cimmerian/assettocorsa/content/cars/cim_2007_spyker/sfx/cim_2007_spyker.bank",
         "sourceDescription": "Cimmerian Iter's F1 2007 mod for Assetto Corsa, Spyker F8-VII sound (content/cars/cim_2007_spyker/sfx/cim_2007_spyker.bank), used with permission"
       }
     }
@@ -836,7 +836,7 @@
     "limiterRpm": 7000,
     "idleRpm": 2100,
     "sourceDescription": "vityaz's BMW M6 GT3 mod for Assetto Corsa (content/cars/bm_bmw_m6_gt3/sfx/bm_bmw_m6_gt3.bank), used with permission",
-    "intBank": "librecorsa-src/bm_bmw_m6_gt3/sfx/bm_bmw_m6_gt3.bank",
+    "intBank": "turbotrack-src/bm_bmw_m6_gt3/sfx/bm_bmw_m6_gt3.bank",
     "rawPcm16": true,
     "engineFromBank": {
       "int": { "event": "engine_int", "auto": true, "fixed": { "Event Cone Angle": 0, "Distance": 1.5 } },
@@ -866,7 +866,7 @@
     "outDir": "public/cars/ka100/audio",
     "limiterRpm": 16000,
     "sourceDescription": "Alpadev's Sodi RT10 kart for Assetto Corsa (content/cars/ad_sodi_rt10/sfx/ad_sodi_rt10.bank), a placeholder until the KA100 has its own",
-    "intBank": "librecorsa-src/ad_sodi_rt10/sfx/ad_sodi_rt10.bank",
+    "intBank": "turbotrack-src/ad_sodi_rt10/sfx/ad_sodi_rt10.bank",
     "rawPcm16": true,
     "engine": {
       "int": {
@@ -914,7 +914,7 @@
     "limiterRpm": 8000,
     "idleRpm": 1000,
     "sourceDescription": "exzzeria's Pagani Zonda C12R mod for Assetto Corsa (content/cars/exzzeria_pagani_zonda_c12r/sfx/exzzeria_pagani_zonda_c12r.bank), used with permission",
-    "intBank": "librecorsa-src/exzzeria_pagani_zonda_c12r/sfx/exzzeria_pagani_zonda_c12r.bank",
+    "intBank": "turbotrack-src/exzzeria_pagani_zonda_c12r/sfx/exzzeria_pagani_zonda_c12r.bank",
     "rawPcm16": true,
     "engineFromBank": {
       "int": { "event": "engine_int", "auto": true, "stereoBleed": 0.16 },

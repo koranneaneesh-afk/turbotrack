@@ -9,7 +9,7 @@ import { isTouchDevice } from "@/lib/input/touch-input";
 import { installStore, isAppleTouch, isInstalledApp, promptInstall } from "@/lib/install-app";
 import { isFramed } from "@/lib/embed";
 
-const HIDDEN_KEY = "librecorsa.install-hint";
+const HIDDEN_KEY = "turbotrack.install-hint";
 
 /**
  * Offers to install the game on a phone or tablet, where a browser tab gives a good part of the screen to the address

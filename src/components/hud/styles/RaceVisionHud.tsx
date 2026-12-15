@@ -2,7 +2,7 @@
 
 /*
  * RaceVision layout: a recreation of the look and layout of RaceVision's overlays (standings, relative, the inputs
- * pill and the input graph) for LibreCorsa's own telemetry.
+ * pill and the input graph) for Turbotrack's own telemetry.
  *
  * Source: https://github.com/mpavich2/RaceVision by mpavich2. Its licence is MIT; the repository's LICENSE reads
  * "Copyright (c) 2015-present Electron React Boilerplate" (the full text is in THIRD_PARTY_NOTICES.md). No code, font,

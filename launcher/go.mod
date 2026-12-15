@@ -1,4 +1,4 @@
-module github.com/librecorsa/librecorsa/launcher
+module github.com/turbotrack/turbotrack/launcher
 
 go 1.26
 

@@ -71,10 +71,10 @@ async function main(): Promise<void> {
   const deps: BoardDeps = { db, ghosts: fakeR2(), eventRule: () => null, now: () => NOW };
   const env = { ONLINE_BOARD: 'on', ONLINE_USAGE: 'on', BOARD_DB: db, GHOSTS: deps.ghosts } as unknown as Env;
   const api = (path: string, e: Env = env, init?: RequestInit) => {
-    const url = new URL(`https://librecorsa.org${path}`);
+    const url = new URL(`https://turbotrack.org${path}`);
     return handleApi(new Request(url, init), e, url);
   };
-  const list = async (query: string) => (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}${query}`))).body as ListAnswer;
+  const list = async (query: string) => (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}${query}`))).body as ListAnswer;
 
   // A busy board: 57 drivers in the LC26 (one of them twice, in two classes), 23 of them also in the GT3, some
   // faster there; an old revision's laps; a tie on time; and the Liana's laps on another circuit
@@ -153,14 +153,14 @@ async function main(): Promise<void> {
     check('all cars: the filters narrow it too', assisted.total === 1 && assisted.laps[0]?.name === 'Driver 05');
     const page2 = await list(`&vehicle=${ALL_CARS}&limit=20&offset=20`);
     check('all cars: paged like the others', page2.laps.length === 20 && page2.laps[0].name === names[20]);
-    check('all cars: a physics revision is not asked for', (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}&vehicle=all&physics=junk`))).status === 200);
-    check('all cars: an unknown car is still refused', (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}&vehicle=bus&physics=7`))).status === 400);
+    check('all cars: a physics revision is not asked for', (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}&vehicle=all&physics=junk`))).status === 200);
+    check('all cars: an unknown car is still refused', (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}&vehicle=bus&physics=7`))).status === 400);
   }
 
   // 4. The laps a usage report carries --------------------------------------------------------------------------------
   {
     const report = (body: unknown) =>
-      recordUsage({ db, now: () => NOW }, new Request('https://librecorsa.org/api/usage', { method: 'POST', body: JSON.stringify(body), headers: { 'CF-Connecting-IP': '10.0.0.1' } }));
+      recordUsage({ db, now: () => NOW }, new Request('https://turbotrack.org/api/usage', { method: 'POST', body: JSON.stringify(body), headers: { 'CF-Connecting-IP': '10.0.0.1' } }));
     const good = { trackId: TRACK, vehicle: 'lc26', mode: 'practice', minutes: 10 };
     await report({ ...good, laps: 7 });
     await report({ ...good, laps: 5, minutes: 0.5 });
@@ -175,7 +175,7 @@ async function main(): Promise<void> {
     check('usage: laps add up with the sessions; a bad count is none, the report still counts', lc?.s === 6 && lc.l === 11, JSON.stringify(rows));
     check('usage: at most six laps a minute (plus the one under way)', usageLapsOf(5, 0.5) === 4 && usageLapsOf(10_000, 240) === 240 * MAX_LAPS_PER_MINUTE + 1 && usageLapsOf(3, 600) === 3 && usageLapsOf(Number.NaN, 5) === 0);
     const old = fakeD1(sql('0001_lap_boards.sql', '0003_usage.sql'));
-    const before = await recordUsage({ db: old, now: () => NOW }, new Request('https://librecorsa.org/api/usage', { method: 'POST', body: JSON.stringify({ ...good, laps: 4 }) }));
+    const before = await recordUsage({ db: old, now: () => NOW }, new Request('https://turbotrack.org/api/usage', { method: 'POST', body: JSON.stringify({ ...good, laps: 4 }) }));
     const kept = await old.prepare('SELECT sessions FROM usage_daily').first<{ sessions: number }>();
     check('usage: before migration 0006 a report with laps still counts', before.status === 200 && kept?.sessions === 1);
   }
@@ -220,7 +220,7 @@ async function main(): Promise<void> {
     await db.prepare('INSERT INTO drivers (name_key, key_hash, claimed_at, last_seen) VALUES (?, ?, ?, ?)').bind('racer only', await sha256Hex(KEY), NOW, NOW).run();
     await db.prepare('INSERT INTO drivers (name_key, key_hash, claimed_at, last_seen) VALUES (?, ?, ?, ?)').bind('driver 02', await sha256Hex(KEY), NOW, NOW).run();
     const rename = (from: string, to: string) =>
-      renameDriver(deps, new Request('https://librecorsa.org/api/drivers/rename', { method: 'POST', body: JSON.stringify({ from, to, driverKey: KEY }), headers: { 'CF-Connecting-IP': '10.3.3.3' } }));
+      renameDriver(deps, new Request('https://turbotrack.org/api/drivers/rename', { method: 'POST', body: JSON.stringify({ from, to, driverKey: KEY }), headers: { 'CF-Connecting-IP': '10.3.3.3' } }));
     const r1 = await rename('Racer Only', 'Racer Renamed');
     const r2 = await rename('Driver 02', 'Driver Renamed');
     const moved = await db.prepare("SELECT COUNT(*) AS n FROM race_cars WHERE name_key = 'racer renamed'").first<{ n: number }>();
@@ -351,8 +351,8 @@ async function main(): Promise<void> {
     check('live: a new tab counts from its first beat', counter.count() === 4, String(counter.count()));
     t = NOW + 7 * 60_000;
     check('live: tabs that stopped beating leave within the minute', counter.count() === 0, String(counter.count()));
-    const res = await counter.fetch(new Request('https://librecorsa.org/api/live', { method: 'POST' }));
-    const read = (await (await counter.fetch(new Request('https://librecorsa.org/api/live'))).json()) as { live: number };
+    const res = await counter.fetch(new Request('https://turbotrack.org/api/live', { method: 'POST' }));
+    const read = (await (await counter.fetch(new Request('https://turbotrack.org/api/live'))).json()) as { live: number };
     check('live: the object takes a beat and says the count', res.status === 204 && read.live === 1);
     counter.dispose();
 
@@ -419,7 +419,7 @@ async function main(): Promise<void> {
     const fullState = fakeState();
     const full = new PresenceCounter(fullState, {} as Env, () => t);
     for (let i = 0; i < MAX_SOCKETS; i++) full.connect(new FakeSocket());
-    const upgrade = () => new Request('https://librecorsa.org/api/live', { headers: { Upgrade: 'websocket' } });
+    const upgrade = () => new Request('https://turbotrack.org/api/live', { headers: { Upgrade: 'websocket' } });
     const refused = await full.fetch(upgrade());
     check('socket: a full object refuses a new connection', refused.status === 503 && fullState.getWebSockets().length === MAX_SOCKETS);
     full.dispose();
@@ -481,12 +481,12 @@ async function main(): Promise<void> {
         this.onclose?.();
       }
     }
-    const tab = (socketUrl: string | null = 'wss://librecorsa.org/api/live') => {
+    const tab = (socketUrl: string | null = 'wss://turbotrack.org/api/live') => {
       const made: TabSocket[] = [];
       const beats: number[] = [];
       let shown = true;
       const count = startLiveCount({
-        beatUrl: 'https://librecorsa.org/api/live',
+        beatUrl: 'https://turbotrack.org/api/live',
         socketUrl,
         openSocket: (url) => {
           const s = new TabSocket(url);
@@ -522,7 +522,7 @@ async function main(): Promise<void> {
       const g = tab();
       check('game: nothing before the server says the count is on', g.made.length === 0);
       g.count.update(true);
-      check('game: in view and on: one connection to the API', g.made.length === 1 && g.made[0].url === 'wss://librecorsa.org/api/live');
+      check('game: in view and on: one connection to the API', g.made.length === 1 && g.made[0].url === 'wss://turbotrack.org/api/live');
       g.made[0].accept();
       advance(PING_MS - 1);
       check('game: no ping before half a minute (the opening counts)', g.pings() === 0);
@@ -609,14 +609,14 @@ async function main(): Promise<void> {
 
   // 10. The game's side: reading the answers, and when a tab beats -----------------------------------------------------
   {
-    const raw = (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}&vehicle=all&limit=20&offset=20&name=Driver%2030&near=2`))).body;
+    const raw = (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}&vehicle=all&limit=20&offset=20&name=Driver%2030&near=2`))).body;
     const page = parseBoardPage(raw, TRACK, ALL_CARS, 0, {}, 20);
     check('client: an all-cars page reads every car\'s rows, its offset and the driver\'s place', page !== null && page.entries.length === 20 && page.offset === 20 && page.total === 58 && page.me?.pos !== undefined && page.near?.entries.length === 5, `${page?.entries.length} rows, offset ${page?.offset}`);
     check('client: the rows carry their cars', new Set(page?.entries.map((e) => e.vehicle)).size >= 1 && page!.entries.every((e) => e.source === 'remote'));
     // A browser on the LC26's older engine works out another revision for it: the server's list decides
     const g = globalThis as { window?: unknown; localStorage?: unknown };
     g.window = { location: { search: '' } };
-    g.localStorage = { getItem: (k: string) => (k === 'librecorsa.lc26Engine' ? 'classic' : null), setItem: () => {} };
+    g.localStorage = { getItem: (k: string) => (k === 'turbotrack.lc26Engine' ? 'classic' : null), setItem: () => {} };
     const classic = parseBoardPage(raw, TRACK, ALL_CARS, 0, {}, 20);
     const ownRevision = lapPhysicsVersion('lc26', TRACK);
     delete g.window;
@@ -624,7 +624,7 @@ async function main(): Promise<void> {
     check('client: a browser on the LC26\'s older engine still reads the all-cars board', ownRevision !== LC26 && classic?.entries.length === 20, `own p${ownRevision}, ${classic?.entries.length} rows`);
     const forged = parseBoardPage({ ...(raw as object), current: { ...(raw as { current: object }).current, lc26: 1 } }, TRACK, ALL_CARS, 0, {}, 20);
     check('client: rows on a revision the answer does not name are dropped', (forged?.entries.length ?? 0) < 20);
-    const one = parseBoardPage((await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}&vehicle=lc26&physics=${LC26}`))).body, TRACK, 'amg-gt3', lapPhysicsVersion('amg-gt3', TRACK), {}, 20);
+    const one = parseBoardPage((await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}&vehicle=lc26&physics=${LC26}`))).body, TRACK, 'amg-gt3', lapPhysicsVersion('amg-gt3', TRACK), {}, 20);
     check('client: one car\'s rows never show on another car\'s board', one !== null && one.entries.length === 0);
     check('client: junk is no page', parseBoardPage({ laps: 'x' }, TRACK, ALL_CARS, 0, {}) === null && parseBoardPage(null, TRACK, 'lc26', LC26, {}) === null);
     check(
@@ -635,7 +635,7 @@ async function main(): Promise<void> {
 
     // The HUD's lap board: the top three, a gap, two either side of the player's; less where the screen has no room
     const tower = async (who: string, room?: number) => {
-      const body = (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${TRACK}&vehicle=lc26&physics=${LC26}&limit=7&near=2&name=${encodeURIComponent(who)}`))).body;
+      const body = (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${TRACK}&vehicle=lc26&physics=${LC26}&limit=7&near=2&name=${encodeURIComponent(who)}`))).body;
       const p = parseBoardPage(body, TRACK, 'lc26', LC26, {}, 7)!;
       return towerLines(p, who.toLowerCase(), room).map((l) => ('gap' in l ? '...' : `${l.pos}${l.mine ? '*' : ''}`)).join(' ');
     };
@@ -656,7 +656,7 @@ async function main(): Promise<void> {
     await lap(db, { name: 'Vee One Gt3', vehicle: 'amg-gt3', ms: 85_000, physics: V1, track: ON });
     await lap(db, { name: 'Vee One Classic', vehicle: 'lc26', ms: 79_000, physics: V1, track: ON });
     await lap(db, { name: 'Vee Two', vehicle: 'lc26', ms: 82_000, track: ON });
-    const read = async (query: string) => listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${ON}&vehicle=all${query}`));
+    const read = async (query: string) => listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${ON}&vehicle=all${query}`));
     const now = (await read('')).body as ListAnswer;
     check('versions: every car\'s board is the version driven now by default', now.total === 1 && now.laps[0]?.name === 'Vee Two' && now.current?.lc26 === LC26, `${now.total}`);
     const older = (await read(`&version=${V1}`)).body as ListAnswer;
@@ -671,7 +671,7 @@ async function main(): Promise<void> {
     check('versions: a version the boards don\'t name is refused', refused.every((st) => st === 400), refused.join());
     const named = (await read(`&version=${V1}&name=Vee%20One%20Gt3`)).body as ListAnswer;
     check('versions: a driver finds their place on the older board', named.me?.pos === 2 && named.me.lap.name === 'Vee One Gt3');
-    const one = (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${ON}&vehicle=lc26&physics=${boardPhysicsVersion(V1, 'lc26')}`))).body as ListAnswer;
+    const one = (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${ON}&vehicle=lc26&physics=${boardPhysicsVersion(V1, 'lc26')}`))).body as ListAnswer;
     check('versions: one car\'s older board as it always was', one.total === 1 && one.laps[0]?.name === 'Vee One' && one.physics.join() === `${LC26},${boardPhysicsVersion(V1, 'lc26')},${V1}`, one.physics.join());
 
     const page = parseBoardPage(older, ON, ALL_CARS, 0, {}, 20, V1);
@@ -702,7 +702,7 @@ async function main(): Promise<void> {
       // Laps after the restart, on the revision the game now gives them there
       await lap(db, { name: 'Post Fix', vehicle: 'lc26', ms: 71_000, track: ON });
       await lap(db, { name: 'Post Fix Gt3', vehicle: 'amg-gt3', ms: 76_000, track: ON });
-      const read = async (query: string) => (await listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${ON}&vehicle=all${query}`))).body as ListAnswer;
+      const read = async (query: string) => (await listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${ON}&vehicle=all${query}`))).body as ListAnswer;
       const now = await read('');
       const before = await read(`&version=${PHYSICS_VERSION}`);
       check(
@@ -724,8 +724,8 @@ async function main(): Promise<void> {
       // A circuit id from a request is looked up as the map's own entry: a word every object has is no circuit with restarts
       const words = await Promise.all(
         ['constructor', 'toString', 'hasOwnProperty'].flatMap((w) => [
-          listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${w}&vehicle=lc26&physics=${LC26}`)),
-          listLaps(deps, new URL(`https://librecorsa.org/api/laps?track=${w}&vehicle=all`)),
+          listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${w}&vehicle=lc26&physics=${LC26}`)),
+          listLaps(deps, new URL(`https://turbotrack.org/api/laps?track=${w}&vehicle=all`)),
         ])
       ).then((rs) => rs.map((r) => r.status));
       const wordTotals = await api('/api/stats/circuit?track=constructor&vehicle=all');
@@ -843,7 +843,7 @@ async function main(): Promise<void> {
     };
     const guardedEnv = { ...pubEnv, BOARD_DB: countingDb, STATS_LIMIT: statsLimit } as Env;
     const callGuarded = (ip: string, headers: Record<string, string> = {}) => {
-      const url = new URL('https://librecorsa.org/api/stats/public');
+      const url = new URL('https://turbotrack.org/api/stats/public');
       return handleApi(new Request(url, { headers: { 'CF-Connecting-IP': ip, ...headers } }), guardedEnv, url, { statsCache: fakeCache });
     };
     // Measure how many prepares one cold call makes, then verify a 5-request concurrent storm runs only 1x

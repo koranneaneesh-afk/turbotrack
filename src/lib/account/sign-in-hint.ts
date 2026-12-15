@@ -4,7 +4,7 @@
  */
 
 /** Set once the note has shown (a device's own one-time prompt, not part of the cloud save) */
-export const SIGN_IN_HINT_KEY = "librecorsa.signInHintShown";
+export const SIGN_IN_HINT_KEY = "turbotrack.signInHintShown";
 
 /** The lap the note went to in this page load: a card drawn again for that lap (the HUD remounted) keeps it */
 let shownFor: string | null = null;

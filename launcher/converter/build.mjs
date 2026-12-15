@@ -92,10 +92,10 @@ const SHARP_STUB = `export default function sharp() {
  * that).
  */
 const placesPlugin = (entries) => ({
-  name: "librecorsa-converter-places",
+  name: "turbotrack-converter-places",
   setup(b) {
-    b.onResolve({ filter: /^sharp$/ }, () => ({ path: "sharp", namespace: "librecorsa-stub" }));
-    b.onLoad({ filter: /.*/, namespace: "librecorsa-stub" }, () => ({ contents: SHARP_STUB, loader: "js" }));
+    b.onResolve({ filter: /^sharp$/ }, () => ({ path: "sharp", namespace: "turbotrack-stub" }));
+    b.onLoad({ filter: /.*/, namespace: "turbotrack-stub" }, () => ({ contents: SHARP_STUB, loader: "js" }));
     b.onLoad({ filter: /\.(ts|mts|cts|js|mjs|cjs)$/ }, (a) => {
       if (!isRepoSource(a.path)) return undefined;
       let src = readFileSync(a.path, "utf8");

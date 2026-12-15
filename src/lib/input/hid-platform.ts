@@ -23,7 +23,7 @@ export function isHidOpenRefusal(message: string | null | undefined): boolean {
 }
 
 /** Where the rule goes: before 73-seat-late.rules, which turns the uaccess tag into the user's access */
-export const UDEV_RULE_FILE = "/etc/udev/rules.d/70-librecorsa-wheel.rules";
+export const UDEV_RULE_FILE = "/etc/udev/rules.d/70-turbotrack-wheel.rules";
 
 /**
  * The terminal lines that give the logged-in user the hidraw nodes of one vendor's devices (a wheel base and its pedals

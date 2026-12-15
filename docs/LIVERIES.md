@@ -84,7 +84,7 @@ Painting works the same as with the other template: paint past the outlines, kee
 
 ## Try it in the game
 
-Your own liveries go in a mod package, which the [LibreCorsa desktop app](modding.md) loads (the game on librecorsa.org takes no mods). A package with one livery for the LC26 Prototype is a folder like this:
+Your own liveries go in a mod package, which the [Turbotrack desktop app](modding.md) loads (the game on turbotrack.org takes no mods). A package with one livery for the LC26 Prototype is a folder like this:
 
 ```text
 yourname.lc26-liveries/
@@ -115,7 +115,7 @@ In the desktop app, open **Mods**, choose the folder, then pick your livery in t
 
 ## Send it in
 
-If you'd like your livery in the game for everyone, open a [content request](https://github.com/librecorsa/librecorsa/issues/new?template=content-request.yml) with the picture (or a link to it) and say which licence you're releasing it under (CC BY 4.0 is the simplest). You'll be credited by name. A livery that ships in the game must be your own design and can't carry real teams', sponsors' or drivers' names or logos; made-up sponsors are fine, and so is a colour scheme that only reminds you of a real team. If you use a logo you didn't draw yourself, say where it's from and its licence.
+If you'd like your livery in the game for everyone, open a [content request](https://github.com/turbotrack/turbotrack/issues/new?template=content-request.yml) with the picture (or a link to it) and say which licence you're releasing it under (CC BY 4.0 is the simplest). You'll be credited by name. A livery that ships in the game must be your own design and can't carry real teams', sponsors' or drivers' names or logos; made-up sponsors are fine, and so is a colour scheme that only reminds you of a real team. If you use a logo you didn't draw yourself, say where it's from and its licence.
 
 ## Where the templates come from
 

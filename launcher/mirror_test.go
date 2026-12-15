@@ -709,13 +709,13 @@ func TestResolveSite(t *testing.T) {
 		{"", false, false, defaultSite, false},
 		{"", false, true, "", false},
 		{"https://staging.example.org", true, true, "https://staging.example.org", false},
-		{"https://LibreCorsa.org/", true, false, "https://librecorsa.org", false},
+		{"https://Turbotrack.org/", true, false, "https://turbotrack.org", false},
 		{"http://127.0.0.1:8787", true, false, "http://127.0.0.1:8787", false},
 		{"", true, false, "", false},
-		{"librecorsa.org", true, false, "", true},
-		{"ftp://librecorsa.org", true, false, "", true},
-		{"https://librecorsa.org/play", true, false, "", true},
-		{"https://user@librecorsa.org", true, false, "", true},
+		{"turbotrack.org", true, false, "", true},
+		{"ftp://turbotrack.org", true, false, "", true},
+		{"https://turbotrack.org/play", true, false, "", true},
+		{"https://user@turbotrack.org", true, false, "", true},
 	}
 	for _, c := range cases {
 		got, err := resolveSite(c.value, c.given, c.clone)

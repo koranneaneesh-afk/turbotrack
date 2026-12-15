@@ -4,7 +4,7 @@
  * compare the two: `?lc26engine=classic` in the address switches to it and `?lc26engine=rigid` back, and the choice
  * is kept for the browser. Off the browser (the scripts) it is the shipping engine.
  */
-const STORAGE_KEY = "librecorsa.lc26Engine";
+const STORAGE_KEY = "turbotrack.lc26Engine";
 
 /** The page's choice, handed to a place that cannot read it (the simulation worker has no address bar or storage) */
 let handedOver: boolean | null = null;
@@ -20,7 +20,7 @@ export function lc26OnRigidBody(): boolean {
     // The parameter and the saved choice under the car's old name still count
     const fromUrl = params.get("lc26engine") ?? params.get("vf26engine"); // keep-old-id
     if (fromUrl === "rigid" || fromUrl === "classic") localStorage.setItem(STORAGE_KEY, fromUrl);
-    return (localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem("librecorsa.vf26Engine")) !== "classic"; // keep-old-id
+    return (localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem("turbotrack.vf26Engine")) !== "classic"; // keep-old-id
   } catch {
     return true;
   }

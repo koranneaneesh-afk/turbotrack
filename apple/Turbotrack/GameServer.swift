@@ -2,10 +2,10 @@ import Foundation
 import UniformTypeIdentifiers
 import WebKit
 
-/// The game's origin, librecorsa://app. WebKit treats a scheme the app handles as a secure context, so WebGL, the
+/// The game's origin, turbotrack://app. WebKit treats a scheme the app handles as a secure context, so WebGL, the
 /// Gamepad API, storage and WebSockets work there as they do on https.
 enum AppOrigin {
-  static let scheme = "librecorsa"
+  static let scheme = "turbotrack"
   static let host = "app"
   static let origin = "\(scheme)://\(host)"
   /// The title screen, as the Android app opens it
@@ -21,7 +21,7 @@ struct StoreManifest: Decodable {
   let deny: [String]?
 }
 
-/// Serves the game to the web view at librecorsa://app/:
+/// Serves the game to the web view at turbotrack://app/:
 ///
 /// - the store build of the game bundled in the app (web/), as the site's static host would serve the export;
 /// - files the bundle doesn't have (a hosted car's model, a hosted circuit) from the site, kept in Caches so they load

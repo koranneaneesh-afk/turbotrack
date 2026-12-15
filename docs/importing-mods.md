@@ -1,6 +1,6 @@
 # Importing mods from other games
 
-LibreCorsa can turn a circuit or a car from another game into a [mod package](modding.md): Speed Dreams and Assetto Corsa content, and circuits you model yourself in Blender. An import converts the source, builds what the game needs (racing lines, AI plans, surfaces, the car's rig), checks the result as the game will load it, and writes a package you drive at once.
+Turbotrack can turn a circuit or a car from another game into a [mod package](modding.md): Speed Dreams and Assetto Corsa content, and circuits you model yourself in Blender. An import converts the source, builds what the game needs (racing lines, AI plans, surfaces, the car's rig), checks the result as the game will load it, and writes a package you drive at once.
 
 There are two ways to run one:
 
@@ -13,7 +13,7 @@ What you may do with the result depends on the source's licence. Read [Licences 
 
 The offline launcher converts a circuit or a car from another game into a mod package by itself: no clone, no Python or Node to install.
 
-1. Put the circuit or the car into `Documents/LibreCorsa/import` (or `launcher/import` when running from a git clone; the folder has a README on what goes there). Either way works:
+1. Put the circuit or the car into `Documents/Turbotrack/import` (or `launcher/import` when running from a git clone; the folder has a README on what goes there). Either way works:
    - **the archive you downloaded**, as it is: a `.zip`, `.7z` or `.rar`. Nothing to unpack first.
    - **its folder**, copied from the game:
      - Assetto Corsa: `content/tracks/<name>` or `content/cars/<name>`
@@ -24,7 +24,7 @@ The offline launcher converts a circuit or a car from another game into a mod pa
 2. Open the game's **Mods** panel, in the window the launcher opened (another window, or another browser, can't convert). Under **Convert from another game** each folder and archive is listed with what was found in it. One holding several circuits and cars (a pack) lists each of them, with its own **Convert** button and a **Convert all** for the lot.
 3. The first time, the panel asks to download the converter's tools: uv and Node.js (pinned versions, each checked against a SHA-256 built into the launcher, and checked again before every run), then Python 3.14 and its packages through uv. That is about 200 MB, once, into the launcher's own folder beside its browser profile. Nothing is downloaded until you agree.
 4. The conversion shows its steps as a checklist (unpacking or copying, then the converter's own steps, then the check), a progress bar for the step under way, and any warnings: things the converter worked around, such as a missing texture. **Details** shows the converter's own output. A car takes about a minute. A circuit takes longer, a few minutes for each of its layouts: the AI's racing lines are worked out on full physics laps. A circuit with several layouts becomes one package, listed with each layout's name.
-5. The package goes into `Documents/LibreCorsa/mods` (`public/mods` in a clone) and is checked as the game will load it. The panel lists the circuits and cars it holds. Press **Restart now** and they are in the game.
+5. The package goes into `Documents/Turbotrack/mods` (`public/mods` in a clone) and is checked as the game will load it. The panel lists the circuits and cars it holds. Press **Restart now** and they are in the game.
 
 If a conversion fails, the panel says why first, in plain words (the converter's own reason, such as an encrypted model or a missing file), and the step where it stopped. The full output, a Python traceback included, stays under **Details** for a bug report.
 
@@ -122,7 +122,7 @@ npm run mod -- import sd-track ~/speed-dreams/data/tracks/circuit/brno      # a 
 
 Options: `--id`, `--country` and `--city` (Speed Dreams files don't say where a circuit is), `--sd-data <folder>` to use your own Speed Dreams data, and the usual package options.
 
-**Limits:** closed circuits only. Grip uses LibreCorsa's surface types, not Speed Dreams' own values. The pit lane path is approximate. Baked shadows on buildings are dropped. Check the circuit's textures for real sponsor logos before you publish it.
+**Limits:** closed circuits only. Grip uses Turbotrack's surface types, not Speed Dreams' own values. The pit lane path is approximate. Baked shadows on buildings are dropped. Check the circuit's textures for real sponsor logos before you publish it.
 
 ### Cars
 
@@ -208,7 +208,7 @@ One command makes the whole package:
 - Otherwise its licence is "unknown", and its credit says **"For personal use only: the author's permission is needed to share it"**. The import prints this, with the words in the mod that decided it. Keep the package on your own machine: don't upload, host or share it.
 - If the author gives you permission to share a circuit, add it to your settings and import again: `{"credit": {"license": "Used with permission"}}`, or the licence they gave, such as `"CC BY 4.0"`. Keep a record of the permission. A licence in your settings that doesn't allow sharing ("All rights reserved", a no-derivatives licence) keeps the circuit for personal use, and so does a note in your settings: the personal-use note always stays.
 - The mod's own readme and licence files go in the package either way.
-- LibreCorsa hosts some Assetto Corsa circuits with their authors' permission. That permission is the game's and doesn't cover your copy; the import tells you when you import one of them.
+- Turbotrack hosts some Assetto Corsa circuits with their authors' permission. That permission is the game's and doesn't cover your copy; the import tells you when you import one of them.
 
 ## Your own circuit from Blender
 

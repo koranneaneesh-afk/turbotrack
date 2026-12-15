@@ -50,7 +50,7 @@ export function PerfReportCard({ report }: { report: () => string }) {
     const url = URL.createObjectURL(new Blob([report()], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `librecorsa-performance-${stamp}.txt`;
+    link.download = `turbotrack-performance-${stamp}.txt`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
     setDone("saved");

@@ -99,7 +99,7 @@ void (async () => {
   const soundUs = [0, 21_333, 42_667, 64_000, 85_333];
   check('sound chunks laid in by time between the frames', indexPast !== null && indexPast(soundUs, 0, 0, (t) => t) === 1 && indexPast(soundUs, 1, 16_667, (t) => t) === 1 && indexPast(soundUs, 1, 33_333, (t) => t) === 2 && indexPast(soundUs, 2, 1e9, (t) => t) === 5);
   // The encoder module needs the muxers only; outside a browser it still loads (nothing runs until a clip is made)
-  check('the file name: circuit and local time, no odd characters', clipFileName !== null && clipFileName('rwanda/official short', 'mp4', new Date(2026, 10, 30, 9, 5)) === 'librecorsa-rwandaofficialshort-2026-11-30-0905.mp4', String(clipFileName?.('rwanda/official short', 'mp4', new Date(2026, 10, 30, 9, 5))));
+  check('the file name: circuit and local time, no odd characters', clipFileName !== null && clipFileName('rwanda/official short', 'mp4', new Date(2026, 10, 30, 9, 5)) === 'turbotrack-rwandaofficialshort-2026-11-30-0905.mp4', String(clipFileName?.('rwanda/official short', 'mp4', new Date(2026, 10, 30, 9, 5))));
   if (failures.length) {
     console.error(`\n${failures.length} check(s) failed`);
     process.exit(1);

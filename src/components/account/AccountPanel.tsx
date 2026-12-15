@@ -90,7 +90,7 @@ function SignedOut({ where, state, note }: { where: AccountWhere; state: Account
   const [codeOpen, setCodeOpen] = useState(false);
   const [leaving, setLeaving] = useState<SignInProvider | null>(null);
   const oauth = SIGN_IN_PROVIDERS.filter((p) => state.providers.includes(p));
-  // The launcher can't use a passkey (it belongs to librecorsa.org): there the code alone
+  // The launcher can't use a passkey (it belongs to turbotrack.org): there the code alone
   const passkeys = state.providers.includes("passkey") && !launcher;
   // The desktop app can't come back from a sign-in page: it leads with the code, then the passkey
   const showOauth = !desktop && oauth.length > 0;

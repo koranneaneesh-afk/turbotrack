@@ -85,7 +85,7 @@ export const atmosphereParametersStruct = /*#__PURE__*/ struct(
   'AtmosphereParameters'
 )
 
-// LibreCorsa: the nested structs set up with their parents in layout functions (FnLayout.ts)
+// Turbotrack: the nested structs set up with their parents in layout functions (FnLayout.ts)
 registerStructDependencies(densityProfileStruct, [densityProfileLayerStruct])
 registerStructDependencies(atmosphereParametersStruct, [densityProfileStruct])
 

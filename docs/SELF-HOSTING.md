@@ -1,6 +1,6 @@
 # Self-hosting and the online backend
 
-LibreCorsa is a static Next.js export (`out/`) that runs on any static file host with zero backend required. Adding the optional Cloudflare Worker (`cloudflare/worker.js`) unlocks custom-domain room matchmaking, TURN relays, global lap boards, ghost storage, scheduled open races, optional player accounts, and the public `/stats` page.
+Turbotrack is a static Next.js export (`out/`) that runs on any static file host with zero backend required. Adding the optional Cloudflare Worker (`cloudflare/worker.js`) unlocks custom-domain room matchmaking, TURN relays, global lap boards, ghost storage, scheduled open races, optional player accounts, and the public `/stats` page.
 
 ## Static-only hosting
 
@@ -10,7 +10,7 @@ Running `npm run build` outputs a complete static bundle to `./out` (including `
 - Peer-to-peer multiplayer rooms paired via the public PeerJS broker (plus manual WebRTC offer/answer and local-tab racing)
 - Browser-local personal bests
 
-A fresh clone includes no car and no circuit. Every circuit, **RISE Motordrome** among them, and every car, the **LC26** and **LC25 Prototypes** among them, are stored outside git in R2 on librecorsa.org and are listed only when built with `NEXT_PUBLIC_HOSTED_CONTENT=1`, so a build of a plain clone has nothing to drive: its home page, its car list and `/play` say so. Hosting a playable copy means bringing circuits and cars of your own (see [Porting circuits](PORTING-TRACKS.md)) under your own name ([trademark policy](../TRADEMARK.md)).
+A fresh clone includes no car and no circuit. Every circuit, **RISE Motordrome** among them, and every car, the **LC26** and **LC25 Prototypes** among them, are stored outside git in R2 on turbotrack.org and are listed only when built with `NEXT_PUBLIC_HOSTED_CONTENT=1`, so a build of a plain clone has nothing to drive: its home page, its car list and `/play` say so. Hosting a playable copy means bringing circuits and cars of your own (see [Porting circuits](PORTING-TRACKS.md)) under your own name ([trademark policy](../TRADEMARK.md)).
 
 ## Full online backend (Cloudflare Worker)
 
@@ -19,11 +19,11 @@ The Cloudflare Worker in `cloudflare/` serves the static bundle, streams large R
 | Subsystem | Player-facing feature | Backing services | `wrangler.jsonc` switch |
 | :-- | :-- | :-- | :-- |
 | **Room server** (`api/room.ts`) | Private room codes, instant room lookup, Cloudflare TURN relay credentials | Durable Object per room (sleeps when idle) + Cloudflare TURN | `ONLINE_ROOMS` |
-| **Lap boards** (`api/board.ts`) | Per-circuit/car leaderboards, ghosts, Hall of Fame, and weekly challenge | D1 (`librecorsa-board`) + R2 (`librecorsa-ghosts`) | `ONLINE_BOARD` |
+| **Lap boards** (`api/board.ts`) | Per-circuit/car leaderboards, ghosts, Hall of Fame, and weekly challenge | D1 (`turbotrack-board`) + R2 (`turbotrack-ghosts`) | `ONLINE_BOARD` |
 | **Race server** (`api/race.ts`) | Scheduled open races every 15 minutes | Durable Object per active race | `ONLINE_RACES` |
 | **Usage counter & public stats** (`api/usage.ts`, `api/stats.ts`) | Aggregate daily session minutes, laps, anonymous dimension counts, and the public `/stats` page | D1 (`usage_daily`, `usage_extra`, `usage_reports` added up by the Worker's 10-minute cron) | `ONLINE_USAGE` |
 | **Live count** (`api/presence.ts`) | `"LIVE · N driving now"` indicator on the title screen | Single Durable Object (`PresenceCounter`) holding one hibernatable WebSocket per open tab | `ONLINE_LIVE` |
-| **Player accounts** (`api/accounts/`) | Optional sign-in (Discord, Google, Steam, passkeys), cross-device driver names, cloud saves, and desktop link codes | D1 (`librecorsa-accounts`, plus `drivers.account_id` / `account_keys` on `librecorsa-board`) + R2 (`librecorsa-ghosts`) | `ONLINE_ACCOUNTS` |
+| **Player accounts** (`api/accounts/`) | Optional sign-in (Discord, Google, Steam, passkeys), cross-device driver names, cloud saves, and desktop link codes | D1 (`turbotrack-accounts`, plus `drivers.account_id` / `account_keys` on `turbotrack-board`) + R2 (`turbotrack-ghosts`) | `ONLINE_ACCOUNTS` |
 
 Because the client queries `GET /api/config` on startup, setting any switch to `"off"` and running `npx wrangler deploy` takes effect immediately without rebuilding the frontend. The game degrades cleanly: rooms fall back to PeerJS, laps stay local, and open races hide automatically.
 
@@ -32,11 +32,11 @@ Because the client queries `GET /api/config` on startup, setting any switch to `
 1. **Create D1, R2, and apply migrations:**
 
    ```sh
-   npx wrangler d1 create librecorsa-board        # copy the database_id into wrangler.jsonc
-   npx wrangler d1 create librecorsa-accounts     # optional: for ONLINE_ACCOUNTS (ACCOUNTS_DB)
-   npx wrangler r2 bucket create librecorsa-ghosts
-   npx wrangler d1 migrations apply librecorsa-board --remote
-   npx wrangler d1 migrations apply librecorsa-accounts --remote
+   npx wrangler d1 create turbotrack-board        # copy the database_id into wrangler.jsonc
+   npx wrangler d1 create turbotrack-accounts     # optional: for ONLINE_ACCOUNTS (ACCOUNTS_DB)
+   npx wrangler r2 bucket create turbotrack-ghosts
+   npx wrangler d1 migrations apply turbotrack-board --remote
+   npx wrangler d1 migrations apply turbotrack-accounts --remote
    ```
 
 2. **Configure optional secrets:**
@@ -81,8 +81,8 @@ Because the client queries `GET /api/config` on startup, setting any switch to `
 npm run build
 
 # 2. Apply D1 migrations locally and launch Wrangler
-npx wrangler d1 migrations apply librecorsa-board --local
-npx wrangler d1 migrations apply librecorsa-accounts --local
+npx wrangler d1 migrations apply turbotrack-board --local
+npx wrangler d1 migrations apply turbotrack-accounts --local
 npx wrangler dev --port 8787 --infer-origin-from-routes=false
 ```
 

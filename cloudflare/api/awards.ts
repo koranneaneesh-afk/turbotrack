@@ -27,7 +27,7 @@
  *                              Worker's CREATOR_KEY_HASH, or a name on a player account that such a key is on. Bound to
  *                              the key, not the name, so it follows a rename and never passes to whoever claims the
  *                              name after it lapses. No stored row, never by hand
- *   supporter                  supports LibreCorsa on Buy Me a Coffee (support.ts): a name held by a driver key a
+ *   supporter                  supports Turbotrack on Buy Me a Coffee (support.ts): a name held by a driver key a
  *                              supporter's code linked, or on that key's account; `monthly` while a subscription runs.
  *                              Bound to the key, like the Creator; no row here, never by hand from the awards routes
  *   goat                       (issue #181) at the top of the Hall of Fame's Most decorated list: the most golds, then

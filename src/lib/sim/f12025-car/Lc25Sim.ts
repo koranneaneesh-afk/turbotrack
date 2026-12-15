@@ -14,7 +14,7 @@ import { tcLevelsForPeak } from '../tc-levels';
 
 /**
  * hahmad's Red Bull RB21 (Honda RBPT) sound (an Assetto Corsa bank, `scripts/audio/car_configs.json` "lc25-v6", used
- * with permission) where all the hosted files are listed, on librecorsa.org and in the desktop app; elsewhere (`npm run
+ * with permission) where all the hosted files are listed, on turbotrack.org and in the desktop app; elsewhere (`npm run
  * dev`, the App Store app) the synthesised 2025 1.6L V6 turbo-hybrid + MGU-H bank
  * (`scripts/audio/synth_f1_2025_bank.py`), hosted with the car's model
  */

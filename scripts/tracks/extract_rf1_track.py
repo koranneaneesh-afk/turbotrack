@@ -332,7 +332,7 @@ def face_normals(pos, idx):
 class GlbOut:
     def __init__(self):
         self.bin = bytearray()
-        self.j = {'asset': {'version': '2.0', 'generator': 'LibreCorsa extract_rf1_track.py'}, 'scene': 0,
+        self.j = {'asset': {'version': '2.0', 'generator': 'Turbotrack extract_rf1_track.py'}, 'scene': 0,
                   'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'materials': [], 'textures': [],
                   'images': [], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}],
                   'accessors': [], 'bufferViews': [], 'buffers': [{'byteLength': 0}]}

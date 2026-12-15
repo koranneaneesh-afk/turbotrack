@@ -29,7 +29,7 @@ Layouts with no pit lane (NO_PIT_LANE) get {"none": true}. Qiddiya and the RISE 
 and take the boxes of their AC build, if those sit beside it. A circuit with no source on disk is skipped (no file).
 
 A mod folder (AC_TRACKS `folder`) is found by the first of: --sources FILE or scripts/tracks/sources.local.json
-({"<folder or id>": "<path>"}), $LIBRECORSA_AC_TRACKS/<folder>, a folder of that name holding .kn5 files under the
+({"<folder or id>": "<path>"}), $TURBOTRACK_AC_TRACKS/<folder>, a folder of that name holding .kn5 files under the
 --search roots (default ~/Downloads). numpy only; run with python3 -I.
 """
 import argparse
@@ -112,7 +112,7 @@ class Sources:
     def __init__(self, sources_file, search_roots):
         path = sources_file or LOCAL_SOURCES
         self.local = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
-        self.env = os.environ.get('LIBRECORSA_AC_TRACKS')
+        self.env = os.environ.get('TURBOTRACK_AC_TRACKS')
         self.roots = search_roots
         self.found = None
 

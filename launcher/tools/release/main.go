@@ -30,7 +30,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/librecorsa/librecorsa/launcher/internal/release"
+	"github.com/turbotrack/turbotrack/launcher/internal/release"
 )
 
 // keyFile is the public key the launcher is built with, beside go.mod
@@ -281,7 +281,7 @@ func manifest(args []string) error {
 			}
 		}
 		if target == nil {
-			return fmt.Errorf("%s is not a release archive for %s (LibreCorsa-%s-<platform>.zip/.tar.gz)", name, *version, *version)
+			return fmt.Errorf("%s is not a release archive for %s (Turbotrack-%s-<platform>.zip/.tar.gz)", name, *version, *version)
 		}
 		f, err := os.Open(file)
 		if err != nil {

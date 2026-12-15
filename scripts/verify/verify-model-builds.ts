@@ -181,7 +181,7 @@ async function main(): Promise<void> {
     const rebuiltPath = `public${modelBuildUrl(entry.model)}`;
     const originalPath = `public${entry.model}`;
     if (!existsSync(rebuiltPath) || !existsSync(originalPath)) {
-      console.log(`  SKIP  ${entry.model}: hosted on librecorsa.org only, not in this copy (${!existsSync(rebuiltPath) ? rebuiltPath : originalPath})`);
+      console.log(`  SKIP  ${entry.model}: hosted on turbotrack.org only, not in this copy (${!existsSync(rebuiltPath) ? rebuiltPath : originalPath})`);
       continue;
     }
     check(`${rebuiltPath}: name matches its sha256`, sha256(readFileSync(rebuiltPath)).startsWith(entry.build));

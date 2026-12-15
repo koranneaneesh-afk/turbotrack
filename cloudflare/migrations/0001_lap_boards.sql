@@ -1,4 +1,4 @@
--- The online lap boards (cloudflare/api/board.ts). Ghost samples live in the librecorsa-ghosts R2 bucket under
+-- The online lap boards (cloudflare/api/board.ts). Ghost samples live in the turbotrack-ghosts R2 bucket under
 -- laps/<id>.json; a row here is a lap without its samples.
 --
 -- One board per circuit, car and physics revision. A driver keeps one row per class (assists, realism, surface):

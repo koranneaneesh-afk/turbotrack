@@ -1,6 +1,6 @@
 # Race AI, contact, and damage
 
-LibreCorsa's AI field drives the same 500 Hz rigid-body vehicle physics as the player, layered with racecraft planning, human-like reaction delays after collisions, zone-based damage, and automated race control. All numeric thresholds below are tuning constants validated against headless race simulations rather than regulatory figures.
+Turbotrack's AI field drives the same 500 Hz rigid-body vehicle physics as the player, layered with racecraft planning, human-like reaction delays after collisions, zone-based damage, and automated race control. All numeric thresholds below are tuning constants validated against headless race simulations rather than regulatory figures.
 
 ## Architecture layers
 
@@ -30,7 +30,7 @@ LibreCorsa's AI field drives the same 500 Hz rigid-body vehicle physics as the p
 
 ## Contact and driver reaction
 
-A raw autopilot has zero reaction latency and would catch virtually every slide instantly. To produce realistic incidents, LibreCorsa inserts a human reaction layer whenever a car takes a significant knock (yaw-rate delta `> 0.18 rad/s`, lateral velocity delta `> 0.9 m/s`, or a barrier impact `> 4 m/s`):
+A raw autopilot has zero reaction latency and would catch virtually every slide instantly. To produce realistic incidents, Turbotrack inserts a human reaction layer whenever a car takes a significant knock (yaw-rate delta `> 0.18 rad/s`, lateral velocity delta `> 0.9 m/s`, or a barrier impact `> 4 m/s`):
 
 1. **Reaction hold:** The AI freezes steering and lifts off the throttle for a skill-dependent reaction window of `0.17`–`0.36 s`.
 2. **Catch or spin:** Once the window expires, the autopilot recovers the car only if body slip angle and yaw error remain within the driver's catch envelope.

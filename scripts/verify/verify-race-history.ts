@@ -94,9 +94,9 @@ console.log("Storage that fails or holds something else");
   check("a failed save still returns the race", saveRaceRecord(rec, broken).length === 1);
   check("no storage at all", loadRaceHistory(null).length === 0 && saveRaceRecord(rec, null).length === 1);
   const junk = memory();
-  junk.data.set("librecorsa.raceHistory", "{not json");
+  junk.data.set("turbotrack.raceHistory", "{not json");
   check("unreadable data loads as empty", loadRaceHistory(junk).length === 0);
-  junk.data.set("librecorsa.raceHistory", JSON.stringify([{ id: 1 }, null, { ...rec, kind: "drag_race" }, rec]));
+  junk.data.set("turbotrack.raceHistory", JSON.stringify([{ id: 1 }, null, { ...rec, kind: "drag_race" }, rec]));
   const kept = loadRaceHistory(junk);
   check("malformed records are left out", kept.length === 1 && kept[0].id === rec.id);
 }

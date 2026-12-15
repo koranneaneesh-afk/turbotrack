@@ -76,7 +76,7 @@ export interface DurableObjectState {
   getWebSocketAutoResponseTimestamp?(ws: ServerSocket): Date | null;
 }
 
-/** Bindings and settings of the librecorsa.org Worker (wrangler.jsonc); every online feature is optional */
+/** Bindings and settings of the turbotrack.org Worker (wrangler.jsonc); every online feature is optional */
 export interface Env {
   ASSETS: { fetch(request: Request | URL | string): Promise<Response> };
   LARGE_ASSETS: unknown;

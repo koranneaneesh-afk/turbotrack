@@ -3,7 +3,7 @@
 Procedural 2025 Formula 1 1.6L 90-degree V6 Turbo-Hybrid + MGU-H sound bank synthesizer
 for the LC25 Prototype (`public/cars/lc25/audio/`).
 
-Clean-room synthesis (zero third-party recordings or mod assets), producing LibreCorsa's
+Clean-room synthesis (zero third-party recordings or mod assets), producing Turbotrack's
 multi-grid Web Audio format (`manifest.json` + mono Ogg Vorbis loops and one-shots):
 
 - Engine (`ext` & `int`, `on` & `off`, 5 RPM anchors: 4000, 6000, 8000, 10500, 13000 RPM):
@@ -53,7 +53,7 @@ FFMPEG_DEFAULT = "/opt/homebrew/bin/ffmpeg"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT_DIR = REPO_ROOT / "public" / "cars" / "lc25" / "audio"
 
-# Level curves matching LibreCorsa's shared bank loudness (`port_ac_bank.py` / `build_custom_soundbank.py`)
+# Level curves matching Turbotrack's shared bank loudness (`port_ac_bank.py` / `build_custom_soundbank.py`)
 ON_RMS = (0.165, 0.220)
 OFF_RMS = (0.125, 0.175)
 
@@ -421,7 +421,7 @@ def synth_v6_engine_loop(rpm: int, n_cycles: int, view: str, layer: str, seed: i
     # Final sub-35 Hz DC/infrasonic cleanup
     mix = circular_filter(mix, lambda f: (f / 34.0) ** 2 / (1.0 + (f / 34.0) ** 2))
 
-    # Target RMS curve matching LibreCorsa's shared bank loudness
+    # Target RMS curve matching Turbotrack's shared bank loudness
     lo, hi = ON_RMS if is_on else OFF_RMS
     target_rms = lo + (hi - lo) * rpm_norm
     return level_loop(mix, target_rms, peak_ceiling=0.92)
@@ -703,7 +703,7 @@ def synth_oneshots(engine_loops: dict[str, np.ndarray]) -> list[tuple[str, str, 
 def build_bank(out_dir: Path, ffmpeg: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, Any] = {
-        "source": "LibreCorsa procedural 2025 1.6L V6 Turbo-Hybrid + MGU-H synthesis (scripts/audio/synth_f1_2025_bank.py)",
+        "source": "Turbotrack procedural 2025 1.6L V6 Turbo-Hybrid + MGU-H synthesis (scripts/audio/synth_f1_2025_bank.py)",
         "sampleRate": RATE,
         "loopSeconds": TARGET_LOOP_S,
         "engine": {"ext": [], "int": []},

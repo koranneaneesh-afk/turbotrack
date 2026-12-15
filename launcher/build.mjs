@@ -1,22 +1,22 @@
 // Builds the offline launcher (launcher/*.go) into launcher/dist/<os>-<arch>/, and with --bundle packages it as the
-// LibreCorsa app for each platform, with the game's export (`out/` from `npm run build`) and the converter
+// Turbotrack app for each platform, with the game's export (`out/` from `npm run build`) and the converter
 // (launcher/converter/build.mjs) inside:
 //
-//   macOS     dist/darwin-<arch>/LibreCorsa.app   Contents/MacOS/librecorsa, Contents/Resources/{game,converter,art,icon.icns},
+//   macOS     dist/darwin-<arch>/Turbotrack.app   Contents/MacOS/turbotrack, Contents/Resources/{game,converter,art,icon.icns},
 //             Info.plist (no Dock icon: the game's window is the app); signed when built on a Mac (codesign): ad hoc,
 //             or with --sign's Developer ID for notarisation (signApp)
-//             → dist/LibreCorsa-<version>-mac-<arch>.zip, and .dmg when hdiutil is there (signed too with --sign)
-//   Windows   dist/windows-amd64/LibreCorsa/      LibreCorsa.exe (a window app with its icon and version), game, converter, art,
+//             → dist/Turbotrack-<version>-mac-<arch>.zip, and .dmg when hdiutil is there (signed too with --sign)
+//   Windows   dist/windows-amd64/Turbotrack/      Turbotrack.exe (a window app with its icon and version), game, converter, art,
 //             ffb (the force feedback helper: FfbHelper.cs, and FfbHelper.exe when built on Windows)
-//             → dist/LibreCorsa-<version>-win-x64.zip
-//   Linux     dist/linux-amd64/LibreCorsa/        librecorsa, game, converter, art, librecorsa.desktop, librecorsa.png
-//             → dist/LibreCorsa-<version>-linux-x64.tar.gz
+//             → dist/Turbotrack-<version>-win-x64.zip
+//   Linux     dist/linux-amd64/Turbotrack/        turbotrack, game, converter, art, turbotrack.desktop, turbotrack.png
+//             → dist/Turbotrack-<version>-linux-x64.tar.gz
 //
 // art/ is the launcher art (public/press/launcher, without the web thumbnails): the cover, wide cover, background,
 // logo and icons game launchers ask for, which the launcher's "Add to Steam" copies into Steam (steam.go).
 //
 // Each archive holds that one folder, as the launcher's self-update unpacks it (update.go; tools/release pack). The
-// player's own folders aren't in it: the launcher makes them in Documents/LibreCorsa.
+// player's own folders aren't in it: the launcher makes them in Documents/Turbotrack.
 //
 // update-key.pub, when it is there, is built in as the key updates must be signed with (npm run launcher:keygen);
 // without it a build only tells the player a newer release is out.
@@ -138,17 +138,17 @@ const infoPlist = () => `<?xml version="1.0" encoding="UTF-8"?>
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>LibreCorsa</string>
+  <string>Turbotrack</string>
   <key>CFBundleExecutable</key>
-  <string>librecorsa</string>
+  <string>turbotrack</string>
   <key>CFBundleIconFile</key>
   <string>icon</string>
   <key>CFBundleIdentifier</key>
-  <string>org.librecorsa.launcher</string>
+  <string>org.turbotrack.launcher</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>LibreCorsa</string>
+  <string>Turbotrack</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
@@ -162,9 +162,9 @@ const infoPlist = () => `<?xml version="1.0" encoding="UTF-8"?>
   <key>LSUIElement</key>
   <true/>
   <key>NSDocumentsFolderUsageDescription</key>
-  <string>LibreCorsa keeps your mods, and the circuits and cars you convert, in Documents/LibreCorsa.</string>
+  <string>Turbotrack keeps your mods, and the circuits and cars you convert, in Documents/Turbotrack.</string>
   <key>NSHumanReadableCopyright</key>
-  <string>LibreCorsa contributors, AGPL-3.0</string>
+  <string>Turbotrack contributors, AGPL-3.0</string>
 </dict>
 </plist>
 `;
@@ -172,12 +172,12 @@ const infoPlist = () => `<?xml version="1.0" encoding="UTF-8"?>
 /** The Linux app's .desktop entry: the launcher writes it into the app menu with the folder's own paths (desktopentry.go) */
 const DESKTOP_ENTRY = `[Desktop Entry]
 Type=Application
-Name=LibreCorsa
+Name=Turbotrack
 GenericName=Racing simulator
 Comment=Open-source racing simulator
-Exec=librecorsa
-TryExec=librecorsa
-Icon=librecorsa
+Exec=turbotrack
+TryExec=turbotrack
+Icon=turbotrack
 Terminal=false
 Categories=Game;Simulation;
 Keywords=racing;sim;motorsport;
@@ -186,13 +186,13 @@ Keywords=racing;sim;motorsport;
 /** Each target's folder: where its binary goes, and what is packed */
 const layout = ({ os, arch }) => {
   const dir = join(distDir, `${os}-${arch}`);
-  if (!bundle) return { dir, binary: join(dir, os === "windows" ? "librecorsa.exe" : "librecorsa") };
+  if (!bundle) return { dir, binary: join(dir, os === "windows" ? "turbotrack.exe" : "turbotrack") };
   if (os === "darwin") {
-    const root = join(dir, "LibreCorsa.app");
-    return { dir, root, binary: join(root, "Contents", "MacOS", "librecorsa"), resources: join(root, "Contents", "Resources") };
+    const root = join(dir, "Turbotrack.app");
+    return { dir, root, binary: join(root, "Contents", "MacOS", "turbotrack"), resources: join(root, "Contents", "Resources") };
   }
-  const root = join(dir, "LibreCorsa");
-  return { dir, root, binary: join(root, os === "windows" ? "LibreCorsa.exe" : "librecorsa"), resources: root };
+  const root = join(dir, "Turbotrack");
+  return { dir, root, binary: join(root, os === "windows" ? "Turbotrack.exe" : "turbotrack"), resources: root };
 };
 
 /** Writes the Windows resources (icon, version, manifest) as a .syso the Go build links in; returns it to remove after */
@@ -202,9 +202,9 @@ const windowsResources = () => {
   const argv = [
     "run", GO_WINRES, "simply", "--arch", "amd64", "--out", out, "--manifest", "gui",
     "--icon", join(iconsDir, "icon.ico"),
-    "--product-name", "LibreCorsa", "--file-description", "LibreCorsa",
+    "--product-name", "Turbotrack", "--file-description", "Turbotrack",
     "--product-version", four, "--file-version", four,
-    "--copyright", "LibreCorsa contributors, AGPL-3.0", "--original-filename", "LibreCorsa.exe",
+    "--copyright", "Turbotrack contributors, AGPL-3.0", "--original-filename", "Turbotrack.exe",
   ];
   const res = spawnSync("go", argv, { cwd: launcherDir, stdio: "inherit", env: { ...process.env, GOOS: "", GOARCH: "" } });
   const syso = `${out}_windows_amd64.syso`;
@@ -221,9 +221,9 @@ const ffbHelperAssemblyInfo = () => {
   const four = `${numericVersion}.0`;
   return [
     "using System.Reflection;",
-    '[assembly: AssemblyProduct("LibreCorsa")]',
-    '[assembly: AssemblyTitle("LibreCorsa force feedback helper")]',
-    '[assembly: AssemblyCopyright("LibreCorsa contributors, AGPL-3.0")]',
+    '[assembly: AssemblyProduct("Turbotrack")]',
+    '[assembly: AssemblyTitle("Turbotrack force feedback helper")]',
+    '[assembly: AssemblyCopyright("Turbotrack contributors, AGPL-3.0")]',
     `[assembly: AssemblyVersion("${four}")]`,
     `[assembly: AssemblyFileVersion("${four}")]`,
     `[assembly: AssemblyInformationalVersion("${four}")]`,
@@ -267,7 +267,7 @@ const isMachO = (file) => {
  * they hold no Mach-O; one that came in would be signed here). The app is checked after (codesign --verify --strict).
  */
 const signApp = (root) => {
-  const main = join(root, "Contents", "MacOS", "librecorsa");
+  const main = join(root, "Contents", "MacOS", "turbotrack");
   const programs = readdirSync(root, { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile())
     .map((e) => join(e.parentPath, e.name))
@@ -287,7 +287,7 @@ const converterDir = join(distDir, "converter");
 if (bundle && !archiveOnly) run(process.execPath, [join(launcherDir, "converter", "build.mjs"), "--out", converterDir]);
 
 const pack = (t, l) => {
-  const archive = join(distDir, `LibreCorsa-${version}-${t.label}.${t.format}`);
+  const archive = join(distDir, `Turbotrack-${version}-${t.label}.${t.format}`);
   rmSync(archive, { force: true });
   goTool(["pack", "--out", archive, l.root], { stdio: "inherit" });
   const made = [archive];
@@ -299,7 +299,7 @@ const pack = (t, l) => {
     rmSync(link, { force: true });
     symlinkSync("/Applications", link);
     try {
-      run("hdiutil", ["create", "-quiet", "-volname", "LibreCorsa", "-srcfolder", l.dir, "-fs", "HFS+", "-format", "UDZO", "-ov", dmg]);
+      run("hdiutil", ["create", "-quiet", "-volname", "Turbotrack", "-srcfolder", l.dir, "-fs", "HFS+", "-format", "UDZO", "-ov", dmg]);
     } finally {
       unlinkSync(link);
     }
@@ -358,7 +358,7 @@ for (const t of targets) {
       .map((fw) => join(windir, "Microsoft.NET", fw, "v4.0.30319", "csc.exe"))
       .find((p) => existsSync(p));
     if (csc) {
-      // The helper carries the app's product name and version, as LibreCorsa.exe does (windowsResources): SignPath
+      // The helper carries the app's product name and version, as Turbotrack.exe does (windowsResources): SignPath
       // signs both and checks the product version on each
       const info = join(launcherDir, "FfbHelperInfo.cs");
       writeFileSync(info, ffbHelperAssemblyInfo());
@@ -381,8 +381,8 @@ for (const t of targets) {
     else console.warn(`${relative(repoDir, l.root)}: not signed (codesign is only on macOS)`);
   }
   if (t.os === "linux") {
-    writeFileSync(join(l.root, "librecorsa.desktop"), DESKTOP_ENTRY);
-    cpSync(join(iconsDir, "icon.png"), join(l.root, "librecorsa.png"));
+    writeFileSync(join(l.root, "turbotrack.desktop"), DESKTOP_ENTRY);
+    cpSync(join(iconsDir, "icon.png"), join(l.root, "turbotrack.png"));
     chmodSync(l.binary, 0o755);
   }
   const made = archives ? pack(t, l) : [];

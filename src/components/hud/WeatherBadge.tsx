@@ -8,7 +8,7 @@ import type { HeadlightMode } from "@/lib/render/car-headlights";
 import { useUnits } from "@/lib/settings/ui-prefs";
 import { formatSpeed, formatTemp, HUD_GLASS, HUD_LBL, speedUnit } from "./hud-format";
 
-/** What the HUD shows of the weather (LibreCorsaSimulator samples the session's WeatherState a few times a second) */
+/** What the HUD shows of the weather (TurbotrackSimulator samples the session's WeatherState a few times a second) */
 export interface WeatherHudState {
   airC: number;
   trackC: number;

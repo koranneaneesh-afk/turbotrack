@@ -18,21 +18,21 @@ const check = (name: string, ok: boolean, detail = '') => {
 const root = join(__dirname, '..', '..');
 
 // Which frames are someone else's
-const ORG = 'https://librecorsa.org';
-const live = (framed: boolean, ancestorOrigins: string[] | null): EmbedContext => ({ framed, origin: ORG, hostname: 'librecorsa.org', ancestorOrigins });
+const ORG = 'https://turbotrack.org';
+const live = (framed: boolean, ancestorOrigins: string[] | null): EmbedContext => ({ framed, origin: ORG, hostname: 'turbotrack.org', ancestorOrigins });
 const dev = (hostname: string): EmbedContext => ({ framed: true, origin: `http://${hostname}:3000`, hostname, ancestorOrigins: ['https://example.com'] });
 
 check('a top-level page is not embedded', !isForeignEmbed(live(false, null)));
-check('a frame on another site is', isForeignEmbed(live(true, ['https://librecorsa.com'])));
-check('a frame inside librecorsa.org itself is not', !isForeignEmbed(live(true, [ORG])));
-check('our frame inside another site is', isForeignEmbed(live(true, [ORG, 'https://librecorsa.com'])));
+check('a frame on another site is', isForeignEmbed(live(true, ['https://turbotrack.com'])));
+check('a frame inside turbotrack.org itself is not', !isForeignEmbed(live(true, [ORG])));
+check('our frame inside another site is', isForeignEmbed(live(true, [ORG, 'https://turbotrack.com'])));
 check('an opaque (sandboxed) outer page is', isForeignEmbed(live(true, ['null'])));
 check('a frame with no ancestor list (Firefox) is', isForeignEmbed(live(true, null)));
-check('a subdomain is another origin', isForeignEmbed(live(true, ['https://docs.librecorsa.org'])));
+check('a subdomain is another origin', isForeignEmbed(live(true, ['https://docs.turbotrack.org'])));
 for (const host of ['localhost', '127.0.0.1', '192.168.1.20', '10.0.0.5', '172.20.1.1', '[::1]', 'mac.local']) {
   check(`a dev server on ${host} may be framed`, !isForeignEmbed(dev(host)));
 }
-for (const host of ['172.32.0.1', '8.8.8.8', 'librecorsa.com']) {
+for (const host of ['172.32.0.1', '8.8.8.8', 'turbotrack.com']) {
   check(`${host} is not a dev server`, isForeignEmbed(dev(host)));
 }
 
@@ -48,7 +48,7 @@ check('/play mounts the game inside OfficialSiteGate', inGate('<TrackGate'));
 check('/play starts the account side inside OfficialSiteGate', inGate('<AccountDialogs'));
 const gate = readFileSync(join(root, 'src/components/OfficialSiteGate.tsx'), 'utf8');
 check('the gate decides nothing in the static page', /useSyncExternalStore\(subscribe, where, notYet\)/.test(gate) && /"pending"\) return null/.test(gate));
-check('the card opens librecorsa.org in a new tab', /href=\{href\}[^>]*target="_blank"/.test(gate) && gate.includes('${SITE_URL}${location.pathname}'));
+check('the card opens turbotrack.org in a new tab', /href=\{href\}[^>]*target="_blank"/.test(gate) && gate.includes('${SITE_URL}${location.pathname}'));
 
 // public/_headers: rules apply in file order, a "! Name" removes what earlier rules added, "/*" matches every path
 type Rule = { path: string; lines: string[] };
@@ -82,7 +82,7 @@ for (const path of ['/', '/play']) {
   const h = headersFor(path);
   check(`${path} leaves frames to the card`, !h.has('content-security-policy') && !h.has('x-frame-options'), JSON.stringify([...h]));
 }
-for (const [what, res] of [['a shared answer', json({ ok: true }, 200, null, 30)], ['an error', json({ ok: false }, 404, 'https://librecorsa.org')]] as const) {
+for (const [what, res] of [['a shared answer', json({ ok: true }, 200, null, 30)], ['an error', json({ ok: false }, 404, 'https://turbotrack.org')]] as const) {
   check(`the API marks ${what} noindex`, res.headers.get('X-Robots-Tag') === 'noindex');
 }
 check('the framed root page still forwards to /play', readFileSync(join(root, 'src/lib/home/forward-to-game.ts'), 'utf8').includes('var framed=window.self!==window.top'));

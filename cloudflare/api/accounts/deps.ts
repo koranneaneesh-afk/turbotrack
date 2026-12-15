@@ -28,11 +28,11 @@ export interface WebAuthnLib {
 }
 
 export interface AccountsDeps {
-  /** librecorsa-accounts: sign-ins, sessions, passkeys, saves */
+  /** turbotrack-accounts: sign-ins, sessions, passkeys, saves */
   db: D1Database;
-  /** librecorsa-board: names (drivers.account_id) and the accounts' driver keys (account_keys) */
+  /** turbotrack-board: names (drivers.account_id) and the accounts' driver keys (account_keys) */
   board: D1Database;
-  /** librecorsa-ghosts: the board's ghosts, and the accounts' cloud ghosts under accounts/ghosts/ */
+  /** turbotrack-ghosts: the board's ghosts, and the accounts' cloud ghosts under accounts/ghosts/ */
   ghosts: R2Bucket;
   fetch: Fetcher;
   now: () => number;

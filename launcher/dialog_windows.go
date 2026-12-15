@@ -33,12 +33,12 @@ func showError(message string) {
 	if err != nil {
 		return
 	}
-	title, _ := syscall.UTF16PtrFromString("LibreCorsa")
+	title, _ := syscall.UTF16PtrFromString("Turbotrack")
 	procMessageBoxW.Call(0, uintptr(unsafe.Pointer(text)), uintptr(unsafe.Pointer(title)), mbOK|mbIconError|mbSetForeground|mbTopmost)
 }
 
 // attachParentConsole gives the launcher the console of the command prompt it was started from, if any: a release is
-// built as a window app (-H=windowsgui), which has no console, so `LibreCorsa.exe --no-browser` would print nowhere.
+// built as a window app (-H=windowsgui), which has no console, so `Turbotrack.exe --no-browser` would print nowhere.
 // Started from Explorer there is none to attach to, and output sent to a file or a pipe stays there.
 func attachParentConsole() {
 	if leadsSomewhere(os.Stdout) {

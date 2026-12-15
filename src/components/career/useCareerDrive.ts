@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The career's side of the simulator (LibreCorsaSimulator.tsx): its save, its screen, and its rounds driven.
+ * The career's side of the simulator (TurbotrackSimulator.tsx): its save, its screen, and its rounds driven.
  *
  * - A round is raced on the round's own terms (`DriveSession.setRaceOverride`: the laps, the stops, the field's skill and
  *   the career's rivals as its drivers) on the round's circuit in the season's car, neither of which becomes the
@@ -62,7 +62,7 @@ type DriveMode = "race" | "test";
 
 /** A round or test day asked for from another circuit: driven once that circuit (`trackId`) has loaded */
 let pendingCareer: { runId: string; mode: DriveMode; trackId: string } | null = null;
-/** A round waits for its circuit to load: the loading screen stays up for it (LibreCorsaSimulator) */
+/** A round waits for its circuit to load: the loading screen stays up for it (TurbotrackSimulator) */
 export const careerStartPending = (): boolean => pendingCareer !== null;
 /** The career screen opens again on the title menu after a remount */
 let careerScreenResume = false;

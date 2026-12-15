@@ -8,8 +8,8 @@ import AppKit
 #endif
 
 /// Debug builds only: the page's console errors and warnings, and its uncaught errors, written to the system log
-/// (Xcode's console, `log stream --predicate 'process == "LibreCorsa"'`), and a snapshot of the web view written after a delay
-/// (LIBRECORSA_SNAPSHOT=<file.png>, LIBRECORSA_SNAPSHOT_AFTER=<seconds>, default 20), to check a build without a screen
+/// (Xcode's console, `log stream --predicate 'process == "Turbotrack"'`), and a snapshot of the web view written after a delay
+/// (TURBOTRACK_SNAPSHOT=<file.png>, TURBOTRACK_SNAPSHOT_AFTER=<seconds>, default 20), to check a build without a screen
 /// recording.
 enum DebugBridge {
   private static let handler = ConsoleHandler()
@@ -39,11 +39,11 @@ enum DebugBridge {
   @MainActor
   static func scheduleSnapshot(of webView: WKWebView) {
     let env = ProcessInfo.processInfo.environment
-    guard let path = env["LIBRECORSA_SNAPSHOT"] else { return }
-    let after = Double(env["LIBRECORSA_SNAPSHOT_AFTER"] ?? "") ?? 20
+    guard let path = env["TURBOTRACK_SNAPSHOT"] else { return }
+    let after = Double(env["TURBOTRACK_SNAPSHOT_AFTER"] ?? "") ?? 20
     DispatchQueue.main.asyncAfter(deadline: .now() + after) {
       webView.takeSnapshot(with: nil) { image, error in
-        guard let image else { return NSLog("[LibreCorsa] snapshot failed: %@", String(describing: error)) }
+        guard let image else { return NSLog("[Turbotrack] snapshot failed: %@", String(describing: error)) }
         #if os(iOS)
         let png = image.pngData()
         #else
@@ -51,9 +51,9 @@ enum DebugBridge {
         #endif
         do {
           try png?.write(to: URL(fileURLWithPath: path))
-          NSLog("[LibreCorsa] snapshot written to %@", path)
+          NSLog("[Turbotrack] snapshot written to %@", path)
         } catch {
-          NSLog("[LibreCorsa] snapshot not written: %@", String(describing: error))
+          NSLog("[Turbotrack] snapshot not written: %@", String(describing: error))
         }
       }
     }
@@ -61,7 +61,7 @@ enum DebugBridge {
 
   private final class ConsoleHandler: NSObject, WKScriptMessageHandler {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-      NSLog("[LibreCorsa page] %@", String(describing: message.body))
+      NSLog("[Turbotrack page] %@", String(describing: message.body))
     }
   }
 }

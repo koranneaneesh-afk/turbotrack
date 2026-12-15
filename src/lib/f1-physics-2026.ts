@@ -447,6 +447,8 @@ export class F1Physics2026 {
   private clutchSlipNorm = 0;
   /** The controller's stick goes through the steering assist (off = raw stick to the rack); the keyboard always does */
   public gamepadAssistEnabled = true;
+  /** Master steering assist toggle (off = raw input to the rack, allows full spin-outs) */
+  public steeringAssistEnabled = true;
   /** Keyboard and controller steering assist */
   public readonly steeringAssist = new SteeringAssist();
   private readonly slipScratch = new AxleSlipScratch();
@@ -890,19 +892,27 @@ export class F1Physics2026 {
 
   set assistPreset(preset: DriverAssistPreset) {
     this._assistPreset = preset;
-    // Pro: no TC or ABS, both banned in F1 (since 2008 and 1994)
+    // Pro: no TC or ABS, both banned in F1 (since 2008 and 1994). The steering assist stays on for the keyboard and
+    // the pad (a key cannot be modulated, so without it the car is undrivable), but it no longer hides a slide: the
+    // rear can still break away under power, on a kerb or on the brakes, so the car spins.
     if (preset === 'pro') {
       this.tcLevel = 0;
       this.tc2Level = 6;
       this.absLevel = 0;
+      this.steeringAssistEnabled = true;
+      this.gamepadAssistEnabled = false;
     } else if (preset === 'semi_pro') {
       this.tcLevel = 5;
       this.tc2Level = 6;
       this.absLevel = 5;
+      this.steeringAssistEnabled = true;
+      this.gamepadAssistEnabled = true;
     } else {
       this.tcLevel = 8;
       this.tc2Level = 9;
       this.absLevel = 9;
+      this.steeringAssistEnabled = true;
+      this.gamepadAssistEnabled = true;
     }
   }
 
@@ -1849,7 +1859,14 @@ export class F1Physics2026 {
         }
       }
     } else {
-      steerNorm = this.steeringAssist.steer(inputs, this.gamepadAssistEnabled, this.steeringAssistState, dt);
+      if (this.steeringAssistEnabled) {
+        steerNorm = this.steeringAssist.steer(inputs, this.gamepadAssistEnabled, this.steeringAssistState, dt);
+      } else {
+        // Raw steering (no assist) for real-physics feel; allows natural spin-outs.
+        const raw = inputs.analogSteer ?? inputs.padSteer;
+        steerNorm = raw !== undefined ? THREE.MathUtils.clamp(raw, -1, 1) : (inputs.steerRight ? 1 : 0) - (inputs.steerLeft ? 1 : 0);
+        this.steeringAssist.reset();
+      }
       const lim = !this.gridHold ? applySpeedLimiter(this.vxMs, this.speedLimiterMs, throttle, brake) : null;
       const limited = lim?.active === true;
       if (limited && lim) {

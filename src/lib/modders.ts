@@ -43,7 +43,7 @@ export function moddersList(): ModderWork[] {
   return [...byName.values()].sort((a, b) => Number(Boolean(b.support)) - Number(Boolean(a.support)) || a.name.localeCompare(b.name));
 }
 
-/** The circuit's modder; null for one of LibreCorsa's own (RISE Motordrome) */
+/** The circuit's modder; null for one of Turbotrack's own (RISE Motordrome) */
 export function circuitMaker(trackId: string): MakerLine | null {
   const credit = getTrackInfo(trackId).credit;
   return credit ? { role: "Circuit", name: credit.author, support: supportOf(credit.author) } : null;

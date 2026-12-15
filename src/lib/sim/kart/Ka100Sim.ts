@@ -23,7 +23,7 @@ const AIR = 0.5 * C.aero.airDensity;
 /**
  * A stand-in until the kart has its own sound: Alpadev's Sodi RT10 kart bank (`scripts/audio/car_configs.json`), a
  * two-stroke single recorded from 1 700 to 11 000 rpm and played on up to the KA100's 16 000. Hosted (on
- * librecorsa.org); while it loads the kart is silent, not on the bundled V6's loops
+ * turbotrack.org); while it loads the kart is silent, not on the bundled V6's loops
  */
 export const KA100_KART_SOUND: CarSoundSource = {
   id: 'ka100',

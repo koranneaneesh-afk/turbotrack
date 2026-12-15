@@ -1,6 +1,6 @@
 /**
  * The contract between the career screen (CareerScreen.tsx, the UI) and the simulator that runs the career's races
- * (LibreCorsaSimulator.tsx): what the screen is given and what it asks for. The career's rules and data are in
+ * (TurbotrackSimulator.tsx): what the screen is given and what it asks for. The career's rules and data are in
  * src/lib/career/ (ladder.ts, career-state.ts, rivals.ts): the screen changes a career only through their functions
  * and hands the new save to `onSave`.
  */

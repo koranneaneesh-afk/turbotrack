@@ -1,12 +1,12 @@
 # Translating
 
-All localizable text in LibreCorsa lives in JSON message catalogs organized by feature area under `src/i18n/messages/<language>/`. English (`en`) is the canonical source. Every other language mirrors the same folder structure, and any missing key falls back to English automatically, so partial translations can ship immediately and grow incrementally.
+All localizable text in Turbotrack lives in JSON message catalogs organized by feature area under `src/i18n/messages/<language>/`. English (`en`) is the canonical source. Every other language mirrors the same folder structure, and any missing key falls back to English automatically, so partial translations can ship immediately and grow incrementally.
 
 Players choose their display language under **Settings > Display > Interface > Language**. The default **Automatic** option follows the browser's locale whenever a matching translation exists.
 
 ## What is translated
 
-The menus, Settings, first-run setup, the HUD and its layouts, the lap boards, the account screens, the home page and the game's own messages read their text from the message files: about 5,100 messages across 12 languages (English plus 11 translations). `npm run i18n:status` counts them. To see what still shows in English, open the game with `?lang=en-XA` (for example `https://librecorsa.org/play?lang=en-XA`): that pseudo-language accents every message it knows and puts it in brackets, so plain English on screen is text that isn't in the files yet.
+The menus, Settings, first-run setup, the HUD and its layouts, the lap boards, the account screens, the home page and the game's own messages read their text from the message files: about 5,100 messages across 12 languages (English plus 11 translations). `npm run i18n:status` counts them. To see what still shows in English, open the game with `?lang=en-XA` (for example `https://turbotrack.org/play?lang=en-XA`): that pseudo-language accents every message it knows and puts it in brackets, so plain English on screen is text that isn't in the files yet.
 
 The following areas intentionally stay in English:
 
@@ -38,7 +38,7 @@ Pass the standard browser language tag (`tr`, `pt-BR`, `zh-Hant`) followed by th
 
    Send each JSON chunk to the model along with the rules below. If a glossary exists at `src/i18n/glossary/<language>.md` (defining recurring sim-racing terminology and form of address), include it so new translations stay consistent with the rest of the UI. Example prompt:
 
-   > Translate the "en" text of every entry in this JSON into Turkish for the "translation" field, for the interface of a racing simulator. Keep the JSON keys and structure exactly. Use the "note" to see where the text appears. Keep every `{placeholder}` and `<tag>` exactly as written, untranslated. In `{count, plural, ...}` and `{x, select, ...}` blocks keep the keyword and the argument name, translate only the text inside the braces, and use your language's plural categories. Keep it as short as the English: most of it is buttons and labels. Leave car names, circuit names, LibreCorsa and the abbreviations DRS, ERS, ABS, TC, MFD, HUD, FFB and km/h as they are. Use sim racing terms the way that language's sim racers do.
+   > Translate the "en" text of every entry in this JSON into Turkish for the "translation" field, for the interface of a racing simulator. Keep the JSON keys and structure exactly. Use the "note" to see where the text appears. Keep every `{placeholder}` and `<tag>` exactly as written, untranslated. In `{count, plural, ...}` and `{x, select, ...}` blocks keep the keyword and the argument name, translate only the text inside the braces, and use your language's plural categories. Keep it as short as the English: most of it is buttons and labels. Leave car names, circuit names, Turbotrack and the abbreviations DRS, ERS, ABS, TC, MFD, HUD, FFB and km/h as they are. Use sim racing terms the way that language's sim racers do.
 
 3. **Merge and validate:**
 
@@ -58,7 +58,7 @@ Pass the standard browser language tag (`tr`, `pt-BR`, `zh-Hant`) followed by th
 - **ICU plurals:** In blocks like `{count, plural, one {# lap} other {# laps}}`, `#` renders the number. Use your language's standard CLDR plural categories (`one`, `few`, `many`, `other`, etc.).
 - **Rich-text tags:** In strings like `<n>#</n> turns`, tags apply styling; keep them wrapped around the corresponding translated span.
 - **Translator notes:** Check `src/i18n/notes/<area>.json` for UI context whenever an English label could be ambiguous in isolation.
-- **Normal capitalization:** Write labels in normal sentence case even when the UI displays them in all caps. Because LibreCorsa sets the document `lang` attribute, CSS handles locale-aware uppercasing accurately (such as Turkish `i` → `İ`).
+- **Normal capitalization:** Write labels in normal sentence case even when the UI displays them in all caps. Because Turbotrack sets the document `lang` attribute, CSS handles locale-aware uppercasing accurately (such as Turkish `i` → `İ`).
 
 ## Developer guide: adding UI text
 

@@ -32,7 +32,7 @@ import {
  * idea.yml and content-request.yml. The query keys below are those forms' field ids. GitHub only pre-fills text
  * fields from the URL, so every value is sent as plain text.
  */
-const REPO_URL = "https://github.com/librecorsa/librecorsa";
+const REPO_URL = "https://github.com/turbotrack/turbotrack";
 
 const KINDS = ["Bug", "Wheel", "Idea", "Car", "Track"] as const;
 export type FeedbackKind = (typeof KINDS)[number];
@@ -398,7 +398,7 @@ async function copyPicture(blob: Blob): Promise<boolean> {
 function savePicture(url: string): void {
   const a = document.createElement("a");
   a.href = url;
-  a.download = `librecorsa-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")}.png`;
+  a.download = `turbotrack-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")}.png`;
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -7,16 +7,16 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		4C1C00000000000000000001 /* LibreCorsa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LibreCorsa.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4C1C00000000000000000012 /* LibreCorsa.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = LibreCorsa.xcconfig; sourceTree = "<group>"; };
+		4C1C00000000000000000001 /* Turbotrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Turbotrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C1C00000000000000000012 /* Turbotrack.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Turbotrack.xcconfig; sourceTree = "<group>"; };
 		4C1C00000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		4C1C00000000000000000014 /* LibreCorsa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LibreCorsa.entitlements; sourceTree = "<group>"; };
+		4C1C00000000000000000014 /* Turbotrack.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Turbotrack.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		4C1C00000000000000000002 /* LibreCorsa */ = {
+		4C1C00000000000000000002 /* Turbotrack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = LibreCorsa;
+			path = Turbotrack;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -35,7 +35,7 @@
 		4C1C00000000000000000004 = {
 			isa = PBXGroup;
 			children = (
-				4C1C00000000000000000002 /* LibreCorsa */,
+				4C1C00000000000000000002 /* Turbotrack */,
 				4C1C00000000000000000011 /* Config */,
 				4C1C00000000000000000005 /* Products */,
 			);
@@ -44,7 +44,7 @@
 		4C1C00000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4C1C00000000000000000001 /* LibreCorsa.app */,
+				4C1C00000000000000000001 /* Turbotrack.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -52,9 +52,9 @@
 		4C1C00000000000000000011 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				4C1C00000000000000000012 /* LibreCorsa.xcconfig */,
+				4C1C00000000000000000012 /* Turbotrack.xcconfig */,
 				4C1C00000000000000000013 /* Info.plist */,
-				4C1C00000000000000000014 /* LibreCorsa.entitlements */,
+				4C1C00000000000000000014 /* Turbotrack.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -62,9 +62,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4C1C00000000000000000006 /* LibreCorsa */ = {
+		4C1C00000000000000000006 /* Turbotrack */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4C1C0000000000000000000B /* Build configuration list for PBXNativeTarget "LibreCorsa" */;
+			buildConfigurationList = 4C1C0000000000000000000B /* Build configuration list for PBXNativeTarget "Turbotrack" */;
 			buildPhases = (
 				4C1C00000000000000000007 /* Sources */,
 				4C1C00000000000000000003 /* Frameworks */,
@@ -76,13 +76,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				4C1C00000000000000000002 /* LibreCorsa */,
+				4C1C00000000000000000002 /* Turbotrack */,
 			);
-			name = LibreCorsa;
+			name = Turbotrack;
 			packageProductDependencies = (
 			);
-			productName = LibreCorsa;
-			productReference = 4C1C00000000000000000001 /* LibreCorsa.app */;
+			productName = Turbotrack;
+			productReference = 4C1C00000000000000000001 /* Turbotrack.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -100,7 +100,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 4C1C0000000000000000000A /* Build configuration list for PBXProject "LibreCorsa" */;
+			buildConfigurationList = 4C1C0000000000000000000A /* Build configuration list for PBXProject "Turbotrack" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -114,7 +114,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				4C1C00000000000000000006 /* LibreCorsa */,
+				4C1C00000000000000000006 /* Turbotrack */,
 			);
 		};
 /* End PBXProject section */
@@ -165,7 +165,7 @@
 /* Begin XCBuildConfiguration section */
 		4C1C0000000000000000000C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4C1C00000000000000000012 /* LibreCorsa.xcconfig */;
+			baseConfigurationReference = 4C1C00000000000000000012 /* Turbotrack.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -196,7 +196,7 @@
 		};
 		4C1C0000000000000000000D /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4C1C00000000000000000012 /* LibreCorsa.xcconfig */;
+			baseConfigurationReference = 4C1C00000000000000000012 /* Turbotrack.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -224,15 +224,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "";
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/LibreCorsa.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/Turbotrack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = LibreCorsa;
+				INFOPLIST_KEY_CFBundleDisplayName = Turbotrack;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.racing-games";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "LibreCorsa is free software under the GNU AGPL 3.0 or later.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Turbotrack is free software under the GNU AGPL 3.0 or later.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -257,15 +257,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "";
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/LibreCorsa.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/Turbotrack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = LibreCorsa;
+				INFOPLIST_KEY_CFBundleDisplayName = Turbotrack;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.racing-games";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "LibreCorsa is free software under the GNU AGPL 3.0 or later.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Turbotrack is free software under the GNU AGPL 3.0 or later.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -287,7 +287,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4C1C0000000000000000000A /* Build configuration list for PBXProject "LibreCorsa" */ = {
+		4C1C0000000000000000000A /* Build configuration list for PBXProject "Turbotrack" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4C1C0000000000000000000C /* Debug */,
@@ -296,7 +296,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4C1C0000000000000000000B /* Build configuration list for PBXNativeTarget "LibreCorsa" */ = {
+		4C1C0000000000000000000B /* Build configuration list for PBXNativeTarget "Turbotrack" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4C1C0000000000000000000E /* Debug */,

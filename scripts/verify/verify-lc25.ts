@@ -6,7 +6,7 @@
  *  4. Multi-lap thermal/brake/pressure/wear balance & Nuzzi rain-tyre water-clearing + thermal windows
  *  5. AI flying laps on RISE Motordrome (repo) + 2025 OpenF1 Spielberg / Monaco telemetry checks (when track files exist locally)
  *  6. 3D model (`public/cars/lc25/model/lc25.glb`) rig, DRS hinge, tyre, steering wheel and size invariants (the model is
- *     hosted on librecorsa.org with the car's sound: `npm run fetch-dev-content` fetches it, and a copy without it skips this)
+ *     hosted on turbotrack.org with the car's sound: `npm run fetch-dev-content` fetches it, and a copy without it skips this)
  *
  * Run: npx tsx scripts/verify/verify-lc25.ts
  */
@@ -49,7 +49,7 @@ console.log('1. FIA 2025 Regulations, Registry & Config Invariants');
   const def = anyCarById('lc25')!;
   const model = VEHICLE_MODELS.lc25;
   check('Registry entry is LC25 Prototype (2025, F1, own physics)', def.id === 'lc25' && def.year === 2025 && def.classId === 'f1' && def.quality === 'own', def.title);
-  check('LC25 uses LibreCorsa procedural F1 liveries', carTakesLivery('lc25'));
+  check('LC25 uses Turbotrack procedural F1 liveries', carTakesLivery('lc25'));
   check('Overtaking rules for 2025 are rear-flap DRS', carOvertakingRules(def) === 'drs-rear', String(carOvertakingRules(def)));
   check('Model credit attributes shunqi CC BY 4.0', def.credit.author === 'shunqi' && def.credit.license === 'CC BY 4.0', `${def.credit.title} by ${def.credit.author}`);
   check('Dry mass is 800 kg (FIA 2025 Art. 4.1)', cfg.chassis.totalMassKg === 800, `${cfg.chassis.totalMassKg} kg`);
@@ -575,7 +575,7 @@ console.log('\n5. AI Flying Laps & 2025 OpenF1 Circuit Benchmarks');
   const loadHostedTrack = (id: string): BuiltTrackData | null => {
     const candidates = [
       path.join('public', 'tracks', id, 'track_data.json'),
-      path.join('/Users/alpyalay/Documents/GitHub/librecorsa/public/tracks', id, 'track_data.json'),
+      path.join('/Users/alpyalay/Documents/GitHub/turbotrack/public/tracks', id, 'track_data.json'),
     ];
     for (const p of candidates) {
       if (existsSync(p)) {

@@ -5,23 +5,23 @@
     "role": "owner",
     "name": "Alp Yalay",
     "email": "contact@alpyalay.org",
-    "description": "Alp Yalay is a developer in İstanbul, Türkiye, who created LibreCorsa and maintains it alone next to a full-time job.",
+    "description": "Alp Yalay is a developer in İstanbul, Türkiye, who created Turbotrack and maintains it alone next to a full-time job.",
     "webpageUrl": {
-      "url": "https://librecorsa.org",
-      "wellKnown": "https://librecorsa.org/.well-known/funding-manifest-urls"
+      "url": "https://turbotrack.org",
+      "wellKnown": "https://turbotrack.org/.well-known/funding-manifest-urls"
     }
   },
   "projects": [
     {
-      "guid": "librecorsa",
-      "name": "LibreCorsa",
-      "description": "LibreCorsa is a free, open-source racing simulator that runs in the web browser at librecorsa.org with nothing to install. It also ships as a desktop app for Windows, macOS and Linux, with signed self-updates, and as an Android app. It has 500 Hz vehicle physics, tyre wear and temperature, rain with a drying line, AI opponents, force feedback for steering wheels over WebHID, online lap boards and online races. There are no ads, paid tiers or paywalls. Since it launched in November 2026, players in more than 200 countries and regions have driven over a million laps. It's built with TypeScript, Three.js and Web Audio, with the online side on Cloudflare Workers. The code is AGPL-3.0; the cars, circuits and sounds keep their own licences, listed in CREDITS.md.",
+      "guid": "turbotrack",
+      "name": "Turbotrack",
+      "description": "Turbotrack is a free, open-source racing simulator that runs in the web browser at turbotrack.org with nothing to install. It also ships as a desktop app for Windows, macOS and Linux, with signed self-updates, and as an Android app. It has 500 Hz vehicle physics, tyre wear and temperature, rain with a drying line, AI opponents, force feedback for steering wheels over WebHID, online lap boards and online races. There are no ads, paid tiers or paywalls. Since it launched in November 2026, players in more than 200 countries and regions have driven over a million laps. It's built with TypeScript, Three.js and Web Audio, with the online side on Cloudflare Workers. The code is AGPL-3.0; the cars, circuits and sounds keep their own licences, listed in CREDITS.md.",
       "webpageUrl": {
-        "url": "https://librecorsa.org",
-        "wellKnown": "https://librecorsa.org/.well-known/funding-manifest-urls"
+        "url": "https://turbotrack.org",
+        "wellKnown": "https://turbotrack.org/.well-known/funding-manifest-urls"
       },
       "repositoryUrl": {
-        "url": "https://github.com/librecorsa/librecorsa"
+        "url": "https://github.com/turbotrack/turbotrack"
       },
       "licenses": ["spdx:AGPL-3.0-or-later"],
       "tags": ["gaming", "simulation", "racing", "physics", "graphics", "webgl", "audio", "hardware", "browser", "multiplayer"]

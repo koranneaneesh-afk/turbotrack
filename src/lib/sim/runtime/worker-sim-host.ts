@@ -21,7 +21,7 @@ export const SIM_WORKER_START_TIMEOUT_MS = 20_000;
 /** `startTimeoutMs`: `SIM_WORKER_START_TIMEOUT_MS` but for the checks */
 export function startSimWorker(opts: { startTimeoutMs?: number } = {}): WorkerTransport {
   // The bundler finds the worker's code by this exact `new Worker(new URL(...))` form and emits it as its own chunk
-  const worker = new Worker(new URL("./sim-worker.ts", import.meta.url), { type: "module", name: "librecorsa-sim" });
+  const worker = new Worker(new URL("./sim-worker.ts", import.meta.url), { type: "module", name: "turbotrack-sim" });
   const listeners = new Set<(event: SimEvent) => void>();
   let failed: string | null = null;
   const waiting = new Map<number, { sentMs: number; done: (ms: number) => void; fail: (reason: unknown) => void }>();

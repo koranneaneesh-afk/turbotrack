@@ -54,7 +54,7 @@ const check = (name: string, ok: boolean, detail = '') => {
 const TRACK = 'sachsenring_short';
 const circuit = loadCircuit(TRACK);
 if (!circuit) {
-  console.log(`SKIP: ${TRACK} is hosted on librecorsa.org and not in this copy (npm run fetch-dev-content fetches it)`);
+  console.log(`SKIP: ${TRACK} is hosted on turbotrack.org and not in this copy (npm run fetch-dev-content fetches it)`);
   process.exit(0);
 }
 const { track, root } = circuit;

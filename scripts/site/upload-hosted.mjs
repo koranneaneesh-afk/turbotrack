@@ -1,6 +1,6 @@
 /**
- * Uploads hosted-only files (cars and circuits that live on librecorsa.org, not in the repository; see
- * src/lib/hosted-content.ts) to the librecorsa-assets R2 bucket, at the path the site serves them from.
+ * Uploads hosted-only files (cars and circuits that live on turbotrack.org, not in the repository; see
+ * src/lib/hosted-content.ts) to the turbotrack-assets R2 bucket, at the path the site serves them from.
  * cloudflare/worker.js answers any path with no static file from that bucket.
  *
  *   node scripts/site/upload-hosted.mjs public/cars/bmw-m4-gt3 public/tracks/monaco/track_data.json [more files or folders ...]
@@ -13,7 +13,7 @@
  *
  * Every GLB (cars, cockpits, circuits, venue files, phone models) then goes up sealed: gzip-compressed and encrypted with
  * the content key (scripts/lib/content-seal.mjs, docs/HOSTED-CONTENT.md), so a copied file doesn't open in a 3D tool.
- * The key comes from LIBRECORSA_CONTENT_KEY, the file LIBRECORSA_CONTENT_KEY_FILE names, or `.content-key` at the
+ * The key comes from TURBOTRACK_CONTENT_KEY, the file TURBOTRACK_CONTENT_KEY_FILE names, or `.content-key` at the
  * repository's root; without one the script stops before uploading anything. The files in public/ stay plain. A GLB
  * that is sealed already goes up as it is. Track data, sounds and images go up as they are. --dry-run needs no key: it
  * lists what would be sealed and the sealed size. Models made from Creative Commons models go up plain, never sealed
@@ -36,7 +36,7 @@ import { isSealed, loadContentKeys, seal, sealedSize, staysPlain } from "../lib/
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PUBLIC = path.join(ROOT, "public");
-const BUCKET = "librecorsa-assets";
+const BUCKET = "turbotrack-assets";
 const TYPES = { ".glb": "model/gltf-binary", ".json": "application/json", ".ogg": "audio/ogg", ".wav": "audio/wav", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ktx2": "image/ktx2", ".mp4": "video/mp4", ".webm": "video/webm", ".mp3": "audio/mpeg", ".md": "text/markdown; charset=utf-8", ".bin": "application/octet-stream", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
 
 const args = process.argv.slice(2);
@@ -119,8 +119,8 @@ if (!plain && files.some((f) => isGlb(f) && !staysPlain(keyOf(f)))) {
     console.log(`Sealing GLBs with the content key from ${loaded.from}`);
   } else if (!dryRun) {
     console.error(
-      "No content key: GLBs go up sealed (docs/HOSTED-CONTENT.md). Set LIBRECORSA_CONTENT_KEY (base64), point\n" +
-        "LIBRECORSA_CONTENT_KEY_FILE at a file holding it, or put it in .content-key at the repository's root.\n" +
+      "No content key: GLBs go up sealed (docs/HOSTED-CONTENT.md). Set TURBOTRACK_CONTENT_KEY (base64), point\n" +
+        "TURBOTRACK_CONTENT_KEY_FILE at a file holding it, or put it in .content-key at the repository's root.\n" +
         "--plain uploads them unsealed, as before."
     );
     process.exit(1);

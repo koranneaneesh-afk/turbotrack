@@ -76,7 +76,7 @@ const BANK_RETRY_MS = 10_000;
 export const LC26_SOUND: CarSoundSource = { id: 'lc26', assetDir: LC26_AUDIO_DIR, limiterRpm: LC26_ENGINE.limiterRpm };
 /**
  * gallagheri's Red Bull Ford F1 26 engine sound (`scripts/audio/port_ego_bdl.py`, used with permission) where the
- * hosted files are listed, on librecorsa.org; a plain copy of the repository plays `public/cars/f12026/audio/`
+ * hosted files are listed, on turbotrack.org; a plain copy of the repository plays `public/cars/f12026/audio/`
  */
 export const F1_2026_SOUND: CarSoundSource = {
   id: 'f12026',

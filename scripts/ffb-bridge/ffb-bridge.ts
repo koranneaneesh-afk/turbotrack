@@ -58,7 +58,7 @@ const PORT = Number(process.env.FFB_PORT ?? BRIDGE_PORT);
 const HELPER_SRC = resolve(process.cwd(), "scripts/ffb-bridge/FfbHelper.cs");
 const HELPER_EXE = resolve(process.cwd(), "scripts/ffb-bridge/bin/FfbHelper.exe");
 const ALLOW = parseAllowedOrigins(process.env.FFB_ALLOW_ORIGIN);
-for (const bad of ALLOW.rejected) console.warn(`FFB_ALLOW_ORIGIN: "${bad}" is not a web address (such as https://librecorsa.org); left out.`);
+for (const bad of ALLOW.rejected) console.warn(`FFB_ALLOW_ORIGIN: "${bad}" is not a web address (such as https://turbotrack.org); left out.`);
 
 /** Telemetry UDP destination: 127.0.0.1, or a private LAN IPv4 from FFB_TELEMETRY_HOST (anything else is ignored) */
 function telemetryHost(): string {
@@ -334,7 +334,7 @@ function onMessage(text: string) {
 
 const server = createServer((_req, res) => {
   res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify({ bridge: "librecorsa-ffb", port: PORT, ...status }));
+  res.end(JSON.stringify({ bridge: "turbotrack-ffb", port: PORT, ...status }));
 });
 
 server.on("upgrade", (req: IncomingMessage, socket: Duplex) => {
@@ -381,7 +381,7 @@ server.on("upgrade", (req: IncomingMessage, socket: Duplex) => {
 server.on("error", (e: NodeJS.ErrnoException) => {
   fail(
     e.code === "EADDRINUSE"
-      ? `Port ${PORT} is in use: is the bridge already running? The LibreCorsa desktop app runs it too, so with the app open there is no need for this one.`
+      ? `Port ${PORT} is in use: is the bridge already running? The Turbotrack desktop app runs it too, so with the app open there is no need for this one.`
       : String(e)
   );
 });

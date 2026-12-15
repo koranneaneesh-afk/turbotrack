@@ -82,7 +82,7 @@ function racesOf(now: () => number) {
 
 /** A race socket request as the game makes it (the Worker adds the slot) */
 const socketRequest = (peer: string, tok: string, extra = '') =>
-  new Request(`https://librecorsa.org/api/races/next?peer=${peer}&token=${tok}&v=${V}&sched=${RACE_SCHEDULE_VERSION}${extra}`, { headers: { Upgrade: 'websocket' } });
+  new Request(`https://turbotrack.org/api/races/next?peer=${peer}&token=${tok}&v=${V}&sched=${RACE_SCHEDULE_VERSION}${extra}`, { headers: { Upgrade: 'websocket' } });
 
 async function main() {
   // A GT3 race (its seats from its circuit's grid)
@@ -198,7 +198,7 @@ async function main() {
 
   // A look at the next race counts every split
   {
-    const res = await raceWaiting(r.ns, SLOT_S, new URL('https://librecorsa.org/api/races/waiting'), slot.startsMs - 5 * 60_000 - 1);
+    const res = await raceWaiting(r.ns, SLOT_S, new URL('https://turbotrack.org/api/races/waiting'), slot.startsMs - 5 * 60_000 - 1);
     const client = parseRaceWaiting({ ...res, now: Date.now() });
     check(
       'the waiting count covers every split, with each split\'s count and the seats',
@@ -234,7 +234,7 @@ async function main() {
   nowMs = slot.startsMs + 60_000;
   const back = 'peer_' + (seats + 1);
   const backSocketsBefore = r.cars(s2).length;
-  await routeRaceSocket(r.ns, new Request(`https://librecorsa.org/api/races/${slot.index}?peer=${back}&token=${token('a')}&v=${V}&sched=${RACE_SCHEDULE_VERSION}`, { headers: { Upgrade: 'websocket' } }), SLOT_S, slot.index);
+  await routeRaceSocket(r.ns, new Request(`https://turbotrack.org/api/races/${slot.index}?peer=${back}&token=${token('a')}&v=${V}&sched=${RACE_SCHEDULE_VERSION}`, { headers: { Upgrade: 'websocket' } }), SLOT_S, slot.index);
   const backWs = r.cars(s2).slice(backSocketsBefore)[0];
   check('a Split 2 car back in the race under way gets back into Split 2', backWs !== undefined && backWs.sent.some((m) => m.t === 'welcome' && m.split === 2) && !backWs.sent.some((m) => m.t === 'started'));
   // A car no split had is refused as one late for a race under way, by the last split asked

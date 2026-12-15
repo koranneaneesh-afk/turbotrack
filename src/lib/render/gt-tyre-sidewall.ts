@@ -11,7 +11,7 @@
  *  - side: u is mirrored on the −X face so lettering reads upright from outside on both sides of the car;
  *  - faces only: weighted by the rest normal's axle component, leaving the tread with the model's own map.
  *
- * Gated by both `HOSTED_CONTENT` (the WebPs live in the librecorsa-assets R2 bucket, not in the git repo) and
+ * Gated by both `HOSTED_CONTENT` (the WebPs live in the turbotrack-assets R2 bucket, not in the git repo) and
  * `!isStoreBuild()` (leaves third-party tyre brand logos out of the Google Play TWA). Without them the tyres keep
  * their model's own sidewall.
  */

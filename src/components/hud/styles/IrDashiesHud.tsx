@@ -4,7 +4,7 @@
  * irDashies layout: a recreation of the look and layout of irDashies by tariknz
  * (https://github.com/tariknz/irdashies), MIT licence, Copyright (c) 2024 Tarik Alani. See THIRD_PARTY_NOTICES.md.
  *
- * Its overlays are redrawn here for LibreCorsa's own telemetry; no code, font, icon or image of the project ships.
+ * Its overlays are redrawn here for Turbotrack's own telemetry; no code, font, icon or image of the project ships.
  * Kept: the slate panels and bars, the standings table (class-colour bar and number box, the player's row in amber,
  * lapped / lapping cars in blue / red, last and best laps in the best colours), the lap timer (running lap, predicted
  * lap with its delta, session best and last lap, lap history), the frameless track map with the field on it, the

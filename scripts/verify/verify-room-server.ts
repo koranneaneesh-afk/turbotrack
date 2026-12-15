@@ -273,18 +273,18 @@ async function main() {
   check('config: the switch off turns rooms off', !onlineConfig({ ...live, ONLINE_ROOMS: 'off' }).rooms);
   check('config: relay needs the TURN key', onlineConfig({ ...live, ...keyed }).relay);
   const api = (path: string, e: Env, headers: Record<string, string> = {}) => {
-    const url = new URL(`https://librecorsa.org${path}`);
+    const url = new URL(`https://turbotrack.org${path}`);
     return handleApi(new Request(url, { headers }), e, url);
   };
   const cfg = await api('/api/config', live);
   check('GET /api/config answers the switches, never cached', cfg.status === 200 && cfg.headers.get('Cache-Control') === 'no-store' && (await cfg.json() as { rooms: boolean }).rooms === true);
   check('another site is refused', (await api('/api/config', live, { Origin: 'https://evil.example' })).status === 403);
-  check('the site itself is allowed', (await api('/api/config', live, { Origin: 'https://librecorsa.org' })).status === 200);
+  check('the site itself is allowed', (await api('/api/config', live, { Origin: 'https://turbotrack.org' })).status === 200);
   const dev = await api('/api/config', { ...live, DEV_ORIGINS: 'http://127.0.0.1:3000' }, { Origin: 'http://127.0.0.1:3000' });
   check('a development origin is allowed when listed', dev.status === 200 && dev.headers.get('Access-Control-Allow-Origin') === 'http://127.0.0.1:3000');
-  const app = await api('/api/config', live, { Origin: 'librecorsa://app' });
-  check('the App Store app is allowed', app.status === 200 && app.headers.get('Access-Control-Allow-Origin') === 'librecorsa://app');
-  check('another app scheme is refused', (await api('/api/config', live, { Origin: 'librecorsa://evil' })).status === 403);
+  const app = await api('/api/config', live, { Origin: 'turbotrack://app' });
+  check('the App Store app is allowed', app.status === 200 && app.headers.get('Access-Control-Allow-Origin') === 'turbotrack://app');
+  check('another app scheme is refused', (await api('/api/config', live, { Origin: 'turbotrack://evil' })).status === 403);
   check('rooms switched off: no room socket', (await api('/api/rooms/ABC123', { ...live, ONLINE_ROOMS: 'off' })).status === 404);
   check('a bad room code is refused', (await api('/api/rooms/a-b', live)).status === 400);
   check('a room code reaches its room', (await (await api('/api/rooms/abc123', live)).text()) === 'room');
@@ -296,7 +296,7 @@ async function main() {
   check('no online side configured: no base', parseApiBase(undefined) === null && parseApiBase('') === null && parseApiBase('ftp://x') === null);
   check('online side: "/api" and full URLs, trailing slash dropped', parseApiBase('/api/') === '/api' && parseApiBase('https://x.example/api') === 'https://x.example/api');
   check('socket base: wss as given, https taken as wss, trailing slash dropped', parseSocketBase('wss://x.example/api/') === 'wss://x.example/api' && parseSocketBase('https://x.example/api') === 'wss://x.example/api');
-  check('socket base: none, a path or another scheme is no base', parseSocketBase(undefined) === null && parseSocketBase('/api') === null && parseSocketBase('librecorsa://app/api') === null);
+  check('socket base: none, a path or another scheme is no base', parseSocketBase(undefined) === null && parseSocketBase('/api') === null && parseSocketBase('turbotrack://app/api') === null);
   const parsed = parseOnlineConfig({ rooms: true, relay: 'yes', board: 1 });
   check('config from the network: only real booleans count', parsed.rooms && !parsed.relay && !parsed.board && !parseOnlineConfig(null).rooms);
 
@@ -907,7 +907,7 @@ async function main() {
     const history: string[] = [];
     const g = globalThis as unknown as Record<string, unknown>;
     const had = { window: g.window, localStorage: g.localStorage };
-    g.window = { location: { href: 'https://librecorsa.org/play?room=LC-K7Q2XD&track=chang#x' }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => history.push(url) } };
+    g.window = { location: { href: 'https://turbotrack.org/play?room=LC-K7Q2XD&track=chang#x' }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => history.push(url) } };
     g.localStorage = storage;
     saveStreamerMode(false);
     check('streamer: switching it off leaves the address alone', history.length === 0);

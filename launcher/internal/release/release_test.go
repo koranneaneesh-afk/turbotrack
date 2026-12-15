@@ -62,7 +62,7 @@ func TestSignAndVerify(t *testing.T) {
 	if err != nil || len(keys) != 2 {
 		t.Fatalf("ParsePublicKeys: %v (%d keys)", err, len(keys))
 	}
-	manifest := []byte(`{"app":"librecorsa-launcher","format":1,"version":"1.0.0","platforms":{}}`)
+	manifest := []byte(`{"app":"turbotrack-launcher","format":1,"version":"1.0.0","platforms":{}}`)
 	sig := Sign(key, manifest)
 	if err := Verify(keys, manifest, sig); err != nil {
 		t.Fatalf("a good signature: %v", err)
@@ -91,7 +91,7 @@ func TestSignAndVerify(t *testing.T) {
 }
 
 func TestParseManifest(t *testing.T) {
-	good := `{"app":"librecorsa-launcher","format":1,"version":"0.3.0","released":"2026-11-24","future":"ignored",
+	good := `{"app":"turbotrack-launcher","format":1,"version":"0.3.0","released":"2026-11-24","future":"ignored",
 		"platforms":{"darwin/arm64":{"url":"https://example.org/a.zip","size":10,"sha256":"` + strings.Repeat("a", 64) + `"}}}`
 	m, err := ParseManifest([]byte(good))
 	if err != nil {
@@ -101,7 +101,7 @@ func TestParseManifest(t *testing.T) {
 		t.Errorf("read %+v", m)
 	}
 	for name, bad := range map[string]string{
-		"another app":     strings.Replace(good, `"librecorsa-launcher"`, `"other"`, 1),
+		"another app":     strings.Replace(good, `"turbotrack-launcher"`, `"other"`, 1),
 		"another format":  strings.Replace(good, `"format":1`, `"format":2`, 1),
 		"a bad version":   strings.Replace(good, `"0.3.0"`, `"latest"`, 1),
 		"http":            strings.Replace(good, "https://", "http://", 1),
@@ -126,10 +126,10 @@ func TestParseManifest(t *testing.T) {
 
 func TestTargets(t *testing.T) {
 	tg, ok := FindTarget("darwin", "arm64")
-	if !ok || tg.ArchiveName("0.3.0") != "LibreCorsa-0.3.0-mac-arm64.zip" || tg.Platform() != "darwin/arm64" {
+	if !ok || tg.ArchiveName("0.3.0") != "Turbotrack-0.3.0-mac-arm64.zip" || tg.Platform() != "darwin/arm64" {
 		t.Errorf("darwin/arm64: %+v", tg)
 	}
-	if tg, _ := FindTarget("linux", "amd64"); tg.ArchiveName("1.0.0") != "LibreCorsa-1.0.0-linux-x64.tar.gz" {
+	if tg, _ := FindTarget("linux", "amd64"); tg.ArchiveName("1.0.0") != "Turbotrack-1.0.0-linux-x64.tar.gz" {
 		t.Errorf("linux: %s", tg.ArchiveName("1.0.0"))
 	}
 	if _, ok := FindTarget("plan9", "386"); ok {

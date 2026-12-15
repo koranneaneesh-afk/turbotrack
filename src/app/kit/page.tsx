@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LibreCorsaLogo } from "@/components/ui/LibreCorsaLogo";
+import { TurbotrackLogo } from "@/components/ui/TurbotrackLogo";
 import { CoreSection } from "./sections/CoreSection";
 import { LogoSection } from "./sections/LogoSection";
 import { SymbolsSection } from "./sections/SymbolsSection";
@@ -24,7 +24,7 @@ export default function KitPage() {
     <div className="h-dvh overflow-y-auto bg-lc-void text-lc-chalk">
       <header className="sticky top-0 z-(--z-lc-menu) border-b border-white/7 bg-lc-void/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-8 gap-y-3 px-[max(1.5rem,env(safe-area-inset-left))] py-3.5">
-          <LibreCorsaLogo variant="compact" />
+          <TurbotrackLogo variant="compact" />
           <nav aria-label="Kit sections" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {SECTIONS.map((s) => (
               <a

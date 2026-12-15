@@ -51,7 +51,7 @@ const thank = (maker: string) => {
 };
 
 /**
- * "Keep LibreCorsa free and support modders": a hard plate with the game's monthly support and tip buttons, the
+ * "Keep Turbotrack free and support modders": a hard plate with the game's monthly support and tip buttons, the
  * support pages of the modders who made the car and circuit just driven, and "Not now". Only where the car isn't being
  * driven (a race's results, the title menu after a personal best); never in a store build, which has no payment links.
  * Every button and link takes the D-pad and Tab cursor of the screen it sits on; none starts with it.

@@ -1,4 +1,4 @@
-Mod packages for LibreCorsa
+Mod packages for Turbotrack
 ============================
 
 Put each package here as a folder named by its id, with its mod.json inside:

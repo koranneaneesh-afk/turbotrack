@@ -1,4 +1,4 @@
-// Renders the app icons into LibreCorsa/Assets.xcassets/AppIcon.appiconset from icon-ios.svg (one opaque 1024 px
+// Renders the app icons into Turbotrack/Assets.xcassets/AppIcon.appiconset from icon-ios.svg (one opaque 1024 px
 // image for iPhone, iPad and the App Store: iOS takes no transparency and rounds the corners itself) and
 // icon-macos.svg (the Mac's ten sizes, its rounded square drawn in).
 //
@@ -9,7 +9,7 @@ import UniformTypeIdentifiers
 
 let apple = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let here = apple.appendingPathComponent("scripts")
-let iconSet = apple.appendingPathComponent("LibreCorsa/Assets.xcassets/AppIcon.appiconset")
+let iconSet = apple.appendingPathComponent("Turbotrack/Assets.xcassets/AppIcon.appiconset")
 
 struct IconError: Error, CustomStringConvertible { let description: String }
 

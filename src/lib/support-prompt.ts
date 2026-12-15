@@ -16,14 +16,14 @@ import type { SupportLink } from "@/lib/modder-support";
  * button was pressed.
  */
 
-export const SUPPORT_PROMPT_KEY = "librecorsa.supportPrompt";
+export const SUPPORT_PROMPT_KEY = "turbotrack.supportPrompt";
 /** The shortest drive the note follows */
 export const MIN_DRIVE_MS = 2 * 60 * 1000;
 /** The least time between two notes */
 export const PROMPT_GAP_MS = 7 * 24 * 3600 * 1000;
 /** My own line: the game, which links to the support page */
-export const OWN_KEY = "game:librecorsa";
-export const OWN_MAKER = "LibreCorsa";
+export const OWN_KEY = "game:turbotrack";
+export const OWN_MAKER = "Turbotrack";
 /** The least time between two of my own lines */
 export const OWN_PROMPT_GAP_MS = 30 * 24 * 3600 * 1000;
 /** Different days with a real drive before a player without an account counts as a regular */

@@ -21,7 +21,7 @@ import {
 
 const STORAGE_KEY = "bugesera.driverKey";
 const KEY_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
-const FILE_TYPE = "librecorsa-driver-key";
+const FILE_TYPE = "turbotrack-driver-key";
 const MAX_FILE_BYTES = 4096;
 
 function base64Url(bytes: Uint8Array): string {
@@ -80,7 +80,7 @@ function downloadJson(body: unknown, fileName: string): boolean {
   }
 }
 
-/** Downloads the key as librecorsa-driver-key.json; false when this browser has no key yet */
+/** Downloads the key as turbotrack-driver-key.json; false when this browser has no key yet */
 export function exportDriverKeyFile(driverName: string, driverCode?: string): boolean {
   const key = loadDriverKey() ?? sessionKey;
   if (!key) return false;
@@ -91,17 +91,17 @@ export function exportDriverKeyFile(driverName: string, driverCode?: string): bo
     ...(driverCode ? { code: driverCode } : {}),
     key,
   };
-  return downloadJson(body, "librecorsa-driver-key.json");
+  return downloadJson(body, "turbotrack-driver-key.json");
 }
 
 /**
- * Downloads the settings and progress with the key (profile-file.ts) as librecorsa-save.json, for the desktop app or
+ * Downloads the settings and progress with the key (profile-file.ts) as turbotrack-save.json, for the desktop app or
  * another browser; false when the storage can't be read or the download is blocked
  */
 export function exportProfileFile(driverName: string, driverCode?: string): boolean {
   try {
     const body = profileFileBody(collectProfileEntries(localStorage), driverName, driverCode, loadDriverKey() ?? sessionKey);
-    return downloadJson(body, "librecorsa-save.json");
+    return downloadJson(body, "turbotrack-save.json");
   } catch {
     return false;
   }

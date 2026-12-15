@@ -1,34 +1,34 @@
 {
   "about": "Cases both force-feedback bridges must answer alike: npm run ffb (bridge-core.ts, checked by scripts/verify/verify-ffb-bridge.ts) and the desktop app's relay (launcher/ffbrelay.go, checked by ffbrelay_test.go)",
   "origins": [
-    { "raw": "https://librecorsa.org/", "want": "https://librecorsa.org" },
-    { "raw": " HTTPS://LibreCorsa.org ", "want": "https://librecorsa.org" },
-    { "raw": "\"https://librecorsa.org\"", "want": "https://librecorsa.org" },
-    { "raw": "'https://librecorsa.org/'", "want": "https://librecorsa.org" },
-    { "raw": "librecorsa.org", "want": "https://librecorsa.org" },
-    { "raw": "https://librecorsa.org/play?x=1", "want": "https://librecorsa.org" },
-    { "raw": "https://librecorsa.org:443", "want": "https://librecorsa.org" },
-    { "raw": "http://librecorsa.org:80/", "want": "http://librecorsa.org" },
+    { "raw": "https://turbotrack.org/", "want": "https://turbotrack.org" },
+    { "raw": " HTTPS://Turbotrack.org ", "want": "https://turbotrack.org" },
+    { "raw": "\"https://turbotrack.org\"", "want": "https://turbotrack.org" },
+    { "raw": "'https://turbotrack.org/'", "want": "https://turbotrack.org" },
+    { "raw": "turbotrack.org", "want": "https://turbotrack.org" },
+    { "raw": "https://turbotrack.org/play?x=1", "want": "https://turbotrack.org" },
+    { "raw": "https://turbotrack.org:443", "want": "https://turbotrack.org" },
+    { "raw": "http://turbotrack.org:80/", "want": "http://turbotrack.org" },
     { "raw": "http://192.168.1.20:3000/", "want": "http://192.168.1.20:3000" },
     { "raw": "http://[::1]:3000", "want": "http://[::1]:3000" },
     { "raw": "", "want": null },
-    { "raw": "ftp://librecorsa.org", "want": null },
+    { "raw": "ftp://turbotrack.org", "want": null },
     { "raw": "https://", "want": null }
   ],
   "allowList": [
-    { "raw": "https://librecorsa.org/, https://LIBRECORSA.org;http://10.0.0.5:3000/ \"ftp://x\"", "origins": ["https://librecorsa.org", "http://10.0.0.5:3000"], "rejected": ["\"ftp://x\""] },
+    { "raw": "https://turbotrack.org/, https://TURBOTRACK.org;http://10.0.0.5:3000/ \"ftp://x\"", "origins": ["https://turbotrack.org", "http://10.0.0.5:3000"], "rejected": ["\"ftp://x\""] },
     { "raw": "", "origins": [], "rejected": [] }
   ],
   "allowed": [
-    { "allow": "https://librecorsa.org/", "origin": "https://librecorsa.org", "want": true },
+    { "allow": "https://turbotrack.org/", "origin": "https://turbotrack.org", "want": true },
     { "allow": "", "origin": "http://127.0.0.1:47826", "want": true },
     { "allow": "", "origin": "http://localhost:3000", "want": true },
     { "allow": "", "origin": "http://[::1]:3000", "want": true },
-    { "allow": "", "origin": "https://librecorsa.org", "want": false },
-    { "allow": "https://librecorsa.org/", "origin": "https://evil.example", "want": false },
-    { "allow": "https://librecorsa.org/", "origin": "https://librecorsa.org.evil.example", "want": false },
-    { "allow": "https://librecorsa.org/", "origin": "", "want": false },
-    { "allow": "https://librecorsa.org/", "origin": "null", "want": false }
+    { "allow": "", "origin": "https://turbotrack.org", "want": false },
+    { "allow": "https://turbotrack.org/", "origin": "https://evil.example", "want": false },
+    { "allow": "https://turbotrack.org/", "origin": "https://turbotrack.org.evil.example", "want": false },
+    { "allow": "https://turbotrack.org/", "origin": "", "want": false },
+    { "allow": "https://turbotrack.org/", "origin": "null", "want": false }
   ],
   "codes": [
     { "status": { "ok": true, "device": "SIMAGIC Alpha EVO Wheelbase", "axes": 1, "error": null }, "code": "driving" },

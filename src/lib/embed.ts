@@ -1,7 +1,7 @@
 /**
- * Another site showing the game in a frame. There, saves are kept apart from librecorsa.org (browsers partition a
+ * Another site showing the game in a frame. There, saves are kept apart from turbotrack.org (browsers partition a
  * framed page's storage by the site around it), full screen and wheels are often blocked, and the site's ads sit
- * around the game. /play answers with a card that sends the player to librecorsa.org (OfficialSiteGate), and the
+ * around the game. /play answers with a card that sends the player to turbotrack.org (OfficialSiteGate), and the
  * other pages refuse frames outright (public/_headers).
  */
 
@@ -38,7 +38,7 @@ function isLocalHost(hostname: string): boolean {
  * True when a page of another site holds this one in a frame. A frame of a local or LAN dev server is fine, and so
  * is one inside pages of this same origin, when the browser lists them. Without that list (Firefox) every frame counts
  * as someone else's: the referrer can't stand in, since after the root page forwards a framed visit to /play it names
- * librecorsa.org itself, and no page of the site frames another.
+ * turbotrack.org itself, and no page of the site frames another.
  */
 export function isForeignEmbed(ctx: EmbedContext): boolean {
   if (!ctx.framed || isLocalHost(ctx.hostname)) return false;

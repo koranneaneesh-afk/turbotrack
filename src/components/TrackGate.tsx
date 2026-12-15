@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { t as tr } from "@/i18n/runtime";
-import { LibreCorsaSimulator } from "@/components/LibreCorsaSimulator";
+import { TurbotrackSimulator } from "@/components/TurbotrackSimulator";
 import { RenderProfiler } from "@/components/dev/RenderProfiler";
 import { activateTrack, getTrackInfo, loadStoredTrackId, startTrackId, TRACKS } from "@/lib/track-registry";
 import { HOSTED_ORIGIN } from "@/lib/hosted-content";
@@ -363,7 +363,7 @@ export const TrackGate: React.FC = () => {
   return (
     <>
       <RenderProfiler id="sim">
-        <LibreCorsaSimulator key={`${trackId}:${mount}`} trackId={trackId} onSelectTrack={select} onRestart={restart} />
+        <TurbotrackSimulator key={`${trackId}:${mount}`} trackId={trackId} onSelectTrack={select} onRestart={restart} />
       </RenderProfiler>
       {/* Over the menus: a failed circuit load is said wherever the player is */}
       <div

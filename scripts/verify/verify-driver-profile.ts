@@ -113,7 +113,7 @@ async function addLap(
 }
 
 function apiCall(env: Env, path: string, opts: { headers?: Record<string, string> } = {}) {
-  const url = new URL(`https://librecorsa.org${path}`);
+  const url = new URL(`https://turbotrack.org${path}`);
   return handleApi(new Request(url, { method: "GET", headers: opts.headers }), env, url);
 }
 

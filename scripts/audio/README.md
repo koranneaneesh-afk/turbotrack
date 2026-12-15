@@ -1,6 +1,6 @@
 # Assetto Corsa Sound Bank Porter (`scripts/audio/`)
 
-Reusable pipeline that extracts raw `FSB5` audio streams (PCM16 or FMOD Vorbis) directly from Assetto Corsa FMOD Studio `.bank` files and compiles them into LibreCorsa's Web Audio multi-grid sample format (`manifest.json` + Ogg Vorbis loops and one-shots).
+Reusable pipeline that extracts raw `FSB5` audio streams (PCM16 or FMOD Vorbis) directly from Assetto Corsa FMOD Studio `.bank` files and compiles them into Turbotrack's Web Audio multi-grid sample format (`manifest.json` + Ogg Vorbis loops and one-shots).
 
 No Windows FMOD Studio runtime is required: `port_ac_bank.py` decodes the embedded `FSB5` container directly via `python-fsb5` (using Homebrew's `libvorbis` / `libogg` for Vorbis banks) and reads FMOD's `PMLB` parameter interval chunks and `INST` autopitch reference RPMs from the surrounding `RIFF`/`FEV ` metadata.
 
@@ -77,7 +77,7 @@ uv run --python 3.14 --no-project --with numpy --with scipy --with fsb5 \
 For a car with no ready-made bank: builds the same `manifest.json` + Ogg format from onboard, trackside or pit-lane recordings, driven by a recipe file. Needs a Python with `numpy`, `scipy` and `soundfile` (`pyloudnorm` adds LUFS figures to the report) and `ffmpeg`.
 
 ```bash
-PY=~/.venvs/librecorsa-audio/bin/python          # python3 -m venv, then pip install numpy scipy soundfile pyloudnorm
+PY=~/.venvs/turbotrack-audio/bin/python          # python3 -m venv, then pip install numpy scipy soundfile pyloudnorm
 $PY -I scripts/audio/build_custom_soundbank.py --recipe <recipe.json> --analyze          # rpm statistics and gear-change ratios per source
 $PY -I scripts/audio/build_custom_soundbank.py --recipe <recipe.json> --dump onboard:40:50   # tracked rpm, every 0.1 s
 $PY -I scripts/audio/build_custom_soundbank.py --recipe <recipe.json>                    # build the bank and the report

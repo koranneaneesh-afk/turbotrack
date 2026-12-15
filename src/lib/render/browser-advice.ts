@@ -37,7 +37,7 @@ export type BrowserAdviceKind = "software" | "integrated" | "shaders" | "browser
 export type BrowserAdvice = { kind: "software" | "integrated"; laptop?: boolean } | { kind: "held30"; touch: boolean };
 
 /** The kinds already said on this device (JSON: { kind: wall-clock ms }) */
-export const BROWSER_ADVICE_KEY = "librecorsa.browserAdvice";
+export const BROWSER_ADVICE_KEY = "turbotrack.browserAdvice";
 
 /** The frame rate under which an integrated GPU's frames are worth a word (frames per second, after the warm-up) */
 export const LOW_FPS = 40;

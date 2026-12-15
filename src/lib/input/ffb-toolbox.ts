@@ -1,7 +1,7 @@
 /**
  * Force-feedback post-processing adapted from Adam's FFB Toolbox (adam10603/AC-Adams-FFB-Toolbox, MIT, Adam D.).
  * The Toolbox shapes Assetto Corsa's FFB from AC's car data (ffbBase, predicted axle loads); these do the same jobs
- * from LibreCorsa's own telemetry, on the gained force the wheel plays (1 = full force).
+ * from Turbotrack's own telemetry, on the gained force the wheel plays (1 = full force).
  *
  * - Downforce compensation: the kingpin torque grows with the front axle load, so at speed the aero load makes an F1
  *   wheel far heavier than at a hairpin. Scaling by the aero-free share of that load takes the downforce back out.

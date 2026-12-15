@@ -14,7 +14,7 @@
  * art (stripe, PIRELLI, P ZERO or Cinturato) from a second one as coverage, printed in the compound's colour. The pack
  * prints the outer sidewall only; the inner one gets the same art mirrored, as the real tyre carries it on both.
  *
- * The textures are hosted on librecorsa.org only (`hosted-content.ts`). Without them the tyre keeps what it had: a
+ * The textures are hosted on turbotrack.org only (`hosted-content.ts`). Without them the tyre keeps what it had: a
  * clone its plain rubber, and a copy that cannot fetch them the older sidewall (`pirelli-sidewall.ts`).
  */
 import * as THREE from "three";

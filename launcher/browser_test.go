@@ -116,7 +116,7 @@ func TestBrowserSwitchFlags(t *testing.T) {
 		{[]string{"-webgpu", "-uncapped-fps"}, "linux", slices.Concat([]string{"--enable-unsafe-webgpu", "--enable-features=Vulkan"}, uncapped)},
 	}
 	for _, c := range cases {
-		fs := flag.NewFlagSet("librecorsa", flag.ContinueOnError)
+		fs := flag.NewFlagSet("turbotrack", flag.ContinueOnError)
 		switches := browserSwitchFlags(fs)
 		if err := fs.Parse(c.args); err != nil {
 			t.Fatalf("%v: %v", c.args, err)
@@ -126,7 +126,7 @@ func TestBrowserSwitchFlags(t *testing.T) {
 		}
 	}
 	// Started with the option, the window opens uncapped on top of the rest
-	fs := flag.NewFlagSet("librecorsa", flag.ContinueOnError)
+	fs := flag.NewFlagSet("turbotrack", flag.ContinueOnError)
 	switches := browserSwitchFlags(fs)
 	if err := fs.Parse([]string{"-uncapped-fps"}); err != nil {
 		t.Fatal(err)
@@ -149,11 +149,11 @@ func TestDefaultBrowserCommand(t *testing.T) {
 func TestBrowserProfileDir(t *testing.T) {
 	root := "/home/p/.config"
 	cases := map[string]string{
-		"/opt/google/chrome/chrome":                                      "/home/p/.config/LibreCorsa/browser",
-		"/var/lib/snapd/snap/bin/chromium":                               "/home/p/snap/chromium/common/LibreCorsa",
-		"/snap/bin/chromium":                                             "/home/p/snap/chromium/common/LibreCorsa",
-		"/var/lib/flatpak/exports/bin/com.google.Chrome":                 "/home/p/.var/app/com.google.Chrome/config/LibreCorsa",
-		"/home/p/.local/share/flatpak/exports/bin/org.chromium.Chromium": "/home/p/.var/app/org.chromium.Chromium/config/LibreCorsa",
+		"/opt/google/chrome/chrome":                                      "/home/p/.config/Turbotrack/browser",
+		"/var/lib/snapd/snap/bin/chromium":                               "/home/p/snap/chromium/common/Turbotrack",
+		"/snap/bin/chromium":                                             "/home/p/snap/chromium/common/Turbotrack",
+		"/var/lib/flatpak/exports/bin/com.google.Chrome":                 "/home/p/.var/app/com.google.Chrome/config/Turbotrack",
+		"/home/p/.local/share/flatpak/exports/bin/org.chromium.Chromium": "/home/p/.var/app/org.chromium.Chromium/config/Turbotrack",
 	}
 	for browser, want := range cases {
 		if got := filepath.ToSlash(browserProfileDir(browser, "/home/p", root)); got != want {
