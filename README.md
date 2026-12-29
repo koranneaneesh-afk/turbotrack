@@ -2,9 +2,9 @@
 
 An original single-player browser highway traffic-cutting game. Strict TypeScript, Vite, Three.js (WebGL2), custom 240 Hz vehicle physics and procedural presentation. No third-party game assets are used yet; all current visuals and audio-free surfaces are generated in code.
 
-## Status — Milestone 1 (Handling test)
+## Status - Milestone 1 (Handling test)
 
-Delivered: custom physics and a single procedural car on an enclosed test road with debug telemetry.
+Delivered: custom physics and a single procedural car on an enclosed test road with debug telemetry. Steering is speed-sensitive with keyboard rate shaping, and the handbrake initiates a rear-slip drift that can be caught with countersteer (ESC/TC stand down while the car is sliding).
 
 - **Car:** Kestrel Vanta R — 1998 JDM coupe, RWD, 6-speed, 495 hp, defined in `public/assets/cars.json` and loaded/validated at runtime.
 - **Physics:** 240 Hz fixed step with render interpolation. Four-wheel Pacejka-style combined-slip tyres with load transfer, suspension, aero, torque curve, clutch, automatic and manual gearbox, limited-slip differentials, and toggleable ABS / traction control / stability control. Swept circle-vs-barrier collisions cannot tunnel at 300 km/h.

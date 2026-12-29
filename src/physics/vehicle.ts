@@ -1,5 +1,5 @@
 import { TUNING } from "../config/tuning";
-import { angleDelta, clamp, lerp, moveToward, moveTowardZero, TWO_PI, wrapAngle } from "../core/math";
+import { angleDelta, clamp, degToRad, lerp, moveToward, moveTowardZero, TWO_PI, wrapAngle } from "../core/math";
 import { evaluateAero, createAeroResult, type AeroResult } from "./aero";
 import {
   CollisionWorld,
@@ -26,7 +26,9 @@ const SIM = TUNING.simulation;
 const PHYS = TUNING.physics;
 const CHASSIS = TUNING.chassis;
 const ASSIST = TUNING.assists;
+const DRIFT = TUNING.drift;
 const COLLISION = TUNING.collision;
+const DRIFT_SLIDE_KEEP_RAD = degToRad(DRIFT.slideKeepDeg);
 
 function makeTireEval(): TireEvaluation {
   return { slipRatio: 0, slipAngle: 0, slipMagnitude: 0, magic: 0, fx: 0, fy: 0 };
@@ -131,6 +133,8 @@ export class Vehicle {
   lastCollisionSpeed = 0;
   lastCollisionTime = -999;
   recoveries = 0;
+  /** True while handbrake drift mode is active (steering lock open, ESC and TC standing down). */
+  drifting = false;
 
   readonly wheels: readonly WheelState[];
   readonly prevPose = new RenderPose();
@@ -141,6 +145,7 @@ export class Vehicle {
   private readonly frontSteer = new Float64Array(2);
   private readonly aero: AeroResult = createAeroResult();
   private readonly frontShare: number;
+  private readonly frontAxleOffset: number;
   private readonly fzNominal: number;
   private readonly capsuleX = new Float64Array(3);
   private readonly capsuleY = new Float64Array(3);
@@ -153,6 +158,7 @@ export class Vehicle {
   private readonly escBrake = new Float64Array(4);
   private readonly escTarget = new Float64Array(4);
   private readonly wheelSpinScratch = new Float64Array(4);
+  private driftTimer = 0;
 
   // Drivetrain telemetry (updated every tick).
   totalDriveTorque = 0;
@@ -180,6 +186,7 @@ export class Vehicle {
 
     const a = spec.wheelbase * (1 - spec.weightDistributionFront);
     const b = spec.wheelbase - a;
+    this.frontAxleOffset = a;
     const weight = spec.mass * PHYS.gravity;
     const frontEach = (weight * spec.weightDistributionFront) / 2;
     const rearEach = (weight * (1 - spec.weightDistributionFront)) / 2;
@@ -294,6 +301,8 @@ export class Vehicle {
     this.lastCollisionSpeed = 0;
     this.tcCut = 0;
     this.escThrottleCut = 0;
+    this.driftTimer = 0;
+    this.drifting = false;
     this.totalDriveTorque = 0;
     this.drivenOmegaAvg = 0;
     this.drivetrain.reset(this.mode);
@@ -382,9 +391,25 @@ export class Vehicle {
     const spec = this.spec;
     const wheels = this.wheels;
     const controls = this.controls;
+    const handbrake = clamp(controls.handbrake, 0, 1);
+    const sideslip = Math.atan2(this.v, Math.max(Math.abs(this.u), 0.5));
 
-    // 1) Steering: speed-sensitive lock + rate limit, then Ackermann split.
-    const steerAngle = this.steering.update(controls.steer, this.u, dt);
+    // 0) Drift mode. The handbrake engages it; it stays on while the handbrake is
+    //    held, while the car keeps sliding after release, and for a short grace
+    //    period so the slide can be caught or powered through.
+    if (handbrake > DRIFT.handbrakeThreshold) {
+      this.driftTimer = DRIFT.assistHoldTime;
+    } else if (this.driftTimer > 0 && Math.abs(sideslip) > DRIFT_SLIDE_KEEP_RAD) {
+      this.driftTimer = DRIFT.assistHoldTime;
+    } else {
+      this.driftTimer = Math.max(0, this.driftTimer - dt);
+    }
+    this.drifting = this.driftTimer > 0;
+
+    // 1) Steering: speed-sensitive lock (opening to drift lock while sliding) + rate limit + countersteer
+    //    assist while sliding, then Ackermann split. Reverse has no front-axle assist.
+    const frontAxleSlip = this.u > 3 ? Math.atan2(this.v + this.yawRate * this.frontAxleOffset, this.u) : 0;
+    const steerAngle = this.steering.update(controls.steer, this.u, dt, handbrake, sideslip, frontAxleSlip);
     ackermannAngles(steerAngle, spec.wheelbase, spec.trackFront, this.frontSteer);
     wheels[0]!.steerAngle = this.frontSteer[0]!;
     wheels[1]!.steerAngle = this.frontSteer[1]!;
@@ -401,6 +426,7 @@ export class Vehicle {
       controls.shiftUp,
       controls.shiftDown,
       this.mode,
+      handbrake,
     );
 
     // 3) Traction control cuts effective throttle based on previous wheel slip.
@@ -435,13 +461,16 @@ export class Vehicle {
     const brakeInput = clamp(this.drivetrain.effectiveBrake, 0, 1);
     const biasFront = this.setup.brakeBiasFront;
     const totalBrakeTorque = brakeInput * spec.brakes.maxTorque;
-    const handbrakeShare = (clamp(controls.handbrake, 0, 1) * spec.brakes.handbrakeTorque) / 2;
+    const handbrakeShare = (handbrake * spec.brakes.handbrakeTorque) / 2;
     const frontDemand = totalBrakeTorque * biasFront * 0.5;
     const rearDemand = totalBrakeTorque * (1 - biasFront) * 0.5;
 
     for (let i = 0; i < 4; i++) {
       const w = wheels[i]!;
-      const demand = (w.isFront ? frontDemand : rearDemand + handbrakeShare);
+      const footDemand = w.isFront ? frontDemand : rearDemand;
+      // ABS regulates the foot brake only; the handbrake is a mechanical rear
+      // brake with no ABS, so it locks the rear wheels for a drift as intended.
+      const handbrakeDemand = w.isFront ? 0 : handbrakeShare;
       let gain = 1;
       if (this.assists.abs && brakeInput > 0.02) {
         if (speedAbs > ASSIST.abs.minSpeed) {
@@ -457,9 +486,9 @@ export class Vehicle {
         }
       }
       w.absGain = gain;
-      w.brakeDemand = demand;
+      w.brakeDemand = footDemand * gain + handbrakeDemand;
       w.escBrake = this.assists.esc ? this.escBrake[i]! : 0;
-      w.brakeTorque = demand * gain + w.escBrake;
+      w.brakeTorque = footDemand * gain + handbrakeDemand + w.escBrake;
     }
 
     // 6) Tyre forces (combined slip) in wheel and body frames.
@@ -646,6 +675,11 @@ export class Vehicle {
       this.tcCut = moveTowardZero(this.tcCut, ASSIST.tc.cutRampUp * dt);
       return;
     }
+    if (this.drifting) {
+      // Drift mode: let the driver use wheelspin to hold the slide.
+      this.tcCut = moveTowardZero(this.tcCut, DRIFT.tcReleaseRate * dt);
+      return;
+    }
     const wheels = this.wheels;
     let worst = 0;
     for (let i = 0; i < 4; i++) {
@@ -668,7 +702,7 @@ export class Vehicle {
     this.escTarget.fill(0);
     let targetThrottleCut = 0;
 
-    if (this.assists.esc && Math.abs(this.u) > ASSIST.esc.minSpeed) {
+    if (this.assists.esc && !this.drifting && Math.abs(this.u) > ASSIST.esc.minSpeed) {
       const speed = Math.abs(this.u);
       const mu = this.spec.tires.grip * PHYS.dryGripScale;
       const maxYaw = Math.min(
@@ -700,8 +734,9 @@ export class Vehicle {
       }
     }
 
+    const brakeRamp = (this.drifting ? DRIFT.escReleaseRate : ASSIST.esc.brakeRampRate) * dt;
     for (let i = 0; i < 4; i++) {
-      this.escBrake[i] = moveToward(this.escBrake[i]!, this.escTarget[i]!, ASSIST.esc.brakeRampRate * dt);
+      this.escBrake[i] = moveToward(this.escBrake[i]!, this.escTarget[i]!, brakeRamp);
     }
     this.escThrottleCut = moveToward(this.escThrottleCut, targetThrottleCut, ASSIST.esc.throttleCutRamp * dt);
   }

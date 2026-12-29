@@ -87,16 +87,56 @@ export const TUNING = {
   steering: {
     lowMaxAngleDeg: 34,
     lowSpeedLimit: 6.0,
-    maxLateralAccel: 9.8,
+    // Forza Horizon-style speed sensitivity: grip driving asks for ~1.4 g at the
+    // front axle instead of stopping at 1 g, so the car turns in eagerly at
+    // street speeds and settles into mild, readable understeer at the limit.
+    maxLateralAccel: 13.5,
     highSpeedRef: 84,
-    reachTimeLow: 0.36,
-    reachTimeHigh: 0.27,
-    returnRateMultiplier: 1.5,
+    reachTimeLow: 0.28,
+    reachTimeHigh: 0.21,
+    returnRateMultiplier: 1.7,
+    // Keyboard steering is speed-sensitive: full lock takes ~0.1 s at walking
+    // pace but ~0.25 s at highway speed, so taps make small corrections at
+    // 150+ km/h. Releasing keys (and flicking to opposite lock) stays quick,
+    // and inside a drift the keys respond almost immediately.
     keyboardRampRate: 10.0,
-    keyboardReturnRate: 8.0,
+    keyboardRampRateHigh: 4.0,
+    keyboardReturnRate: 10.0,
+    keyboardDriftRampRate: 12.0,
     gamepadDeadzone: 0.09,
-    gamepadExponent: 1.65,
+    gamepadExponent: 1.55,
     ackermannShare: 0.85,
+  },
+
+  // Handbrake drifting. Pulling the handbrake locks the rear wheels, opens the
+  // clutch (so the engine free-revs instead of bogging), and enters "drift
+  // mode": the steering lock opens up to full countersteer/turn-in angle and
+  // ESC + TC stand down so they do not cancel the slide. Drift mode holds
+  // while the handbrake is down, while the car keeps sliding, and briefly after.
+  drift: {
+    handbrakeThreshold: 0.05,
+    steeringLockDeg: 32,
+    // Drift lock stays speed-sensitive: lockOffset + atan(wheelbase * accel / v^2),
+    // capped at steeringLockDeg. About 21 degrees at 90 km/h, 16 at 120 km/h,
+    // full lock below ~60 km/h. Enough to flick, hold and catch a slide without
+    // turning full lock at speed into an instant spin the other way.
+    steeringLockOffsetDeg: 8,
+    steeringLockAccel: 55,
+    steeringEngageTime: 0.06,
+    steeringReleaseTime: 0.3,
+    steeringHoldTime: 0.55,
+    steeringReachTime: 0.19,
+    slideOnDeg: 5,
+    slideFullDeg: 16,
+    slideKeepDeg: 8,
+    // Forza-style steering assist: while the car is sliding, the front wheels
+    // are biased toward the direction of travel (self-aligning countersteer).
+    // With no steering input the car straightens itself out of a slide; steering
+    // into the slide adds angle, countersteering subtracts it.
+    countersteerAssist: 1.0,
+    assistHoldTime: 0.35,
+    tcReleaseRate: 9.0,
+    escReleaseRate: 60000,
   },
 
   assists: {
@@ -156,6 +196,12 @@ export const TUNING = {
     positionSmoothing: 5.2,
     lookSmoothing: 8.0,
     rollFactor: 0.12,
+    // Drift view: the chase camera swings part-way toward the direction of travel
+    // while the car is sliding, so a drift reads as the car rotating in frame
+    // rather than the whole world spinning around a camera locked to the body.
+    driftFollow: 0.55,
+    driftFollowMaxDeg: 32,
+    driftFollowSmoothing: 5.5,
     shakeSpeedStart: 30,
     shakeSpeedEnd: 90,
     shakeMax: 0.02,

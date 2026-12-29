@@ -1,11 +1,17 @@
 import * as THREE from "three";
 import { TUNING } from "../config/tuning";
-import { clamp, damp, smoothstep } from "../core/math";
+import { clamp, damp, degToRad, smoothstep } from "../core/math";
 import type { RenderPose } from "../physics/types";
 
 const CAM = TUNING.camera;
+const DRIFT_FOLLOW_MAX_RAD = degToRad(CAM.driftFollowMaxDeg);
 
-/** Spring-damped third-person chase camera with speed FOV, subtle shake and roll. */
+/**
+ * Spring-damped third-person chase camera with speed FOV, subtle shake and roll.
+ * In grip driving it sits directly behind the car's heading; while the car is
+ * sliding it swings part-way toward the direction of travel so a drift reads
+ * as the car rotating in the frame (the Horizon chase-cam look).
+ */
 export class ChaseCameraRig {
   readonly camera: THREE.PerspectiveCamera;
 
@@ -16,6 +22,7 @@ export class ChaseCameraRig {
   private readonly lookScratch = new THREE.Vector3();
   private fov: number = CAM.baseFov;
   private impactShake = 0;
+  private followSlip = 0;
   private initialised = false;
 
   constructor(aspect = 16 / 9) {
@@ -34,8 +41,9 @@ export class ChaseCameraRig {
   }
 
   private computeTargets(pose: RenderPose): void {
-    const sinH = Math.sin(pose.heading);
-    const cosH = Math.cos(pose.heading);
+    const yaw = pose.heading + this.followSlip;
+    const sinH = Math.sin(yaw);
+    const cosH = Math.cos(yaw);
     // +X is the car's left in Three, so right = (-cosH, 0, sinH).
     const rightX = -cosH;
     const rightZ = sinH;
@@ -54,6 +62,7 @@ export class ChaseCameraRig {
 
   /** Teleport the camera behind the car without smoothing. */
   snap(pose: RenderPose): void {
+    this.followSlip = 0;
     this.computeTargets(pose);
     this.position.copy(this.desiredPosition);
     this.look.copy(this.desiredLook);
@@ -63,11 +72,17 @@ export class ChaseCameraRig {
     this.applyTransform(pose, 0);
   }
 
-  update(pose: RenderPose, speed: number, dt: number, time: number): void {
+  /**
+   * @param slipAngle body sideslip angle (rad); positive means the velocity is to
+   *        the left of the heading, negative means the car is sliding right.
+   */
+  update(pose: RenderPose, speed: number, dt: number, time: number, slipAngle = 0): void {
     if (!this.initialised) {
       this.snap(pose);
       return;
     }
+    const targetSlip = clamp(slipAngle, -DRIFT_FOLLOW_MAX_RAD, DRIFT_FOLLOW_MAX_RAD) * CAM.driftFollow;
+    this.followSlip = damp(this.followSlip, targetSlip, CAM.driftFollowSmoothing, dt);
     this.computeTargets(pose);
     const posT = 1 - Math.exp(-CAM.positionSmoothing * dt);
     const lookT = 1 - Math.exp(-CAM.lookSmoothing * dt);

@@ -32,6 +32,8 @@ export interface TelemetrySnapshot {
   readonly assists: AssistToggles;
   readonly tcCut: number;
   readonly escCut: number;
+  readonly drifting: boolean;
+  readonly handbrake: number;
   readonly latAccel: number;
   readonly longAccel: number;
   readonly yawRate: number;
@@ -136,6 +138,7 @@ export class DebugOverlay {
     this.addRow(doc, "input", "INPUT", "t-input");
     this.addRow(doc, "steer", "STEER", "t-steer");
     this.addRow(doc, "assists", "ASSISTS", "t-assists", true);
+    this.addRow(doc, "drift", "DRIFT", "t-drift", true);
     this.addRow(doc, "accel", "ACCEL", "t-accel");
     this.addRow(doc, "yaw", "YAW / BETA", "t-yaw");
     this.addRow(doc, "suspension", "SUSPENSION", "t-suspension", true);
@@ -244,13 +247,17 @@ export class DebugOverlay {
     this.setText("engine", `${s.rpm.toFixed(0)} rpm · gear ${s.gearLabel} · clutch ${clutchLabel}`);
     this.setText(
       "input",
-      `thr ${Math.round(s.throttle * 100)}% · brk ${Math.round(s.brake * 100)}%`,
+      `thr ${Math.round(s.throttle * 100)}% · brk ${Math.round(s.brake * 100)}% · hb ${Math.round(clamp(s.handbrake, 0, 1) * 100)}%`,
     );
     this.setText("steer", `in ${s.steerInput >= 0 ? "+" : ""}${s.steerInput.toFixed(2)} · wheel ${s.steerAngleDeg.toFixed(1)}°`);
     const onOff = (flag: boolean): string => (flag ? "ON " : "OFF");
     this.setText(
       "assists",
       `TC ${onOff(s.assists.tc)} cut ${(s.tcCut * 100).toFixed(0)}% · ABS ${onOff(s.assists.abs)} · ESC ${onOff(s.assists.esc)} cut ${(s.escCut * 100).toFixed(0)}%`,
+    );
+    this.setText(
+      "drift",
+      s.drifting ? "ACTIVE · drift lock · ESC/TC standby" : "standby · grip lock · ESC/TC armed",
     );
     this.setText("accel", `lat ${s.latAccel.toFixed(2)} · long ${s.longAccel.toFixed(2)} m/s²`);
     this.setText(

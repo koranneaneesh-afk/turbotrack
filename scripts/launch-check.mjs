@@ -238,6 +238,43 @@ async function main() {
     report.reset = reset;
     check("R resets the car to the start grid at rest", Math.abs(reset.speedKmh) < 0.1 && Math.abs(reset.x - 901.8) < 0.3 && Math.abs(reset.z + 622) < 0.8, `speed ${reset.speedKmh.toFixed(2)} km/h, x ${reset.x.toFixed(1)}, z ${reset.z.toFixed(1)}, gear ${reset.gearLabel}`);
 
+    // ----------------------------------------------------------- Handbrake drift
+    await page.keyboard.press("KeyR");
+    await page.waitForTimeout(300);
+    await page.keyboard.down("KeyW");
+    await page.waitForTimeout(2400);
+    // Steer right (more room from the +1.8 m lane to the right barrier) and flick the handbrake.
+    await page.keyboard.down("KeyD");
+    await page.keyboard.down("Space");
+    let driftPeakSlipDeg = 0;
+    let driftPeakYaw = 0;
+    let sawDrifting = false;
+    for (let i = 0; i < 8; i++) {
+      await page.waitForTimeout(60);
+      const sample = await stats();
+      driftPeakSlipDeg = Math.max(driftPeakSlipDeg, Math.abs((sample.sideslipRad ?? 0) * 57.29577951308232));
+      driftPeakYaw = Math.max(driftPeakYaw, Math.abs(sample.yawRate ?? 0));
+      if (sample.drifting) sawDrifting = true;
+    }
+    await page.keyboard.up("Space");
+    // Hold countersteer briefly, then let the car settle; keep sampling peak slip as the slide develops.
+    await page.keyboard.up("KeyD");
+    await page.keyboard.down("KeyA");
+    for (let i = 0; i < 10; i++) {
+      await page.waitForTimeout(60);
+      const sample = await stats();
+      driftPeakSlipDeg = Math.max(driftPeakSlipDeg, Math.abs((sample.sideslipRad ?? 0) * 57.29577951308232));
+      driftPeakYaw = Math.max(driftPeakYaw, Math.abs(sample.yawRate ?? 0));
+      if (sample.drifting) sawDrifting = true;
+    }
+    await page.keyboard.up("KeyA");
+    await page.waitForTimeout(1400);
+    await page.keyboard.up("KeyW");
+    const afterDrift = await stats();
+    report.drift = { peakSlipDeg: driftPeakSlipDeg, peakYaw: driftPeakYaw, sawDrifting, after: afterDrift };
+    check("handbrake + steer initiates a drift (visible sideslip and yaw)", sawDrifting && driftPeakSlipDeg > 8 && driftPeakYaw > 0.25, `drifting ${sawDrifting}, peak beta ${driftPeakSlipDeg.toFixed(1)} deg, peak yaw ${driftPeakYaw.toFixed(2)} rad/s`);
+    check("car recovers after handbrake drift without instability", afterDrift.recoveries === 0 && Math.abs(afterDrift.sideslipRad) < 0.12 && Math.abs(afterDrift.yawRate) < 0.35, `beta ${afterDrift.sideslipRad.toFixed(4)} rad, yaw ${afterDrift.yawRate.toFixed(3)}, collisions ${afterDrift.collisions}, recoveries ${afterDrift.recoveries}`);
+
     // --------------------------------------------------------------- Errors
     check("no browser console errors", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("no uncaught page errors", pageErrors.length === 0, pageErrors.join(" | "));

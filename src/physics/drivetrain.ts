@@ -4,6 +4,7 @@ import type { WheelState } from "./types";
 import type { CarSpec, LsdSpec } from "../vehicles/types";
 
 const DRIVE = TUNING.drivetrain;
+const DRIFT = TUNING.drift;
 
 export function lsdLockTorque(deltaOmega: number, lsd: LsdSpec): number {
   if (lsd.maxLock <= 0 || (lsd.locking <= 0 && lsd.preload <= 0)) return 0;
@@ -152,10 +153,12 @@ export class Drivetrain {
     shiftUp: boolean,
     shiftDown: boolean,
     mode: "auto" | "manual",
+    handbrake = 0,
   ): void {
     const rawThrottle = clamp(throttle, 0, 1);
     const rawBrake = clamp(brake, 0, 1);
     const speed = speedForward;
+    const handbrakeOn = clamp(handbrake, 0, 1) > DRIFT.handbrakeThreshold;
 
     // Shift timers.
     this.shiftTimer = Math.max(0, this.shiftTimer - dt);
@@ -193,8 +196,9 @@ export class Drivetrain {
           this.reverseHold = 0;
         }
 
-        // Automatic shifting.
-        if (this.gear >= 1 && this.shiftTimer <= 0 && this.shiftCooldown <= 0 && this.clutch > 0.92) {
+        // Automatic shifting. Held off while the handbrake is on so a drift does
+        // not trigger a panic downshift as the rear wheels lock and the car slows.
+        if (!handbrakeOn && this.gear >= 1 && this.shiftTimer <= 0 && this.shiftCooldown <= 0 && this.clutch > 0.92) {
           const upThreshold = this.shiftUpOmega - (1 - rawThrottle) * ((DRIVE.autoUpshiftRpmSpan * TWO_PI) / 60);
           const downThreshold = this.shiftDownOmega + rawThrottle * ((DRIVE.autoDownshiftRpmSpan * TWO_PI) / 60);
           if (this.omegaE > upThreshold && this.gear < this.gearCount) {
@@ -235,9 +239,12 @@ export class Drivetrain {
     this.prevShiftUp = shiftUp;
     this.prevShiftDown = shiftDown;
 
-    // Clutch engagement.
+    // Clutch engagement. The handbrake opens the clutch like a drift clutch:
+    // the rear wheels are braked cleanly by the handbrake, the engine free-revs
+    // with throttle instead of stalling against locked wheels, and re-engaging
+    // the clutch on release delivers a controllable clutch kick.
     let target = 1;
-    if (this.shiftTimer > 0 || clutchPedal > 0.35 || this.gear === 0) {
+    if (this.shiftTimer > 0 || clutchPedal > 0.35 || this.gear === 0 || handbrakeOn) {
       target = 0;
     } else if (mode === "auto" && this.effectiveThrottle < 0.04 && Math.abs(speed) < DRIVE.autoCreepSpeed) {
       // Anti-creep: open the clutch at rest with no drive request so brakes hold cleanly.

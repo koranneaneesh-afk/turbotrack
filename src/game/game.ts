@@ -44,6 +44,8 @@ export interface GameStats {
   readonly assists: AssistToggles;
   readonly tcCut: number;
   readonly escCut: number;
+  readonly drifting: boolean;
+  readonly handbrake: number;
   readonly wheels: readonly WheelTelemetry[];
   readonly heave: number;
   readonly pitchRad: number;
@@ -305,7 +307,7 @@ export class Game {
     if (dtMs > 0) this.frameMsAvg = damp(this.frameMsAvg, dtMs, 3, dt);
 
     this.handleActions(this.input.consumeActions());
-    const inputFrame = this.input.poll(Math.max(dt, 1 / 240));
+    const inputFrame = this.input.poll(Math.max(dt, 1 / 240), this.vehicle.u, this.vehicle.steering.driftBlend);
     this.applyInput(inputFrame);
 
     const collisionsBefore = this.vehicle.collisionCount;
@@ -325,7 +327,9 @@ export class Game {
     }
 
     this.syncVisual(this.stepLoop.alphaValue);
-    this.cameraRig.update(this.renderPose, this.vehicle.speed, dt, this.timeSeconds);
+    // Only follow sideways travel when moving forwards; reversing keeps the camera behind the body.
+    const cameraSlip = this.vehicle.u > 2 ? this.vehicle.sideslipAngle : 0;
+    this.cameraRig.update(this.renderPose, this.vehicle.speed, dt, this.timeSeconds, cameraSlip);
     this.environment.update(this.renderPose.x, this.renderPose.z);
     this.renderer.render(this.scene, this.cameraRig.camera);
 
@@ -372,6 +376,8 @@ export class Game {
       },
       tcCut: vehicle.tractionCut,
       escCut: vehicle.stabilityCut,
+      drifting: vehicle.drifting,
+      handbrake: vehicle.controls.handbrake,
       latAccel: vehicle.latAccel,
       longAccel: vehicle.longAccel,
       yawRate: vehicle.yawRate,
@@ -417,6 +423,8 @@ export class Game {
       },
       tcCut: vehicle.tractionCut,
       escCut: vehicle.stabilityCut,
+      drifting: vehicle.drifting,
+      handbrake: vehicle.controls.handbrake,
       wheels: this.wheelTelemetry.map((wheel) => ({ ...wheel })),
       heave: vehicle.heave,
       pitchRad: vehicle.pitch,

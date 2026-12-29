@@ -1,5 +1,7 @@
 import { TUNING } from "../config/tuning";
-import { clamp, moveToward } from "../core/math";
+import { clamp, lerp, moveToward, smoothstep } from "../core/math";
+
+const STEER = TUNING.steering;
 
 export type GameAction =
   | "reset"
@@ -50,8 +52,12 @@ const GAME_KEYS = new Set([
  * Keyboard + gamepad input.
  *
  * Keyboard steering is ramped and rate-limited so digital keys feel like a
- * wheel rather than a switch; gamepad sticks get deadzone + response curve.
- * Keyboard key state is read edge-triggered for one-shot actions.
+ * wheel rather than a switch. The ramp is speed-sensitive: full lock builds
+ * quickly at low speed and slowly at highway speed (like the steering rack in
+ * a Horizon-style handling model), while releasing or flicking to opposite
+ * lock is quick and drift mode opens the rate right up. Gamepad sticks get a
+ * deadzone + response curve. Key state is read edge-triggered for one-shot
+ * actions.
  */
 export class InputManager {
   private readonly keys = new Set<string>();
@@ -164,12 +170,16 @@ export class InputManager {
   }
 
   /**
-   * Reads the current control frame. `dt` drives keyboard steering ramping.
+   * Reads the current control frame. `dt` drives keyboard steering ramping,
+   * `forwardSpeed` (m/s) and `driftBlend` (0..1 from the steering controller)
+   * shape how quickly held keys build steering lock.
    * Positive steer = left (matching physics and left stick convention).
    */
-  poll(dt: number): InputFrame {
-    const rampRate = TUNING.steering.keyboardRampRate;
-    const returnRate = TUNING.steering.keyboardReturnRate;
+  poll(dt: number, forwardSpeed = 0, driftBlend = 0): InputFrame {
+    const speedT = smoothstep(STEER.lowSpeedLimit, STEER.highSpeedRef, Math.abs(forwardSpeed));
+    const gripRamp = lerp(STEER.keyboardRampRate, STEER.keyboardRampRateHigh, speedT);
+    const rampRate = lerp(gripRamp, STEER.keyboardDriftRampRate, clamp(driftBlend, 0, 1));
+    const returnRate = STEER.keyboardReturnRate;
     const left = this.anyKey(KEY_LEFT);
     const right = this.anyKey(KEY_RIGHT);
     const keyboardTarget = (left ? 1 : 0) - (right ? 1 : 0);
