@@ -72,6 +72,20 @@ export class ChaseCameraRig {
     this.applyTransform(pose, 0);
   }
 
+  /** Shift internal camera state by a world-origin delta (no visual jump). */
+  shift(dx: number, dz: number): void {
+    this.position.x -= dx;
+    this.position.z -= dz;
+    this.look.x -= dx;
+    this.look.z -= dz;
+    this.desiredPosition.x -= dx;
+    this.desiredPosition.z -= dz;
+    this.desiredLook.x -= dx;
+    this.desiredLook.z -= dz;
+    this.camera.position.x -= dx;
+    this.camera.position.z -= dz;
+  }
+
   /**
    * @param slipAngle body sideslip angle (rad); positive means the velocity is to
    *        the left of the heading, negative means the car is sliding right.

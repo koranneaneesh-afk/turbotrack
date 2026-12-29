@@ -467,7 +467,9 @@ export class Game {
     this.vehicle.z -= shiftZ;
     this.vehicle.syncPoses();
     this.syncVisual(this.stepLoop.alphaValue);
-    this.cameraRig.snap(this.renderPose);
+    // Shift the camera by the same delta instead of snapping: snapping resets
+    // drift-follow/smoothing state and causes a visible jerk.
+    this.cameraRig.shift(shiftX, shiftZ);
     this.highwayScene.shiftOrigin(shiftX, shiftZ);
     this.worldOffsetX += shiftX;
     this.worldOffsetZ += shiftZ;
