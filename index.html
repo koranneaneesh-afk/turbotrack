@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="MIDNIGHT VECTOR — an original single-player highway traffic-cutting game. Milestone 1: Meridian Proving Loop physics test."
+    />
+    <title>MIDNIGHT VECTOR — Meridian Proving Loop</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090b18'/%3E%3Cpath d='M12 48V16h8l12 18 12-18h8v32h-8V30L32 46 20 30v18z' fill='%2346d9ff'/%3E%3Cpath d='M46 16h6v32h-6z' fill='%23ff3d71'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="viewport" aria-label="MIDNIGHT VECTOR driving view"></canvas>
+
+    <div id="hud" aria-live="off">
+      <header class="hud-brand">
+        <div class="brand-line">
+          <span class="brand-spark" aria-hidden="true"></span>
+          <span class="brand-word">MIDNIGHT <em>VECTOR</em></span>
+        </div>
+        <div class="brand-sub">MERIDIAN PROVING LOOP <span aria-hidden="true">/</span> HANDLING TEST</div>
+      </header>
+
+      <section class="hud-car" aria-label="Current vehicle">
+        <div class="car-kicker">KESTREL WORKS <span aria-hidden="true">·</span> 1998</div>
+        <div class="car-name">Vanta R</div>
+        <div class="car-tags">
+          <span>RWD</span>
+          <span>6-SPEED</span>
+          <span>495 HP</span>
+        </div>
+      </section>
+
+      <aside class="hud-status" aria-label="Drivetrain mode and assists">
+        <button class="chip" id="chip-mode" type="button" tabindex="-1">AUTO</button>
+        <button class="chip is-on" id="chip-tc" type="button" tabindex="-1">TC</button>
+        <button class="chip is-on" id="chip-abs" type="button" tabindex="-1">ABS</button>
+        <button class="chip is-on" id="chip-esc" type="button" tabindex="-1">ESC</button>
+      </aside>
+
+      <aside class="hud-hints" aria-label="Controls">
+        <div class="hint"><kbd>W</kbd><kbd>S</kbd><span>Throttle / Brake</span></div>
+        <div class="hint"><kbd>A</kbd><kbd>D</kbd><span>Steer</span></div>
+        <div class="hint"><kbd>Space</kbd><span>Handbrake</span></div>
+        <div class="hint"><kbd>Q</kbd><kbd>E</kbd><span>Shift (manual)</span></div>
+        <div class="hint"><kbd>M</kbd><span>Auto / Manual</span></div>
+        <div class="hint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>ABS / TC / ESC</span></div>
+        <div class="hint"><kbd>F</kbd><span>Telemetry</span></div>
+        <div class="hint"><kbd>R</kbd><span>Reset car</span></div>
+      </aside>
+
+      <section class="hud-cluster" aria-label="Speed, gear and engine speed">
+        <svg class="tach" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="tachGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3fd6ff" />
+              <stop offset="58%" stop-color="#8d7bff" />
+              <stop offset="100%" stop-color="#ff3d71" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="86" class="tach-track" />
+          <circle cx="100" cy="100" r="86" class="tach-redzone" />
+          <circle cx="100" cy="100" r="86" class="tach-fill" id="tach-fill" />
+          <circle cx="100" cy="100" r="70" class="tach-inner" />
+        </svg>
+        <div class="speed-readout">
+          <span class="speed-value" id="speed-value">000</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
+        <div class="gear-readout">
+          <span class="gear-caption">GEAR</span>
+          <span class="gear-value" id="gear-value">1</span>
+        </div>
+        <div class="rpm-line"><span id="rpm-value">950</span> RPM</div>
+      </section>
+
+      <section class="telemetry" id="telemetry" aria-label="Debug telemetry">
+        <div class="telemetry-head">
+          <span class="telemetry-title">DEBUG TELEMETRY</span>
+          <span class="telemetry-live"><i aria-hidden="true"></i> 240 HZ FIXED STEP</span>
+        </div>
+        <div class="telemetry-grid" id="telemetry-grid"></div>
+        <div class="telemetry-wheels" id="telemetry-wheels"></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-card">
+        <span class="loading-kicker">MIDNIGHT VECTOR</span>
+        <span class="loading-title">PREPARING MERIDIAN PROVING LOOP</span>
+        <span class="loading-bar"><i></i></span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "cars": [
+    {
+      "id": "kestrel-vanta-r",
+      "name": "Vanta R",
+      "manufacturer": "Kestrel Works",
+      "year": 1998,
+      "class": "JDM coupe",
+      "layout": "RWD",
+      "glb": null,
+      "mass": 1530,
+      "weightDistributionFront": 0.54,
+      "cgHeight": 0.46,
+      "wheelbase": 2.72,
+      "trackFront": 1.59,
+      "trackRear": 1.62,
+      "length": 4.62,
+      "width": 1.9,
+      "height": 1.31,
+      "wheelRadius": 0.345,
+      "wheelWidthFront": 0.265,
+      "wheelWidthRear": 0.295,
+      "wheelInertia": 2.2,
+      "yawInertia": 2750,
+      "pitchInertia": 2300,
+      "rollInertia": 540,
+      "engine": {
+        "idleRpm": 950,
+        "redlineRpm": 7800,
+        "shiftUpRpm": 7350,
+        "shiftDownRpm": 3300,
+        "inertia": 0.24,
+        "maxClutchTorque": 760,
+        "frictionTorque": 18,
+        "frictionPerRad": 0.035,
+        "idleTorqueMax": 240,
+        "limitCutTime": 0.07,
+        "torqueCurve": [
+          [900, 260],
+          [2200, 390],
+          [3500, 480],
+          [4600, 540],
+          [5200, 560],
+          [6200, 545],
+          [7000, 500],
+          [7500, 440],
+          [7800, 360]
+        ]
+      },
+      "driveline": {
+        "finalDrive": 3.55,
+        "gearRatios": [3.25, 2.12, 1.52, 1.18, 0.96, 0.8],
+        "reverseRatio": 3.4,
+        "efficiency": 0.9,
+        "frontTorqueShare": 0,
+        "lsdFront": { "preload": 0, "locking": 0, "maxLock": 0 },
+        "lsdRear": { "preload": 55, "locking": 22, "maxLock": 620 },
+        "lsdCenter": { "preload": 0, "locking": 0, "maxLock": 0 }
+      },
+      "suspension": {
+        "springRateFront": 38000,
+        "springRateRear": 34000,
+        "damperFront": 4200,
+        "damperRear": 3900
+      },
+      "brakes": {
+        "maxTorque": 8000,
+        "biasFront": 0.66,
+        "handbrakeTorque": 4600
+      },
+      "tires": {
+        "grip": 1.16,
+        "frontGripMultiplier": 1.0,
+        "rearGripMultiplier": 1.04
+      },
+      "aero": {
+        "cda": 0.62,
+        "clFront": 0.16,
+        "clRear": 0.26
+      },
+      "visual": {
+        "paint": "#c9142f",
+        "paintName": "Crimson Vector",
+        "wheelColor": "#202329",
+        "caliperColor": "#f5c531",
+        "lampColor": "#fff1d6"
+      },
+      "stats": {
+        "powerHp": 495,
+        "torqueNm": 560,
+        "topSpeedKph": 325,
+        "zeroTo100": 4.1
+      }
+    }
+  ]
+}

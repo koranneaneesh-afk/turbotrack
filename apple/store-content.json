@@ -1,6 +1,0 @@
-{
-  "site": "https://turbotrack.org",
-  "socketBase": "wss://turbotrack.org/api",
-  "hosted": ["rwanda_official_short", "rwanda_official", "lc26", "lc25"],
-  "deny": ["/gt3/", "/press/"]
-}
