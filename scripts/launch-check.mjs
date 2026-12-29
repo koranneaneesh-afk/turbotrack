@@ -150,7 +150,9 @@ async function main() {
     await page.waitForFunction(() => window.__MV__?.ready === true, null, { timeout: PAGE_TIMEOUT_MS });
     report.bootMs = Date.now() - t0;
     report.pageTitle = await page.title();
-    await page.waitForTimeout(1800);
+    // Default is highway run mode (M2). Switch to loop for the handling baseline checks.
+    await page.evaluate(() => window.__MV__.setWorldMode("loop"));
+    await page.waitForTimeout(800);
     await page.screenshot({ path: join(SCREENSHOT_DIR, `${PREFIX}-launch-idle.png`) });
 
     const idle = await stats();
@@ -188,9 +190,14 @@ async function main() {
     const drivingRaf = await measureRafFps(2000);
     const drive = await stats();
     await page.screenshot({ path: join(SCREENSHOT_DIR, `${PREFIX}-launch.png`) });
-    const hudSpeed = await page.locator("#speed-value").textContent();
-    const hudGear = await page.locator("#gear-value").textContent();
-    const hudStats = await stats();
+    const hudRead = await page.evaluate(() => ({
+      speed: document.getElementById("speed-value")?.textContent ?? "",
+      gear: document.getElementById("gear-value")?.textContent ?? "",
+      stats: window.__MV__.getStats(),
+    }));
+    const hudSpeed = hudRead.speed;
+    const hudGear = hudRead.gear;
+    const hudStats = hudRead.stats;
     report.driving = { ...drive, raf: drivingRaf, hudSpeed, hudGear, launchTcCut, launchMaxSlip, launchTime100 };
 
     check("holding W accelerates the car past 110 km/h", drive.speedKmh > 110, `${drive.speedKmh.toFixed(1)} km/h after ~7.2 s (100 km/h at ~${launchTime100.toFixed(2)} s)`);
@@ -274,6 +281,22 @@ async function main() {
     report.drift = { peakSlipDeg: driftPeakSlipDeg, peakYaw: driftPeakYaw, sawDrifting, after: afterDrift };
     check("handbrake + steer initiates a drift (visible sideslip and yaw)", sawDrifting && driftPeakSlipDeg > 8 && driftPeakYaw > 0.25, `drifting ${sawDrifting}, peak beta ${driftPeakSlipDeg.toFixed(1)} deg, peak yaw ${driftPeakYaw.toFixed(2)} rad/s`);
     check("car recovers after handbrake drift without instability", afterDrift.recoveries === 0 && Math.abs(afterDrift.sideslipRad) < 0.12 && Math.abs(afterDrift.yawRate) < 0.35, `beta ${afterDrift.sideslipRad.toFixed(4)} rad, yaw ${afterDrift.yawRate.toFixed(3)}, collisions ${afterDrift.collisions}, recoveries ${afterDrift.recoveries}`);
+
+    // ----------------------------------------------------------- Highway mode (M2)
+    await page.evaluate(() => window.__MV__.setWorldMode("highway"));
+    await page.waitForTimeout(800);
+    const highwayIdle = await stats();
+    await page.keyboard.down("KeyW");
+    await page.waitForTimeout(6000);
+    const highwayDrive = await stats();
+    await page.screenshot({ path: join(SCREENSHOT_DIR, `${PREFIX}-highway.png`) });
+    await page.keyboard.up("KeyW");
+    await page.waitForTimeout(600);
+    const highwayCoast = await stats();
+    report.highway = { idle: highwayIdle, drive: highwayDrive, coast: highwayCoast };
+    check("highway mode starts at rest on the seeded highway", highwayIdle.worldMode === "highway" && Math.abs(highwayIdle.speedKmh) < 0.1 && highwayIdle.roadS > 50, `mode ${highwayIdle.worldMode}, speed ${highwayIdle.speedKmh.toFixed(2)} km/h, s ${highwayIdle.roadS.toFixed(1)}`);
+    check("highway drive advances along the road without instability", highwayDrive.speedKmh > 100 && highwayDrive.roadS > highwayIdle.roadS + 80 && highwayDrive.recoveries === 0 && highwayDrive.collisions === 0, `speed ${highwayDrive.speedKmh.toFixed(1)} km/h, s ${highwayDrive.roadS.toFixed(1)}, collisions ${highwayDrive.collisions}, recoveries ${highwayDrive.recoveries}`);
+    check("highway remains stable after coasting", highwayCoast.recoveries === 0 && Math.abs(highwayCoast.sideslipRad) < 0.08, `beta ${highwayCoast.sideslipRad.toFixed(4)}, yaw ${highwayCoast.yawRate.toFixed(3)}, recoveries ${highwayCoast.recoveries}`);
 
     // --------------------------------------------------------------- Errors
     check("no browser console errors", consoleErrors.length === 0, consoleErrors.join(" | "));

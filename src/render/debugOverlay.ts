@@ -45,6 +45,8 @@ export interface TelemetrySnapshot {
   readonly z: number;
   readonly headingRad: number;
   readonly wheels: readonly WheelTelemetry[];
+  readonly worldMode?: string;
+  readonly roadS?: number;
 }
 
 const TACH_CIRCUMFERENCE = 2 * Math.PI * 86;
@@ -143,6 +145,7 @@ export class DebugOverlay {
     this.addRow(doc, "yaw", "YAW / BETA", "t-yaw");
     this.addRow(doc, "suspension", "SUSPENSION", "t-suspension", true);
     this.addRow(doc, "position", "POSITION", "t-position", true);
+    this.addRow(doc, "world", "WORLD", "t-world", true);
   }
 
   private buildWheelTable(doc: Document): void {
@@ -272,6 +275,7 @@ export class DebugOverlay {
       "position",
       `x ${s.x.toFixed(1)} · z ${s.z.toFixed(1)} · ψ ${(s.headingRad * RAD_TO_DEG).toFixed(1)}°`,
     );
+    this.setText("world", `${s.worldMode ?? "loop"} · s ${(s.roadS ?? 0).toFixed(0)} m`);
 
     for (let i = 0; i < 4; i++) {
       const wheel = s.wheels[i];

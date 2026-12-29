@@ -55,7 +55,7 @@ async function boot(): Promise<void> {
     loading?.classList.add("is-error");
     if (loadingTitle) {
       const detail = error instanceof Error ? error.message : String(error);
-      loadingTitle.textContent = `COULD NOT START THE PROVING LOOP — ${detail}`;
+      loadingTitle.textContent = `COULD NOT START MIDNIGHT VECTOR — ${detail}`;
     }
     window.__MV__ = {
       ready: false,
@@ -65,6 +65,7 @@ async function boot(): Promise<void> {
       reset: () => undefined,
       setDriveMode: () => undefined,
       setAssist: () => undefined,
+      setWorldMode: () => undefined,
     };
   }
 }

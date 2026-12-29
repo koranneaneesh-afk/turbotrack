@@ -199,25 +199,52 @@ export class CollisionWorld {
     this.built = false;
   }
 
-  addSegment(ax: number, az: number, bx: number, bz: number): void {
+  addSegment(ax: number, az: number, bx: number, bz: number): number {
+    const index = this.segments.length;
     this.segments.push({ ax, az, bx, bz });
+    this.built = false;
+    return index;
+  }
+
+  /** Marks a segment degenerate so it is ignored by sweeps until rebuilt/cleared. */
+  invalidateSegment(index: number): void {
+    const s = this.segments[index];
+    if (!s) return;
+    s.ax = 0;
+    s.az = 0;
+    s.bx = 0;
+    s.bz = 0;
     this.built = false;
   }
 
-  addPolyline(points: readonly (readonly [number, number])[], closed = false): void {
+  /** Shifts all segments (used for floating-origin recentring). */
+  shift(dx: number, dz: number): void {
+    if (dx === 0 && dz === 0) return;
+    for (let i = 0; i < this.segments.length; i++) {
+      const s = this.segments[i]!;
+      s.ax += dx;
+      s.az += dz;
+      s.bx += dx;
+      s.bz += dz;
+    }
+    this.built = false;
+  }
+
+  addPolyline(points: readonly (readonly [number, number])[], closed = false): number[] {
+    const indices: number[] = [];
     const count = points.length;
-    if (count < 2) return;
+    if (count < 2) return indices;
     for (let i = 0; i < count - 1; i++) {
       const a = points[i]!;
       const b = points[i + 1]!;
-      this.segments.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1] });
+      indices.push(this.addSegment(a[0], a[1], b[0], b[1]));
     }
     if (closed) {
       const a = points[count - 1]!;
       const b = points[0]!;
-      this.segments.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1] });
+      indices.push(this.addSegment(a[0], a[1], b[0], b[1]));
     }
-    this.built = false;
+    return indices;
   }
 
   build(): void {
@@ -225,6 +252,9 @@ export class CollisionWorld {
     const inv = 1 / this.cellSize;
     for (let index = 0; index < this.segments.length; index++) {
       const s = this.segments[index]!;
+      const dx = s.bx - s.ax;
+      const dz = s.bz - s.az;
+      if (dx * dx + dz * dz <= 1e-9) continue;
       const pad = 2;
       const minCx = Math.floor(Math.min(s.ax, s.bx) * inv) - pad;
       const maxCx = Math.floor(Math.max(s.ax, s.bx) * inv) + pad;

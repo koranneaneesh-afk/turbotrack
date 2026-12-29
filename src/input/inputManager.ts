@@ -9,7 +9,8 @@ export type GameAction =
   | "toggleAbs"
   | "toggleTc"
   | "toggleEsc"
-  | "toggleTelemetry";
+  | "toggleTelemetry"
+  | "toggleWorld";
 
 export interface InputFrame {
   throttle: number;
@@ -91,6 +92,9 @@ export class InputManager {
         break;
       case "KeyF":
         this.pendingActions.push("toggleTelemetry");
+        break;
+      case "Tab":
+        this.pendingActions.push("toggleWorld");
         break;
       default:
         break;

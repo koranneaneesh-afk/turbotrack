@@ -1,4 +1,4 @@
-import * as THREE from "three";
+﻿import * as THREE from "three";
 import { TUNING } from "../config/tuning";
 import { FixedStepLoop } from "../core/loop";
 import { clamp, damp, RAD_TO_DEG } from "../core/math";
@@ -10,14 +10,18 @@ import { loadCarsFile } from "../vehicles/catalog";
 import { createProceduralCar, type CarVisual } from "../vehicles/proceduralCar";
 import { buildLoopScene, type LoopSceneBuild } from "../world/loopScene";
 import { MeridianLoop } from "../world/testLoop";
+import { buildHighwayScene, type HighwaySceneBuild } from "../world/highwayScene";
+import { HighwayPath, createRoadSample } from "../world/highwayPath";
 import { ChaseCameraRig } from "../render/cameraRig";
 import { DebugOverlay, type TelemetrySnapshot, type WheelTelemetry } from "../render/debugOverlay";
 import { createEnvironment, type EnvironmentRig } from "../render/environment";
 import { createRenderer, resizeRenderer } from "../render/renderer";
 
 const SIM = TUNING.simulation;
-
+const HW = TUNING.world.highway;
 const WHEEL_LABELS = ["FL", "FR", "RL", "RR"] as const;
+
+export type WorldMode = "loop" | "highway";
 
 export interface GameStats {
   readonly ready: boolean;
@@ -58,6 +62,8 @@ export interface GameStats {
   readonly telemetryVisible: boolean;
   readonly gpu: string;
   readonly webglVersion: number;
+  readonly worldMode: WorldMode;
+  readonly roadS: number;
 }
 
 export interface MidnightVectorDebug {
@@ -66,6 +72,7 @@ export interface MidnightVectorDebug {
   reset(): void;
   setDriveMode(mode: DriveMode): void;
   setAssist(name: keyof AssistToggles, enabled: boolean): void;
+  setWorldMode(mode: WorldMode): void;
 }
 
 interface GpuInfo {
@@ -80,9 +87,41 @@ function readGpuInfo(renderer: THREE.WebGLRenderer): GpuInfo {
   return { gpu, webglVersion: gl.getParameter(gl.VERSION) as number };
 }
 
+function nearestHighwayS(path: HighwayPath, x: number, z: number, aroundS: number): number {
+  const window = 140;
+  const step = 4;
+  let bestS = Math.max(0, aroundS);
+  let bestD = Number.POSITIVE_INFINITY;
+  const sample = createRoadSample();
+  const minS = Math.max(0, aroundS - window);
+  const maxS = aroundS + window;
+  for (let s = minS; s <= maxS; s += step) {
+    path.sample(s, sample);
+    const dx = x - sample.x;
+    const dz = z - sample.z;
+    const d = dx * dx + dz * dz;
+    if (d < bestD) {
+      bestD = d;
+      bestS = s;
+    }
+  }
+  // refine
+  for (let s = Math.max(0, bestS - step); s <= bestS + step; s += 1) {
+    path.sample(s, sample);
+    const dx = x - sample.x;
+    const dz = z - sample.z;
+    const d = dx * dx + dz * dz;
+    if (d < bestD) {
+      bestD = d;
+      bestS = s;
+    }
+  }
+  return bestS;
+}
+
 /**
- * Top-level game controller for Milestone 1: owns the Three.js scene, the
- * fixed 240 Hz physics loop, input, camera, car visual, HUD and telemetry.
+ * Top-level game controller: owns the Three.js scene, the fixed 240 Hz physics
+ * loop, input, camera, car visual, HUD and telemetry.
  */
 export class Game {
   readonly debugApi: MidnightVectorDebug;
@@ -92,6 +131,7 @@ export class Game {
   private readonly cameraRig = new ChaseCameraRig();
   private readonly environment: EnvironmentRig;
   private readonly loopScene: LoopSceneBuild;
+  private highwayScene: HighwaySceneBuild;
   private readonly carVisual: CarVisual;
   private readonly vehicle: Vehicle;
   private readonly input = new InputManager();
@@ -113,6 +153,10 @@ export class Game {
     slipAngleDeg: 0,
   }));
 
+  private worldMode: WorldMode = "highway";
+  private roadS: number = HW.startS;
+  private worldOffsetX = 0;
+  private worldOffsetZ = 0;
   private rafId = 0;
   private lastFrameMs = 0;
   private timeSeconds = 0;
@@ -136,9 +180,11 @@ export class Game {
     this.scene.name = "MidnightVectorScene";
 
     this.environment = createEnvironment(this.renderer, this.scene);
-    const path = new MeridianLoop();
-    this.loopScene = buildLoopScene(path);
+    this.loopScene = buildLoopScene(new MeridianLoop());
+    this.highwayScene = buildHighwayScene(new HighwayPath(HW.seed));
+    // Add both groups; visibility controlled by mode.
     this.scene.add(this.loopScene.group);
+    this.scene.add(this.highwayScene.group);
 
     this.vehicle = new Vehicle(spec, {
       mode: "auto",
@@ -157,10 +203,11 @@ export class Game {
       reset: () => this.resetCar(),
       setDriveMode: (mode) => this.setDriveMode(mode),
       setAssist: (name, enabled) => this.setAssist(name, enabled),
+      setWorldMode: (mode) => this.setWorldMode(mode),
     };
 
     this.input.attach(window);
-    this.placeCarAtStart();
+    this.setWorldMode("highway", false);
     this.installResizeHandler();
   }
 
@@ -178,13 +225,25 @@ export class Game {
     window.addEventListener("resize", this.resizeHandler);
   }
 
+  private currentCollision() {
+    return this.worldMode === "loop" ? this.loopScene.collision : this.highwayScene.collision;
+  }
+
   private placeCarAtStart(): void {
-    const start = this.loopScene.getStartPose(TUNING.world.testLoop.startOffset);
-    this.vehicle.reset(start.x, start.z, start.heading);
+    if (this.worldMode === "loop") {
+      const start = this.loopScene.getStartPose(TUNING.world.testLoop.startOffset);
+      this.vehicle.reset(start.x, start.z, start.heading);
+      this.roadS = TUNING.world.testLoop.startS;
+    } else {
+      const start = this.highwayScene.getStartPose();
+      this.vehicle.reset(start.x, start.z, start.heading);
+      this.roadS = HW.startS;
+    }
     this.stepLoop.reset();
     this.syncVisual(1);
     this.cameraRig.snap(this.renderPose);
-    this.environment.update(start.x, start.z);
+    this.environment.update(this.renderPose.x, this.renderPose.z);
+    if (this.worldMode === "highway") this.highwayScene.update(this.vehicle.x, this.vehicle.z, this.roadS);
   }
 
   start(): void {
@@ -204,6 +263,7 @@ export class Game {
     this.overlay.dispose();
     this.carVisual.dispose();
     this.loopScene.dispose();
+    this.highwayScene.dispose();
     this.environment.dispose();
     this.renderer.dispose();
   }
@@ -212,6 +272,25 @@ export class Game {
     this.placeCarAtStart();
     this.input.clearKeys();
     this.overlay.showToast("VEHICLE RESET");
+  }
+
+  setWorldMode(mode: WorldMode, toast = true): void {
+    this.worldMode = mode;
+    this.loopScene.group.visible = mode === "loop";
+    if (mode === "highway") {
+      // Rebuild highway so origin/streaming state is clean.
+      this.scene.remove(this.highwayScene.group);
+      this.highwayScene.dispose();
+      this.highwayScene = buildHighwayScene(new HighwayPath(HW.seed));
+      this.scene.add(this.highwayScene.group);
+      this.highwayScene.group.visible = true;
+    } else {
+      this.highwayScene.group.visible = false;
+    }
+    this.worldOffsetX = 0;
+    this.worldOffsetZ = 0;
+    this.placeCarAtStart();
+    if (toast) this.overlay.showToast(mode === "highway" ? "WORLD: MIDNIGHT HIGHWAY" : "WORLD: MERIDIAN LOOP");
   }
 
   setDriveMode(mode: DriveMode): void {
@@ -253,6 +332,9 @@ export class Game {
           this.overlay.showToast(`TELEMETRY ${visible ? "ON" : "OFF"}`, 1100);
           break;
         }
+        case "toggleWorld":
+          this.setWorldMode(this.worldMode === "highway" ? "loop" : "highway");
+          break;
         default:
           break;
       }
@@ -287,9 +369,6 @@ export class Game {
     const dt = dtMs / 1000;
     this.timeSeconds = nowMs / 1000;
 
-    // FPS measured over a rolling window of TUNING.debug.fpsWindowSeconds.
-    // The first rendered frame compiles shaders and uploads textures, so the
-    // window starts after it and the readout reflects steady-state playback.
     if (this.framesRendered === 0) {
       this.fpsWindowStart = nowMs;
       this.fpsFrames = 0;
@@ -312,8 +391,9 @@ export class Game {
 
     const collisionsBefore = this.vehicle.collisionCount;
     let impact = 0;
+    const collision = this.currentCollision();
     this.physicsStepsLastFrame = this.stepLoop.advance(dt, () => {
-      this.vehicle.step(FIXED_STEP_SECONDS, this.loopScene.collision);
+      this.vehicle.step(FIXED_STEP_SECONDS, collision);
       if (this.vehicle.collisionCount > collisionsBefore) {
         impact = Math.max(impact, this.vehicle.lastCollisionSpeed);
       }
@@ -327,12 +407,19 @@ export class Game {
     }
 
     this.syncVisual(this.stepLoop.alphaValue);
-    // Only follow sideways travel when moving forwards; reversing keeps the camera behind the body.
     const cameraSlip = this.vehicle.u > 2 ? this.vehicle.sideslipAngle : 0;
     this.cameraRig.update(this.renderPose, this.vehicle.speed, dt, this.timeSeconds, cameraSlip);
     this.environment.update(this.renderPose.x, this.renderPose.z);
-    this.renderer.render(this.scene, this.cameraRig.camera);
 
+    if (this.worldMode === "highway") {
+      this.roadS = nearestHighwayS(this.highwayScene.path, this.vehicle.x + this.worldOffsetX, this.vehicle.z + this.worldOffsetZ, this.roadS);
+      this.highwayScene.update(this.vehicle.x, this.vehicle.z, this.roadS);
+      this.applyFloatingOrigin();
+    } else {
+      this.roadS = this.loopScene.path.wrap(this.estimateLoopS());
+    }
+
+    this.renderer.render(this.scene, this.cameraRig.camera);
     this.overlay.update(this.buildTelemetry(this.physicsStepsLastFrame), nowMs);
 
     if (!this.ready) {
@@ -340,6 +427,52 @@ export class Game {
       document.body.dataset.mvReady = "true";
     }
   };
+
+  private estimateLoopS(): number {
+    // Approximate by nearest sample around previous s; the loop is small so linear scan is cheap.
+    const path = this.loopScene.path;
+    const x = this.vehicle.x;
+    const z = this.vehicle.z;
+    let bestS = this.roadS;
+    let bestD = Number.POSITIVE_INFINITY;
+    const probe = { s: 0, x: 0, z: 0, tx: 0, tz: 1, heading: 0, leftX: 1, leftZ: 0, curvature: 0 };
+    for (let i = -120; i <= 120; i += 4) {
+      const s = path.wrap(this.roadS + i);
+      path.sample(s, probe);
+      const dx = x - probe.x;
+      const dz = z - probe.z;
+      const d = dx * dx + dz * dz;
+      if (d < bestD) { bestD = d; bestS = s; }
+    }
+    for (let i = -4; i <= 4; i += 1) {
+      const s = path.wrap(bestS + i);
+      path.sample(s, probe);
+      const dx = x - probe.x;
+      const dz = z - probe.z;
+      const d = dx * dx + dz * dz;
+      if (d < bestD) { bestD = d; bestS = s; }
+    }
+    return bestS;
+  }
+
+  private applyFloatingOrigin(): void {
+    const threshold = HW.floatingOriginStep;
+    const x = this.vehicle.x;
+    const z = this.vehicle.z;
+    if (Math.abs(x) < threshold && Math.abs(z) < threshold) return;
+    const shiftX = Math.round(x / threshold) * threshold;
+    const shiftZ = Math.round(z / threshold) * threshold;
+    if (shiftX === 0 && shiftZ === 0) return;
+    this.vehicle.x -= shiftX;
+    this.vehicle.z -= shiftZ;
+    this.vehicle.syncPoses();
+    this.syncVisual(this.stepLoop.alphaValue);
+    this.cameraRig.snap(this.renderPose);
+    this.highwayScene.shiftOrigin(shiftX, shiftZ);
+    this.worldOffsetX += shiftX;
+    this.worldOffsetZ += shiftZ;
+    this.environment.update(this.renderPose.x, this.renderPose.z);
+  }
 
   private buildTelemetry(steps: number): TelemetrySnapshot {
     const vehicle = this.vehicle;
@@ -385,10 +518,12 @@ export class Game {
       heave: vehicle.heave,
       pitchRad: vehicle.pitch,
       rollRad: vehicle.roll,
-      x: vehicle.x,
-      z: vehicle.z,
+      x: vehicle.x + this.worldOffsetX,
+      z: vehicle.z + this.worldOffsetZ,
       headingRad: vehicle.heading,
       wheels: this.wheelTelemetry,
+      worldMode: this.worldMode,
+      roadS: this.roadS,
     };
   }
 
@@ -429,14 +564,16 @@ export class Game {
       heave: vehicle.heave,
       pitchRad: vehicle.pitch,
       rollRad: vehicle.roll,
-      x: vehicle.x,
-      z: vehicle.z,
+      x: vehicle.x + this.worldOffsetX,
+      z: vehicle.z + this.worldOffsetZ,
       headingRad: vehicle.heading,
       collisions: vehicle.collisionCount,
       recoveries: vehicle.recoveries,
       telemetryVisible: this.overlay.isTelemetryVisible,
       gpu: this.gpuInfo.gpu,
       webglVersion: this.gpuInfo.webglVersion,
+      worldMode: this.worldMode,
+      roadS: this.roadS,
     };
   }
 }

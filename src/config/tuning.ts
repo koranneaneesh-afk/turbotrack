@@ -229,6 +229,42 @@ export const TUNING = {
       lightSpacing: 64,
       groundRadius: 3400,
     },
+    highway: {
+      seed: 1337,
+      // Cross section: 4 x 3.6 m lanes each way, median, shoulders, barriers.
+      laneWidth: 3.6,
+      lanesPerDirection: 4,
+      medianHalfWidth: 1.6,
+      shoulderWidth: 2.4,
+      barrierInset: 0.35,
+      // Generated path.
+      sampleStep: 6,
+      segmentLength: 220,
+      // Heading is a sum of seeded waves; curvature stays gentle for 300 km/h.
+      curvatureWaveA: 0.00055,
+      curvatureWaveB: 0.00035,
+      curvatureWaveC: 0.00018,
+      wavelengthA: 900,
+      wavelengthB: 520,
+      wavelengthC: 260,
+      maxCurvature: 0.00075,
+      // Chunk streaming.
+      chunkLength: 120,
+      activeChunksBehind: 2,
+      activeChunksAhead: 7,
+      colliderStep: 8,
+      // Scenery / props.
+      lightSpacing: 72,
+      gantrySpacing: 900,
+      overpassSpacing: 1800,
+      tunnelSpacing: 3600,
+      tunnelLength: 180,
+      // Floating origin.
+      floatingOriginStep: 500,
+      // Start pose.
+      startS: 120,
+      startLane: 1, // 0 = inner-most forward lane (next to median)
+    },
   },
 
   render: {
