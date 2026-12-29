@@ -384,3 +384,60 @@ export class CollisionWorld {
     return found;
   }
 }
+
+export interface CircleHit {
+  t: number;
+  nx: number;
+  nz: number;
+}
+
+export function createCircleHit(): CircleHit {
+  return { t: 1, nx: 0, nz: 0 };
+}
+
+/**
+ * Swept circle vs circle. Circle A moves by (dx, dz) relative to stationary circle B.
+ * Returns true if the expanded circles intersect within t in [0,1].
+ */
+export function sweepCircleVsCircle(
+  ax: number,
+  az: number,
+  dx: number,
+  dz: number,
+  radiusA: number,
+  bx: number,
+  bz: number,
+  radiusB: number,
+  out: CircleHit,
+): boolean {
+  const r = radiusA + radiusB;
+  const ox = ax - bx;
+  const oz = az - bz;
+  const a = dx * dx + dz * dz;
+  const b = 2 * (ox * dx + oz * dz);
+  const c = ox * ox + oz * oz - r * r;
+
+  if (c <= 0) {
+    const dist = Math.sqrt(Math.max(1e-9, ox * ox + oz * oz));
+    out.t = 0;
+    out.nx = ox / dist;
+    out.nz = oz / dist;
+    return true;
+  }
+  if (a <= 1e-9) return false;
+  const disc = b * b - 4 * a * c;
+  if (disc < 0) return false;
+  const sqrtDisc = Math.sqrt(disc);
+  let t = (-b - sqrtDisc) / (2 * a);
+  if (t < 0 || t > 1) {
+    t = (-b + sqrtDisc) / (2 * a);
+    if (t < 0 || t > 1) return false;
+  }
+  const hx = ox + dx * t;
+  const hz = oz + dz * t;
+  const dist = Math.sqrt(Math.max(1e-9, hx * hx + hz * hz));
+  out.t = t;
+  out.nx = hx / dist;
+  out.nz = hz / dist;
+  return true;
+}

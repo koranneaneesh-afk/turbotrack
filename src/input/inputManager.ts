@@ -20,6 +20,7 @@ export interface InputFrame {
   handbrake: number;
   shiftUp: boolean;
   shiftDown: boolean;
+  horn: boolean;
 }
 
 const KEY_THROTTLE_UP = ["KeyW", "ArrowUp"];
@@ -31,6 +32,8 @@ const KEY_CLUTCH = ["ShiftLeft", "ShiftRight"];
 const KEY_SHIFT_UP = ["KeyE"];
 const KEY_SHIFT_DOWN = ["KeyQ"];
 
+const KEY_HORN = ["KeyH"];
+
 const GAME_KEYS = new Set([
   ...KEY_THROTTLE_UP,
   ...KEY_BRAKE,
@@ -40,6 +43,7 @@ const GAME_KEYS = new Set([
   ...KEY_CLUTCH,
   ...KEY_SHIFT_UP,
   ...KEY_SHIFT_DOWN,
+  ...KEY_HORN,
   "KeyM",
   "Digit1",
   "Digit2",
@@ -215,6 +219,7 @@ export class InputManager {
       handbrake: clamp(Math.max(keyboardHandbrake, pad?.handbrake ?? 0), 0, 1),
       shiftUp: keyboardShiftUp || (pad?.shiftUp ?? false),
       shiftDown: keyboardShiftDown || (pad?.shiftDown ?? false),
+      horn: this.anyKey(KEY_HORN),
     };
   }
 

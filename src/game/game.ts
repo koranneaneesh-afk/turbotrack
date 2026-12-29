@@ -1,4 +1,4 @@
-﻿import * as THREE from "three";
+import * as THREE from "three";
 import { TUNING } from "../config/tuning";
 import { FixedStepLoop } from "../core/loop";
 import { clamp, damp, RAD_TO_DEG } from "../core/math";
@@ -12,6 +12,7 @@ import { buildLoopScene, type LoopSceneBuild } from "../world/loopScene";
 import { MeridianLoop } from "../world/testLoop";
 import { buildHighwayScene, type HighwaySceneBuild } from "../world/highwayScene";
 import { HighwayPath, createRoadSample } from "../world/highwayPath";
+import { TrafficManager } from "../traffic/trafficManager";
 import { ChaseCameraRig } from "../render/cameraRig";
 import { DebugOverlay, type TelemetrySnapshot, type WheelTelemetry } from "../render/debugOverlay";
 import { createEnvironment, type EnvironmentRig } from "../render/environment";
@@ -64,6 +65,7 @@ export interface GameStats {
   readonly webglVersion: number;
   readonly worldMode: WorldMode;
   readonly roadS: number;
+  readonly trafficCount: number;
 }
 
 export interface MidnightVectorDebug {
@@ -132,6 +134,7 @@ export class Game {
   private readonly environment: EnvironmentRig;
   private readonly loopScene: LoopSceneBuild;
   private highwayScene: HighwaySceneBuild;
+  private traffic: TrafficManager;
   private readonly carVisual: CarVisual;
   private readonly vehicle: Vehicle;
   private readonly input = new InputManager();
@@ -182,9 +185,11 @@ export class Game {
     this.environment = createEnvironment(this.renderer, this.scene);
     this.loopScene = buildLoopScene(new MeridianLoop());
     this.highwayScene = buildHighwayScene(new HighwayPath(HW.seed));
+    this.traffic = new TrafficManager(this.highwayScene.path, HW.seed);
     // Add both groups; visibility controlled by mode.
     this.scene.add(this.loopScene.group);
     this.scene.add(this.highwayScene.group);
+    this.scene.add(this.traffic.group);
 
     this.vehicle = new Vehicle(spec, {
       mode: "auto",
@@ -234,10 +239,14 @@ export class Game {
       const start = this.loopScene.getStartPose(TUNING.world.testLoop.startOffset);
       this.vehicle.reset(start.x, start.z, start.heading);
       this.roadS = TUNING.world.testLoop.startS;
+      this.traffic.group.visible = false;
     } else {
       const start = this.highwayScene.getStartPose();
       this.vehicle.reset(start.x, start.z, start.heading);
       this.roadS = HW.startS;
+      this.traffic.reset(this.roadS);
+      this.traffic.syncVisuals(this.worldOffsetX, this.worldOffsetZ);
+      this.traffic.group.visible = true;
     }
     this.stepLoop.reset();
     this.syncVisual(1);
@@ -262,6 +271,7 @@ export class Game {
     if (this.resizeHandler) window.removeEventListener("resize", this.resizeHandler);
     this.overlay.dispose();
     this.carVisual.dispose();
+    this.traffic.dispose();
     this.loopScene.dispose();
     this.highwayScene.dispose();
     this.environment.dispose();
@@ -284,8 +294,13 @@ export class Game {
       this.highwayScene = buildHighwayScene(new HighwayPath(HW.seed));
       this.scene.add(this.highwayScene.group);
       this.highwayScene.group.visible = true;
+      this.scene.remove(this.traffic.group);
+      this.traffic.dispose();
+      this.traffic = new TrafficManager(this.highwayScene.path, HW.seed);
+      this.scene.add(this.traffic.group);
     } else {
       this.highwayScene.group.visible = false;
+      this.traffic.group.visible = false;
     }
     this.worldOffsetX = 0;
     this.worldOffsetZ = 0;
@@ -389,6 +404,8 @@ export class Game {
     const inputFrame = this.input.poll(Math.max(dt, 1 / 240), this.vehicle.u, this.vehicle.steering.driftBlend);
     this.applyInput(inputFrame);
 
+    const prevPlayerX = this.vehicle.x;
+    const prevPlayerZ = this.vehicle.z;
     const collisionsBefore = this.vehicle.collisionCount;
     let impact = 0;
     const collision = this.currentCollision();
@@ -404,6 +421,51 @@ export class Game {
         this.lastImpactToast = this.vehicle.elapsed;
         this.overlay.showToast(`BARRIER CONTACT · ${(impact * 3.6).toFixed(0)} KM/H`, 1200);
       }
+    }
+
+    // Traffic (highway mode only).
+    if (this.worldMode === "highway") {
+      this.traffic.update({
+        playerX: this.vehicle.x,
+        playerZ: this.vehicle.z,
+        playerS: this.roadS,
+        playerSpeed: this.vehicle.speed,
+        playerHeading: this.vehicle.heading,
+        playerRadius: TUNING.traffic.playerCollisionRadius,
+        worldOffsetX: this.worldOffsetX,
+        worldOffsetZ: this.worldOffsetZ,
+        dt,
+        horn: inputFrame.horn,
+      });
+      const hit = this.traffic.resolvePlayerCollision(
+        this.vehicle.x,
+        this.vehicle.z,
+        prevPlayerX,
+        prevPlayerZ,
+        TUNING.traffic.playerCollisionRadius,
+      );
+      if (hit.hit) {
+        // Push player out of the traffic vehicle and damp speed.
+        this.vehicle.x += hit.nx * 0.35;
+        this.vehicle.z += hit.nz * 0.35;
+        // Reflect velocity component into the traffic normal (simple, stable).
+        const vn = this.vehicle.u * (hit.nx * Math.sin(this.vehicle.heading) + hit.nz * Math.cos(this.vehicle.heading))
+          + this.vehicle.v * (hit.nx * Math.cos(this.vehicle.heading) - hit.nz * Math.sin(this.vehicle.heading));
+        if (vn < 0) {
+          // bleed speed on impact
+          this.vehicle.u *= 0.82;
+          this.vehicle.v *= 0.82;
+          this.vehicle.yawRate *= 0.7;
+        }
+        this.vehicle.syncPoses();
+        this.cameraRig.addImpact(clamp(hit.speed / 20, 0.15, 1));
+        if (this.vehicle.elapsed - this.lastImpactToast > 0.7) {
+          this.lastImpactToast = this.vehicle.elapsed;
+          this.overlay.showToast("TRAFFIC CONTACT", 1000);
+        }
+        this.vehicle.collisionCount++;
+      }
+      this.traffic.syncVisuals(this.worldOffsetX, this.worldOffsetZ);
     }
 
     this.syncVisual(this.stepLoop.alphaValue);
@@ -471,6 +533,7 @@ export class Game {
     // drift-follow/smoothing state and causes a visible jerk.
     this.cameraRig.shift(shiftX, shiftZ);
     this.highwayScene.shiftOrigin(shiftX, shiftZ);
+    this.traffic.shiftOrigin(shiftX, shiftZ);
     this.worldOffsetX += shiftX;
     this.worldOffsetZ += shiftZ;
     this.environment.update(this.renderPose.x, this.renderPose.z);
@@ -576,6 +639,7 @@ export class Game {
       webglVersion: this.gpuInfo.webglVersion,
       worldMode: this.worldMode,
       roadS: this.roadS,
+      trafficCount: this.traffic.vehicles.length,
     };
   }
 }

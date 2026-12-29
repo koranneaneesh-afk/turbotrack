@@ -6,18 +6,18 @@ An original single-player browser highway traffic-cutting game. Strict TypeScrip
 
 Delivered: custom physics and a single procedural car, plus a seeded deterministic endless highway (run mode) with chunk streaming, divided 4+4 lane road, barriers/collision, streetlights, gantries, overpasses, tunnel sections, skyline/scenery, and floating origin. The Meridian Proving Loop remains available as handling/test mode (Tab toggles Loop/Highway). Steering is speed-sensitive with keyboard rate shaping, and the handbrake initiates a rear-slip drift that can be caught with countersteer (ESC/TC stand down while the car is sliding).
 
-- **Car:** Kestrel Vanta R — 1998 JDM coupe, RWD, 6-speed, 495 hp, defined in `public/assets/cars.json` and loaded/validated at runtime.
+- **Car:** Kestrel Vanta R â€” 1998 JDM coupe, RWD, 6-speed, 495 hp, defined in `public/assets/cars.json` and loaded/validated at runtime.
 - **Physics:** 240 Hz fixed step with render interpolation. Four-wheel Pacejka-style combined-slip tyres with load transfer, suspension, aero, torque curve, clutch, automatic and manual gearbox, limited-slip differentials, and toggleable ABS / traction control / stability control. Swept circle-vs-barrier collisions cannot tunnel at 300 km/h.
-- **Road:** Meridian Proving Loop — a closed 8.25 km stadium circuit (1300 m straights, 900 m radius turns) with run-off shoulders, barriers, start gantry, streetlights, trees and distant hills.
+- **Road:** Meridian Proving Loop â€” a closed 8.25 km stadium circuit (1300 m straights, 900 m radius turns) with run-off shoulders, barriers, start gantry, streetlights, trees and distant hills.
 - **Presentation:** procedural dusk sky, procedural PBR-style textures, shadowed car and streetlights, chase camera, HUD (speed, gear, RPM tach, assist chips) and a live debug telemetry panel.
-- **Note:** there is no game audio yet (arrives in Milestone 7), and traffic is not present (Milestone 3). `stats.zeroTo100` in `cars.json` is a marketing claim; measured 0–100 km/h is about 5.2 s.
+- **Note:** there is no game audio yet (arrives in Milestone 7), and traffic is not present (Milestone 3). `stats.zeroTo100` in `cars.json` is a marketing claim; measured 0â€“100 km/h is about 5.2 s.
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
-| W / S (or ↑ / ↓) | Throttle / brake (in automatic: hold S at standstill for reverse) |
-| A / D (or ← / →) | Steer left / right |
+| W / S (or â†‘ / â†“) | Throttle / brake (in automatic: hold S at standstill for reverse) |
+| A / D (or â† / â†’) | Steer left / right |
 | Space | Handbrake |
 | Shift | Clutch pedal (manual) |
 | Q / E | Shift down / up (manual mode) |
@@ -47,7 +47,7 @@ npm run launch:live  # run the same browser check against the live deployment
 The game is live at **https://turbotrack-7s7o.onrender.com/** as a Render Web Service that deploys automatically from `main` of `github.com/koranneaneesh-afk/turbotrack` (repo name kept so the Render link and URL stay the same).
 
 - Build command: `npm run build` (installs dev dependencies, typechecks, emits the static site into `out/`).
-- Start command: `npm start` → `scripts/serve.mjs`, a zero-dependency static server that binds `0.0.0.0:$PORT`, serves hashed bundles as immutable, other files with `no-cache`, and answers route-like paths such as the old `/play` bookmark with `index.html`.
+- Start command: `npm start` â†’ `scripts/serve.mjs`, a zero-dependency static server that binds `0.0.0.0:$PORT`, serves hashed bundles as immutable, other files with `no-cache`, and answers route-like paths such as the old `/play` bookmark with `index.html`.
 - Vite uses a relative base, so the same `out/` also works from any sub-path or plain file server.
 - `public/sw.js` is a self-removing cleanup worker deployed at the same path as the previous app's service worker; together with `retireLegacyOfflineCache()` in `src/main.ts` it clears the old offline caches and unregisters any worker left in a returning player's browser. The game itself registers no service worker.
 

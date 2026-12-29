@@ -267,6 +267,51 @@ export const TUNING = {
     },
   },
 
+  traffic: {
+    enabled: true,
+    maxVehicles: 28,
+    spawnAheadMin: 90,
+    spawnAheadMax: 520,
+    spawnBehind: 140,
+    despawnBehind: 220,
+    despawnAhead: 700,
+    minSpawnGap: 28,
+    // IDM (Intelligent Driver Model) defaults.
+    idm: {
+      desiredTimeHeadway: 1.35,
+      minGap: 2.2,
+      maxAccel: 1.8,
+      comfortableDecel: 2.8,
+      delta: 4,
+      // Extra braking authority for emergencies (still realistic).
+      maxDecel: 7.5,
+    },
+    // MOBIL lane-change.
+    mobil: {
+      politeness: 0.15,
+      advantageThreshold: 0.22,
+      minGap: 2.8,
+      safeBraking: 4.5,
+      cooldown: 2.8,
+      laneChangeDuration: 2.2,
+    },
+    // Lane speed bias (inner lanes faster). m/s offsets added to base desired speed.
+    laneSpeedBias: [6, 2, -2, -6],
+    // Base desired speed range by vehicle class (m/s).
+    speedMin: 18,
+    speedMax: 36,
+    erraticChance: 0.18,
+    erraticSpeedVariance: 0.18,
+    // Reaction to player/horn.
+    hornReactDistance: 55,
+    hornBrakeBias: -2.5,
+    hornLaneBias: 0.15,
+    // Visual/collision sizing.
+    collisionRadiusScale: 0.48,
+    playerCollisionRadius: 1.15,
+    // Spawn weights must sum roughly; normalised at runtime.
+  },
+
   render: {
     exposure: 1.02,
     maxPixelRatio: 1.75,

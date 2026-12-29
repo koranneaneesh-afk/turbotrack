@@ -295,7 +295,9 @@ async function main() {
     const highwayCoast = await stats();
     report.highway = { idle: highwayIdle, drive: highwayDrive, coast: highwayCoast };
     check("highway mode starts at rest on the seeded highway", highwayIdle.worldMode === "highway" && Math.abs(highwayIdle.speedKmh) < 0.1 && highwayIdle.roadS > 50, `mode ${highwayIdle.worldMode}, speed ${highwayIdle.speedKmh.toFixed(2)} km/h, s ${highwayIdle.roadS.toFixed(1)}`);
+    check("highway traffic is spawned (12+ vehicles)", (highwayIdle.trafficCount ?? 0) >= 12, `traffic ${highwayIdle.trafficCount ?? 0}`);
     check("highway drive advances along the road without instability", highwayDrive.speedKmh > 100 && highwayDrive.roadS > highwayIdle.roadS + 80 && highwayDrive.recoveries === 0 && highwayDrive.collisions === 0, `speed ${highwayDrive.speedKmh.toFixed(1)} km/h, s ${highwayDrive.roadS.toFixed(1)}, collisions ${highwayDrive.collisions}, recoveries ${highwayDrive.recoveries}`);
+    check("traffic remains active during highway drive", (highwayDrive.trafficCount ?? 0) >= 8, `traffic ${highwayDrive.trafficCount ?? 0}`);
     check("highway remains stable after coasting", highwayCoast.recoveries === 0 && Math.abs(highwayCoast.sideslipRad) < 0.08, `beta ${highwayCoast.sideslipRad.toFixed(4)}, yaw ${highwayCoast.yawRate.toFixed(3)}, recoveries ${highwayCoast.recoveries}`);
 
     // --------------------------------------------------------------- Errors
