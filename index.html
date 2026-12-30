@@ -43,6 +43,23 @@
         <button class="chip is-on" id="chip-esc" type="button" tabindex="-1">ESC</button>
       </aside>
 
+      <section class="hud-score" aria-label="Run score">
+        <div class="score-main">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="score-value">0</span>
+        </div>
+        <div class="score-row">
+          <div class="score-pill"><span class="score-pill-label">MULTI</span><span class="score-pill-value" id="score-multi">x1.00</span></div>
+          <div class="score-pill"><span class="score-pill-label">BEST</span><span class="score-pill-value" id="score-best">0</span></div>
+        </div>
+        <div class="combo-track" aria-hidden="true"><i class="combo-fill" id="combo-fill"></i></div>
+        <div class="score-meta">
+          <span id="score-nearmiss">NEAR MISS 0</span>
+          <span id="score-crashes">CRASH 0/3</span>
+        </div>
+        <div class="score-event" id="score-event"></div>
+      </section>
+
       <aside class="hud-hints" aria-label="Controls">
         <div class="hint"><kbd>W</kbd><kbd>S</kbd><span>Throttle / Brake</span></div>
         <div class="hint"><kbd>A</kbd><kbd>D</kbd><span>Steer</span></div>
@@ -52,6 +69,7 @@
         <div class="hint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>ABS / TC / ESC</span></div>
         <div class="hint"><kbd>F</kbd><span>Telemetry</span></div>
         <div class="hint"><kbd>Tab</kbd><span>Loop / Highway</span></div>
+        <div class="hint"><kbd>P</kbd><span>Pause</span></div>
         <div class="hint"><kbd>R</kbd><span>Reset car</span></div>
       </aside>
 
@@ -90,6 +108,14 @@
       </section>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="pause-overlay" id="pause-overlay" aria-hidden="true">
+        <div class="pause-card">
+          <div class="pause-kicker">MIDNIGHT VECTOR</div>
+          <div class="pause-title">PAUSED</div>
+          <div class="pause-sub">Press <kbd>P</kbd> or <kbd>Esc</kbd> to resume</div>
+        </div>
+      </div>
     </div>
 
     <div class="loading" id="loading">

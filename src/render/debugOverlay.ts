@@ -1,6 +1,7 @@
 import { TUNING } from "../config/tuning";
 import { clamp, RAD_TO_DEG } from "../core/math";
 import type { AssistToggles, DriveMode } from "../physics/types";
+import type { ScoreSnapshot } from "../scoring/scoreSystem";
 
 /** Mutable per-wheel telemetry record; the game refills it in place each frame. */
 export interface WheelTelemetry {
@@ -72,6 +73,14 @@ export class DebugOverlay {
   private readonly telemetryGrid: HTMLElement;
   private readonly telemetryWheels: HTMLElement;
   private readonly toast: HTMLElement;
+  private readonly scoreValue: HTMLElement;
+  private readonly scoreMulti: HTMLElement;
+  private readonly scoreBest: HTMLElement;
+  private readonly comboFill: HTMLElement;
+  private readonly scoreNearMiss: HTMLElement;
+  private readonly scoreCrashes: HTMLElement;
+  private readonly scoreEvent: HTMLElement;
+  private readonly pauseOverlay: HTMLElement;
 
   private readonly rowValues = new Map<string, HTMLElement>();
   private readonly wheelSlipCells: HTMLElement[] = [];
@@ -106,6 +115,14 @@ export class DebugOverlay {
     this.telemetryGrid = get("telemetry-grid", HTMLElement);
     this.telemetryWheels = get("telemetry-wheels", HTMLElement);
     this.toast = get("toast", HTMLElement);
+    this.scoreValue = get("score-value", HTMLElement);
+    this.scoreMulti = get("score-multi", HTMLElement);
+    this.scoreBest = get("score-best", HTMLElement);
+    this.comboFill = get("combo-fill", HTMLElement);
+    this.scoreNearMiss = get("score-nearmiss", HTMLElement);
+    this.scoreCrashes = get("score-crashes", HTMLElement);
+    this.scoreEvent = get("score-event", HTMLElement);
+    this.pauseOverlay = get("pause-overlay", HTMLElement);
 
     this.telemetryVisible = TUNING.debug.showTelemetryOnStart;
     this.telemetry.classList.toggle("is-hidden", !this.telemetryVisible);
@@ -208,6 +225,31 @@ export class DebugOverlay {
       this.toast.classList.remove("is-visible");
       this.toastTimer = null;
     }, durationMs);
+  }
+
+  setPaused(paused: boolean): void {
+    this.pauseOverlay.classList.toggle("is-visible", paused);
+    this.pauseOverlay.setAttribute("aria-hidden", String(!paused));
+  }
+
+  updateScore(snapshot: ScoreSnapshot, best: number): void {
+    this.setText("score-value", Math.floor(snapshot.score).toLocaleString("en-US"), this.scoreValue);
+    this.setText("score-multi", `x${snapshot.multiplier.toFixed(2)}`, this.scoreMulti);
+    this.setText("score-best", Math.floor(best).toLocaleString("en-US"), this.scoreBest);
+    const comboPct = snapshot.comboMaxTime > 0 ? clamp(snapshot.comboTime / snapshot.comboMaxTime, 0, 1) * 100 : 0;
+    const comboWidth = `${comboPct.toFixed(1)}%`;
+    if (this.textCache.get("combo-fill") !== comboWidth) {
+      this.textCache.set("combo-fill", comboWidth);
+      this.comboFill.style.width = comboWidth;
+    }
+    this.setText("score-nearmiss", `NEAR MISS ${snapshot.nearMisses}`, this.scoreNearMiss);
+    this.setText("score-crashes", `CRASH ${snapshot.crashes}/${snapshot.maxCrashes}`, this.scoreCrashes);
+
+    const eventVisible = snapshot.lastEvent !== null && snapshot.lastEventAge < 1.4;
+    const eventText = eventVisible ? snapshot.lastEvent! : "";
+    this.setText("score-event", eventText, this.scoreEvent);
+    this.scoreEvent.classList.toggle("is-visible", eventVisible);
+    this.scoreEvent.classList.toggle("is-danger", eventText.includes("CRASH") || eventText.includes("CONTACT") || eventText.includes("WRECKED"));
   }
 
   /** Push a telemetry snapshot. `nowMs` is a monotonic timestamp in milliseconds. */

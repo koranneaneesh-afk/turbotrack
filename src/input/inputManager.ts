@@ -10,7 +10,8 @@ export type GameAction =
   | "toggleTc"
   | "toggleEsc"
   | "toggleTelemetry"
-  | "toggleWorld";
+  | "toggleWorld"
+  | "togglePause";
 
 export interface InputFrame {
   throttle: number;
@@ -51,6 +52,8 @@ const GAME_KEYS = new Set([
   "KeyF",
   "KeyR",
   "Tab",
+  "KeyP",
+  "Escape",
 ]);
 
 /**
@@ -99,6 +102,10 @@ export class InputManager {
         break;
       case "Tab":
         this.pendingActions.push("toggleWorld");
+        break;
+      case "KeyP":
+      case "Escape":
+        this.pendingActions.push("togglePause");
         break;
       default:
         break;

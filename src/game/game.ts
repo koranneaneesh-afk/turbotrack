@@ -17,6 +17,8 @@ import { ChaseCameraRig } from "../render/cameraRig";
 import { DebugOverlay, type TelemetrySnapshot, type WheelTelemetry } from "../render/debugOverlay";
 import { createEnvironment, type EnvironmentRig } from "../render/environment";
 import { createRenderer, resizeRenderer } from "../render/renderer";
+import { ScoreSystem } from "../scoring/scoreSystem";
+import { bestScore, loadLeaderboard, saveScore } from "../scoring/leaderboard";
 
 const SIM = TUNING.simulation;
 const HW = TUNING.world.highway;
@@ -66,6 +68,15 @@ export interface GameStats {
   readonly worldMode: WorldMode;
   readonly roadS: number;
   readonly trafficCount: number;
+  readonly score: number;
+  readonly bankedScore: number;
+  readonly multiplier: number;
+  readonly comboTime: number;
+  readonly nearMisses: number;
+  readonly crashes: number;
+  readonly runEnded: boolean;
+  readonly paused: boolean;
+  readonly bestScore: number;
 }
 
 export interface MidnightVectorDebug {
@@ -155,6 +166,8 @@ export class Game {
     slipRatio: 0,
     slipAngleDeg: 0,
   }));
+  private readonly score = new ScoreSystem();
+  private bestScoreValue = 0;
 
   private worldMode: WorldMode = "highway";
   private roadS: number = HW.startS;
@@ -171,6 +184,7 @@ export class Game {
   private physicsStepsLastFrame = 0;
   private ready = false;
   private running = false;
+  private paused = false;
   private lastImpactToast = -10;
   private resizeHandler: (() => void) | null = null;
 
@@ -211,6 +225,7 @@ export class Game {
       setWorldMode: (mode) => this.setWorldMode(mode),
     };
 
+    this.bestScoreValue = bestScore(loadLeaderboard(this.spec.id));
     this.input.attach(window);
     this.setWorldMode("highway", false);
     this.installResizeHandler();
@@ -278,13 +293,35 @@ export class Game {
     this.renderer.dispose();
   }
 
+  private bankCurrentRun(reason: string): void {
+    const snap = this.score.getSnapshot();
+    if (!snap.runEnded && snap.score > 0) {
+      this.score.bankRun(reason);
+      const entry = this.score.getSnapshot();
+      const entries = saveScore(this.spec.id, {
+        score: Math.max(entry.score, entry.bankedScore),
+        topSpeedKmh: entry.topSpeedKmh,
+        nearMisses: entry.nearMisses,
+        distanceM: entry.distanceM,
+        date: new Date().toISOString(),
+      });
+      this.bestScoreValue = Math.max(this.bestScoreValue, bestScore(entries));
+    } else if (snap.runEnded && snap.bankedScore > 0) {
+      // already banked
+    }
+  }
+
   resetCar(): void {
+    this.bankCurrentRun("RUN BANKED");
+    this.score.resetRun();
     this.placeCarAtStart();
     this.input.clearKeys();
     this.overlay.showToast("VEHICLE RESET");
   }
 
   setWorldMode(mode: WorldMode, toast = true): void {
+    this.bankCurrentRun("RUN BANKED");
+    this.score.resetRun();
     this.worldMode = mode;
     this.loopScene.group.visible = mode === "loop";
     if (mode === "highway") {
@@ -350,6 +387,11 @@ export class Game {
         case "toggleWorld":
           this.setWorldMode(this.worldMode === "highway" ? "loop" : "highway");
           break;
+        case "togglePause":
+          this.paused = !this.paused;
+          this.overlay.setPaused(this.paused);
+          if (this.paused) this.input.clearKeys();
+          break;
         default:
           break;
       }
@@ -384,6 +426,16 @@ export class Game {
     const dt = dtMs / 1000;
     this.timeSeconds = nowMs / 1000;
 
+    this.handleActions(this.input.consumeActions());
+    if (this.paused) {
+      this.input.clearKeys();
+      this.physicsStepsLastFrame = 0;
+      this.renderer.render(this.scene, this.cameraRig.camera);
+      this.overlay.update(this.buildTelemetry(0), nowMs);
+      this.overlay.updateScore(this.score.getSnapshot(), this.bestScoreValue);
+      return;
+    }
+
     if (this.framesRendered === 0) {
       this.fpsWindowStart = nowMs;
       this.fpsFrames = 0;
@@ -400,7 +452,6 @@ export class Game {
     this.framesRendered++;
     if (dtMs > 0) this.frameMsAvg = damp(this.frameMsAvg, dtMs, 3, dt);
 
-    this.handleActions(this.input.consumeActions());
     const inputFrame = this.input.poll(Math.max(dt, 1 / 240), this.vehicle.u, this.vehicle.steering.driftBlend);
     this.applyInput(inputFrame);
 
@@ -417,9 +468,14 @@ export class Game {
     });
     if (impact > 0) {
       this.cameraRig.addImpact(clamp(impact / 10, 0.12, 1));
+      const severity = impact >= TUNING.scoring.hardCrashNormalImpulse ? "hard" : "light";
+      this.score.registerContact(severity, impact);
       if (impact > 1.1 && this.vehicle.elapsed - this.lastImpactToast > 0.7) {
         this.lastImpactToast = this.vehicle.elapsed;
-        this.overlay.showToast(`BARRIER CONTACT · ${(impact * 3.6).toFixed(0)} KM/H`, 1200);
+        this.overlay.showToast(
+          severity === "hard" ? `HARD CRASH - ${(impact * 3.6).toFixed(0)} KM/H` : `BARRIER CONTACT - ${(impact * 3.6).toFixed(0)} KM/H`,
+          1200,
+        );
       }
     }
 
@@ -459,9 +515,11 @@ export class Game {
         }
         this.vehicle.syncPoses();
         this.cameraRig.addImpact(clamp(hit.speed / 20, 0.15, 1));
+        const severity = hit.speed >= TUNING.scoring.hardCrashNormalImpulse ? "hard" : "light";
+        this.score.registerContact(severity, hit.speed);
         if (this.vehicle.elapsed - this.lastImpactToast > 0.7) {
           this.lastImpactToast = this.vehicle.elapsed;
-          this.overlay.showToast("TRAFFIC CONTACT", 1000);
+          this.overlay.showToast(severity === "hard" ? "TRAFFIC CRASH" : "TRAFFIC CONTACT", 1000);
         }
         this.vehicle.collisionCount++;
       }
@@ -480,6 +538,35 @@ export class Game {
     } else {
       this.roadS = this.loopScene.path.wrap(this.estimateLoopS());
     }
+
+    const distanceDelta = this.vehicle.speed * dt;
+    const forwardX = Math.sin(this.vehicle.heading);
+    const forwardZ = Math.cos(this.vehicle.heading);
+    const trafficCandidates = this.worldMode === "highway"
+      ? this.traffic.vehicles.filter((v) => v.alive).map((v) => ({
+          id: v.id,
+          x: v.x,
+          z: v.z,
+          length: v.spec.length,
+          width: v.spec.width,
+          speed: v.speed,
+          heading: v.heading,
+          oncoming: Math.cos(v.heading - this.vehicle.heading) < -0.2,
+        }))
+      : [];
+    this.score.update({
+      dt,
+      speedKmh: this.vehicle.speedKmh,
+      playerX: this.vehicle.x,
+      playerZ: this.vehicle.z,
+      playerHeading: this.vehicle.heading,
+      playerForwardX: forwardX,
+      playerForwardZ: forwardZ,
+      playerRadius: TUNING.traffic.playerCollisionRadius,
+      distanceDelta,
+      traffic: trafficCandidates,
+    });
+    this.overlay.updateScore(this.score.getSnapshot(), this.bestScoreValue);
 
     this.renderer.render(this.scene, this.cameraRig.camera);
     this.overlay.update(this.buildTelemetry(this.physicsStepsLastFrame), nowMs);
@@ -640,6 +727,15 @@ export class Game {
       worldMode: this.worldMode,
       roadS: this.roadS,
       trafficCount: this.traffic.vehicles.length,
+      score: Math.floor(this.score.getSnapshot().score),
+      bankedScore: this.score.getSnapshot().bankedScore,
+      multiplier: this.score.getSnapshot().multiplier,
+      comboTime: this.score.getSnapshot().comboTime,
+      nearMisses: this.score.getSnapshot().nearMisses,
+      crashes: this.score.getSnapshot().crashes,
+      runEnded: this.score.getSnapshot().runEnded,
+      paused: this.paused,
+      bestScore: this.bestScoreValue,
     };
   }
 }
