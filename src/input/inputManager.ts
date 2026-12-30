@@ -13,7 +13,10 @@ export type GameAction =
   | "toggleWorld"
   | "togglePause"
   | "cycleLighting"
-  | "toggleSurface";
+  | "toggleSurface"
+  | "toggleGarage"
+  | "garagePrev"
+  | "garageNext";
 
 export interface InputFrame {
   throttle: number;
@@ -58,6 +61,9 @@ const GAME_KEYS = new Set([
   "Escape",
   "KeyL",
   "KeyK",
+  "KeyG",
+  "BracketLeft",
+  "BracketRight",
 ]);
 
 /**
@@ -116,6 +122,15 @@ export class InputManager {
         break;
       case "KeyK":
         this.pendingActions.push("toggleSurface");
+        break;
+      case "KeyG":
+        this.pendingActions.push("toggleGarage");
+        break;
+      case "BracketLeft":
+        this.pendingActions.push("garagePrev");
+        break;
+      case "BracketRight":
+        this.pendingActions.push("garageNext");
         break;
       default:
         break;

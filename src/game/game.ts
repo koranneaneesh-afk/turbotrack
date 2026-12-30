@@ -6,9 +6,10 @@ import { InputManager, type GameAction, type InputFrame } from "../input/inputMa
 import { RenderPose, type AssistToggles, type DriveMode } from "../physics/types";
 import { FIXED_STEP_SECONDS, Vehicle } from "../physics/vehicle";
 import type { CarSpec } from "../vehicles/types";
-import { loadCarsFile } from "../vehicles/catalog";
+import { cloneCarSpec, loadCarsFile } from "../vehicles/catalog";
 import type { CarVisual } from "../vehicles/proceduralCar";
 import { loadCarVisual } from "../vehicles/glbCarLoader";
+import { GarageUI, type GarageTune } from "../ui/garage";
 import { buildLoopScene, type LoopSceneBuild } from "../world/loopScene";
 import { MeridianLoop } from "../world/testLoop";
 import { buildHighwayScene, type HighwaySceneBuild } from "../world/highwayScene";
@@ -147,8 +148,8 @@ export class Game {
   private readonly loopScene: LoopSceneBuild;
   private highwayScene: HighwaySceneBuild;
   private traffic: TrafficManager;
-  private readonly carVisual: CarVisual;
-  private readonly vehicle: Vehicle;
+  private carVisual: CarVisual;
+  private vehicle: Vehicle;
   private readonly input = new InputManager();
   private readonly overlay: DebugOverlay;
   private readonly stepLoop = new FixedStepLoop({
@@ -156,7 +157,7 @@ export class Game {
     maxFrameDt: SIM.maxFrameDt,
     maxStepsPerFrame: SIM.maxStepsPerFrame,
   });
-  private readonly spec: CarSpec;
+  private spec: CarSpec;
   private readonly gpuInfo: GpuInfo;
   private readonly renderPose: RenderPose;
   private readonly wheelTelemetry: WheelTelemetry[] = WHEEL_LABELS.map((label) => ({
@@ -171,6 +172,17 @@ export class Game {
   private bestScoreValue = 0;
   private lighting: "night" | "dusk" | "day" = "night";
   private surface: "dry" | "wet" = "dry";
+
+  private readonly cars: CarSpec[];
+  private selectedCarIndex = 0;
+  private readonly tunes = new Map<string, GarageTune>();
+  private readonly garage = new GarageUI();
+  private garageOpen = false;
+  private garageBusy = false;
+  private garageVisual: CarVisual | null = null;
+  private garagePlatform: THREE.Group | null = null;
+  private garageOrbit = 0;
+  private readonly garageAnchor = new THREE.Vector3(0, -500, 0);
 
   private worldMode: WorldMode = "highway";
   private roadS: number = HW.startS;
@@ -191,7 +203,9 @@ export class Game {
   private lastImpactToast = -10;
   private resizeHandler: (() => void) | null = null;
 
-  private constructor(canvas: HTMLCanvasElement, spec: CarSpec, carVisual: CarVisual) {
+  private constructor(canvas: HTMLCanvasElement, cars: CarSpec[], selectedIndex: number, spec: CarSpec, carVisual: CarVisual) {
+    this.cars = cars;
+    this.selectedCarIndex = selectedIndex;
     this.spec = spec;
     this.overlay = new DebugOverlay(document);
     this.renderer = createRenderer(canvas);
@@ -229,17 +243,239 @@ export class Game {
     };
 
     this.bestScoreValue = bestScore(loadLeaderboard(this.spec.id));
+    this.initTunes();
+    this.garage.bind({
+      onPrev: () => { void this.cycleGarage(-1); },
+      onNext: () => { void this.cycleGarage(1); },
+      onClose: () => { void this.closeGarage(true); },
+      onApply: () => { void this.closeGarage(true); },
+      onTuneChange: (tune) => { void this.applyTuneToSelected(tune); },
+    });
     this.input.attach(window);
     this.setWorldMode("highway", false);
     this.installResizeHandler();
   }
 
   static async create(canvas: HTMLCanvasElement): Promise<Game> {
-    const cars = await loadCarsFile();
-    const spec = cars.cars[0];
-    if (!spec) throw new Error("cars.json does not contain a playable car");
+    const carsFile = await loadCarsFile();
+    const cars = [...carsFile.cars];
+    if (cars.length === 0) throw new Error("cars.json does not contain a playable car");
+    const selectedIndex = 0;
+    const spec = cloneCarSpec(cars[selectedIndex]!);
     const visual = await loadCarVisual(spec);
-    return new Game(canvas, spec, visual);
+    return new Game(canvas, cars, selectedIndex, spec, visual);
+  }
+
+  private initTunes(): void {
+    for (const car of this.cars) {
+      this.tunes.set(car.id, {
+        finalDrive: car.driveline.finalDrive,
+        brakeBiasFront: car.brakes.biasFront,
+        gripBias: 0,
+        paint: car.visual.paint,
+        paintName: car.visual.paintName,
+        wheelColor: car.visual.wheelColor,
+      });
+    }
+  }
+
+  private tuneFor(specId: string): GarageTune {
+    const tune = this.tunes.get(specId);
+    if (tune) return { ...tune };
+    const base = this.cars.find((c) => c.id === specId) ?? this.cars[0]!;
+    return {
+      finalDrive: base.driveline.finalDrive,
+      brakeBiasFront: base.brakes.biasFront,
+      gripBias: 0,
+      paint: base.visual.paint,
+      paintName: base.visual.paintName,
+      wheelColor: base.visual.wheelColor,
+    };
+  }
+
+  private buildSpec(index: number): CarSpec {
+    const base = cloneCarSpec(this.cars[index]!);
+    const tune = this.tuneFor(base.id);
+    const frontMult = clamp(1 + tune.gripBias, 0.75, 1.25);
+    const rearMult = clamp(1 - tune.gripBias, 0.75, 1.25);
+    return {
+      ...base,
+      driveline: { ...base.driveline, finalDrive: tune.finalDrive },
+      brakes: { ...base.brakes, biasFront: tune.brakeBiasFront },
+      tires: {
+        ...base.tires,
+        frontGripMultiplier: base.tires.frontGripMultiplier * frontMult,
+        rearGripMultiplier: base.tires.rearGripMultiplier * rearMult,
+      },
+      visual: { ...base.visual, paint: tune.paint, paintName: tune.paintName, wheelColor: tune.wheelColor },
+    };
+  }
+
+  private async applyTuneToSelected(tune: GarageTune): Promise<void> {
+    const spec = this.cars[this.selectedCarIndex]!;
+    this.tunes.set(spec.id, { ...tune });
+    if (this.garageOpen && !this.garageBusy) {
+      this.garageBusy = true;
+      try {
+        await this.refreshGarageVisual();
+        this.garage.show(this.buildSpec(this.selectedCarIndex), this.selectedCarIndex, this.cars.length, this.tuneFor(spec.id));
+      } finally {
+        this.garageBusy = false;
+      }
+    }
+  }
+
+  private async cycleGarage(dir: number): Promise<void> {
+    if (!this.garageOpen || this.garageBusy) return;
+    this.garageBusy = true;
+    try {
+      const total = this.cars.length;
+      this.selectedCarIndex = (this.selectedCarIndex + dir + total) % total;
+      await this.refreshGarageVisual();
+      const spec = this.buildSpec(this.selectedCarIndex);
+      this.garage.show(spec, this.selectedCarIndex, this.cars.length, this.tuneFor(spec.id));
+    } finally {
+      this.garageBusy = false;
+    }
+  }
+
+  private makeGaragePlatform(): THREE.Group {
+    const group = new THREE.Group();
+    group.name = "GaragePlatform";
+    const disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.2, 3.4, 0.18, 48),
+      new THREE.MeshStandardMaterial({ color: 0x1a1f2b, roughness: 0.55, metalness: 0.2 }),
+    );
+    disc.position.y = -0.09;
+    disc.receiveShadow = true;
+    group.add(disc);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(3.25, 0.05, 16, 80),
+      new THREE.MeshStandardMaterial({ color: 0x6da0ff, emissive: new THREE.Color(0x2a5cff), emissiveIntensity: 1.5, roughness: 0.3, metalness: 0.4 }),
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.01;
+    group.add(ring);
+    const glow = new THREE.Mesh(
+      new THREE.CircleGeometry(4.8, 48),
+      new THREE.MeshBasicMaterial({ color: 0x3a66aa, transparent: true, opacity: 0.12 }),
+    );
+    glow.rotation.x = -Math.PI / 2;
+    glow.position.y = 0.01;
+    group.add(glow);
+    group.position.copy(this.garageAnchor);
+    return group;
+  }
+
+  private async refreshGarageVisual(): Promise<void> {
+    if (this.garageVisual) {
+      this.scene.remove(this.garageVisual.root);
+      this.garageVisual.dispose();
+      this.garageVisual = null;
+    }
+    const spec = this.buildSpec(this.selectedCarIndex);
+    const visual = await loadCarVisual(spec);
+    visual.root.position.copy(this.garageAnchor);
+    visual.root.rotation.y = Math.PI * 0.85;
+    this.scene.add(visual.root);
+    this.garageVisual = visual;
+  }
+
+  private async openGarage(): Promise<void> {
+    if (this.garageOpen || this.garageBusy) return;
+    this.garageBusy = true;
+    try {
+      this.bankCurrentRun("RUN BANKED");
+      this.garageOpen = true;
+      this.paused = false;
+      this.overlay.setPaused(false);
+      this.input.clearKeys();
+      this.carVisual.root.visible = false;
+      this.garagePlatform = this.makeGaragePlatform();
+      this.scene.add(this.garagePlatform);
+      this.garageOrbit = 0;
+      await this.refreshGarageVisual();
+      const spec = this.buildSpec(this.selectedCarIndex);
+      this.garage.show(spec, this.selectedCarIndex, this.cars.length, this.tuneFor(spec.id));
+      this.overlay.showToast("GARAGE");
+    } finally {
+      this.garageBusy = false;
+    }
+  }
+
+  private async closeGarage(applySelected: boolean): Promise<void> {
+    if (!this.garageOpen || this.garageBusy) return;
+    this.garageBusy = true;
+    try {
+      this.garageOpen = false;
+      this.garage.hide();
+      if (this.garageVisual) {
+        this.scene.remove(this.garageVisual.root);
+        this.garageVisual.dispose();
+        this.garageVisual = null;
+      }
+      if (this.garagePlatform) {
+        this.scene.remove(this.garagePlatform);
+        this.garagePlatform.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (mesh.geometry) mesh.geometry.dispose();
+          const mat = (mesh as unknown as { material?: THREE.Material | THREE.Material[] }).material;
+          if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
+          else mat?.dispose();
+        });
+        this.garagePlatform = null;
+      }
+      this.carVisual.root.visible = true;
+      if (applySelected) {
+        await this.applySelectedCarToRun();
+      } else {
+        this.syncVisual(1);
+        this.cameraRig.snap(this.renderPose);
+      }
+    } finally {
+      this.garageBusy = false;
+    }
+  }
+
+  private async applySelectedCarToRun(): Promise<void> {
+    const nextSpec = this.buildSpec(this.selectedCarIndex);
+    const visualNeedsReload = nextSpec.id !== this.spec.id ||
+      nextSpec.visual.paint !== this.spec.visual.paint ||
+      nextSpec.visual.paintName !== this.spec.visual.paintName ||
+      nextSpec.visual.wheelColor !== this.spec.visual.wheelColor ||
+      nextSpec.visual.caliperColor !== this.spec.visual.caliperColor;
+
+    if (visualNeedsReload) {
+      const newVisual = await loadCarVisual(nextSpec);
+      this.scene.remove(this.carVisual.root);
+      this.carVisual.dispose();
+      this.carVisual = newVisual;
+      this.scene.add(this.carVisual.root);
+    }
+
+    const mode = this.vehicle.mode;
+    const assists = { ...this.vehicle.assists };
+    this.spec = nextSpec;
+    this.vehicle = new Vehicle(this.spec, { mode, assists });
+    this.vehicle.gripScale = this.surface === "wet" ? TUNING.physics.wetGripScale : TUNING.physics.dryGripScale;
+    this.bestScoreValue = bestScore(loadLeaderboard(this.spec.id));
+    this.score.resetRun();
+    this.placeCarAtStart();
+    this.overlay.showToast(`${this.spec.manufacturer} ${this.spec.name}`);
+  }
+
+  private updateGarageCamera(dt: number): void {
+    this.garageOrbit += dt * 0.28;
+    const radius = 6.2;
+    const height = 2.1;
+    const cx = this.garageAnchor.x + Math.cos(this.garageOrbit) * radius;
+    const cz = this.garageAnchor.z + Math.sin(this.garageOrbit) * radius;
+    this.cameraRig.camera.position.set(cx, this.garageAnchor.y + height, cz);
+    this.cameraRig.camera.lookAt(this.garageAnchor.x, this.garageAnchor.y + 0.75, this.garageAnchor.z);
+    if (this.garageVisual) {
+      this.garageVisual.root.position.copy(this.garageAnchor);
+      this.garageVisual.root.rotation.y += dt * 0.25;
+    }
   }
 
   private installResizeHandler(): void {
@@ -411,6 +647,16 @@ export class Game {
           this.overlay.showToast(`SURFACE: ${this.surface.toUpperCase()}`);
           break;
         }
+        case "toggleGarage":
+          if (this.garageOpen) void this.closeGarage(true);
+          else void this.openGarage();
+          break;
+        case "garagePrev":
+          void this.cycleGarage(-1);
+          break;
+        case "garageNext":
+          void this.cycleGarage(1);
+          break;
         default:
           break;
       }
@@ -446,6 +692,16 @@ export class Game {
     this.timeSeconds = nowMs / 1000;
 
     this.handleActions(this.input.consumeActions());
+    if (this.garageOpen) {
+      this.input.clearKeys();
+      this.physicsStepsLastFrame = 0;
+      this.updateGarageCamera(Math.min(dt, 0.05));
+      this.renderer.render(this.scene, this.cameraRig.camera);
+      this.overlay.update(this.buildTelemetry(0), nowMs);
+      this.overlay.updateScore(this.score.getSnapshot(), this.bestScoreValue);
+      if (!this.ready) { this.ready = true; document.body.dataset.mvReady = "true"; }
+      return;
+    }
     if (this.paused) {
       this.input.clearKeys();
       this.physicsStepsLastFrame = 0;

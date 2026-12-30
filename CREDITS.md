@@ -1,4 +1,4 @@
-﻿# CREDITS
+# CREDITS
 
 ## Project
 - MIDNIGHT VECTOR code and procedural visuals: original project work in this repository.
