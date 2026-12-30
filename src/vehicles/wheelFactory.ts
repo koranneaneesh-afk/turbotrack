@@ -3,6 +3,7 @@ import type { CarMaterials } from "./materials";
 
 export interface WheelGeometrySet {
   readonly rimRadius: number;
+  readonly hubHalfLength: number;
   readonly tyre: THREE.BufferGeometry;
   readonly rimBarrel: THREE.BufferGeometry;
   readonly spoke: THREE.BufferGeometry;
@@ -64,6 +65,7 @@ export function createWheelGeometries(radius: number, width: number): WheelGeome
 
   return {
     rimRadius,
+    hubHalfLength: width * 0.22,
     tyre,
     rimBarrel,
     spoke: spokeRaw,
@@ -116,7 +118,7 @@ export function createWheelVisual(set: WheelGeometrySet, materials: CarMaterials
 
   for (const side of [-1, 1]) {
     const cap = new THREE.Mesh(set.hubCap, materials.emblem);
-    cap.position.y = side * (set.rimRadius * 0.45);
+    cap.position.y = side * (set.hubHalfLength + 0.009);
     latheFrame.add(cap);
   }
 
