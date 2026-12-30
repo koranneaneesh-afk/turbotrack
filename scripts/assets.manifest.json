@@ -1,5 +1,30 @@
 ﻿{
   "schemaVersion": 1,
-  "note": "Only verified CC0/CC-BY assets may be listed here. No URLs are invented. The list is intentionally empty until assets are manually verified and added.",
-  "assets": []
+  "note": "Only verified CC0/CC-BY assets listed. URLs verified via Poly Haven API/browser on 2026-12-30.",
+  "assets": [
+    {
+      "id": "moonless_golf_1k_hdr",
+      "name": "Moonless Golf HDRI (1k HDR)",
+      "sourceUrl": "https://polyhaven.com/a/moonless_golf",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/moonless_golf_1k.hdr",
+      "author": "Greg Zaal / Poly Haven",
+      "license": "CC0",
+      "files": ["public/assets/hdri/moonless_golf_1k.hdr"],
+      "modifications": "Downloaded 1k HDR; used as runtime environment/background lighting."
+    },
+    {
+      "id": "asphalt_04_1k",
+      "name": "Asphalt 04 (1k JPG PBR)",
+      "sourceUrl": "https://polyhaven.com/a/asphalt_04",
+      "downloadUrl": "https://polyhaven.com/a/asphalt_04",
+      "author": "Rob Tuytel / Poly Haven",
+      "license": "CC0",
+      "files": [
+        "public/assets/textures/asphalt_04/asphalt_04_diff_1k.jpg",
+        "public/assets/textures/asphalt_04/asphalt_04_nor_gl_1k.jpg",
+        "public/assets/textures/asphalt_04/asphalt_04_arm_1k.jpg"
+      ],
+      "modifications": "Downloaded 1k JPG diffuse/normal(GL)/ARM maps; used for road PBR material (AO/roughness/metalness from ARM)."
+    }
+  ]
 }

@@ -4,20 +4,28 @@
 - MIDNIGHT VECTOR code and procedural visuals: original project work in this repository.
 
 ## Third-party assets
-No third-party game assets are bundled or fetched by default.
+Only verified CC0/CC-BY assets are used. Manifest: `scripts/assets.manifest.json`.
 
-The asset pipeline (`scripts/fetch-assets.mjs` + `scripts/assets.manifest.json`) is manifest-driven and only downloads entries explicitly listed in the manifest. Do not add URLs that have not been verified. Only CC0 or CC-BY assets are allowed; CC-BY entries must include attribution below.
+### Moonless Golf (HDRI)
+- Asset: Moonless Golf (1k HDR)
+- Source: https://polyhaven.com/a/moonless_golf
+- Download: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/moonless_golf_1k.hdr
+- Author: Greg Zaal / Poly Haven
+- License: CC0 (https://polyhaven.com/license)
+- Files used: `public/assets/hdri/moonless_golf_1k.hdr`
+- Modifications: downloaded 1k HDR; used as runtime environment/background lighting.
 
-When an asset is added, record:
-- asset name / id
-- source page URL
-- author
-- license (CC0 / CC-BY x.y)
-- files used
-- modifications (resized, converted to KTX2, color-adjusted, etc.)
+### Asphalt 04 (Texture)
+- Asset: Asphalt 04 (1k JPG PBR set)
+- Source: https://polyhaven.com/a/asphalt_04
+- Downloads: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg , https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_nor_gl_1k.jpg , https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_arm_1k.jpg
+- Author: Rob Tuytel / Poly Haven
+- License: CC0 (https://polyhaven.com/license)
+- Files used: `public/assets/textures/asphalt_04/asphalt_04_diff_1k.jpg`, `public/assets/textures/asphalt_04/asphalt_04_nor_gl_1k.jpg`, `public/assets/textures/asphalt_04/asphalt_04_arm_1k.jpg`
+- Modifications: downloaded 1k JPG maps; used for road PBR material (AO/roughness/metalness from ARM).
 
 ## Runtime libraries
-- Three.js (MIT) — rendering library loaded via npm dependency (see `package.json`/lockfile).
+- Three.js (MIT) - rendering library loaded via npm dependency (see `package.json`/lockfile).
 - Vite / Vitest / TypeScript / Playwright (dev tooling; see lockfile).
 
 ## Fonts / system

@@ -152,6 +152,44 @@ export function buildLoopScene(path: MeridianLoop): LoopSceneBuild {
       envMapIntensity: 0.75,
     }),
   );
+  // Upgrade road with verified CC0 Poly Haven asphalt PBR when available.
+  {
+    const tl = new THREE.TextureLoader();
+    const base = "/assets/textures/asphalt_04/";
+    const applyRepeat = (t: THREE.Texture): void => {
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = anisotropy;
+      t.repeat.copy(roadTex.map.repeat);
+    };
+    tl.load(`${base}asphalt_04_diff_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.SRGBColorSpace;
+      roadMaterial.map = t;
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+    tl.load(`${base}asphalt_04_nor_gl_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.NoColorSpace;
+      roadMaterial.normalMap = t;
+      roadMaterial.normalScale.set(0.7, 0.7);
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+    tl.load(`${base}asphalt_04_arm_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.NoColorSpace;
+      roadMaterial.aoMap = t;
+      roadMaterial.roughnessMap = t;
+      roadMaterial.metalnessMap = t;
+      roadMaterial.roughness = 1.0;
+      roadMaterial.metalness = 1.0;
+      roadMaterial.aoMapIntensity = 0.9;
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+  }
 
   const grassMaterial = registerMaterial(
     new THREE.MeshStandardMaterial({
@@ -228,6 +266,7 @@ export function buildLoopScene(path: MeridianLoop): LoopSceneBuild {
       vPerMetre: 1 / WORLD.roadTileLength,
     }),
   );
+  roadGeometry.setAttribute("uv2", (roadGeometry.getAttribute("uv") as THREE.BufferAttribute).clone());
   addMesh(group, roadGeometry, roadMaterial, true, false);
 
   // ----------------------------------------------------------- Gravel strips

@@ -153,6 +153,44 @@ export function buildHighwayScene(path: HighwayPath): HighwaySceneBuild {
       envMapIntensity: 0.75,
     }),
   );
+  // Upgrade road with verified CC0 Poly Haven asphalt PBR when available.
+  {
+    const tl = new THREE.TextureLoader();
+    const base = "/assets/textures/asphalt_04/";
+    const applyRepeat = (t: THREE.Texture): void => {
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = anisotropy;
+      t.repeat.copy(roadTex.map.repeat);
+    };
+    tl.load(`${base}asphalt_04_diff_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.SRGBColorSpace;
+      roadMaterial.map = t;
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+    tl.load(`${base}asphalt_04_nor_gl_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.NoColorSpace;
+      roadMaterial.normalMap = t;
+      roadMaterial.normalScale.set(0.7, 0.7);
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+    tl.load(`${base}asphalt_04_arm_1k.jpg`, (t) => {
+      applyRepeat(t);
+      t.colorSpace = THREE.NoColorSpace;
+      roadMaterial.aoMap = t;
+      roadMaterial.roughnessMap = t;
+      roadMaterial.metalnessMap = t;
+      roadMaterial.roughness = 1.0;
+      roadMaterial.metalness = 1.0;
+      roadMaterial.aoMapIntensity = 0.9;
+      roadMaterial.needsUpdate = true;
+      disposableTextures.push(t);
+    });
+  }
   const grassMaterial = mat(
     new THREE.MeshStandardMaterial({
       map: grassTex.map,
@@ -240,10 +278,10 @@ export function buildHighwayScene(path: HighwayPath): HighwaySceneBuild {
   let originX = 0;
   let originZ = 0;
 
-  function addRibbon(parent: THREE.Group, geometries: THREE.BufferGeometry[], options: RibbonOptions, material: THREE.Material, receiveShadow = true): void {
+  function addRibbon(parent: THREE.Group, geometries: THREE.BufferGeometry[], options: RibbonOptions, material: THREE.Material, receiveShadow = true): THREE.Mesh {
     const geometry = buildRibbonGeometry(path, options);
     geometries.push(geometry);
-    addMesh(parent, geometry, material, receiveShadow);
+    return addMesh(parent, geometry, material, receiveShadow);
   }
 
   function addBarrierPolyline(points: Array<[number, number]>): number[] {
@@ -271,7 +309,8 @@ export function buildHighwayScene(path: HighwayPath): HighwaySceneBuild {
     chunkGroup.name = `HighwayChunk_${index}`;
     chunkGroup.position.set(-originX, 0, -originZ);
 
-    addRibbon(chunkGroup, geometries, { sStart, span: chunkLength, step: WORLD.roadStep, across: roadAcross, vPerMetre: 1 / WORLD.roadTileLength }, roadMaterial, true);
+    const roadMesh = addRibbon(chunkGroup, geometries, { sStart, span: chunkLength, step: WORLD.roadStep, across: roadAcross, vPerMetre: 1 / WORLD.roadTileLength }, roadMaterial, true);
+    roadMesh.geometry.setAttribute("uv2", (roadMesh.geometry.getAttribute("uv") as THREE.BufferAttribute).clone());
 
     // Outer shoulder gravel.
     for (const side of [-1, 1]) {
