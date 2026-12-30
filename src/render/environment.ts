@@ -1,5 +1,4 @@
 ﻿import * as THREE from "three";
-import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { TUNING } from "../config/tuning";
 import { degToRad } from "../core/math";
 import { createSkyEquirectTexture } from "./proceduralTextures";
@@ -40,40 +39,12 @@ export function createEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Sc
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
-  let envTarget = pmrem.fromEquirectangular(skyTexture);
+  const envTarget = pmrem.fromEquirectangular(skyTexture);
   scene.environment = envTarget.texture;
   scene.environmentIntensity = RENDER.environmentIntensity;
+  pmrem.dispose();
 
   scene.fog = new THREE.FogExp2(RENDER.fogColor, RENDER.fogDensity);
-
-  // Load verified CC0 HDRI (Poly Haven Moonless Golf) when available; keep procedural fallback.
-  let hdriTexture: THREE.DataTexture | null = null;
-  let disposed = false;
-  new RGBELoader().load(
-    "/assets/hdri/moonless_golf_1k.hdr",
-    (texture) => {
-      if (disposed) {
-        texture.dispose();
-        pmrem.dispose();
-        return;
-      }
-      hdriTexture = texture;
-      const hdriTarget = pmrem.fromEquirectangular(texture);
-      const oldTarget = envTarget;
-      envTarget = hdriTarget;
-      scene.environment = hdriTarget.texture;
-      scene.background = texture;
-      scene.backgroundIntensity = 0.72;
-      scene.backgroundBlurriness = 0.02;
-      oldTarget.dispose();
-      pmrem.dispose();
-    },
-    undefined,
-    () => {
-      pmrem.dispose();
-      // Missing/failed HDRI is non-fatal; procedural sky remains.
-    },
-  );
 
   const sun = new THREE.DirectionalLight(RENDER.sun.color, RENDER.sun.intensity);
   sun.castShadow = true;
@@ -170,10 +141,8 @@ export function createEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Sc
     update,
     setPreset,
     dispose(): void {
-      disposed = true;
       envTarget.dispose();
       skyTexture.dispose();
-      if (hdriTexture) hdriTexture.dispose();
     },
   };
 }

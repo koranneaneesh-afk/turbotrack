@@ -6,15 +6,6 @@
 ## Third-party assets
 Only verified CC0/CC-BY assets are used. Manifest: `scripts/assets.manifest.json`.
 
-### Moonless Golf (HDRI)
-- Asset: Moonless Golf (1k HDR)
-- Source: https://polyhaven.com/a/moonless_golf
-- Download: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/moonless_golf_1k.hdr
-- Author: Greg Zaal / Poly Haven
-- License: CC0 (https://polyhaven.com/license)
-- Files used: `public/assets/hdri/moonless_golf_1k.hdr`
-- Modifications: downloaded 1k HDR; used as runtime environment/background lighting.
-
 ### Asphalt 04 (Texture)
 - Asset: Asphalt 04 (1k JPG PBR set)
 - Source: https://polyhaven.com/a/asphalt_04

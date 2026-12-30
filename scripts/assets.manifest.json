@@ -3,16 +3,6 @@
   "note": "Only verified CC0/CC-BY assets listed. URLs verified via Poly Haven API/browser on 2026-12-30.",
   "assets": [
     {
-      "id": "moonless_golf_1k_hdr",
-      "name": "Moonless Golf HDRI (1k HDR)",
-      "sourceUrl": "https://polyhaven.com/a/moonless_golf",
-      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/moonless_golf_1k.hdr",
-      "author": "Greg Zaal / Poly Haven",
-      "license": "CC0",
-      "files": ["public/assets/hdri/moonless_golf_1k.hdr"],
-      "modifications": "Downloaded 1k HDR; used as runtime environment/background lighting."
-    },
-    {
       "id": "asphalt_04_1k",
       "name": "Asphalt 04 (1k JPG PBR)",
       "sourceUrl": "https://polyhaven.com/a/asphalt_04",
