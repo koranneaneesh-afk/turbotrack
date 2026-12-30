@@ -7,7 +7,8 @@ import { RenderPose, type AssistToggles, type DriveMode } from "../physics/types
 import { FIXED_STEP_SECONDS, Vehicle } from "../physics/vehicle";
 import type { CarSpec } from "../vehicles/types";
 import { loadCarsFile } from "../vehicles/catalog";
-import { createProceduralCar, type CarVisual } from "../vehicles/proceduralCar";
+import type { CarVisual } from "../vehicles/proceduralCar";
+import { loadCarVisual } from "../vehicles/glbCarLoader";
 import { buildLoopScene, type LoopSceneBuild } from "../world/loopScene";
 import { MeridianLoop } from "../world/testLoop";
 import { buildHighwayScene, type HighwaySceneBuild } from "../world/highwayScene";
@@ -168,6 +169,8 @@ export class Game {
   }));
   private readonly score = new ScoreSystem();
   private bestScoreValue = 0;
+  private lighting: "night" | "dusk" | "day" = "night";
+  private surface: "dry" | "wet" = "dry";
 
   private worldMode: WorldMode = "highway";
   private roadS: number = HW.startS;
@@ -188,7 +191,7 @@ export class Game {
   private lastImpactToast = -10;
   private resizeHandler: (() => void) | null = null;
 
-  private constructor(canvas: HTMLCanvasElement, spec: CarSpec) {
+  private constructor(canvas: HTMLCanvasElement, spec: CarSpec, carVisual: CarVisual) {
     this.spec = spec;
     this.overlay = new DebugOverlay(document);
     this.renderer = createRenderer(canvas);
@@ -210,7 +213,7 @@ export class Game {
       assists: { abs: true, tc: true, esc: true },
     });
     this.renderPose = new RenderPose();
-    this.carVisual = createProceduralCar(spec);
+    this.carVisual = carVisual;
     this.scene.add(this.carVisual.root);
 
     const isReady = (): boolean => this.ready;
@@ -235,7 +238,8 @@ export class Game {
     const cars = await loadCarsFile();
     const spec = cars.cars[0];
     if (!spec) throw new Error("cars.json does not contain a playable car");
-    return new Game(canvas, spec);
+    const visual = await loadCarVisual(spec);
+    return new Game(canvas, spec, visual);
   }
 
   private installResizeHandler(): void {
@@ -392,6 +396,21 @@ export class Game {
           this.overlay.setPaused(this.paused);
           if (this.paused) this.input.clearKeys();
           break;
+        case "cycleLighting": {
+          const order = ["night", "dusk", "day"] as const;
+          const next = order[(order.indexOf(this.lighting) + 1) % order.length]!;
+          this.lighting = next;
+          this.environment.setPreset(this.lighting, this.surface === "wet");
+          this.overlay.showToast(`LIGHTING: ${this.lighting.toUpperCase()}`);
+          break;
+        }
+        case "toggleSurface": {
+          this.surface = this.surface === "dry" ? "wet" : "dry";
+          this.vehicle.gripScale = this.surface === "wet" ? TUNING.physics.wetGripScale : TUNING.physics.dryGripScale;
+          this.environment.setPreset(this.lighting, this.surface === "wet");
+          this.overlay.showToast(`SURFACE: ${this.surface.toUpperCase()}`);
+          break;
+        }
         default:
           break;
       }

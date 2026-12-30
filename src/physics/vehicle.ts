@@ -105,6 +105,7 @@ export class Vehicle {
   readonly assists: AssistToggles = createDefaultAssists();
   readonly setup: VehicleSetup;
   mode: DriveMode;
+  gripScale: number = TUNING.physics.dryGripScale;
 
   // Planar rigid-body state.
   x = 0;
@@ -492,7 +493,7 @@ export class Vehicle {
     }
 
     // 6) Tyre forces (combined slip) in wheel and body frames.
-    const muDry = PHYS.dryGripScale;
+    const muDry = this.gripScale;
     const frontGrip = spec.tires.grip * spec.tires.frontGripMultiplier * (1 + this.setup.gripBias * 0.1);
     const rearGrip = spec.tires.grip * spec.tires.rearGripMultiplier * (1 - this.setup.gripBias * 0.1);
     let fxBodyTotal = 0;
@@ -704,7 +705,7 @@ export class Vehicle {
 
     if (this.assists.esc && !this.drifting && Math.abs(this.u) > ASSIST.esc.minSpeed) {
       const speed = Math.abs(this.u);
-      const mu = this.spec.tires.grip * PHYS.dryGripScale;
+      const mu = this.spec.tires.grip * this.gripScale;
       const maxYaw = Math.min(
         ASSIST.esc.maxDesiredYawSpeed,
         (ASSIST.esc.desiredYawGripFactor * mu * PHYS.gravity) / Math.max(speed, 1),

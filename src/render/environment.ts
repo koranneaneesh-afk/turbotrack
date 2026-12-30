@@ -1,9 +1,11 @@
-import * as THREE from "three";
+﻿import * as THREE from "three";
 import { TUNING } from "../config/tuning";
 import { degToRad } from "../core/math";
 import { createSkyEquirectTexture } from "./proceduralTextures";
 
 const RENDER = TUNING.render;
+
+export type LightingPreset = "night" | "dusk" | "day";
 
 export interface EnvironmentRig {
   readonly sun: THREE.DirectionalLight;
@@ -14,6 +16,7 @@ export interface EnvironmentRig {
   readonly sunDirection: THREE.Vector3;
   /** Keep the shadow-casting sun frustum centred on the player. */
   update(focusX: number, focusZ: number): void;
+  setPreset(preset: LightingPreset, wet: boolean): void;
   dispose(): void;
 }
 
@@ -84,6 +87,51 @@ export function createEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Sc
   };
   update(0, 0);
 
+  const setPreset = (preset: LightingPreset, wet: boolean): void => {
+    if (preset === "day") {
+      sun.color.setHex(0xfff2d8);
+      sun.intensity = 2.6;
+      hemi.color.setHex(0xcfe3ff);
+      hemi.groundColor.setHex(0x6a6a62);
+      hemi.intensity = 0.9;
+      ambient.color.setHex(0xffffff);
+      ambient.intensity = 0.16;
+      rim.color.setHex(0xaec6ff);
+      rim.intensity = 0.35;
+      scene.fog = new THREE.FogExp2(wet ? 0x8a98a8 : 0xb7c8dd, wet ? 0.0016 : 0.00055);
+      scene.environmentIntensity = 1.1;
+      renderer.toneMappingExposure = 1.05;
+    } else if (preset === "dusk") {
+      sun.color.setHex(0xffb27a);
+      sun.intensity = 1.8;
+      hemi.color.setHex(0x8da4e8);
+      hemi.groundColor.setHex(0x3a2c2c);
+      hemi.intensity = 0.7;
+      ambient.color.setHex(0x5f5a86);
+      ambient.intensity = 0.22;
+      rim.color.setHex(0x7c90ff);
+      rim.intensity = 0.6;
+      scene.fog = new THREE.FogExp2(wet ? 0x2a2f3a : 0x4a3f54, wet ? 0.0022 : 0.0011);
+      scene.environmentIntensity = 0.95;
+      renderer.toneMappingExposure = 1.0;
+    } else {
+      sun.color.setHex(RENDER.sun.color);
+      sun.intensity = RENDER.sun.intensity;
+      hemi.color.setHex(RENDER.hemisphere.skyColor);
+      hemi.groundColor.setHex(RENDER.hemisphere.groundColor);
+      hemi.intensity = RENDER.hemisphere.intensity;
+      ambient.color.setHex(RENDER.ambient.color);
+      ambient.intensity = RENDER.ambient.intensity;
+      rim.color.setHex(0x6f8cff);
+      rim.intensity = 0.55;
+      scene.fog = new THREE.FogExp2(wet ? 0x070b12 : RENDER.fogColor, wet ? 0.0028 : RENDER.fogDensity);
+      scene.environmentIntensity = RENDER.environmentIntensity;
+      renderer.toneMappingExposure = RENDER.exposure;
+    }
+  };
+
+  setPreset("night", false);
+
   return {
     sun,
     hemi,
@@ -91,6 +139,7 @@ export function createEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Sc
     ambient,
     sunDirection: SUN_DIRECTION,
     update,
+    setPreset,
     dispose(): void {
       envTarget.dispose();
       skyTexture.dispose();

@@ -2,11 +2,11 @@
 
 An original single-player browser highway traffic-cutting game. Strict TypeScript, Vite, Three.js (WebGL2), custom 240 Hz vehicle physics and procedural presentation. No third-party game assets are used yet; all current visuals and audio-free surfaces are generated in code.
 
-## Status - Milestone 4 (Scoring + HUD)
+## Status - Milestone 5 (Assets/materials/lighting foundation)
 
-Delivered: custom physics and a single procedural car, a seeded deterministic endless highway (run mode) with chunk streaming, divided 4+4 lane road, barriers/collision, streetlights, gantries, overpasses, tunnel sections, skyline/scenery, and floating origin, plus highway traffic (12+ vehicle types using IDM car-following and MOBIL lane changes, working headlights/brake lights, horn, and swept player-vs-traffic collisions). The Meridian Proving Loop remains available as handling/test mode (Tab toggles Loop/Highway). Steering is speed-sensitive with keyboard rate shaping, and the handbrake initiates a rear-slip drift that can be caught with countersteer (ESC/TC stand down while the car is sliding). The Kestrel Vanta R is a sculpted 1998 GT coupe with lofted bodywork, glass-covered lamps, an interior and PBR materials.
+Delivered through M4: custom physics and a single procedural car, a seeded deterministic endless highway (run mode) with chunk streaming, divided 4+4 lane road, barriers/collision, streetlights, gantries, overpasses, tunnel sections, skyline/scenery, and floating origin, plus highway traffic (12+ vehicle types using IDM car-following and MOBIL lane changes, working headlights/brake lights, horn, and swept player-vs-traffic collisions). The Meridian Proving Loop remains available as handling/test mode (Tab toggles Loop/Highway). Steering is speed-sensitive with keyboard rate shaping, and the handbrake initiates a rear-slip drift that can be caught with countersteer (ESC/TC stand down while the car is sliding). The Kestrel Vanta R is a sculpted 1998 GT coupe with lofted bodywork, glass-covered lamps, an interior and PBR materials. Scoring/HUD includes near-miss/close-call/split/oncoming bonuses, combo decay, crash rules, pause, and per-car best score saved in local storage.
 
-Milestone 4 adds the scoring engine and run HUD: speed-based distance scoring, near-miss and close-call rewards, split and oncoming-pass bonuses, a combo multiplier that decays after 4 seconds, light-contact multiplier penalties, hard crashes that bank nothing (three end the run), pause, and per-car best score saved in local storage.
+Milestone 5 foundation in this build: manifest-driven asset fetch script (`scripts/fetch-assets.mjs`, empty verified manifest), GLB inspector (`scripts/inspect-car.mjs`), KTX2 conversion helper (`scripts/build-ktx2.mjs`), `CREDITS.md`, a GLB car loader/normalizer fallback path (`src/vehicles/glbCarLoader.ts`), and runtime lighting/surface presets (`L` night/dusk/day, `K` dry/wet) with wet grip scaling. No third-party assets have been downloaded or invented; procedural visuals remain the default.
 
 - **Car:** Kestrel Vanta R — 1998 coupe, RWD, 6-speed, 495 hp, defined in `public/assets/cars.json` and loaded/validated at runtime; built in code from lofted bodywork, PBR paint/glass/chrome/leather materials and lathe-turned wheels in `src/vehicles/`.
 - **Physics:** 240 Hz fixed step with render interpolation. Four-wheel Pacejka-style combined-slip tyres with load transfer, suspension, aero, torque curve, clutch, automatic and manual gearbox, limited-slip differentials, and toggleable ABS / traction control / stability control. Swept collisions (barriers and traffic) cannot tunnel at 300 km/h.
@@ -28,6 +28,8 @@ Milestone 4 adds the scoring engine and run HUD: speed-based distance scoring, n
 | H | Horn (highway traffic) |
 | Tab | Switch between Loop and Highway |
 | F | Toggle telemetry panel |
+| L | Cycle lighting (night / dusk / day) |
+| K | Toggle surface (dry / wet) |
 | P / Esc | Pause / resume |
 | R | Reset car to the start grid |
 
@@ -74,10 +76,14 @@ src/game/                                Game loop, step accumulator, telemetry 
 tests/                                   Vitest suites (physics, drivetrain, collision, guards)
 scripts/serve.mjs                        Production static server used by `npm start` / Render
 scripts/launch-check.mjs                 End-to-end launch + FPS + screenshot check (local or --url)
+scripts/fetch-assets.mjs                 Manifest-driven CC0/CC-BY asset downloader (no invented URLs)
+scripts/inspect-car.mjs                  GLB/GLTF node/material summary
+scripts/build-ktx2.mjs                   Optional PNG/JPG -> KTX2 conversion helper
+scripts/assets.manifest.json             Verified asset manifest (empty by default)
 public/assets/cars.json                  Per-car hardware specifications
 public/sw.js                             Self-removing cleanup worker for the previous app's offline cache
 .github/workflows/ci.yml                 Typecheck, tests and production build on push / PR
 PLAN.md                                  Full milestone plan for the project
 ```
 
-Later milestones add fetched CC0 assets and lighting (M5), the full car roster and garage (M6), and audio, effects, menus and optimisation (M7). Fetched asset licenses will be recorded in `CREDITS.md`.
+Remaining M5+ work: populate `scripts/assets.manifest.json` with verified CC0/CC-BY URLs and record them in `CREDITS.md`, add real fetched PBR/HDRI assets, then continue with full car roster/garage (M6) and audio/effects/menus/optimisation (M7).
