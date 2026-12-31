@@ -500,6 +500,7 @@ export function buildArchLipGeometry(
   radius: number,
   side: 1 | -1,
   span: ArchSpan,
+  bulgeScale = 1,
 ): THREE.BufferGeometry {
   const angular = 44;
   const positions: number[] = [];
@@ -518,7 +519,7 @@ export function buildArchLipGeometry(
       const z = wheelZ + Math.cos(angle) * r;
       const y = wheelY + Math.sin(angle) * r;
       const profile = Math.pow(Math.sin(Math.PI * t), 1.15);
-      const bulge = 0.0018 + 0.021 * profile * (0.25 + 0.75 * endFade);
+      const bulge = 0.0018 + 0.021 * bulgeScale * profile * (0.25 + 0.75 * endFade);
       const x = side * (skin.sideXAt(z, y) + bulge);
       positions.push(x, y, z);
       uvs.push(at * 2.6, t + z * 0.35);
@@ -821,5 +822,129 @@ export function roundedRectGeometry(width: number, height: number, radius: numbe
   });
   geometry.translate(0, 0, -0.009);
   geometry.computeVertexNormals();
+  return geometry;
+}
+
+/** Flat stripe decal that conforms to the upper body skin. Requires zFront > zRear. */
+export function buildTopStripeGeometry(
+  stations: readonly BodyStation[],
+  xCenter: number,
+  halfWidth: number,
+  zFront: number,
+  zRear: number,
+  offset = 0.0024,
+): THREE.BufferGeometry {
+  const nx = 2;
+  const nz = 26;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+  for (let j = 0; j <= nz; j++) {
+    const z = lerp(zFront, zRear, j / nz);
+    for (let i = 0; i <= nx; i++) {
+      const x = xCenter + ((i / nx) * 2 - 1) * halfWidth;
+      positions.push(x, bodyTopYAt(stations, z, x) + offset, z);
+      uvs.push(i / nx, j / nz);
+    }
+  }
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nx; i++) {
+      const a = j * (nx + 1) + i;
+      const b = a + 1;
+      const c = a + nx + 1;
+      const d = c + 1;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/**
+ * Raised bonnet scoop lofted onto the hood skin: it opens at the front edge
+ * and tapers flush into the bonnet towards the rear. Requires zFront > zRear.
+ */
+export function buildHoodScoopGeometry(
+  stations: readonly BodyStation[],
+  xCenter: number,
+  halfWidth: number,
+  zFront: number,
+  zRear: number,
+  height: number,
+): THREE.BufferGeometry {
+  const nx = 14;
+  const nz = 16;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+  for (let j = 0; j <= nz; j++) {
+    const t = j / nz;
+    const z = lerp(zFront, zRear, t);
+    const ramp = Math.pow(Math.cos(t * Math.PI * 0.5), 1.25);
+    const plan = 1 - 0.18 * Math.pow(t, 1.6);
+    for (let i = 0; i <= nx; i++) {
+      const u = (i / nx) * 2 - 1;
+      const x = xCenter + u * halfWidth * plan;
+      const side = smoothStep(0, 0.38, 1 - Math.abs(u));
+      const y = bodyTopYAt(stations, z, x) + 0.0016 + height * side * ramp;
+      positions.push(x, y, z);
+      uvs.push(u * 0.5 + 0.5, t);
+    }
+  }
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nx; i++) {
+      const a = j * (nx + 1) + i;
+      const b = a + 1;
+      const c = a + nx + 1;
+      const d = c + 1;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/**
+ * Aerofoil blade for rear wings. The rounded leading edge points towards +Z
+ * and the span runs along X, centred on the origin.
+ */
+export function buildAirfoilGeometry(chord: number, thickness: number, span: number): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  const samples = 18;
+  const halfT = thickness * 0.5;
+  shape.moveTo(0, 0);
+  for (let i = 1; i <= samples; i++) {
+    const t = i / samples;
+    const f = Math.pow(t, 0.55) * Math.pow(1 - t, 0.85) * 2.1;
+    shape.lineTo(t * chord, f * halfT * 1.35);
+  }
+  for (let i = samples - 1; i >= 1; i--) {
+    const t = i / samples;
+    const f = Math.pow(t, 0.55) * Math.pow(1 - t, 0.85) * 2.1;
+    shape.lineTo(t * chord, -f * halfT * 1.1);
+  }
+  shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: span,
+    bevelEnabled: true,
+    bevelThickness: 0.008,
+    bevelSize: 0.008,
+    bevelSegments: 2,
+    curveSegments: 4,
+  });
+  geometry.rotateY(Math.PI / 2);
+  geometry.translate(-span * 0.5, 0, chord * 0.5);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
   return geometry;
 }
